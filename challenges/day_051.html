@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jour 051 — Relativité : Temps</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a; --accent:#06b6d4; --muted:#94a3b8;}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui;background:linear-gradient(180deg,#f3f7fb,#eef7fb);color:#0b1220}
+.header{background:linear-gradient(90deg,#0b3d91,#0ea5e9);color:white;padding:20px;border-radius:10px;margin:16px}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.page{background:white;padding:24px;border-radius:12px;box-shadow:0 12px 40px rgba(2,6,23,0.06);max-width:900px;margin:0 auto}
+.page h1{margin:0 0 12px 0;font-size:2em}
+.page h2{margin:24px 0 12px 0;color:#0b3d91;border-bottom:2px solid #e6f6fb;padding-bottom:8px}
+.page h3{margin:20px 0 10px 0;color:#0ea5e9}
+.meta{color:var(--muted);font-size:13px;margin-bottom:16px}
+.analogy{background:linear-gradient(90deg,#fff7ed,#fff3e8);border-left:4px solid #f59e0b;padding:16px;border-radius:8px;margin:20px 0;font-style:italic}
+.theory{background:#f8fafc;padding:16px;border-radius:8px;margin:20px 0;border:1px solid #e6eef8}
+.scientist{background:white;border:1px solid #e6eef8;padding:12px;border-radius:8px;margin:10px 0}
+.scientist-name{font-weight:700;color:#0b3d91}
+.scientist-year{color:var(--muted);font-size:0.9em}
+.code{background:#0b1220;color:#d1fae5;padding:16px;border-radius:8px;overflow:auto;font-family:monospace;margin:16px 0}
+.output{background:linear-gradient(90deg,#fff7ed,#fff3e8);border-left:4px solid #f59e0b;padding:12px;border-radius:8px;margin-top:12px;color:#92400e}
+.exercises{margin-top:20px;padding:16px;background:#f8fafc;border-radius:8px;border:1px solid #eef2ff}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.85em;font-weight:600;margin:4px}
+.badge-level{background:#e0f2fe;color:#0369a1}
+.badge-mastery{background:#f3e8ff;color:#7c3aed}
+.badge-xp{background:#fef3c7;color:#92400e}
+.controls{display:flex;gap:12px;justify-content:space-between;margin-top:24px;padding-top:24px;border-top:2px solid #e6eef8}
+.btn{background:var(--accent);color:white;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block}
+</style>
+</head>
+<body>
+<header class="header container">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <h1 style="margin:0;color:white">Jour 051 — Relativité : Temps</h1>
+      <div style="font-size:0.9em;opacity:0.9">Challenge 100 Jours SymPy</div>
+    </div>
+    <div><a class="btn" href="index.html">← Index</a></div>
+  </div>
+</header>
+
+<div class="container">
+  <main class="page">
+    <div class="meta">
+      <span class="badge badge-level">🎯 Avancé</span>
+      <span class="badge badge-mastery">📊 Expert</span>
+      <span class="badge badge-xp">⭐ +45 XP</span>
+    </div>
+
+    <h2>🌍 Analogie Africaine</h2>
+    <div class="analogy">Le temps n'est pas une rivière qui coule partout à la même vitesse. C'est comme le rythme d'un tam-tam : si tu t'éloignes très vite, le son te parvient au ralenti. Pour celui qui voyage à la vitesse de la lumière, le temps s'arrête.</div>
+
+    <h2>📚 Théorie : Relativité Restreinte</h2>
+    <div class="theory">
+      <p>Le temps et l'espace sont liés. La vitesse de la lumière c est constante pour tous les observateurs, ce qui implique que le temps se dilate et les longueurs se contractent à haute vitesse.</p>
+      <h3>Fondements Mathématiques</h3>
+      <ul><li>Facteur de Lorentz : γ = 1 / √(1 - v²/c²)</li><li>Dilatation du temps : Δt' = γΔt</li><li>Contraction des longueurs : L' = L/γ</li><li>Transformation de Lorentz (x, y, z, t) -> (x', y', z', t')</li><li>Invariant d'intervalle : ds² = c²dt² - dx² - dy² - dz²</li></ul>
+    </div>
+
+    <h2>👨‍🔬 Histoire & Scientifiques</h2>
+    
+    <div class="scientist">
+      <div class="scientist-name">Albert Einstein</div>
+      <div class="scientist-year">1905</div>
+      <div class="scientist-contribution">
+        <strong>Contribution :</strong> Relativité Restreinte
+        <br><em>Contexte :</em> Annus Mirabilis, révolutionne la physique
+      </div>
+    </div>
+    <div class="scientist">
+      <div class="scientist-name">Hendrik Lorentz</div>
+      <div class="scientist-year">1904</div>
+      <div class="scientist-contribution">
+        <strong>Contribution :</strong> Transformations de Lorentz
+        <br><em>Contexte :</em> Précurseur mathématique de la relativité
+      </div>
+    </div>
+
+    <h2>💻 Code SymPy</h2>
+    <div class="code"><pre>from sympy import symbols, sqrt, simplify
+v, c, t = symbols('v c t', positive=True)
+# Facteur de Lorentz
+gamma = 1 / sqrt(1 - v**2/c**2)
+# Temps propre vs Temps mesuré
+t_mesure = gamma * t
+print(f'Facteur gamma pour v=0.9c : {gamma.subs(v, 0.9*c)}')</pre></div>
+    <div class="output"><strong>Sortie attendue :</strong> 2.294</div>
+
+    <h2>💪 Exercices Pratiques</h2>
+    <div class="exercises"><ol><li>Calculer le temps vécu par un astronaute (Paradoxe des jumeaux)</li><li>Contraction d'un vaisseau spatial</li><li>Addition des vitesses relativistes</li></ol></div>
+
+    <h2>🔬 Applications Pratiques</h2>
+    <p>GPS (correction relativiste nécessaire), accélérateurs de particules, physique nucléaire.</p>
+
+    <div class="controls">
+      <a class="btn" href="day_050.html">← Précédent</a>
+      <a class="btn" href="day_052.html">Suivant →</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
