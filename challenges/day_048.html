@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jour 048 — Physique Q : Spin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a; --accent:#06b6d4; --muted:#94a3b8;}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui;background:linear-gradient(180deg,#f3f7fb,#eef7fb);color:#0b1220}
+.header{background:linear-gradient(90deg,#0b3d91,#0ea5e9);color:white;padding:20px;border-radius:10px;margin:16px}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.page{background:white;padding:24px;border-radius:12px;box-shadow:0 12px 40px rgba(2,6,23,0.06);max-width:900px;margin:0 auto}
+.page h1{margin:0 0 12px 0;font-size:2em}
+.page h2{margin:24px 0 12px 0;color:#0b3d91;border-bottom:2px solid #e6f6fb;padding-bottom:8px}
+.page h3{margin:20px 0 10px 0;color:#0ea5e9}
+.meta{color:var(--muted);font-size:13px;margin-bottom:16px}
+.analogy{background:linear-gradient(90deg,#fff7ed,#fff3e8);border-left:4px solid #f59e0b;padding:16px;border-radius:8px;margin:20px 0;font-style:italic}
+.theory{background:#f8fafc;padding:16px;border-radius:8px;margin:20px 0;border:1px solid #e6eef8}
+.scientist{background:white;border:1px solid #e6eef8;padding:12px;border-radius:8px;margin:10px 0}
+.scientist-name{font-weight:700;color:#0b3d91}
+.scientist-year{color:var(--muted);font-size:0.9em}
+.code{background:#0b1220;color:#d1fae5;padding:16px;border-radius:8px;overflow:auto;font-family:monospace;margin:16px 0}
+.output{background:linear-gradient(90deg,#fff7ed,#fff3e8);border-left:4px solid #f59e0b;padding:12px;border-radius:8px;margin-top:12px;color:#92400e}
+.exercises{margin-top:20px;padding:16px;background:#f8fafc;border-radius:8px;border:1px solid #eef2ff}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.85em;font-weight:600;margin:4px}
+.badge-level{background:#e0f2fe;color:#0369a1}
+.badge-mastery{background:#f3e8ff;color:#7c3aed}
+.badge-xp{background:#fef3c7;color:#92400e}
+.controls{display:flex;gap:12px;justify-content:space-between;margin-top:24px;padding-top:24px;border-top:2px solid #e6eef8}
+.btn{background:var(--accent);color:white;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block}
+</style>
+</head>
+<body>
+<header class="header container">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <h1 style="margin:0;color:white">Jour 048 — Physique Q : Spin</h1>
+      <div style="font-size:0.9em;opacity:0.9">Challenge 100 Jours SymPy</div>
+    </div>
+    <div><a class="btn" href="index.html">← Index</a></div>
+  </div>
+</header>
+
+<div class="container">
+  <main class="page">
+    <div class="meta">
+      <span class="badge badge-level">🎯 Expert</span>
+      <span class="badge badge-mastery">📊 Expert</span>
+      <span class="badge badge-xp">⭐ +50 XP</span>
+    </div>
+
+    <h2>🌍 Analogie Africaine</h2>
+    <div class="analogy">Le spin est comme si les particules tournaient sur elles-mêmes, mais c'est une rotation purement quantique sans équivalent classique. C'est comme une toupie qui ne peut pointer que vers le haut ou vers le bas, jamais entre les deux.</div>
+
+    <h2>📚 Théorie : Moment Cinétique Intrinsèque</h2>
+    <div class="theory">
+      <p>Le spin est une propriété fondamentale des particules. Les fermions (électrons) ont un spin 1/2, les bosons (photons) un spin entier. Décrit par les matrices de Pauli.</p>
+      <h3>Fondements Mathématiques</h3>
+      <ul><li>Spin 1/2 : états |↑⟩ et |↓⟩</li><li>Matrices de Pauli : σx, σy, σz</li><li>Algèbre des commutateurs : [σx, σy] = 2iσz</li><li>Espace de Hilbert de dimension 2 (Qubit)</li><li>Expérience de Stern-Gerlach</li></ul>
+    </div>
+
+    <h2>👨‍🔬 Histoire & Scientifiques</h2>
+    
+    <div class="scientist">
+      <div class="scientist-name">Paul Dirac</div>
+      <div class="scientist-year">1928</div>
+      <div class="scientist-contribution">
+        <strong>Contribution :</strong> Équation de Dirac
+        <br><em>Contexte :</em> Unifie quantique et relativité, prédit l'antimatière et le spin
+      </div>
+    </div>
+    <div class="scientist">
+      <div class="scientist-name">Wolfgang Pauli</div>
+      <div class="scientist-year">1924</div>
+      <div class="scientist-contribution">
+        <strong>Contribution :</strong> Matrices de Pauli
+        <br><em>Contexte :</em> Formalisme mathématique du spin
+      </div>
+    </div>
+
+    <h2>💻 Code SymPy</h2>
+    <div class="code"><pre>from sympy.physics.matrices import msigma
+# Matrices de Pauli
+sigma_x = msigma(1)
+sigma_y = msigma(2)
+# Commutateur [Sx, Sy]
+comm = sigma_x * sigma_y - sigma_y * sigma_x
+print(comm)</pre></div>
+    <div class="output"><strong>Sortie attendue :</strong> 2*I*sigma_z</div>
+
+    <h2>💪 Exercices Pratiques</h2>
+    <div class="exercises"><ol><li>Vérifier σx² = I</li><li>Calculer les valeurs propres de σz</li><li>Représentation sur la sphère de Bloch</li></ol></div>
+
+    <h2>🔬 Applications Pratiques</h2>
+    <p>IRM (Résonance Magnétique Nucléaire), Ordinateur quantique (Qubits), Spintronique.</p>
+
+    <div class="controls">
+      <a class="btn" href="day_047.html">← Précédent</a>
+      <a class="btn" href="day_049.html">Suivant →</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
