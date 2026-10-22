@@ -41,7 +41,7 @@ import {
 
 const STORAGE_KEY = 'symlab-college-v1';
 
-export default function CollegeModule({ initialClass = '6e', initialTab = 'home', initialChap = null, onClassChange }) {
+export default function CollegeModule({ initialClass = '6e', initialTab = 'home', initialChap = null, onClassChange, onBack }) {
   const [activeClass, setActiveClass] = useState(initialClass);
   const [activeTab, setActiveTab] = useState(initialTab);
   const [activeChap, setActiveChap] = useState(initialChap);
@@ -303,78 +303,47 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
         </div>
       )}
 
-      {/* Barre de navigation interne du collège (onglets du prototype) */}
+      {/* Barre de navigation supérieure - En-tête compact */}
       <div className="border-b border-[var(--line)] bg-[var(--surface)] sticky top-16 z-30 shadow-xs">
-        <div className="max-w-5xl mx-auto px-4 flex items-center justify-between gap-2 overflow-x-auto py-2">
-          <div className="flex items-center gap-1">
+        <div className="max-w-5xl mx-auto px-4 flex items-center justify-between gap-2 py-2">
+          <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => { setActiveTab('home'); setActiveChap(null); }}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-bold text-sm transition-all ${
-                activeTab === 'home' && !activeChap
-                  ? 'bg-[var(--lab-soft)] text-[var(--lab)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
-              }`}
+              onClick={() => { if (onBack) onBack(); else if (typeof window !== 'undefined') window.location.href = '/'; }}
+              className="flex items-center gap-1 text-sm font-bold hover:underline"
+              style={{ color: 'var(--lab)' }}
             >
-              <Home size={18} /> Accueil
+              ← Accueil
             </button>
-            <button
-              type="button"
-              onClick={() => { setActiveTab('parcours'); setActiveChap(null); }}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-bold text-sm transition-all ${
-                activeTab === 'parcours' && !activeChap
-                  ? 'bg-[var(--lab-soft)] text-[var(--lab)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <Map size={18} /> Parcours
-            </button>
-            <button
-              type="button"
-              onClick={() => { setActiveTab('labo'); setActiveChap(null); }}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-bold text-sm transition-all ${
-                activeTab === 'labo' && !activeChap
-                  ? 'bg-[var(--lab-soft)] text-[var(--lab)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <FlaskConical size={18} /> Labo Virtuel
-            </button>
-            <button
-              type="button"
-              onClick={() => { setActiveTab('progres'); setActiveChap(null); }}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-bold text-sm transition-all ${
-                activeTab === 'progres' && !activeChap
-                  ? 'bg-[var(--lab-soft)] text-[var(--lab)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <Award size={18} /> Mon Carnet
-            </button>
+            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Collège</span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {/* Lien Enseignant (accès réservé) */}
             <button
               type="button"
               onClick={() => { setActiveTab('prof'); setActiveChap(null); }}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-bold text-sm transition-all ${
-                activeTab === 'prof' && !activeChap
-                  ? 'bg-[var(--lab-soft)] text-[var(--lab)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                activeTab === 'prof'
+                  ? 'bg-[var(--lab-soft)] text-[var(--lab)] border-[var(--lab)]'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)] border-[var(--line)] hover:border-[var(--lab)]'
               }`}
             >
-              <Users size={18} /> Enseignant
+              <Users size={14} /> Espace Enseignant
             </button>
-          </div>
 
-          {/* XP Badge compact */}
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--sun-soft)] text-[var(--sun-ink)] font-bold text-xs shrink-0">
-            <Zap size={14} className="fill-[var(--sun)] text-[var(--sun)]" />
-            <span className="num font-mono">{userData.xp} XP</span>
-            <span className="border-l border-current/30 pl-2 opacity-80">Niv. {currentLevelInfo.n}</span>
+            {/* XP Badge compact */}
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--sun-soft)] text-[var(--sun-ink)] font-bold text-xs shrink-0">
+              <Zap size={14} className="fill-[var(--sun)] text-[var(--sun)]" />
+              <span className="num font-mono">{userData.xp} XP</span>
+              <span className="border-l border-current/30 pl-2 opacity-80">Niv. {currentLevelInfo.n}</span>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Contenu principal */}
-      <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+      <div className="max-w-4xl mx-auto px-4 py-6 space-y-6 pb-24">
         {/* ============================================================== */}
         {/* 1. VUE CHAPITRE (COURS + TP GUIDÉ + QUIZ)                      */}
         {/* ============================================================== */}
@@ -1239,6 +1208,46 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
             </div>
           );
         })()}
+
+      {/* ============================================================== */}
+      {/* BARRE DE NAVIGATION FIXE EN BAS (POUR ÉLÈVES)                */}
+      {/* ============================================================== */}
+      {activeTab !== 'prof' && (
+        <nav className="college-bottom-nav" aria-label="Navigation élève">
+          <button
+            type="button"
+            onClick={() => { setActiveTab('home'); setActiveChap(null); }}
+            className={`college-bnav-item ${activeTab === 'home' && !activeChap ? 'active' : ''}`}
+          >
+            <Home size={20} />
+            <span>Accueil</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { setActiveTab('parcours'); setActiveChap(null); }}
+            className={`college-bnav-item ${activeTab === 'parcours' && !activeChap ? 'active' : ''}`}
+          >
+            <Map size={20} />
+            <span>Parcours</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { setActiveTab('labo'); setActiveChap(null); }}
+            className={`college-bnav-item ${activeTab === 'labo' && !activeChap ? 'active' : ''}`}
+          >
+            <FlaskConical size={20} />
+            <span>Labo</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { setActiveTab('progres'); setActiveChap(null); }}
+            className={`college-bnav-item ${activeTab === 'progres' && !activeChap ? 'active' : ''}`}
+          >
+            <Award size={20} />
+            <span>Carnet</span>
+          </button>
+        </nav>
+      )}
       </div>
     </div>
   );
