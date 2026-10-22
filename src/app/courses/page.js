@@ -72,8 +72,8 @@ const stripIndentation = (str) => {
     }).join('\n');
 };
 
-const levels = ['6ème', '5ème', '4ème', '3ème', 'Seconde', 'Première', 'Terminale', 'Supérieur'];
-const subjects = ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT', 'Informatique', 'Data & IA', 'Data Science'];
+const levels = ['6ème', '5ème', '4ème', '3ème', 'Seconde', 'Première', 'Terminale'];
+const subjects = ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT', 'Programmation'];
 
 // Map course IDs to their structured data if available
 const structuredCourses = {
