@@ -232,7 +232,8 @@
 
 /* Base et corps */
 body {
-  background-color: var(--bg);
+  background-color: var(--bg) !important;
+  background-image: none !important;
   color: var(--ink);
   font-family: var(--body);
 }
@@ -640,4 +641,11 @@ table.sym-table tr.me td { background: var(--sun-soft); color: var(--sun-ink); f
    pour éviter que le contenu soit caché derrière */
 .college-content-with-bnav {
   padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+
+/* Masquer la barre mobile globale lorsque la barre élève du collège est active */
+body:has(.college-bottom-nav) .mobile-bottom-nav,
+body.has-college-nav .mobile-bottom-nav {
+  display: none !important;
 }

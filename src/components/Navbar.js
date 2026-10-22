@@ -73,12 +73,32 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 sm:h-18">
 
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group z-50">
-            <div className="relative">
-              <span className="relative text-xl sm:text-2xl font-black tracking-tight transition-transform duration-300 group-hover:scale-105" style={{ fontFamily: 'var(--display)' }}>
+          {/* Logo Responsive avec icône de paillasse */}
+          <Link
+            href="/"
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('symlab-go-home'));
+              }
+            }}
+            className="flex items-center gap-2.5 group z-50 select-none py-1 transition-transform duration-200 active:scale-95"
+            aria-label="SymLab Accueil"
+          >
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--lab)] flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+              <svg viewBox="0 0 32 32" className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
+                <path d="M9.7 21.4h12.6l2.1 3.2a2.2 2.2 0 0 1-1.8 3.4H9.4a2.2 2.2 0 0 1-1.8-3.4z" fill="var(--sun)" />
+                <path d="M12.6 5h6.8M13.6 5v8.2L7.5 24.3a2.2 2.2 0 0 0 1.9 3.7h13.2a2.2 2.2 0 0 0 1.9-3.7L18.4 13.2V5" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="14.2" cy="17.6" r="1.3" fill="#FFFFFF" />
+                <circle cx="17.7" cy="15.2" r="0.9" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xl sm:text-2xl font-black tracking-tight leading-none" style={{ fontFamily: 'var(--display)' }}>
                 <span style={{ color: 'var(--ink)' }}>SYM</span>
                 <span style={{ color: 'var(--lab)' }}>LAB</span>
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5" style={{ color: 'var(--muted)' }}>
+                Sénégal
               </span>
             </div>
           </Link>

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AnalyticsDashboard } from '@/components/Analytics';
+import Footer from '@/components/Footer';
 
 export default function AboutPage() {
     const [activeSlide, setActiveSlide] = useState(0);
@@ -640,6 +641,7 @@ export default function AboutPage() {
                     </div>
                 </div>
             </section>
+        <Footer />
         </main>
     );
 }
