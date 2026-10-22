@@ -1,499 +1,431 @@
 'use client';
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import dynamic from 'next/dynamic';
-import { motion, AnimatePresence } from 'framer-motion';
-import ModuleBlock from '@/components/ModuleBlock';
-const ThreeBackground = dynamic(() => import('@/components/ThreeBackground'), { ssr: false });
-import { Sparkles, Binary, Cpu, Atom, Rocket, GraduationCap, ChevronRight, Zap, ArrowRight, Play, Star } from 'lucide-react';
 
-// Premium Animation Variants
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import dynamic from 'next/dynamic';
+import { motion } from 'framer-motion';
+import CollegeModule from '@/components/college/CollegeModule';
+import { FlaskConical, BookOpen, GraduationCap, Atom, Code, ChevronRight, Zap, Clock, Star, ArrowRight } from 'lucide-react';
+
 const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.12,
-            delayChildren: 0.1
-        }
-    }
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.05 }
+  }
 };
 
 const itemVariants = {
-    hidden: { y: 40, opacity: 0 },
-    visible: {
-        y: 0,
-        opacity: 1,
-        transition: {
-            type: "spring",
-            stiffness: 80,
-            damping: 15
-        }
-    }
+  hidden: { y: 30, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { type: "spring", stiffness: 90, damping: 16 }
+  }
 };
 
-const heroVariants = {
-    hidden: { y: 60, opacity: 0, scale: 0.95 },
-    visible: {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        transition: {
-            type: "spring",
-            damping: 20,
-            stiffness: 60,
-            duration: 0.8
-        }
-    }
-};
-
-const floatVariants = {
-    animate: {
-        y: [0, -10, 0],
-        transition: {
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut"
-        }
-    }
-};
+// Données des niveaux du lycée
+const LYCEE_LEVELS = [
+  {
+    id: 'seconde',
+    label: 'Seconde S',
+    desc: 'Programme complet : Maths, Physique, Chimie, SVT. Base solide pour le cycle scientifique.',
+    subjects: [
+      { name: 'Mathématiques', id: 'math-2s', icon: '📐', color: 'ma' },
+      { name: 'Physique', id: 'phys-2s', icon: '⚛️', color: 'pc' },
+      { name: 'Chimie', id: 'chimie-2s', icon: '🧪', color: 'pc' },
+      { name: 'SVT', id: 'svt-2s', icon: '🌿', color: 'svt' },
+      { name: 'Entraînement PC', id: 'entrainement-2s', icon: '🏋️', color: 'pc' },
+    ]
+  },
+  {
+    id: 'premiere',
+    label: 'Première S',
+    desc: 'Analyse, chimie organique, biologie cellulaire. Préparation aux épreuves anticipées.',
+    subjects: [
+      { name: 'Mathématiques', id: 'math-1s', icon: '📐', color: 'ma' },
+      { name: 'Physique', id: 'phys-1s', icon: '⚛️', color: 'pc' },
+      { name: 'Chimie', id: 'chimie-1s', icon: '🧪', color: 'pc' },
+      { name: 'SVT', id: 'svt-1s', icon: '🌿', color: 'svt' },
+      { name: 'Entraînement PC', id: 'entrainement-1s', icon: '🏋️', color: 'pc' },
+    ]
+  },
+  {
+    id: 'terminale',
+    label: 'Terminale S',
+    desc: 'Préparation intensive au BAC : Analyse, Probabilités, Mécanique, Chimie organique, Neurophysiologie.',
+    subjects: [
+      { name: 'Mathématiques', id: 'math-ts', icon: '📐', color: 'ma' },
+      { name: 'Physique', id: 'phys-ts', icon: '⚛️', color: 'pc' },
+      { name: 'Chimie', id: 'chimie-ts', icon: '🧪', color: 'pc' },
+      { name: 'SVT', id: 'svt-ts', icon: '🌿', color: 'svt' },
+    ]
+  }
+];
 
 export default function Home() {
-    const [isLoaded, setIsLoaded] = useState(false);
+  const [activeSection, setActiveSection] = useState('home'); // 'home' | 'college' | 'lycee'
+  const [collegeClass, setCollegeClass] = useState('6e');
+  const [lyceeLevel, setLyceeLevel] = useState('seconde');
 
-    useEffect(() => {
-        window.scrollTo(0, 0);
-        setIsLoaded(true);
-    }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeSection]);
 
-    const modules = [
-        {
-            id: 'prog',
-            title: 'Programmation',
-            description: 'Maîtrisez Python et l\'algorithmique scientifique avec des exercices interactifs.',
-            href: '/programming',
-            accentColor: '#06d6a0',
-            gradientFrom: '#06d6a0',
-            gradientTo: '#4ade80',
-            icon: <Binary size={28} strokeWidth={1.5} />,
-            tag: 'Populaire',
-            stats: '50+ Leçons',
-            coverImage: '/images/modules/programming.png'
-        },
-        {
-            id: 'sim',
-            title: 'Simulations 3D',
-            description: 'Laboratoires virtuels immersifs avec physique et chimie interactive.',
-            href: '/simulations',
-            accentColor: '#8b5cf6',
-            gradientFrom: '#8b5cf6',
-            gradientTo: '#a78bfa',
-            icon: <Atom size={28} strokeWidth={1.5} />,
-            tag: 'Immersif',
-            stats: '100+ Simulations',
-            coverImage: '/images/modules/simulations.png'
-        },
-        {
-            id: 'ing',
-            title: 'Ingénierie',
-            description: 'Projets pratiques d\'ingénierie et conception technique.',
-            href: '/engineering',
-            accentColor: '#f59e0b',
-            gradientFrom: '#f59e0b',
-            gradientTo: '#fbbf24',
-            icon: <Cpu size={28} strokeWidth={1.5} />,
-            tag: 'Nouveau',
-            stats: 'Projets Réels',
-            coverImage: '/images/modules/engineering.png'
-        },
-        {
-            id: 'chal',
-            title: 'Challenges',
-            description: '100 jours de défis quotidiens pour maîtriser le calcul symbolique.',
-            href: '/challenges',
-            accentColor: '#f472b6',
-            gradientFrom: '#f472b6',
-            gradientTo: '#fb7185',
-            icon: <Rocket size={28} strokeWidth={1.5} />,
-            tag: 'Daily',
-            stats: '100 Jours',
-            coverImage: '/images/modules/challenges.png'
-        },
-        {
-            id: 'cours',
-            title: 'Cours',
-            description: 'Ressources pédagogiques complètes du collège au lycée.',
-            href: '/courses',
-            accentColor: '#38bdf8',
-            gradientFrom: '#38bdf8',
-            gradientTo: '#22d3ee',
-            icon: <GraduationCap size={28} strokeWidth={1.5} />,
-            tag: 'Complet',
-            stats: 'Tous Niveaux',
-            coverImage: '/images/modules/courses.png'
-        }
-    ];
+  // =================== VUE COLLÈGE (DÉLÉGATION AU MODULE) ===================
+  if (activeSection === 'college') {
+    return (
+      <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+        <CollegeModule
+          initialClass={collegeClass}
+          onClassChange={setCollegeClass}
+        />
+      </div>
+    );
+  }
 
-    const quickLinks = [
-        { title: 'Python pour la Science', iconImage: '/images/icons/python.png', href: '/challenges/masterclass', color: '#06d6a0', tag: 'Python' },
-        { title: 'Machine Learning', iconImage: '/images/icons/ml.png', href: '/courses#ml-intro', color: '#8b5cf6', tag: 'IA' },
-        { title: 'Data Visualization', iconImage: '/images/icons/data.png', href: '/courses#vis-data', color: '#f472b6', tag: 'Data' },
-        { title: 'Mathématiques', iconImage: '/images/icons/math.png', href: '/courses#math-ml', color: '#fbbf24', tag: 'Math' }
-    ];
-
-    const handleNavClick = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+  // =================== VUE LYCÉE ===================
+  if (activeSection === 'lycee') {
+    const currentLevel = LYCEE_LEVELS.find(l => l.id === lyceeLevel);
 
     return (
-        <motion.main
-            initial="hidden"
-            animate="visible"
-            className="min-h-screen flex flex-col items-center py-8 sm:py-16 px-4 sm:px-6 relative overflow-hidden bg-[#020617]"
-        >
-            {/* 3D Background */}
-            <ThreeBackground />
-
-            {/* Noise texture overlay */}
-            <div className="noise-overlay" />
-
-            {/* Decorative gradient orbs */}
-            <div className="orb orb-teal w-[500px] h-[500px] -top-40 left-1/4 opacity-20" />
-            <div className="orb orb-purple w-[600px] h-[600px] top-1/3 -right-40 opacity-15" />
-            <div className="orb orb-pink w-[400px] h-[400px] bottom-40 left-10 opacity-10" />
-
-            {/* ===== HERO SECTION ===== */}
-            <motion.section
-                variants={containerVariants}
-                className="relative z-10 max-w-5xl mx-auto text-center px-4 pt-16 sm:pt-24 mb-20 sm:mb-32"
+      <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+        {/* Barre de navigation interne du lycée */}
+        <div className="border-b bg-[var(--surface)] sticky top-16 z-30" style={{ borderColor: 'var(--line)' }}>
+          <div className="max-w-5xl mx-auto px-4 flex items-center gap-4 py-2">
+            <button
+              type="button"
+              onClick={() => setActiveSection('home')}
+              className="flex items-center gap-1 text-sm font-bold hover:underline"
+              style={{ color: 'var(--lab)' }}
             >
-                {/* Badge */}
-                <motion.div
-                    variants={itemVariants}
-                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-premium mb-8 sm:mb-12 group cursor-default"
-                >
-                    <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#06d6a0] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#06d6a0]"></span>
-                    </span>
-                    <span className="text-xs sm:text-sm font-semibold text-white/80 tracking-wide">
-                        Plateforme STEM Interactive
-                    </span>
-                </motion.div>
+              ← Accueil
+            </button>
+            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Lycée</span>
+          </div>
+        </div>
 
-                {/* Main Title */}
-                <motion.h1
-                    variants={heroVariants}
-                    className="heading-xl mb-4 sm:mb-6 md:mb-8 select-none"
-                >
-                    <span className="text-white font-black">SYM</span>
-                    <span className="gradient-text font-black">LAB</span>
-                </motion.h1>
+        <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+          {/* En-tête */}
+          <div className="space-y-1">
+            <p className="eyebrow">Programme scolaire sénégalais</p>
+            <h1 className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)', color: 'var(--ink)' }}>
+              Lycée Scientifique (Seconde → Terminale)
+            </h1>
+            <p className="text-sm" style={{ color: 'var(--muted)' }}>
+              Cours interactifs, simulations 3D et exercices corrigés pour la préparation au BAC.
+            </p>
+          </div>
 
-                {/* Subtitle */}
-                <motion.p
-                    variants={itemVariants}
-                    className="body-lg max-w-3xl mx-auto mb-8 sm:mb-10 md:mb-14 text-slate-300/90 px-4"
-                >
-                    L&apos;écosystème numérique <span className="text-white font-semibold border-b-2 border-[#06d6a0]/50 hover:border-[#06d6a0] transition-colors cursor-default">complet</span> pour explorer, apprendre et maîtriser les sciences.
-                </motion.p>
+          {/* Sélecteur de niveau */}
+          <div className="seg" role="group" aria-label="Niveau">
+            {LYCEE_LEVELS.map(l => (
+              <button
+                key={l.id}
+                type="button"
+                aria-pressed={l.id === lyceeLevel}
+                onClick={() => setLyceeLevel(l.id)}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
 
-                {/* CTA Buttons - Mobile optimized */}
-                <motion.div
-                    variants={itemVariants}
-                    className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16 md:mb-20 px-4"
-                >
-                    <Link href="/simulations" onClick={handleNavClick} className="w-full sm:w-auto">
-                        <motion.button
-                            className="btn-primary btn-glow group w-full sm:w-auto justify-center"
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
-                        >
-                            <Play size={18} className="group-hover:scale-110 transition-transform" />
-                            Explorer les Simulations
-                            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                        </motion.button>
-                    </Link>
-                    <Link href="/courses" onClick={handleNavClick} className="w-full sm:w-auto">
-                        <motion.button
-                            className="btn-secondary w-full sm:w-auto justify-center"
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                        >
-                            <GraduationCap size={18} />
-                            Voir les Cours
-                        </motion.button>
-                    </Link>
-                </motion.div>
+          {/* Description du niveau */}
+          <p className="text-sm" style={{ color: 'var(--muted)' }}>{currentLevel?.desc}</p>
 
-                {/* Scroll indicator - hidden on mobile */}
-                <motion.div
-                    variants={floatVariants}
-                    animate="animate"
-                    className="hidden sm:flex flex-col items-center gap-2 opacity-50"
-                >
-                    <span className="text-xs text-white/50 uppercase tracking-widest">Découvrir</span>
-                    <div className="w-px h-12 bg-gradient-to-b from-white/40 via-white/20 to-transparent" />
-                </motion.div>
-            </motion.section>
+          {/* Matières du niveau */}
+          <div className="space-y-3">
+            <h2 className="text-lg font-bold" style={{ fontFamily: 'var(--display)' }}>
+              Matières de {currentLevel?.label}
+            </h2>
 
-            {/* ===== MODULES SECTION ===== */}
-            <motion.section
-                variants={containerVariants}
-                className="w-full max-w-6xl relative z-10 px-4 sm:px-6 mb-16 sm:mb-24 md:mb-40"
-            >
-                <motion.div variants={itemVariants} className="text-center mb-8 sm:mb-12 md:mb-16">
-                    <div className="inline-flex items-center gap-2 text-[#8b5cf6] text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
-                        <Zap size={16} />
-                        Modules d&apos;Apprentissage
+            <div className="list-sym">
+              {currentLevel?.subjects.map((subj, idx) => (
+                <Link
+                  key={idx}
+                  href={`/courses?course=${subj.id}`}
+                  className="row-sym hover:bg-[var(--surface-2)] transition-colors"
+                >
+                  <span className={`row-ico ${subj.color}`}>
+                    <span className="text-lg">{subj.icon}</span>
+                  </span>
+                  <div>
+                    <div className="row-title">{subj.name}</div>
+                    <div className="row-meta">
+                      <span>Cours interactif complet · Chapitres et exercices</span>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white mb-3 sm:mb-4 tracking-tight">
-                        Explorez nos <span className="gradient-text">Modules</span>
-                    </h2>
-                    <p className="text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-4">
-                        Choisissez votre parcours d&apos;apprentissage et développez vos compétences scientifiques
-                    </p>
-                    <div className="gradient-line w-16 sm:w-20 md:w-32 mx-auto mt-4 sm:mt-6" />
-                </motion.div>
+                  </div>
+                  <ChevronRight size={18} style={{ color: 'var(--muted)' }} />
+                </Link>
+              ))}
+            </div>
+          </div>
 
-                {/* Mobile: Horizontal Scroll Carousel */}
-                <div className="md:hidden -mx-4 px-4">
-                    <motion.div
-                        variants={containerVariants}
-                        className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide"
-                        style={{ WebkitOverflowScrolling: 'touch' }}
-                    >
-                        {modules.map((module) => (
-                            <motion.div
-                                key={module.id}
-                                variants={itemVariants}
-                                className="flex-shrink-0 snap-center first:pl-0 last:pr-4"
-                                onClick={handleNavClick}
-                            >
-                                <ModuleBlock {...module} variant="compact" />
-                            </motion.div>
-                        ))}
-                    </motion.div>
+          {/* Lien vers les simulations */}
+          <div className="p-4 rounded-xl border" style={{ background: 'var(--lab-soft)', borderColor: 'var(--line)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-bold" style={{ fontFamily: 'var(--display)' }}>Simulations 3D interactives</h3>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>
+                  Laboratoires virtuels de physique, chimie et SVT pour le lycée.
+                </p>
+              </div>
+              <Link
+                href="/simulations?level=lycee"
+                className="btn-sym btn-sym-primary"
+              >
+                <FlaskConical size={16} /> Ouvrir le labo 3D
+              </Link>
+            </div>
+          </div>
 
-                    {/* Scroll indicator dots */}
-                    <div className="flex justify-center gap-2 mt-4">
-                        {modules.map((_, i) => (
-                            <div
-                                key={i}
-                                className="w-2 h-2 rounded-full bg-white/20"
-                            />
-                        ))}
-                    </div>
-                </div>
-
-                {/* Desktop: Grid Layout - 2 large cards on top, 3 below */}
-                <div className="hidden md:block">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8">
-                        {modules.slice(0, 2).map((module) => (
-                            <motion.div
-                                key={module.id}
-                                variants={itemVariants}
-                                onClick={handleNavClick}
-                            >
-                                <ModuleBlock {...module} />
-                            </motion.div>
-                        ))}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                        {modules.slice(2).map((module) => (
-                            <motion.div
-                                key={module.id}
-                                variants={itemVariants}
-                                onClick={handleNavClick}
-                            >
-                                <ModuleBlock {...module} />
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </motion.section>
-
-            {/* ===== QUICK ACCESS SECTION ===== */}
-            <motion.section
-                variants={containerVariants}
-                className="w-full max-w-7xl mt-4 sm:mt-8 relative z-10 px-4 pb-24 sm:pb-32 md:pb-48"
-            >
-                <motion.div variants={itemVariants} className="text-center mb-8 sm:mb-12 md:mb-16">
-                    <div className="inline-flex items-center gap-2 text-[#06d6a0] text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
-                        <Sparkles size={16} />
-                        Accès Rapide
-                    </div>
-                    <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-white mb-2">
-                        Ressources <span className="gradient-text-static">Populaires</span>
-                    </h2>
-                    <div className="gradient-line w-16 sm:w-20 md:w-32 mx-auto mt-3 sm:mt-4" />
-                </motion.div>
-
-                {/* Mobile: Horizontal scroll */}
-                <div className="sm:hidden -mx-4">
-                    <motion.div
-                        variants={containerVariants}
-                        className="flex gap-3 overflow-x-auto px-4 pb-4 snap-x snap-mandatory scrollbar-hide"
-                        style={{ WebkitOverflowScrolling: 'touch' }}
-                    >
-                        {quickLinks.map((link, i) => (
-                            <Link key={i} href={link.href} onClick={handleNavClick} className="flex-shrink-0 snap-center">
-                                <motion.div
-                                    variants={itemVariants}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="relative w-36 p-4 rounded-2xl overflow-hidden"
-                                    style={{
-                                        background: `linear-gradient(135deg, ${link.color}15 0%, rgba(15,23,42,0.9) 100%)`,
-                                        border: `1px solid ${link.color}20`
-                                    }}
-                                >
-                                    {/* Icon Image */}
-                                    <div
-                                        className="w-12 h-12 rounded-xl mb-3 overflow-hidden"
-                                        style={{ boxShadow: `0 0 20px ${link.color}30` }}
-                                    >
-                                        <Image
-                                            src={link.iconImage}
-                                            alt={link.title}
-                                            width={48}
-                                            height={48}
-                                            className="w-full h-full object-cover"
-                                        />
-                                    </div>
-
-                                    {/* Tag */}
-                                    <span
-                                        className="inline-block px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider mb-2"
-                                        style={{
-                                            color: link.color,
-                                            background: `${link.color}20`
-                                        }}
-                                    >
-                                        {link.tag}
-                                    </span>
-
-                                    {/* Title */}
-                                    <h3 className="text-sm font-bold text-white/90 line-clamp-2 leading-tight">
-                                        {link.title}
-                                    </h3>
-
-                                    {/* Corner glow */}
-                                    <div
-                                        className="absolute -bottom-4 -right-4 w-16 h-16 rounded-full blur-xl opacity-30"
-                                        style={{ background: link.color }}
-                                    />
-                                </motion.div>
-                            </Link>
-                        ))}
-                    </motion.div>
-                </div>
-
-                {/* Desktop/Tablet: Grid layout */}
-                <motion.div
-                    variants={containerVariants}
-                    className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
-                >
-                    {quickLinks.map((link, i) => (
-                        <Link key={i} href={link.href} onClick={handleNavClick} className="contents">
-                            <motion.div
-                                variants={itemVariants}
-                                whileHover={{ y: -8, scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                className="group glass-card p-5 md:p-6 lg:p-8 cursor-pointer relative overflow-hidden"
-                            >
-                                {/* Shimmer effect - desktop only */}
-                                <div className="shimmer-sweep opacity-30 hidden lg:block" />
-
-                                {/* Icon Image */}
-                                <div
-                                    className="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-xl md:rounded-2xl mb-4 md:mb-6 overflow-hidden transition-all duration-500 md:group-hover:scale-110 md:group-hover:rotate-3 relative"
-                                    style={{ boxShadow: `0 0 40px ${link.color}30` }}
-                                >
-                                    <Image
-                                        src={link.iconImage}
-                                        alt={link.title}
-                                        width={80}
-                                        height={80}
-                                        className="w-full h-full object-cover"
-                                    />
-                                    {/* Glow overlay on hover */}
-                                    <div
-                                        className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-500"
-                                        style={{ background: link.color }}
-                                    />
-                                </div>
-
-                                {/* Tag */}
-                                <span
-                                    className="inline-block px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold uppercase tracking-widest mb-2 md:mb-3 transition-all duration-300"
-                                    style={{
-                                        color: link.color,
-                                        background: `${link.color}15`,
-                                        border: `1px solid ${link.color}25`
-                                    }}
-                                >
-                                    {link.tag}
-                                </span>
-
-                                {/* Title */}
-                                <h3 className="text-base md:text-lg lg:text-xl font-bold text-white/90 mb-4 md:mb-6 group-hover:text-white transition-colors">
-                                    {link.title}
-                                </h3>
-
-                                {/* Arrow indicator - desktop only */}
-                                <div className="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-80 transition-all duration-500 transform translate-x-[-8px] group-hover:translate-x-0">
-                                    <span style={{ color: link.color }}>Découvrir</span>
-                                    <ChevronRight size={14} style={{ color: link.color }} />
-                                </div>
-
-                                {/* Hover glow effect */}
-                                <div
-                                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                                    style={{
-                                        background: `radial-gradient(circle at 50% 0%, ${link.color}15, transparent 60%)`
-                                    }}
-                                />
-                            </motion.div>
-                        </Link>
-                    ))}
-                </motion.div>
-            </motion.section>
-
-            {/* ===== STATS SECTION ===== */}
-            <motion.section
-                variants={containerVariants}
-                className="w-full max-w-5xl relative z-10 px-4 pb-24"
-            >
-                <motion.div
-                    variants={itemVariants}
-                    className="glass-premium rounded-3xl p-8 sm:p-12 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8"
-                >
-                    {[
-                        { value: '100+', label: 'Simulations 3D', color: '#8b5cf6' },
-                        { value: '500+', label: 'Exercices', color: '#06d6a0' },
-                        { value: '7', label: 'Niveaux Scolaires', color: '#f472b6' },
-                        { value: '∞', label: 'Possibilités', color: '#fbbf24' }
-                    ].map((stat, i) => (
-                        <motion.div
-                            key={i}
-                            variants={itemVariants}
-                            className="text-center"
-                        >
-                            <div
-                                className="text-3xl sm:text-5xl font-black mb-2"
-                                style={{ color: stat.color }}
-                            >
-                                {stat.value}
-                            </div>
-                            <div className="text-xs sm:text-sm text-slate-400 font-medium">
-                                {stat.label}
-                            </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </motion.section>
-        </motion.main>
+          {/* Section Programmation Python (intégrée au lycée) */}
+          <div className="p-4 rounded-xl border" style={{ background: 'var(--prog-soft)', borderColor: 'var(--line)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="tag prog">Nouveau</span>
+                <h3 className="font-bold mt-2" style={{ fontFamily: 'var(--display)' }}>
+                  Programmation Python & Algorithmique
+                </h3>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>
+                  50+ leçons interactives · Python scientifique · SymPy · Projets guidés
+                </p>
+              </div>
+              <Link
+                href="/programming"
+                className="btn-sym btn-sym-primary"
+                style={{ background: 'var(--prog)', color: 'white' }}
+              >
+                <Code size={16} /> Python Lab
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
     );
+  }
+
+  // =================== VUE ACCUEIL PRINCIPALE ===================
+  return (
+    <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden border-b" style={{ borderColor: 'var(--line)' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 left-1/4 w-96 h-96 rounded-full opacity-20 blur-[100px]" style={{ background: 'var(--lab)' }} />
+          <div className="absolute top-40 right-1/4 w-80 h-80 rounded-full opacity-15 blur-[80px]" style={{ background: 'var(--sun)' }} />
+        </div>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
+          >
+            <p className="eyebrow">Plateforme STEM · Sénégal</p>
+
+            <h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight"
+              style={{ fontFamily: 'var(--display)', color: 'var(--ink)' }}
+            >
+              Le Labo Scientifique
+              <br />
+              <span style={{ color: 'var(--lab)' }}>du Collège au Lycée</span>
+            </h1>
+
+            <p className="max-w-2xl mx-auto text-lg" style={{ color: 'var(--muted)' }}>
+              Cours interactifs, TP virtuels sur paillasse, simulations 3D et quiz — conforme au programme officiel sénégalais, du BFEM au BAC.
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-4 pt-4">
+              <button
+                type="button"
+                onClick={() => setActiveSection('college')}
+                className="btn-sym btn-sym-primary text-lg px-8 py-3"
+              >
+                <GraduationCap size={20} /> Collège (6e – 3e)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSection('lycee')}
+                className="btn-sym btn-sym-ghost text-lg px-8 py-3"
+              >
+                <Atom size={20} /> Lycée (2nde – Tle)
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SECTION COLLÈGE */}
+      <motion.section
+        className="max-w-5xl mx-auto px-4 sm:px-6 py-16"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+      >
+        <motion.div variants={itemVariants} className="space-y-2 mb-8">
+          <p className="eyebrow">Focus principal</p>
+          <h2 className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)' }}>
+            Collège · De la 6ème à la 3ème
+          </h2>
+          <p style={{ color: 'var(--muted)' }}>
+            6 TP virtuels complets avec paillasse interactive, 60+ simulations 3D, quiz et progression par XP.
+          </p>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          {[
+            { label: '6ème', desc: 'Cellule, états de la matière, géométrie', cls: '6e' },
+            { label: '5ème', desc: 'Fractions, circulation, volcans', cls: '5e' },
+            { label: '4ème', desc: 'Pythagore, densité, atomes', cls: '4e' },
+            { label: '3ème (BFEM)', desc: 'Lentilles, pH, Thalès', cls: '3e' },
+          ].map(item => (
+            <button
+              key={item.cls}
+              type="button"
+              onClick={() => { setCollegeClass(item.cls); setActiveSection('college'); }}
+              className="card-sym text-left group"
+            >
+              <h3 className="font-bold text-lg" style={{ fontFamily: 'var(--display)' }}>{item.label}</h3>
+              <p className="text-xs" style={{ color: 'var(--muted)' }}>{item.desc}</p>
+              <span className="text-xs font-bold mt-auto pt-2 flex items-center gap-1 group-hover:gap-2 transition-all" style={{ color: 'var(--lab)' }}>
+                Explorer <ArrowRight size={12} />
+              </span>
+            </button>
+          ))}
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="flex flex-wrap gap-6 text-sm font-bold" style={{ color: 'var(--muted)' }}>
+          <span className="flex items-center gap-2"><FlaskConical size={16} style={{ color: 'var(--lab)' }} /> 6 TP virtuels guidés</span>
+          <span className="flex items-center gap-2"><Star size={16} style={{ color: 'var(--sun)' }} /> Badges & système XP</span>
+          <span className="flex items-center gap-2"><Clock size={16} /> Fonctionne hors-ligne</span>
+        </motion.div>
+      </motion.section>
+
+      {/* SECTION LYCÉE */}
+      <motion.section
+        className="border-t py-16"
+        style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <motion.div variants={itemVariants} className="space-y-2 mb-8">
+            <p className="eyebrow">Préparation au BAC</p>
+            <h2 className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)' }}>
+              Lycée · De la Seconde à la Terminale
+            </h2>
+            <p style={{ color: 'var(--muted)' }}>
+              Cours complets interactifs, simulations 3D avancées, programmation Python scientifique.
+            </p>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            {LYCEE_LEVELS.map(level => (
+              <button
+                key={level.id}
+                type="button"
+                onClick={() => { setLyceeLevel(level.id); setActiveSection('lycee'); }}
+                className="card-sym text-left group"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-lg" style={{ fontFamily: 'var(--display)' }}>{level.label}</h3>
+                  <Atom size={20} style={{ color: 'var(--lab)' }} />
+                </div>
+                <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>{level.desc}</p>
+                <div className="flex flex-wrap gap-1 mt-3">
+                  {level.subjects.slice(0, 4).map(s => (
+                    <span key={s.id} className={`tag ${s.color}`} style={{ fontSize: '.65rem' }}>{s.name.slice(0, 5)}</span>
+                  ))}
+                </div>
+                <span className="text-xs font-bold mt-auto pt-2 flex items-center gap-1 group-hover:gap-2 transition-all" style={{ color: 'var(--lab)' }}>
+                  Accéder <ArrowRight size={12} />
+                </span>
+              </button>
+            ))}
+          </motion.div>
+
+          {/* Programmation au lycée */}
+          <motion.div
+            variants={itemVariants}
+            className="p-5 rounded-xl border flex flex-wrap items-center justify-between gap-4"
+            style={{ background: 'var(--prog-soft)', borderColor: 'var(--line)' }}
+          >
+            <div className="flex items-center gap-4">
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style={{ background: 'var(--prog)', color: 'white' }}>💻</span>
+              <div>
+                <h3 className="font-bold" style={{ fontFamily: 'var(--display)' }}>Programmation Python & IA</h3>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>50+ leçons · Python scientifique · SymPy · Machine Learning · Projets data</p>
+              </div>
+            </div>
+            <Link href="/programming" className="btn-sym btn-sym-primary" style={{ background: 'var(--prog)', color: 'white' }}>
+              <Code size={16} /> Ouvrir Python Lab
+            </Link>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* SECTION SIMULATIONS */}
+      <motion.section
+        className="max-w-5xl mx-auto px-4 sm:px-6 py-16"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+      >
+        <motion.div variants={itemVariants} className="space-y-2 mb-8">
+          <p className="eyebrow">Laboratoire 3D</p>
+          <h2 className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)' }}>
+            100+ Simulations Interactives
+          </h2>
+          <p style={{ color: 'var(--muted)' }}>
+            Physique, Chimie, SVT et Mathématiques — de la 6ème à la Terminale.
+          </p>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Link
+            href="/simulations?level=college"
+            className="card-sym group p-6"
+          >
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--svt-soft)', color: 'var(--svt)' }}>
+                <FlaskConical size={20} />
+              </span>
+              <div>
+                <h3 className="font-bold" style={{ fontFamily: 'var(--display)' }}>Simulations Collège</h3>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>6ème → 3ème · SVT, PC, Maths</p>
+              </div>
+            </div>
+            <span className="text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all" style={{ color: 'var(--lab)' }}>
+              Explorer les simulations <ArrowRight size={14} />
+            </span>
+          </Link>
+
+          <Link
+            href="/simulations?level=lycee"
+            className="card-sym group p-6"
+          >
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--pc-soft)', color: 'var(--pc)' }}>
+                <Atom size={20} />
+              </span>
+              <div>
+                <h3 className="font-bold" style={{ fontFamily: 'var(--display)' }}>Simulations Lycée</h3>
+                <p className="text-xs" style={{ color: 'var(--muted)' }}>2nde → Terminale · Physique, Chimie, SVT</p>
+              </div>
+            </div>
+            <span className="text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all" style={{ color: 'var(--lab)' }}>
+              Explorer les simulations <ArrowRight size={14} />
+            </span>
+          </Link>
+        </motion.div>
+      </motion.section>
+    </div>
+  );
 }

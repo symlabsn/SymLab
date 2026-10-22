@@ -298,7 +298,7 @@ function ProgrammingContent() {
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00F5D4]" />
                             </span>
                             <span className="text-sm font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#00F5D4] via-[#7C3AED] to-[#FF9F1C]">
-                                PYTHON POUR LES SCIENCES
+                                LYCÉE SCIENTIFIQUE (2nde · 1ère · Terminale) — INFORMATIQUE & ALGORITHMIQUE
                             </span>
                             <span className="px-2 py-0.5 rounded-full bg-[#FF9F1C]/20 text-[#FF9F1C] text-xs font-bold">
                                 {totalChapters} Modules

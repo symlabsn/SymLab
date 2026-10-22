@@ -17,8 +17,14 @@ const nextConfig = {
         // Optimise les imports de packages volumineux
         optimizePackageImports: ['lucide-react', 'react-markdown', 'recharts'],
     },
-    // Prefetching désactivé pour économiser la bande passante
-    // Activer uniquement les prefetch critiques
+    async redirects() {
+        return [
+            { source: '/engineering', destination: '/', permanent: false },
+            { source: '/challenges', destination: '/', permanent: false },
+            { source: '/challenges/:path*', destination: '/', permanent: false },
+            { source: '/code', destination: '/programming', permanent: false },
+        ];
+    },
 };
 
 export default nextConfig;

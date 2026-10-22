@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { Menu, X, Sparkles, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar() {
@@ -27,11 +27,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Accueil', href: '/', icon: '🏠' },
-    { name: 'Programmation', href: '/programming', icon: '💻' },
-    { name: 'Simulations', href: '/simulations', icon: '🔬' },
-    { name: 'Ingénierie', href: '/engineering', icon: '⚙️' },
-    { name: 'Challenges', href: '/challenges', icon: '🚀' },
     { name: 'Cours', href: '/courses', icon: '📚' },
+    { name: 'Simulations', href: '/simulations', icon: '🔬' },
+    { name: 'Programmation', href: '/programming', icon: '💻' },
   ];
 
   const menuVariants = {
@@ -61,22 +59,26 @@ export default function Navbar() {
             fixed top-0 left-0 right-0 z-50 
             transition-all duration-500
             ${scrolled
-        ? 'bg-[#020617]/85 backdrop-blur-2xl border-b border-white/[0.06] shadow-[0_4px_30px_rgba(0,0,0,0.3)]'
-        : 'bg-transparent'
+        ? 'shadow-sm'
+        : ''
       }
-        `}>
+        `}
+      style={{
+        background: scrolled ? 'color-mix(in srgb, var(--surface) 92%, transparent)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
+        borderBottom: scrolled ? '1px solid var(--line)' : '1px solid transparent',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 sm:h-18">
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group z-50">
             <div className="relative">
-              {/* Logo glow */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6] rounded-lg opacity-0 group-hover:opacity-40 blur-xl transition-opacity duration-500" />
-
-              <span className="relative text-xl sm:text-2xl font-black tracking-tight transition-transform duration-300 group-hover:scale-105">
-                <span className="text-white">SYM</span>
-                <span className="bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6] bg-clip-text text-transparent">LAB</span>
+              <span className="relative text-xl sm:text-2xl font-black tracking-tight transition-transform duration-300 group-hover:scale-105" style={{ fontFamily: 'var(--display)' }}>
+                <span style={{ color: 'var(--ink)' }}>SYM</span>
+                <span style={{ color: 'var(--lab)' }}>LAB</span>
               </span>
             </div>
           </Link>
@@ -90,167 +92,78 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`
-                                        relative px-4 py-2.5 text-sm font-medium rounded-xl
-                                        transition-all duration-300 group
-                                        ${isActive
-                      ? 'text-white'
-                      : 'text-slate-400 hover:text-white'
-                    }
-                                    `}
+                  className="relative px-4 py-2.5 text-sm font-bold rounded-xl transition-all duration-300 group"
+                  style={{
+                    color: isActive ? 'var(--lab)' : 'var(--muted)',
+                    background: isActive ? 'var(--lab-soft)' : 'transparent',
+                  }}
                 >
-                  {/* Background hover effect */}
-                  <span className={`
-                                        absolute inset-0 rounded-xl transition-all duration-300
-                                        ${isActive
-                      ? 'bg-white/[0.08]'
-                      : 'bg-transparent group-hover:bg-white/[0.05]'
-                    }
-                                    `} />
-
-                  <span className="relative z-10">{link.name}</span>
-
-                  {/* Active indicator */}
-                  {isActive && (
-                    <motion.span
-                      layoutId="navIndicator"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/5 h-0.5 bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6] rounded-full"
-                      style={{ boxShadow: '0 0 12px rgba(6, 214, 160, 0.6)' }}
-                    />
-                  )}
+                  <span className="flex items-center gap-2">
+                    <span className="text-base">{link.icon}</span>
+                    {link.name}
+                  </span>
                 </Link>
               );
             })}
-
-            {/* About button */}
-            <Link
-              href="/about"
-              className="
-                                ml-4 relative px-5 py-2.5 rounded-xl 
-                                border border-white/10 overflow-hidden group
-                                transition-all duration-300
-                                hover:border-[#06d6a0]/40
-                            "
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-[#06d6a0]/10 to-[#8b5cf6]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative flex items-center gap-2 text-sm font-semibold">
-                <Sparkles size={14} className="text-[#06d6a0]" />
-                <span className="bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6] bg-clip-text text-transparent">
-                  À propos
-                </span>
-              </span>
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="
-                            lg:hidden relative z-50 p-2.5 rounded-xl
-                            text-slate-300 hover:text-white 
-                            hover:bg-white/10
-                            transition-all duration-300
-                        "
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            className="lg:hidden z-50 p-2 rounded-xl transition-colors"
+            style={{
+              color: 'var(--ink)',
+              background: mobileMenuOpen ? 'var(--surface-2)' : 'transparent'
+            }}
+            aria-label="Menu"
           >
-            <AnimatePresence mode="wait">
-              {mobileMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X size={24} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu size={24} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              variants={menuVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              className="lg:hidden overflow-hidden"
-            >
-              <div className="py-4 px-2 space-y-1.5 glass-premium rounded-2xl mb-4">
-                {navLinks.map((link, i) => {
-                  const isActive = pathname === link.href ||
-                    (link.href !== '/' && pathname.startsWith(link.href));
-                  return (
-                    <motion.div
-                      key={link.name}
-                      custom={i}
-                      variants={linkVariants}
-                      initial="closed"
-                      animate="open"
-                    >
-                      <Link
-                        href={link.href}
-                        className={`
-                                                    flex items-center gap-3 px-4 py-3.5 rounded-xl
-                                                    text-base font-medium transition-all duration-300
-                                                    ${isActive
-                            ? 'bg-gradient-to-r from-[#06d6a0]/15 to-[#8b5cf6]/10 text-white border-l-3 border-[#06d6a0]'
-                            : 'text-slate-400 hover:text-white hover:bg-white/[0.05]'
-                          }
-                                                `}
-                      >
-                        <span className="text-lg">{link.icon}</span>
-                        <span className="flex-1">{link.name}</span>
-                        {isActive && (
-                          <ChevronRight size={18} className="text-[#06d6a0]" />
-                        )}
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-
-                {/* About link in menu */}
-                <motion.div
-                  custom={navLinks.length}
-                  variants={linkVariants}
-                  initial="closed"
-                  animate="open"
-                  className="pt-3 mt-2 border-t border-white/[0.06]"
-                >
-                  <Link
-                    href="/about"
-                    className="
-                                            flex items-center justify-center gap-2
-                                            mx-2 px-4 py-3.5 rounded-xl
-                                            bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6]
-                                            text-black font-bold text-base
-                                            shadow-[0_4px_20px_rgba(6,214,160,0.3)]
-                                            hover:shadow-[0_8px_30px_rgba(6,214,160,0.4)]
-                                            transition-all duration-300
-                                        "
-                  >
-                    <Sparkles size={18} />
-                    À propos de SymLab
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            variants={menuVariants}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            className="lg:hidden overflow-hidden border-t"
+            style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+          >
+            <div className="px-4 py-4 space-y-1">
+              {navLinks.map((link, i) => {
+                const isActive = pathname === link.href ||
+                  (link.href !== '/' && pathname.startsWith(link.href));
+                return (
+                  <motion.div
+                    key={link.name}
+                    custom={i}
+                    variants={linkVariants}
+                  >
+                    <Link
+                      href={link.href}
+                      className="flex items-center justify-between py-3 px-4 rounded-xl transition-all font-bold text-sm"
+                      style={{
+                        color: isActive ? 'var(--lab)' : 'var(--ink)',
+                        background: isActive ? 'var(--lab-soft)' : 'transparent',
+                      }}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="text-lg">{link.icon}</span>
+                        {link.name}
+                      </span>
+                      <ChevronRight size={16} style={{ color: 'var(--muted)' }} />
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
