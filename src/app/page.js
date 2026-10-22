@@ -5,6 +5,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import CollegeModule from '@/components/college/CollegeModule';
+import Footer from '@/components/Footer';
 import { FlaskConical, BookOpen, GraduationCap, Atom, Code, ChevronRight, Zap, Clock, Star, ArrowRight } from 'lucide-react';
 
 const containerVariants = {
@@ -69,11 +70,20 @@ export default function Home() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeSection]);
+  useEffect(() => {
+    const handleGoHome = () => {
+      setActiveSection('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('symlab-go-home', handleGoHome);
+    return () => window.removeEventListener('symlab-go-home', handleGoHome);
+  }, []);
+
 
   // =================== VUE COLLÈGE (DÉLÉGATION AU MODULE) ===================
   if (activeSection === 'college') {
     return (
-      <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+      <div className="min-h-screen pt-16 sm:pt-18" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
         <CollegeModule
           initialClass={collegeClass}
           onClassChange={setCollegeClass}
@@ -88,9 +98,9 @@ export default function Home() {
     const currentLevel = LYCEE_LEVELS.find(l => l.id === lyceeLevel);
 
     return (
-      <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+      <div className="min-h-screen pt-16 sm:pt-18" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
         {/* Barre de navigation interne du lycée */}
-        <div className="border-b bg-[var(--surface)] sticky top-16 z-30" style={{ borderColor: 'var(--line)' }}>
+        <div className="border-b bg-[var(--surface)] sticky top-16 sm:top-18 z-30" style={{ borderColor: 'var(--line)' }}>
           <div className="max-w-5xl mx-auto px-4 flex items-center gap-4 py-2">
             <button
               type="button"
@@ -426,6 +436,9 @@ export default function Home() {
           </Link>
         </motion.div>
       </motion.section>
+
+      {/* Pied de page uniquement sur l'accueil principal */}
+      <Footer />
     </div>
   );
 }

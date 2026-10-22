@@ -42,6 +42,16 @@ import {
 const STORAGE_KEY = 'symlab-college-v1';
 
 export default function CollegeModule({ initialClass = '6e', initialTab = 'home', initialChap = null, onClassChange, onBack }) {
+  // Masquer la navigation mobile globale quand la navigation collège est active
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.body.classList.add('has-college-nav');
+      return () => {
+        document.body.classList.remove('has-college-nav');
+      };
+    }
+  }, []);
+
   const [activeClass, setActiveClass] = useState(initialClass);
   const [activeTab, setActiveTab] = useState(initialTab);
   const [activeChap, setActiveChap] = useState(initialChap);
@@ -304,7 +314,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
       )}
 
       {/* Barre de navigation supérieure - En-tête compact */}
-      <div className="border-b border-[var(--line)] bg-[var(--surface)] sticky top-16 z-30 shadow-xs">
+      <div className="border-b border-[var(--line)] bg-[var(--surface)] sticky top-16 sm:top-18 z-30 shadow-xs backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 flex items-center justify-between gap-2 py-2">
           <div className="flex items-center gap-3">
             <button
@@ -594,7 +604,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
         {activeTab === 'home' && !activeChap && (
           <div className="space-y-6">
             {/* Bannière de bienvenue */}
-            <div className="space-y-1">
+            <div className="space-y-1.5 pt-2">
               <p className="eyebrow">Collège pilote · République du Sénégal</p>
               <h1 className="text-2xl sm:text-3xl font-black">
                 {userData.name ? `Bonjour ${userData.name} !` : 'Bienvenue sur SymLab Collège !'}

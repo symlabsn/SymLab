@@ -42,7 +42,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" suppressHydrationWarning data-theme="dark">
+    <html lang="fr" suppressHydrationWarning data-theme="light">
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossOrigin="anonymous" />
         <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossOrigin="anonymous"></script>
@@ -55,7 +55,6 @@ export default function RootLayout({ children }) {
         <AnalyticsWrapper>
           <Navbar />
           <main className="main-content flex-1">{children}</main>
-          <Footer />
           <MobileBottomNav />
         </AnalyticsWrapper>
         <Analytics />
