@@ -28,10 +28,6 @@ import { mathTsData } from './data/mathTs';
 import { svtTsData } from './data/svtTs';
 import { physTsData } from './data/physTs';
 import { chimieTsData } from './data/chimieTs';
-import { machineLearningData } from './data/machineLearning';
-import { mathForMLData } from './data/mathForML';
-import { visualizationData } from './data/visualization';
-import { dataScienceProjects } from './data/appliedDataScience';
 import { BookOpen, Download, Eye, ChevronRight, GraduationCap, Atom, Calculator, Dna, CheckCircle, XCircle, Menu, ArrowLeft, X, ChevronDown, ChevronUp, Home, Book, Layers, Settings, Play } from 'lucide-react';
 import 'katex/dist/katex.min.css';
 import ReactMarkdown from 'react-markdown';
@@ -74,6 +70,24 @@ const stripIndentation = (str) => {
 
 const levels = ['6ème', '5ème', '4ème', '3ème', 'Seconde', 'Première', 'Terminale'];
 const subjects = ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT', 'Programmation'];
+const getAvailableSubjects = (level) => {
+    switch (level) {
+        case '6ème':
+        case '5ème':
+            return ['Tous', 'Mathématiques', 'SVT'];
+        case '4ème':
+        case '3ème':
+            return ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT'];
+        case 'Seconde':
+            return ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT', 'Programmation'];
+        case 'Première':
+        case 'Terminale':
+            return ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT'];
+        default:
+            return ['Tous', 'Mathématiques', 'Physique-Chimie', 'SVT'];
+    }
+};
+
 
 // Map course IDs to their structured data if available
 const structuredCourses = {
@@ -101,28 +115,19 @@ const structuredCourses = {
     'math-ts': mathTsData,
     'svt-ts': svtTsData,
     'phys-ts': physTsData,
-    'chimie-ts': chimieTsData,
-    'ml-intro': machineLearningData,
-    'math-ml': mathForMLData,
-    'vis-data': visualizationData,
-    // Data Science Projects - Map each project to its detailed data
-    ...dataScienceProjects.reduce((acc, project) => {
-        acc[project.id] = {
-            chapters: project.modules.map(mod => ({
-                id: `mod-${mod.id}`,
-                title: mod.titre,
-                part: `Module ${mod.id} - ${mod.duree}`,
-                content: mod.content || `**Objectif:** ${mod.objectif}\n\n*Durée estimée: ${mod.duree}*`,
-                summary: mod.summary || []
-            }))
-        };
-        return acc;
-    }, {})
+    'chimie-ts': chimieTsData
 };
 
 function CoursesContent() {
     const [activeLevel, setActiveLevel] = useState('6ème');
     const [activeSubject, setActiveSubject] = useState('Tous');
+
+    useEffect(() => {
+        const allowed = getAvailableSubjects(activeLevel);
+        if (activeSubject !== 'Tous' && !allowed.includes(activeSubject)) {
+            setActiveSubject('Tous');
+        }
+    }, [activeLevel, activeSubject]);
     const [selectedCourse, setSelectedCourse] = useState(null);
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -700,23 +705,7 @@ function CoursesContent() {
                                 </div>
                             </div>
 
-                            {/* Supérieur Section */}
-                            <div>
-                                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 pl-3">🚀 Supérieur</div>
-                                <button
-                                    onClick={() => setActiveLevel('Supérieur')}
-                                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group ${activeLevel === 'Supérieur'
-                                        ? 'bg-gradient-to-r from-[#f472b6]/15 to-[#f472b6]/5 text-[#f472b6] border border-[#f472b6]/20 shadow-lg shadow-[#f472b6]/5'
-                                        : 'text-slate-400 hover:bg-white/5 hover:text-white border border-transparent'
-                                        }`}
-                                >
-                                    <span className="flex items-center gap-2">
-                                        <span className={`w-2 h-2 rounded-full ${activeLevel === 'Supérieur' ? 'bg-[#f472b6]' : 'bg-gray-600 group-hover:bg-gray-400'}`} />
-                                        Supérieur
-                                    </span>
-                                    {activeLevel === 'Supérieur' && <ChevronRight size={14} className="text-[#f472b6]" />}
-                                </button>
-                            </div>
+
                         </div>
 
                         {/* Quick Stats */}
@@ -763,9 +752,7 @@ function CoursesContent() {
                                             <option value="Première">Première</option>
                                             <option value="Terminale">Terminale</option>
                                         </optgroup>
-                                        <optgroup label="🚀 Supérieur">
-                                            <option value="Supérieur">Supérieur & Pro</option>
-                                        </optgroup>
+
                                     </select>
                                     <ChevronRight size={18} className="text-gray-500 rotate-90" />
                                 </div>
@@ -790,7 +777,7 @@ function CoursesContent() {
 
                             {/* Subject Filter Pills */}
                             <div className="flex gap-2 mb-6 sm:mb-8 overflow-x-auto pb-2 -mx-2 px-2 sm:mx-0 sm:px-0 scrollbar-hide">
-                                {subjects.map(subject => (
+                                {getAvailableSubjects(activeLevel).map(subject => (
                                     <button
                                         key={subject}
                                         onClick={() => setActiveSubject(subject)}

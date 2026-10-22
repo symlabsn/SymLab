@@ -29,31 +29,29 @@ const LYCEE_LEVELS = [
   {
     id: 'seconde',
     label: 'Seconde S',
-    desc: 'Programme complet : Maths, Physique, Chimie, SVT. Base solide pour le cycle scientifique.',
+    desc: 'Programme scientifique officiel : Mathématiques, Physique, Chimie, SVT.',
     subjects: [
       { name: 'Mathématiques', id: 'math-2s', icon: '📐', color: 'ma' },
       { name: 'Physique', id: 'phys-2s', icon: '⚛️', color: 'pc' },
       { name: 'Chimie', id: 'chimie-2s', icon: '🧪', color: 'pc' },
       { name: 'SVT', id: 'svt-2s', icon: '🌿', color: 'svt' },
-      { name: 'Entraînement PC', id: 'entrainement-2s', icon: '🏋️', color: 'pc' },
     ]
   },
   {
     id: 'premiere',
     label: 'Première S',
-    desc: 'Analyse, chimie organique, biologie cellulaire. Préparation aux épreuves anticipées.',
+    desc: 'Programme scientifique officiel : Mathématiques, Physique, Chimie, SVT.',
     subjects: [
       { name: 'Mathématiques', id: 'math-1s', icon: '📐', color: 'ma' },
       { name: 'Physique', id: 'phys-1s', icon: '⚛️', color: 'pc' },
       { name: 'Chimie', id: 'chimie-1s', icon: '🧪', color: 'pc' },
       { name: 'SVT', id: 'svt-1s', icon: '🌿', color: 'svt' },
-      { name: 'Entraînement PC', id: 'entrainement-1s', icon: '🏋️', color: 'pc' },
     ]
   },
   {
     id: 'terminale',
     label: 'Terminale S',
-    desc: 'Préparation intensive au BAC : Analyse, Probabilités, Mécanique, Chimie organique, Neurophysiologie.',
+    desc: 'Préparation intensive au BAC : Mathématiques, Physique, Chimie, SVT.',
     subjects: [
       { name: 'Mathématiques', id: 'math-ts', icon: '📐', color: 'ma' },
       { name: 'Physique', id: 'phys-ts', icon: '⚛️', color: 'pc' },
@@ -79,6 +77,7 @@ export default function Home() {
         <CollegeModule
           initialClass={collegeClass}
           onClassChange={setCollegeClass}
+          onBack={() => setActiveSection('home')}
         />
       </div>
     );
@@ -338,10 +337,11 @@ export default function Home() {
                   <Atom size={20} style={{ color: 'var(--lab)' }} />
                 </div>
                 <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>{level.desc}</p>
-                <div className="flex flex-wrap gap-1 mt-3">
-                  {level.subjects.slice(0, 4).map(s => (
-                    <span key={s.id} className={`tag ${s.color}`} style={{ fontSize: '.65rem' }}>{s.name.slice(0, 5)}</span>
-                  ))}
+                <div className="flex flex-wrap gap-1.5 mt-3">
+                  <span className="tag ma">Mathématiques</span>
+                  <span className="tag pc">Physique</span>
+                  <span className="tag pc">Chimie</span>
+                  <span className="tag svt">SVT</span>
                 </div>
                 <span className="text-xs font-bold mt-auto pt-2 flex items-center gap-1 group-hover:gap-2 transition-all" style={{ color: 'var(--lab)' }}>
                   Accéder <ArrowRight size={12} />
