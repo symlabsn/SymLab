@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import {
   CLASSES_COLLEGE,
   SUBJ_INFO,
@@ -11,32 +10,35 @@ import {
   FULL_ORDER_COLLEGE,
   FULL_BY_CLASS,
   CHAPTERS_DATA,
+  getSubjectsForClass,
 } from './collegeData';
-
-import DensiteSim from './sims/DensiteSim';
-import LentilleSim from './sims/LentilleSim';
-import PhSim from './sims/PhSim';
-import PythagoreSim from './sims/PythagoreSim';
-import FractionsSim from './sims/FractionsSim';
-import GerminationSim from './sims/GerminationSim';
+import {
+  COLLEGE_COURSES_BY_CLASS,
+  TP_CHAPTER_MAP,
+  getTpIdForChapter,
+  groupChaptersByPart,
+} from './collegeCourses';
+import CollegeCourseReader from './CollegeCourseReader';
+import CollegeSimViewer from './CollegeSimViewer';
+import CollegeGuidedTP from './CollegeGuidedTP';
 
 import {
   Home,
-  Map,
+  BookOpen,
   FlaskConical,
   Award,
   Users,
   Clock,
   Zap,
   Check,
-  X,
   Star,
-  ExternalLink,
   ChevronLeft,
+  ChevronRight,
   Copy,
   RotateCcw,
   Wifi,
   Sparkles,
+  Play,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'symlab-college-v1';
@@ -52,29 +54,31 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
     }
   }, []);
 
+  const normalizedInitialTab = initialTab === 'parcours' || initialTab === 'labo' ? 'cours' : initialTab;
   const [activeClass, setActiveClass] = useState(initialClass);
-  const [activeTab, setActiveTab] = useState(initialTab);
+  const [activeTab, setActiveTab] = useState(normalizedInitialTab);
   const [activeChap, setActiveChap] = useState(initialChap);
+  const [activeCourseChap, setActiveCourseChap] = useState(null); // { subj, chapterId }
+  const [courseInitialSection, setCourseInitialSection] = useState(null); // null | 'tp-guide' | 'sim-3d'
+  const [activeSim, setActiveSim] = useState(null); // { slug, title }
   const [chapStep, setChapStep] = useState('cours'); // 'cours' | 'tp' | 'quiz'
   const [fromTab, setFromTab] = useState('home');
-  const [selectedSubj, setSelectedSubj] = useState('all');
+  const [selectedSubj, setSelectedSubj] = useState('ma');
 
   // État élève
   const [userData, setUserData] = useState(() => {
-    if (typeof window === 'undefined') return { name: '', xp: 0, ch: {}, badges: [], explored: [] };
+    if (typeof window === 'undefined') return { name: '', xp: 0, ch: {}, badges: [], explored: [], coursesDone: {} };
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : { name: '', xp: 0, ch: {}, badges: [], explored: [] };
+      const parsed = saved ? JSON.parse(saved) : {};
+      return { name: '', xp: 0, ch: {}, badges: [], explored: [], coursesDone: {}, ...parsed };
     } catch {
-      return { name: '', xp: 0, ch: {}, badges: [], explored: [] };
+      return { name: '', xp: 0, ch: {}, badges: [], explored: [], coursesDone: {} };
     }
   });
 
   const [toastMsg, setToastMsg] = useState(null);
   const [confirmReset, setConfirmReset] = useState(false);
-
-  // État quiz
-  const [quizState, setQuizState] = useState(null);
 
   // Espace enseignant
   const [profClass, setProfClass] = useState(initialClass);
@@ -153,16 +157,72 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
 
   const handleOpenChap = (id, step = 'cours') => {
     if (activeTab !== 'chap') setFromTab(activeTab);
+    setActiveSim(null);
+    setActiveCourseChap(null);
+    setCourseInitialSection(null);
     setActiveChap(id);
     setChapStep(step);
     setActiveTab('chap');
-    setQuizState(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCourseChap = (subj, chapterId, initialSection = null) => {
+    setActiveSim(null);
+    setActiveChap(null);
+    setSelectedSubj(subj);
+    setActiveCourseChap({ subj, chapterId });
+    setCourseInitialSection(initialSection);
+    setActiveTab('cours');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenGuidedTP = (tpId) => {
+    const target = TP_CHAPTER_MAP[tpId];
+    if (target) {
+      setActiveClass(target.classe);
+      if (onClassChange) onClassChange(target.classe);
+      handleOpenCourseChap(target.subj, target.chapterId, 'tp-guide');
+      return;
+    }
+    handleOpenChap(tpId, 'tp');
+  };
+
+  const handleOpenSim = (slug, title) => {
+    handleExplore3D(slug);
+    setActiveSim({ slug, title });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleMarkCourseChapDone = (chapterId) => {
+    if (userData.coursesDone?.[chapterId]) return;
+    const prevLv = getLevel(userData.xp).n;
+    const newXP = userData.xp + 10;
+    const nextLv = getLevel(newXP);
+    if (nextLv.n > prevLv) {
+      showToast(`🎉 Niveau ${nextLv.n} atteint : ${nextLv.name} !`, 'sun');
+    } else {
+      showToast('+10 XP · Chapitre validé');
+    }
+    setUserData(prev => {
+      const prevDone = prev.coursesDone || {};
+      if (prevDone[chapterId]) return prev;
+      return {
+        ...prev,
+        xp: prev.xp + 10,
+        coursesDone: { ...prevDone, [chapterId]: true },
+      };
+    });
+  };
+
   const handleClassSelect = (clsId) => {
+    const allowed = getSubjectsForClass(clsId);
     setActiveClass(clsId);
-    setSelectedSubj('all');
+    setActiveCourseChap(null);
+    setCourseInitialSection(null);
+    setActiveSim(null);
+    if (!allowed.includes(selectedSubj)) {
+      setSelectedSubj(allowed[0]);
+    }
     if (onClassChange) onClassChange(clsId);
   };
 
@@ -209,75 +269,26 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
     });
   };
 
-  // Gestion du Quiz
-  const startQuiz = (id) => {
-    const c = CHAPTERS_DATA[id];
-    const order = c.quiz.map((q, qi) => ({
-      qi,
-      options: [...q.o].sort(() => Math.random() - 0.5),
-    }));
-    setQuizState({
-      id,
-      index: 0,
-      score: 0,
-      answered: null,
-      finished: false,
-      gain: 0,
-      order,
-    });
-  };
+  const handleTPQuizFinish = (id, finalScore) => {
+    const prevCh = userData.ch[id] || { quiz: 0, tries: 0, perfect: false };
+    const gainXP = Math.max(0, finalScore - (prevCh.quiz || 0)) * 10 + (finalScore === 5 && !prevCh.perfect ? 20 : 0);
 
-  const handleAnswerQuiz = (optIndex) => {
-    if (quizState.answered !== null) return;
-    const c = CHAPTERS_DATA[quizState.id];
-    const currentQ = c.quiz[quizState.order[quizState.index].qi];
-    const selectedOpt = quizState.order[quizState.index].options[optIndex];
-    const isCorrect = selectedOpt === currentQ.o[0];
-
-    setQuizState(prev => ({
+    setUserData(prev => ({
       ...prev,
-      answered: optIndex,
-      score: isCorrect ? prev.score + 1 : prev.score,
-    }));
-  };
-
-  const handleNextQuiz = () => {
-    const c = CHAPTERS_DATA[quizState.id];
-    if (quizState.index + 1 < c.quiz.length) {
-      setQuizState(prev => ({
-        ...prev,
-        index: prev.index + 1,
-        answered: null,
-      }));
-    } else {
-      // Fin du quiz
-      const finalScore = quizState.score;
-      const id = quizState.id;
-      const prevCh = userData.ch[id] || { quiz: 0, tries: 0, perfect: false };
-      const gainXP = Math.max(0, finalScore - prevCh.quiz) * 10 + (finalScore === 5 && !prevCh.perfect ? 20 : 0);
-
-      setUserData(prev => ({
-        ...prev,
-        ch: {
-          ...prev.ch,
-          [id]: {
-            ...prevCh,
-            tries: (prevCh.tries || 0) + 1,
-            quiz: Math.max(prevCh.quiz || 0, finalScore),
-            perfect: prevCh.perfect || finalScore === 5,
-          },
+      ch: {
+        ...prev.ch,
+        [id]: {
+          ...prevCh,
+          tries: (prevCh.tries || 0) + 1,
+          quiz: Math.max(prevCh.quiz || 0, finalScore),
+          perfect: prevCh.perfect || finalScore === 5,
         },
-      }));
+      },
+    }));
 
-      if (gainXP > 0) addXP(gainXP, `Quiz ${finalScore}/5`);
-      if (finalScore === 5) unlockBadge('parfait');
-
-      setQuizState(prev => ({
-        ...prev,
-        finished: true,
-        gain: gainXP,
-      }));
-    }
+    if (gainXP > 0) addXP(gainXP, `Quiz ${finalScore}/5`);
+    if (finalScore === 5) unlockBadge('parfait');
+    return gainXP;
   };
 
   // Données de classe pour l'espace enseignant
@@ -332,7 +343,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
             {/* Lien Enseignant (accès réservé) */}
             <button
               type="button"
-              onClick={() => { setActiveTab('prof'); setActiveChap(null); }}
+              onClick={() => { setActiveTab('prof'); setActiveChap(null); setActiveCourseChap(null); }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                 activeTab === 'prof'
                   ? 'bg-[var(--lab-soft)] text-[var(--lab)] border-[var(--lab)]'
@@ -353,11 +364,24 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
       </div>
 
       {/* Contenu principal */}
-      <div className="max-w-4xl mx-auto px-4 py-6 space-y-6 pb-24">
+      <div className="max-w-5xl mx-auto px-4 py-6 space-y-6 pb-24">
         {/* ============================================================== */}
-        {/* 1. VUE CHAPITRE (COURS + TP GUIDÉ + QUIZ)                      */}
+        {/* 0. LECTEUR SIMULATION 3D INTÉGRÉ (MÊME NAVIGATEUR)             */}
         {/* ============================================================== */}
-        {activeTab === 'chap' && activeChap && (() => {
+        {activeSim && (
+          <CollegeSimViewer
+            simId={activeSim.slug}
+            title={activeSim.title}
+            showDetails={true}
+            backLabel="Retour"
+            onClose={() => setActiveSim(null)}
+          />
+        )}
+
+        {/* ============================================================== */}
+        {/* 1. VUE CHAPITRE TP GUIDÉ (SI ACCÈS DIRECT PAR INITIALCHAP)     */}
+        {/* ============================================================== */}
+        {!activeSim && activeTab === 'chap' && activeChap && (() => {
           const c = CHAPTERS_DATA[activeChap];
           const chData = userData.ch[activeChap] || {};
 
@@ -368,9 +392,9 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                 <button
                   type="button"
                   className="btn-sym btn-sym-ghost btn-sym-sm"
-                  onClick={() => { setActiveTab(fromTab); setActiveChap(null); }}
+                  onClick={() => { setActiveTab(fromTab === 'parcours' || fromTab === 'labo' ? 'cours' : fromTab); setActiveChap(null); }}
                 >
-                  <ChevronLeft size={16} /> Retour au {fromTab === 'labo' ? 'Labo' : 'Parcours'}
+                  <ChevronLeft size={16} /> Retour {fromTab === 'home' ? 'à l’accueil' : 'aux cours'}
                 </button>
                 <div className="flex flex-wrap items-center gap-2 pt-2">
                   <span className={`tag ${c.subj}`}>{SUBJ_INFO[c.subj].label}</span>
@@ -378,19 +402,17 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-bold">{c.title}</h1>
                 <div>
-                  <Link
-                    href={`/simulations/${c.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => handleExplore3D(c.slug)}
-                    className="inline-flex items-center gap-1 font-bold text-[var(--lab)] hover:underline text-sm"
+                  <button
+                    type="button"
+                    onClick={() => handleOpenSim(c.slug, c.title)}
+                    className="inline-flex items-center gap-1.5 font-bold text-[var(--lab)] hover:underline text-sm"
                   >
-                    Ouvrir la version 3D sur SymLab <ExternalLink size={14} />
-                  </Link>
+                    <Play size={14} /> Ouvrir la simulation 3D ici
+                  </button>
                 </div>
               </div>
 
-              {/* Stepper : 1. Cours -> 2. TP virtuel -> 3. Quiz */}
+              {/* Stepper : 1. Cours -> 2. TP guidé & Quiz */}
               <nav className="stepper-sym" aria-label="Étapes du chapitre">
                 <button
                   type="button"
@@ -403,21 +425,12 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                 </button>
                 <button
                   type="button"
-                  className={`step-sym ${chData.tp ? 'done' : ''}`}
-                  aria-current={chapStep === 'tp' ? 'step' : undefined}
+                  className={`step-sym ${chData.tp && chData.quiz >= 4 ? 'done' : ''}`}
+                  aria-current={chapStep !== 'cours' ? 'step' : undefined}
                   onClick={() => setChapStep('tp')}
                 >
                   <span className="n">{chData.tp ? <Check size={14} /> : '2'}</span>
-                  <span>TP virtuel</span>
-                </button>
-                <button
-                  type="button"
-                  className={`step-sym ${chData.quiz >= 4 ? 'done' : ''}`}
-                  aria-current={chapStep === 'quiz' ? 'step' : undefined}
-                  onClick={() => setChapStep('quiz')}
-                >
-                  <span className="n">{chData.quiz >= 4 ? <Check size={14} /> : '3'}</span>
-                  <span>Quiz ({chData.quiz ? `${chData.quiz}/5` : '0/5'})</span>
+                  <span>TP guidé &amp; Quiz ({chData.quiz ? `${chData.quiz}/5` : '0/5'})</span>
                 </button>
               </nav>
 
@@ -425,10 +438,10 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
               {chapStep === 'cours' && (
                 <article className="space-y-6">
                   <p className="text-lg text-[var(--ink)] leading-relaxed">{c.lead}</p>
-                  
+
                   {/* Formule clé */}
                   <div className="p-4 rounded-xl bg-[var(--surface)] border-2 border-dashed border-[var(--lab)] space-y-1">
-                    <span className="eyebrow">L'essentiel à retenir</span>
+                    <span className="eyebrow">L&apos;essentiel à retenir</span>
                     <p className="text-xl font-bold text-[var(--lab-strong)]">{c.formula}</p>
                   </div>
 
@@ -450,351 +463,376 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
 
                   {/* Bouton d'avancement */}
                   <button type="button" className="btn-sym btn-sym-primary" onClick={handleCoursDone}>
-                    {chData.cours ? 'Passer au TP virtuel' : "J'ai compris · passer au TP (+10 XP)"}
+                    {chData.cours ? 'Passer au TP guidé' : "J'ai compris · passer au TP (+10 XP)"}
                   </button>
                 </article>
               )}
 
-              {chapStep === 'tp' && (
-                <div className="space-y-6">
-                  <div className={`flex items-start gap-3 p-4 rounded-xl ${chData.tp ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--lab-soft)] text-[var(--ink)]'}`}>
-                    {chData.tp ? <Check size={20} className="shrink-0 mt-0.5" /> : <FlaskConical size={20} className="text-[var(--lab)] shrink-0 mt-0.5" />}
-                    <div>
-                      <p className="font-bold">{chData.tp ? 'Mission accomplie !' : 'Mission du TP :'}</p>
-                      <p className="text-sm">{c.mission}</p>
-                    </div>
-                  </div>
-
-                  {/* Lancement du TP spécifique */}
-                  {activeChap === 'densite' && (
-                    <DensiteSim onMissionComplete={() => handleTPMissionComplete('densite')} isDone={chData.tp} />
-                  )}
-                  {activeChap === 'lentille' && (
-                    <LentilleSim onMissionComplete={() => handleTPMissionComplete('lentille')} isDone={chData.tp} />
-                  )}
-                  {activeChap === 'ph' && (
-                    <PhSim onMissionComplete={() => handleTPMissionComplete('ph')} isDone={chData.tp} />
-                  )}
-                  {activeChap === 'pythagore' && (
-                    <PythagoreSim onMissionComplete={() => handleTPMissionComplete('pythagore')} isDone={chData.tp} />
-                  )}
-                  {activeChap === 'fractions' && (
-                    <FractionsSim onMissionComplete={() => handleTPMissionComplete('fractions')} isDone={chData.tp} />
-                  )}
-                  {activeChap === 'germination' && (
-                    <GerminationSim onMissionComplete={() => handleTPMissionComplete('germination')} isDone={chData.tp} />
-                  )}
-
-                  <div className="pt-4 border-t border-[var(--line)]">
-                    <button type="button" className="btn-sym btn-sym-primary" onClick={() => setChapStep('quiz')}>
-                      Passer au quiz ({c.quiz.length} questions)
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {chapStep === 'quiz' && (
-                <div className="space-y-4">
-                  {!quizState ? (
-                    <div className="q-card text-center p-6 space-y-4">
-                      <p className="text-xl font-bold">Quiz d'évaluation : {c.title}</p>
-                      <p className="text-sm text-[var(--muted)]">5 questions à choix multiples pour tester ta compréhension. Vise 4/5 ou 5/5 pour maîtriser le chapitre !</p>
-                      <button type="button" className="btn-sym btn-sym-primary mx-auto" onClick={() => startQuiz(activeChap)}>
-                        Démarrer le quiz
-                      </button>
-                    </div>
-                  ) : quizState.finished ? (
-                    <div className="q-card p-6 space-y-4 text-center">
-                      <p className="eyebrow">Résultat final</p>
-                      <p className="text-5xl font-black font-display">
-                        {quizState.score}<span className="text-[var(--muted)] text-3xl font-normal">/{c.quiz.length}</span>
-                      </p>
-                      <p className="font-bold text-lg">
-                        {quizState.score === 5
-                          ? '🎉 Sans faute parfait ! Chapitre maîtrisé avec brio.'
-                          : quizState.score >= 4
-                          ? '👏 Très bon score ! Chapitre validé.'
-                          : quizState.score >= 3
-                          ? '👍 Pas mal, mais relis l\'essentiel et retente pour viser 4/5.'
-                          : '💡 Reprends le cours et le TP guidé, puis réessaie.'}
-                      </p>
-                      {quizState.gain > 0 && (
-                        <p className="text-sm font-bold text-[var(--ok)]">+{quizState.gain} XP remportés !</p>
-                      )}
-                      <div className="flex flex-wrap justify-center gap-3 pt-2">
-                        <button type="button" className="btn-sym btn-sym-primary" onClick={() => startQuiz(activeChap)}>
-                          Recommencer le quiz
-                        </button>
-                        <button type="button" className="btn-sym btn-sym-ghost" onClick={() => setChapStep('cours')}>
-                          Relire le cours
-                        </button>
-                        <button type="button" className="btn-sym btn-sym-ghost" onClick={() => { setActiveTab('parcours'); setActiveChap(null); }}>
-                          Retour au parcours
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="q-card space-y-4">
-                      <div className="flex justify-between items-center text-sm font-bold">
-                        <span className="eyebrow">Question {quizState.index + 1} / {c.quiz.length}</span>
-                        <span className="text-[var(--muted)]">{quizState.score} point{quizState.score > 1 ? 's' : ''}</span>
-                      </div>
-                      
-                      <div className="bar thin">
-                        <span style={{ '--p': Math.round((100 * quizState.index) / c.quiz.length) }} />
-                      </div>
-
-                      <p className="q-text">{c.quiz[quizState.order[quizState.index].qi].q}</p>
-
-                      <div className="space-y-2">
-                        {quizState.order[quizState.index].options.map((opt, optIdx) => {
-                          const isAnswered = quizState.answered !== null;
-                          const currentQ = c.quiz[quizState.order[quizState.index].qi];
-                          const isCorrect = opt === currentQ.o[0];
-                          const isChosen = quizState.answered === optIdx;
-
-                          let stateClass = '';
-                          if (isAnswered) {
-                            if (isCorrect) stateClass = 'right';
-                            else if (isChosen) stateClass = 'wrong';
-                          }
-
-                          return (
-                            <button
-                              key={optIdx}
-                              type="button"
-                              disabled={isAnswered}
-                              className={`opt-sym w-full ${stateClass}`}
-                              onClick={() => handleAnswerQuiz(optIdx)}
-                            >
-                              <span className="w-7 h-7 rounded-lg bg-[var(--surface-2)] flex items-center justify-center font-mono font-bold text-xs shrink-0">
-                                {'ABCD'[optIdx]}
-                              </span>
-                              <span className="flex-1 text-left">{opt}</span>
-                              {isAnswered && (
-                                isCorrect ? <Check size={18} className="text-[var(--ok)]" /> : isChosen ? <X size={18} className="text-[var(--bad)]" /> : null
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {quizState.answered !== null && (
-                        <div className="p-4 rounded-xl bg-[var(--surface-2)] space-y-3">
-                          <p className="text-sm">
-                            <b>Explication : </b>
-                            {c.quiz[quizState.order[quizState.index].qi].e}
-                          </p>
-                          <button type="button" className="btn-sym btn-sym-primary btn-sym-sm" onClick={handleNextQuiz}>
-                            {quizState.index + 1 < c.quiz.length ? 'Question suivante' : 'Voir mon score final'}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
+              {chapStep !== 'cours' && (
+                <CollegeGuidedTP
+                  tpId={activeChap}
+                  chData={chData}
+                  onMissionComplete={handleTPMissionComplete}
+                  onQuizFinish={handleTPQuizFinish}
+                />
               )}
             </div>
           );
         })()}
 
         {/* ============================================================== */}
-        {/* 2. VUE ACCUEIL DU COLLÈGE                                     */}
+        {/* 2. VUE ACCUEIL DU COLLÈGE (VUE SIMPLIFIÉE PAR CLASSE)          */}
         {/* ============================================================== */}
-        {activeTab === 'home' && !activeChap && (
-          <div className="space-y-6">
-            {/* Bannière de bienvenue */}
-            <div className="space-y-1.5 pt-2">
-              <p className="eyebrow">Collège pilote · République du Sénégal</p>
-              <h1 className="text-2xl sm:text-3xl font-black">
-                {userData.name ? `Bonjour ${userData.name} !` : 'Bienvenue sur SymLab Collège !'}
-              </h1>
-              <p className="text-[var(--muted)] text-sm sm:text-base">
-                Expériences interactives, cours conformes au programme et préparation active au BFEM.
-              </p>
-            </div>
+        {!activeSim && activeTab === 'home' && !activeChap && (() => {
+          const classInfo = CLASSES_COLLEGE.find(c => c.id === activeClass);
+          const classSubjects = getSubjectsForClass(activeClass);
+          const coursesDoneMap = userData.coursesDone || {};
 
-            {/* Sélecteur de classe : 6e, 5e, 4e, 3e */}
-            <div className="seg" role="group" aria-label="Choisir la classe">
-              {CLASSES_COLLEGE.map(c => (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={c.id === activeClass}
-                  onClick={() => handleClassSelect(c.id)}
-                >
-                  {c.label} {c.exam ? `(${c.exam})` : ''}
-                </button>
-              ))}
-            </div>
+          return (
+            <div className="space-y-6">
+              {/* Bannière de bienvenue */}
+              <div className="space-y-1.5 pt-2">
+                <p className="eyebrow">Collège · Programme officiel du Sénégal</p>
+                <h1 className="text-2xl sm:text-3xl font-black">
+                  {userData.name ? `Bonjour ${userData.name} !` : 'Bienvenue sur SymLab Collège !'}
+                </h1>
+                <p className="text-[var(--muted)] text-sm sm:text-base">
+                  Cours structurés par chapitres, exercices corrigés, TP virtuels et simulations 3D — à partir de la 6ème.
+                </p>
+              </div>
 
-            {/* Mission du jour */}
-            {nextChapId ? (() => {
-              const ch = CHAPTERS_DATA[nextChapId];
-              const p = userData.ch[nextChapId] || {};
-              return (
-                <section className="mission">
-                  <div className="mission-art">
-                    <FlaskConical />
+              {/* Sélecteur de classe : 6e, 5e, 4e, 3e */}
+              <div className="seg" role="group" aria-label="Choisir la classe">
+                {CLASSES_COLLEGE.map(c => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={c.id === activeClass}
+                    onClick={() => handleClassSelect(c.id)}
+                  >
+                    {c.label} {c.exam ? `(${c.exam})` : ''}
+                  </button>
+                ))}
+              </div>
+
+              {/* Matières & Cours de la classe (Maths en premier) */}
+              <section className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h2 className="text-lg font-bold">
+                      Cours de {classInfo?.name} ({classInfo?.label})
+                    </h2>
+                    <p className="text-xs text-[var(--muted)]">{classInfo?.desc}</p>
                   </div>
-                  <p className="eyebrow">Mission du jour · {SUBJ_INFO[ch.subj].short} {CLASSES_COLLEGE.find(cl => cl.id === ch.classe)?.label}</p>
-                  <h2>{ch.title}</h2>
-                  <p className="mission-text">{ch.mission}</p>
-                  <div className="mission-meta">
-                    <span><Clock size={16} /> {ch.min} minutes</span>
-                    <span><Zap size={16} /> Jusqu'à 130 XP</span>
-                  </div>
-                  <div className="mission-actions">
-                    <button
-                      type="button"
-                      className="btn-sym btn-sym-sun"
-                      onClick={() => handleOpenChap(nextChapId, p.cours ? 'tp' : 'cours')}
-                    >
-                      {p.cours || p.tp ? 'Continuer le TP' : 'Démarrer le TP virtuel'}
-                    </button>
-                    <Link
-                      href={`/simulations/${ch.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => handleExplore3D(ch.slug)}
-                      className="btn-sym btn-sym-onink"
-                    >
-                      Version 3D <ExternalLink size={14} />
-                    </Link>
-                  </div>
-                </section>
-              );
-            })() : (
-              <section className="mission">
-                <p className="eyebrow">Mission accomplie</p>
-                <h2>Tous les TP de ta classe sont validés !</h2>
-                <p className="mission-text">Félicitations ! Tu as complété avec succès les expériences et quiz de ce niveau.</p>
-                <div className="mission-actions">
-                  <button type="button" className="btn-sym btn-sym-sun" onClick={() => setActiveTab('parcours')}>
-                    Explorer toutes les simulations
+                  <button
+                    type="button"
+                    className="text-xs font-bold text-[var(--lab)] hover:underline shrink-0"
+                    onClick={() => {
+                      setSelectedSubj(classSubjects[0]);
+                      setActiveCourseChap(null);
+                      setActiveTab('cours');
+                    }}
+                  >
+                    Ouvrir tout le programme
                   </button>
                 </div>
+
+                <div className={`grid grid-cols-1 ${classSubjects.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3`}>
+                  {classSubjects.map(subjKey => {
+                    const courseData = COLLEGE_COURSES_BY_CLASS[activeClass]?.[subjKey];
+                    const chapters = courseData?.chapters || [];
+                    const partsCount = groupChaptersByPart(chapters).length;
+                    const doneChapters = chapters.filter(ch => coursesDoneMap[ch.id]).length;
+                    const simsCount = CATALOG_COLLEGE.filter(x => x.classe === activeClass && x.subj === subjKey).length;
+                    const pct = chapters.length ? Math.round((100 * doneChapters) / chapters.length) : 0;
+
+                    return (
+                      <button
+                        key={subjKey}
+                        type="button"
+                        className="card-sym text-left group"
+                        onClick={() => {
+                          setSelectedSubj(subjKey);
+                          setActiveCourseChap(null);
+                          setActiveTab('cours');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={`tag ${subjKey}`}>{SUBJ_INFO[subjKey].label}</span>
+                          <span className="text-xs font-mono font-bold text-[var(--muted)]">
+                            {doneChapters}/{chapters.length}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-lg group-hover:text-[var(--lab)] transition-colors">
+                            {courseData?.title || `${SUBJ_INFO[subjKey].label} ${classInfo?.label}`}
+                          </h3>
+                          <p className="text-xs text-[var(--muted)] mt-0.5">
+                            {chapters.length} chapitres · {partsCount} partie{partsCount > 1 ? 's' : ''}
+                            {simsCount > 0 ? ` · ${simsCount} labo 3D` : ''}
+                          </p>
+                        </div>
+                        <div className="bar thin mt-1">
+                          <span style={{ '--p': pct }} />
+                        </div>
+                        <span className="text-xs font-bold text-[var(--lab)] flex items-center gap-1 pt-1">
+                          Accéder aux cours <ChevronRight size={14} />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </section>
-            )}
 
-            {/* Progression & Niveau */}
-            <section className="level">
-              <div className="level-top">
-                <div className="lvl-badge">
-                  <FlaskConical />
-                  <b className="num">{currentLevelInfo.n}</b>
+              {/* Mission / TP du jour */}
+              {nextChapId ? (() => {
+                const ch = CHAPTERS_DATA[nextChapId];
+                const p = userData.ch[nextChapId] || {};
+                return (
+                  <section className="mission">
+                    <div className="mission-art">
+                      <FlaskConical />
+                    </div>
+                    <p className="eyebrow">TP guidé du niveau · {SUBJ_INFO[ch.subj].short} {CLASSES_COLLEGE.find(cl => cl.id === ch.classe)?.label}</p>
+                    <h2>{ch.title}</h2>
+                    <p className="mission-text">{ch.mission}</p>
+                    <div className="mission-meta">
+                      <span><Clock size={16} /> {ch.min} minutes</span>
+                      <span><Zap size={16} /> Jusqu&apos;à 130 XP</span>
+                    </div>
+                    <div className="mission-actions">
+                      <button
+                        type="button"
+                        className="btn-sym btn-sym-sun"
+                        onClick={() => handleOpenGuidedTP(nextChapId)}
+                      >
+                        {p.cours || p.tp ? 'Continuer le TP' : 'Démarrer le TP virtuel'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenSim(ch.slug, ch.title)}
+                        className="btn-sym btn-sym-onink"
+                      >
+                        <Play size={14} /> Version 3D
+                      </button>
+                    </div>
+                  </section>
+                );
+              })() : (
+                <section className="mission">
+                  <p className="eyebrow">Mission accomplie</p>
+                  <h2>Tous les TP de ta classe sont validés !</h2>
+                  <p className="mission-text">Félicitations ! Tu as complété avec succès les expériences et quiz de ce niveau.</p>
+                  <div className="mission-actions">
+                    <button type="button" className="btn-sym btn-sym-sun" onClick={() => setActiveTab('cours')}>
+                      Continuer les cours
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {/* Progression & Niveau */}
+              <section className="level">
+                <div className="level-top">
+                  <div className="lvl-badge">
+                    <FlaskConical />
+                    <b className="num">{currentLevelInfo.n}</b>
+                  </div>
+                  <div>
+                    <b className="text-base">Niveau {currentLevelInfo.n} · {currentLevelInfo.name}</b>
+                    <p className="text-xs text-[var(--muted)]">
+                      {userData.xp} XP {currentLevelInfo.next ? `· encore ${currentLevelInfo.next - userData.xp} XP pour « ${currentLevelInfo.nextName} »` : '· rang maximal !'}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <b className="text-base">Niveau {currentLevelInfo.n} · {currentLevelInfo.name}</b>
-                  <p className="text-xs text-[var(--muted)]">
-                    {userData.xp} XP {currentLevelInfo.next ? `· encore ${currentLevelInfo.next - userData.xp} XP pour « ${currentLevelInfo.nextName} »` : '· rang maximal !'}
-                  </p>
+                <div className="bar" role="progressbar">
+                  <span style={{ '--p': currentLevelInfo.next ? Math.round((100 * (userData.xp - currentLevelInfo.floor)) / (currentLevelInfo.next - currentLevelInfo.floor)) : 100 }} />
                 </div>
-              </div>
-              <div className="bar" role="progressbar">
-                <span style={{ '--p': currentLevelInfo.next ? Math.round((100 * (userData.xp - currentLevelInfo.floor)) / (currentLevelInfo.next - currentLevelInfo.floor)) : 100 }} />
-              </div>
-            </section>
+              </section>
 
-            {/* Synthèse par matière de la classe */}
-            <section className="space-y-3">
-              <div className="flex justify-between items-center">
-                <h2 className="text-lg font-bold">Simulations de {CLASSES_COLLEGE.find(c => c.id === activeClass)?.name}</h2>
-                <button type="button" className="text-xs font-bold text-[var(--lab)] hover:underline" onClick={() => setActiveTab('parcours')}>
-                  Tout voir
-                </button>
+              {/* Information hors ligne */}
+              <p className="flex items-center gap-2 text-xs text-[var(--muted)] pt-2">
+                <Wifi size={14} className="text-[var(--lab)] shrink-0" />
+                <span>Les cours, exercices, TP virtuels et quiz fonctionnent directement sur cet appareil.</span>
+              </p>
+            </div>
+          );
+        })()}
+
+        {/* ============================================================== */}
+        {/* 3. VUE COURS & LABO UNIFIÉE (CHAPITRES + TP & SIMULATIONS 3D)  */}
+        {/* ============================================================== */}
+        {!activeSim && activeTab === 'cours' && !activeChap && (() => {
+          const classInfo = CLASSES_COLLEGE.find(c => c.id === activeClass);
+          const classSubjects = getSubjectsForClass(activeClass);
+          const currentSubj = classSubjects.includes(selectedSubj) ? selectedSubj : classSubjects[0];
+          const courseData = COLLEGE_COURSES_BY_CLASS[activeClass]?.[currentSubj];
+          const chapters = courseData?.chapters || [];
+          const partGroups = groupChaptersByPart(chapters);
+          const coursesDoneMap = userData.coursesDone || {};
+          const labItems = CATALOG_COLLEGE.filter(x => x.classe === activeClass && x.subj === currentSubj);
+
+          // Si un chapitre de cours est ouvert, afficher le lecteur intégré
+          if (activeCourseChap && courseData) {
+            return (
+              <CollegeCourseReader
+                course={courseData}
+                classLabel={classInfo?.label || activeClass}
+                subjKey={currentSubj}
+                subjLabel={SUBJ_INFO[currentSubj].label}
+                chapterId={activeCourseChap.chapterId}
+                completedMap={coursesDoneMap}
+                tpProgress={userData.ch}
+                initialSection={courseInitialSection}
+                onSelectChapter={(chapId) => handleOpenCourseChap(currentSubj, chapId, null)}
+                onMarkComplete={handleMarkCourseChapDone}
+                onExplore3D={handleExplore3D}
+                onTPMissionComplete={handleTPMissionComplete}
+                onTPQuizFinish={handleTPQuizFinish}
+                onBack={() => {
+                  setActiveCourseChap(null);
+                  setCourseInitialSection(null);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            );
+          }
+
+          return (
+            <div className="space-y-6">
+              <div className="space-y-1">
+                <p className="eyebrow">Programme scolaire sénégalais</p>
+                <h1 className="text-2xl sm:text-3xl font-black">
+                  Cours & TP · {classInfo?.name} ({classInfo?.label})
+                </h1>
+                <p className="text-[var(--muted)] text-sm">
+                  Tous tes chapitres, exercices corrigés et simulations 3D réunis par matière, sans changer d&apos;espace.
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {['pc', 'svt', 'ma'].map(subjKey => {
-                  const items = CATALOG_COLLEGE.filter(x => x.classe === activeClass && x.subj === subjKey);
-                  if (!items.length) return null;
-                  const doneCount = items.filter(x => userData.explored.includes(x.slug) || (x.full && userData.ch[x.full]?.tp)).length;
-                  const pct = Math.round((100 * doneCount) / items.length);
+              {/* Sélecteur de classe */}
+              <div className="seg" role="group" aria-label="Classe">
+                {CLASSES_COLLEGE.map(c => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={c.id === activeClass}
+                    onClick={() => handleClassSelect(c.id)}
+                  >
+                    {c.label} {c.exam ? `(${c.exam})` : ''}
+                  </button>
+                ))}
+              </div>
 
+              {/* Sélecteur de matière aligné sur le niveau */}
+              <div className="chips" role="group" aria-label="Matière">
+                {classSubjects.map(k => {
+                  const subjCourse = COLLEGE_COURSES_BY_CLASS[activeClass]?.[k];
+                  const count = subjCourse?.chapters?.length || 0;
                   return (
                     <button
-                      key={subjKey}
+                      key={k}
                       type="button"
-                      className="subj flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-left hover:border-[var(--lab)] transition-all"
-                      onClick={() => { setSelectedSubj(subjKey); setActiveTab('parcours'); }}
+                      className="chip"
+                      aria-pressed={currentSubj === k}
+                      onClick={() => {
+                        setSelectedSubj(k);
+                        setActiveCourseChap(null);
+                      }}
                     >
-                      <span className="ring" style={{ '--p': pct, '--c': `var(--${subjKey})` }} data-label={`${doneCount}/${items.length}`} />
-                      <div>
-                        <b>{SUBJ_INFO[subjKey].label}</b>
-                        <span className="muted small block">{doneCount} sur {items.length} explorée{items.length > 1 ? 's' : ''}</span>
-                      </div>
+                      <span className={`dot ${k}`} />
+                      {SUBJ_INFO[k].label}
+                      {count > 0 && <span className="muted text-xs">({count})</span>}
                     </button>
                   );
                 })}
               </div>
-            </section>
 
-            {/* Information hors ligne */}
-            <p className="flex items-center gap-2 text-xs text-[var(--muted)] pt-2">
-              <Wifi size={14} className="text-[var(--lab)] shrink-0" />
-              <span>Les TP virtuels et quiz fonctionnent entièrement hors-ligne sur cet appareil.</span>
-            </p>
-          </div>
-        )}
+              {/* Chapitres du cours organisés par partie */}
+              {partGroups.length > 0 && (
+                <div className="space-y-5">
+                  {partGroups.map((group) => (
+                    <section key={group.part} className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                          <span className={`dot ${currentSubj}`} />
+                          {group.part}
+                        </h2>
+                        <span className="text-xs font-bold text-[var(--muted)]">
+                          {group.items.filter(({ chapter }) => coursesDoneMap[chapter.id]).length}/{group.items.length}
+                        </span>
+                      </div>
 
-        {/* ============================================================== */}
-        {/* 3. VUE PARCOURS & PROGRAMME SÉNÉGALAIS                       */}
-        {/* ============================================================== */}
-        {activeTab === 'parcours' && !activeChap && (
-          <div className="space-y-6">
-            <div className="space-y-1">
-              <p className="eyebrow">Programme scolaire sénégalais</p>
-              <h1 className="text-2xl sm:text-3xl font-black">
-                {CLASSES_COLLEGE.find(c => c.id === activeClass)?.name} ({activeClass.toUpperCase()})
-              </h1>
-              <p className="text-[var(--muted)] text-sm">
-                Toutes les simulations interactives et fiches de cours du collège, organisées par matière.
-              </p>
-            </div>
+                      <div className="list-sym">
+                        {group.items.map(({ chapter, index }) => {
+                          const isDone = !!coursesDoneMap[chapter.id];
+                          const exCount = (chapter.exercises || chapter.defis || []).length;
+                          const hasTp = !!getTpIdForChapter(chapter.id);
 
-            {/* Sélecteur de classe */}
-            <div className="seg" role="group" aria-label="Classe">
-              {CLASSES_COLLEGE.map(c => (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={c.id === activeClass}
-                  onClick={() => handleClassSelect(c.id)}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
+                          return (
+                            <div
+                              key={chapter.id}
+                              onClick={() => handleOpenCourseChap(currentSubj, chapter.id)}
+                              className={`row-sym cursor-pointer hover:bg-[var(--surface-2)]/60 transition-colors ${isDone ? 'full' : ''}`}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  handleOpenCourseChap(currentSubj, chapter.id);
+                                }
+                              }}
+                            >
+                              <span className={`row-ico ${currentSubj} font-mono font-bold text-xs`}>
+                                {isDone ? <Check size={16} /> : index + 1}
+                              </span>
 
-            {/* Filtre matière */}
-            <div className="chips" role="group" aria-label="Matière">
-              {[['all', 'Toutes'], ['pc', 'Physique-Chimie'], ['svt', 'SVT'], ['ma', 'Mathématiques']].map(([k, label]) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="chip"
-                  aria-pressed={selectedSubj === k}
-                  onClick={() => setSelectedSubj(k)}
-                >
-                  {k !== 'all' && <span className={`dot ${k}`} />}
-                  {label}
-                </button>
-              ))}
-            </div>
+                              <div className="min-w-0">
+                                <div className="row-title truncate">
+                                  {chapter.title.replace(/^\d+\.\s*/, '')}
+                                </div>
+                                <div className="row-meta">
+                                  {isDone && <span className="pill ok">Maîtrisé</span>}
+                                  <span>Leçon</span>
+                                  {exCount > 0 && <span>· {exCount} exercice{exCount > 1 ? 's' : ''}</span>}
+                                  {chapter.image && <span>· Schéma</span>}
+                                  {hasTp && (
+                                    <span className="text-[var(--sun-ink)] font-bold">· TP guidé</span>
+                                  )}
+                                  {chapter.simulation && (
+                                    <span className="text-[var(--lab)] font-bold">· Sim 3D</span>
+                                  )}
+                                </div>
+                              </div>
 
-            {/* Liste par matière */}
-            {['pc', 'svt', 'ma'].filter(k => selectedSubj === 'all' || selectedSubj === k).map(k => {
-              const items = CATALOG_COLLEGE.filter(x => x.classe === activeClass && x.subj === k);
-              if (!items.length) return null;
+                              <span className="btn-sym btn-sym-ghost btn-sym-sm shrink-0">
+                                Ouvrir <ChevronRight size={14} />
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              )}
 
-              return (
-                <section key={k} className="space-y-3">
-                  <h2 className="text-lg font-bold flex items-center gap-2">
-                    <span className={`dot ${k}`} /> {SUBJ_INFO[k].label}
-                  </h2>
+              {/* TP virtuels & Simulations 3D de la matière et classe */}
+              {labItems.length > 0 && (
+                <section className="space-y-3 pt-2">
+                  <div className="space-y-0.5">
+                    <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                      <FlaskConical size={18} className="text-[var(--lab)]" />
+                      TP virtuels & Simulations 3D · {SUBJ_INFO[currentSubj].short} {classInfo?.label}
+                    </h2>
+                    <p className="text-xs text-[var(--muted)]">
+                      Manipulations interactives associées au programme de {SUBJ_INFO[currentSubj].label} en {classInfo?.label}.
+                    </p>
+                  </div>
+
                   <div className="list-sym">
-                    {items.map((item, idx) => {
+                    {labItems.map((item, idx) => {
                       const isFull = !!item.full;
                       const st = isFull ? STATUS_TEXT[getChapStatus(item.full)] : null;
                       const isSeen = userData.explored.includes(item.slug);
@@ -804,7 +842,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                           <span className={`row-ico ${item.subj}`}>
                             <FlaskConical size={16} />
                           </span>
-                          <div>
+                          <div className="min-w-0">
                             <div className="row-title">
                               {item.prog ? `Chapitre ${item.prog} · ` : ''}{item.title}
                             </div>
@@ -812,7 +850,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                               {isFull ? (
                                 <>
                                   <span className={`pill ${st[0]}`}>{st[1]}</span>
-                                  <span>Cours, TP guidé & Quiz · {item.min} min</span>
+                                  <span>TP guidé sur paillasse & Quiz · {item.min} min</span>
                                 </>
                               ) : (
                                 <>
@@ -826,83 +864,34 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                           {isFull ? (
                             <button
                               type="button"
-                              className="btn-sym btn-sym-primary btn-sym-sm"
-                              onClick={() => handleOpenChap(item.full)}
+                              className="btn-sym btn-sym-primary btn-sym-sm shrink-0"
+                              onClick={() => handleOpenGuidedTP(item.full)}
                             >
-                              Ouvrir le cours & TP
+                              Ouvrir le TP
                             </button>
                           ) : (
-                            <Link
-                              href={`/simulations/${item.slug}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => handleExplore3D(item.slug)}
-                              className="btn-sym btn-sym-ghost btn-sym-sm"
+                            <button
+                              type="button"
+                              onClick={() => handleOpenSim(item.slug, item.title)}
+                              className="btn-sym btn-sym-ghost btn-sym-sm shrink-0"
                             >
-                              3D <ExternalLink size={14} />
-                            </Link>
+                              <Play size={14} /> 3D
+                            </button>
                           )}
                         </div>
                       );
                     })}
                   </div>
                 </section>
-              );
-            })}
-          </div>
-        )}
-
-        {/* ============================================================== */}
-        {/* 4. VUE LABO VIRTUEL (LES 6 TP GUIDÉS)                           */}
-        {/* ============================================================== */}
-        {activeTab === 'labo' && !activeChap && (
-          <div className="space-y-6">
-            <div className="space-y-1">
-              <p className="eyebrow">Laboratoire Virtuel Collège</p>
-              <h1 className="text-2xl sm:text-3xl font-black">Les 6 TP Interactifs</h1>
-              <p className="text-[var(--muted)] text-sm">
-                Manipulations scientifiques complètes avec paillasse virtuelle, mesures, calculs et défis guidés.
-              </p>
+              )}
             </div>
-
-            <div className="cards-sym">
-              {FULL_ORDER_COLLEGE.map(id => {
-                const c = CHAPTERS_DATA[id];
-                const st = STATUS_TEXT[getChapStatus(id)];
-
-                return (
-                  <article key={id} className="card-sym">
-                    <div className="flex justify-between items-center">
-                      <span className={`row-ico ${c.subj}`}>
-                        <FlaskConical size={18} />
-                      </span>
-                      <span className={`tag ${c.subj}`}>{CLASSES_COLLEGE.find(cl => cl.id === c.classe)?.label} · {SUBJ_INFO[c.subj].short}</span>
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg">{c.title}</h3>
-                      <p className="text-xs text-[var(--muted)] line-clamp-2 mt-1">{c.mission}</p>
-                    </div>
-                    <div className="flex justify-between items-center pt-3 border-t border-[var(--line)] mt-auto">
-                      <span className={`pill ${st[0]}`}>{st[1]}</span>
-                      <button
-                        type="button"
-                        className="btn-sym btn-sym-primary btn-sym-sm"
-                        onClick={() => handleOpenChap(id, 'tp')}
-                      >
-                        Lancer le TP
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* ============================================================== */}
         {/* 5. VUE MON CARNET & PROGRESSION                               */}
         {/* ============================================================== */}
-        {activeTab === 'progres' && !activeChap && (
+        {!activeSim && activeTab === 'progres' && !activeChap && (
           <div className="space-y-6">
             <div className="space-y-1">
               <p className="eyebrow">Mon carnet d'apprentissage</p>
@@ -969,9 +958,43 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
               </div>
             </section>
 
+            {/* Progression des cours de la classe active */}
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold">
+                Avancement des cours · {CLASSES_COLLEGE.find(c => c.id === activeClass)?.label}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {getSubjectsForClass(activeClass).map(subjKey => {
+                  const courseData = COLLEGE_COURSES_BY_CLASS[activeClass]?.[subjKey];
+                  const chapters = courseData?.chapters || [];
+                  const doneCount = chapters.filter(ch => (userData.coursesDone || {})[ch.id]).length;
+                  const pct = chapters.length ? Math.round((100 * doneCount) / chapters.length) : 0;
+
+                  return (
+                    <button
+                      key={subjKey}
+                      type="button"
+                      className="subj flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--line)] text-left hover:border-[var(--lab)] transition-all"
+                      onClick={() => {
+                        setSelectedSubj(subjKey);
+                        setActiveCourseChap(null);
+                        setActiveTab('cours');
+                      }}
+                    >
+                      <span className="ring" style={{ '--p': pct, '--c': `var(--${subjKey})` }} data-label={`${doneCount}/${chapters.length}`} />
+                      <div>
+                        <b>{SUBJ_INFO[subjKey].label}</b>
+                        <span className="muted small block">{doneCount} sur {chapters.length} validé{doneCount > 1 ? 's' : ''}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* Tableau récapitulatif des 6 TP */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold">Bilan des chapitres maîtrisés</h2>
+              <h2 className="text-lg font-bold">Bilan des TP virtuels</h2>
               <div className="table-wrap">
                 <table className="sym-table">
                   <thead>
@@ -995,7 +1018,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                             <button
                               type="button"
                               className="font-bold text-[var(--lab)] hover:underline text-left"
-                              onClick={() => handleOpenChap(id)}
+                              onClick={() => handleOpenGuidedTP(id)}
                             >
                               {c.title}
                             </button>
@@ -1032,7 +1055,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                       type="button"
                       className="btn-sym btn-sym-danger btn-sym-sm"
                       onClick={() => {
-                        setUserData({ name: '', xp: 0, ch: {}, badges: [], explored: [] });
+                        setUserData({ name: '', xp: 0, ch: {}, badges: [], explored: [], coursesDone: {} });
                         setConfirmReset(false);
                         showToast('Progression réinitialisée');
                       }}
@@ -1064,7 +1087,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
         {/* ============================================================== */}
         {/* 6. VUE ESPACE ENSEIGNANT                                      */}
         {/* ============================================================== */}
-        {activeTab === 'prof' && !activeChap && (() => {
+        {!activeSim && activeTab === 'prof' && !activeChap && (() => {
           const stats = getDemoClassStats(profClass);
           const classCode = `SYMLAB-${profClass.toUpperCase()}-2026`;
 
@@ -1220,38 +1243,30 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
         })()}
 
       {/* ============================================================== */}
-      {/* BARRE DE NAVIGATION FIXE EN BAS (POUR ÉLÈVES)                */}
+      {/* BARRE DE NAVIGATION FIXE EN BAS (3 ONGLETS SIMPLES)            */}
       {/* ============================================================== */}
       {activeTab !== 'prof' && (
         <nav className="college-bottom-nav" aria-label="Navigation élève">
           <button
             type="button"
-            onClick={() => { setActiveTab('home'); setActiveChap(null); }}
-            className={`college-bnav-item ${activeTab === 'home' && !activeChap ? 'active' : ''}`}
+            onClick={() => { setActiveTab('home'); setActiveChap(null); setActiveCourseChap(null); setActiveSim(null); setCourseInitialSection(null); }}
+            className={`college-bnav-item ${activeTab === 'home' && !activeChap && !activeSim ? 'active' : ''}`}
           >
             <Home size={20} />
             <span>Accueil</span>
           </button>
           <button
             type="button"
-            onClick={() => { setActiveTab('parcours'); setActiveChap(null); }}
-            className={`college-bnav-item ${activeTab === 'parcours' && !activeChap ? 'active' : ''}`}
+            onClick={() => { setActiveTab('cours'); setActiveChap(null); setActiveCourseChap(null); setActiveSim(null); setCourseInitialSection(null); }}
+            className={`college-bnav-item ${activeTab === 'cours' && !activeChap && !activeSim ? 'active' : ''}`}
           >
-            <Map size={20} />
-            <span>Parcours</span>
+            <BookOpen size={20} />
+            <span>Cours & TP</span>
           </button>
           <button
             type="button"
-            onClick={() => { setActiveTab('labo'); setActiveChap(null); }}
-            className={`college-bnav-item ${activeTab === 'labo' && !activeChap ? 'active' : ''}`}
-          >
-            <FlaskConical size={20} />
-            <span>Labo</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => { setActiveTab('progres'); setActiveChap(null); }}
-            className={`college-bnav-item ${activeTab === 'progres' && !activeChap ? 'active' : ''}`}
+            onClick={() => { setActiveTab('progres'); setActiveChap(null); setActiveCourseChap(null); setActiveSim(null); setCourseInitialSection(null); }}
+            className={`college-bnav-item ${activeTab === 'progres' && !activeChap && !activeSim ? 'active' : ''}`}
           >
             <Award size={20} />
             <span>Carnet</span>

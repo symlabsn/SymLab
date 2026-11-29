@@ -8,7 +8,7 @@ export const math5eData = {
 
         {
             id: 'alg-5e-01',
-            part: 'Partie 1 : Activités Numériques',
+            part: 'Première Partie : Activités Numériques',
             title: '1. Puissances dans D',
             story: "Imaginez que vous pliez une feuille de papier en deux. Ça fait 2 épaisseurs. Vous pliez encore : 4. Encore : 8. Encore : 16. La puissance, c'est ce pouvoir magique de multiplication rapide. 2 à la puissance 10, c'est plus de 1000 épaisseurs !",
             content: `
@@ -51,7 +51,7 @@ La puissance d'un nombre est une manière d'écrire une multiplication répété
         },
         {
             id: 'alg-5e-02',
-            part: 'Partie 1 : Activités Numériques',
+            part: 'Première Partie : Activités Numériques',
             title: '2. Multiples et Diviseurs',
             story: "C'est l'histoire d'une grande famille de nombres. Les multiples sont les 'enfants' (ils sont plus grands, issus de la multiplication) et les diviseurs sont les 'parents' ou les 'briques' qui composent le nombre.",
             content: `
@@ -68,7 +68,7 @@ Un nombre B est un diviseur de A si la division de A par B tombe juste (reste = 
 - **Par 9** : la somme des chiffres est dans la table de 9.
             `,
             summary: [
-                "Multiple =résultat d'une multiplication.",
+                "Multiple = résultat d'une multiplication.",
                 "Diviseur = nombre qui divise sans reste.",
                 "Connaître les critères de divisibilité permet de simplifier les fractions."
             ],
@@ -79,13 +79,21 @@ Un nombre B est un diviseur de A si la division de A par B tombe juste (reste = 
                     options: ["14", "25", "111", "100"],
                     correctAnswer: 2,
                     explanation: "La somme des chiffres de 111 est 1+1+1=3. 3 est dans la table de 3, donc 111 est divisible par 3."
+                },
+                {
+                    id: 'ex-mul-2',
+                    question: "Lequel de ces nombres est à la fois divisible par 2 et par 5 ?",
+                    options: ["25", "34", "70", "45"],
+                    correctAnswer: 2,
+                    explanation: "Pour être divisible par 2 et par 5, un nombre entier doit se terminer par 0."
                 }
             ]
         },
         {
             id: 'alg-5e-03',
-            part: 'Partie 1 : Activités Numériques',
+            part: 'Première Partie : Activités Numériques',
             title: '3. Fractions',
+            simulation: { id: 'fraction-visualizer', title: 'Visualiseur de Fractions' },
             story: "Imaginez une pizza. Si vous la coupez en 4 et que vous mangez 3 parts, vous avez mangé les 3/4. La fraction est le langage du partage équitable.",
             content: `
 ### 1. Vocabulaire
@@ -112,12 +120,19 @@ On ne change pas la valeur d'une fraction si on multiplie (ou divise) le haut et
                     options: ["3", "5", "8", "2"],
                     correctAnswer: 1,
                     explanation: "Le dénominateur est le nombre du bas, qui 'dénomme' (donne le nom) de la part (ici des cinquièmes)."
+                },
+                {
+                    id: 'ex-frac-2',
+                    question: "Quelle fraction est égale à $\\frac{3}{4}$ ?",
+                    options: ["$\\frac{6}{12}$", "$\\frac{9}{12}$", "$\\frac{4}{3}$", "$\\frac{3}{8}$"],
+                    correctAnswer: 1,
+                    explanation: "On multiplie le numérateur et le dénominateur par 3 : $\\frac{3 \\times 3}{4 \\times 3} = \\frac{9}{12}$."
                 }
             ]
         },
         {
             id: 'alg-5e-04',
-            part: 'Partie 1 : Activités Numériques',
+            part: 'Première Partie : Activités Numériques',
             title: '4. Proportionnalité',
             story: "Si 1 bonbon coûte 10F, alors 2 bonbons coûtent 20F et 10 bonbons coûtent 100F. C'est logique, non ? Cette logique simple s'appelle la proportionnalité. C'est la règle d'or du commerce et de la cuisine.",
             content: `
@@ -144,12 +159,19 @@ Calcul : $\\frac{150 \\times 5}{3} = 250$ F.
                     options: ["1000F", "1200F", "1500F", "3000F"],
                     correctAnswer: 2,
                     explanation: "1 kg coûte 300F (600/2). Donc 5 kg coûtent 5 x 300 = 1500F."
+                },
+                {
+                    id: 'ex-prop-2',
+                    question: "Pour 4 personnes il faut 200 g de mil. Combien en faut-il pour 6 personnes ?",
+                    options: ["250 g", "300 g", "400 g", "150 g"],
+                    correctAnswer: 1,
+                    explanation: "Pour 1 personne : 200 ÷ 4 = 50 g. Pour 6 personnes : 50 × 6 = 300 g."
                 }
             ]
         },
         {
             id: 'alg-5e-05',
-            part: 'Partie 1 : Activités Numériques',
+            part: 'Première Partie : Activités Numériques',
             title: '5. Nombres Décimaux Relatifs',
             story: "Jusqu'à présent, vous connaissiez l'étage 0, 1, 2... Mais il existe un sous-sol ! Les nombres relatifs sont comme un ascenseur qui peut monter (+) ou descendre (-). Ils servent à mesurer les températures glaciales ou les dettes.",
             content: `
@@ -175,12 +197,19 @@ Le 0 est l'origine. À droite (ou en haut), c'est positif. À gauche (ou en bas)
                     options: ["-2", "-10", "0", "+1"],
                     correctAnswer: 1,
                     explanation: "Sur la droite graduée, -10 est le plus loin à gauche (le plus froid). Donc c'est le plus petit."
+                },
+                {
+                    id: 'ex-rel-2',
+                    question: "Que vaut $(+4) + (-7)$ ?",
+                    options: ["$+11$", "$-11$", "$-3$", "$+3$"],
+                    correctAnswer: 2,
+                    explanation: "On avance de 4 puis on recule de 7 : on arrive à $-3$."
                 }
             ]
         },
         {
             id: 'alg-5e-06',
-            part: 'Partie 1 : Activités Numériques',
+            part: 'Première Partie : Activités Numériques',
             title: '6. Représentation graphique',
             story: "Un tableau de chiffres, c'est bien. Mais un dessin, c'est mieux ! La représentation graphique permet de 'voir' les nombres. Une courbe qui monte, qui descend... C'est comme le tracé cardiaque d'une situation.",
             content: `
@@ -204,6 +233,13 @@ Chaque couple de nombres du tableau devient un point (x, y) sur le graphique.
                     options: ["L'axe des ordonnées", "L'axe des abscisses", "L'origine", "La diagonale"],
                     correctAnswer: 1,
                     explanation: "Moyen mnémotechnique : Abscisse commence comme 'Assis' (à plat, horizontal)."
+                },
+                {
+                    id: 'ex-graph-2',
+                    question: "Dans un repère, quelles sont les coordonnées du point d'origine O ?",
+                    options: ["(1, 1)", "(0, 1)", "(0, 0)", "(1, 0)"],
+                    correctAnswer: 2,
+                    explanation: "L'origine O est le croisement des deux axes à 0 : ses coordonnées sont $(0, 0)$."
                 }
             ]
         },
@@ -214,8 +250,9 @@ Chaque couple de nombres du tableau devient un point (x, y) sur le graphique.
 
         {
             id: 'geo-5e-07',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '7. Symétrie Centrale',
+            simulation: { id: 'geometric-shapes', title: 'Formes et Symétries' },
             story: "Regardez une carte à jouer (le Roi de Cœur). Si vous la retournez tête bèche, elle est identique. C'est ça la symétrie centrale : faire un demi-tour complet autour d'un point.",
             content: `
 ### 1. Définition
@@ -243,13 +280,21 @@ La symétrie centrale conserve tout :
                     options: ["A est le milieu de [OA']", "O est le milieu de [AA']", "A' est le milieu de [AO]", "Les points ne sont pas alignés"],
                     correctAnswer: 1,
                     explanation: "Le centre de symétrie est toujours au milieu du segment reliant un point et son image."
+                },
+                {
+                    id: 'ex-sym-2',
+                    question: "Si un segment [AB] mesure 6 cm, combien mesure son symétrique [A'B'] par symétrie centrale ?",
+                    options: ["3 cm", "12 cm", "6 cm", "Ça dépend de O"],
+                    correctAnswer: 2,
+                    explanation: "La symétrie centrale conserve les longueurs : $A'B' = AB = 6$ cm."
                 }
             ]
         },
         {
             id: 'geo-5e-08',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '8. Angles',
+            simulation: { id: 'angles-measurement', title: 'Mesure des Angles' },
             story: "Les angles sont les coudes de la géométrie. Parfois ils sont pointus (aigus), parfois carrés (droits), parfois très ouverts (obtus). Quand deux droites se croisent, elles forment des paires d'angles jumelles.",
             content: `
 ### 1. Vocabulaire des paires d'angles
@@ -268,14 +313,22 @@ La symétrie centrale conserve tout :
                     question: "Deux angles opposés par le sommet sont :",
                     options: ["Toujours égaux", "Toujours différents", "Leur somme fait 180°", "Toujours droits"],
                     correctAnswer: 0,
-                    explanation: "C'est une propriété fondamentale. Ils on la même mesure."
+                    explanation: "C'est une propriété fondamentale. Ils ont la même mesure."
+                },
+                {
+                    id: 'ex-angle-2',
+                    question: "Deux angles dont la somme vaut 180° sont dits :",
+                    options: ["Complémentaires", "Supplémentaires", "Opposés", "Aigus"],
+                    correctAnswer: 1,
+                    explanation: "Supplémentaires = somme égale à $180°$ (complémentaires = $90°$)."
                 }
             ]
         },
         {
             id: 'geo-5e-09',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '9. Parallélogramme',
+            simulation: { id: 'geometric-shapes', title: 'Formes et Quadrilatères' },
             story: "Le parallélogramme est un quadrilatère diplomate : ses côtés opposés s'entendent bien, ils sont toujours parallèles et de même longueur. C'est la forme de base qui peut se transformer en rectangle, losange ou carré.",
             content: `
 ### 1. Définition
@@ -301,13 +354,21 @@ C'est un quadrilatère dont les côtés opposés sont parallèles deux à deux.
                     options: ["Trapèze", "Parallélogramme", "Triangle", "Cercle"],
                     correctAnswer: 1,
                     explanation: "C'est la propriété caractéristique principale du parallélogramme."
+                },
+                {
+                    id: 'ex-para-2',
+                    question: "Dans un parallélogramme ABCD, si AB = 7 cm, quelle est la longueur du côté opposé DC ?",
+                    options: ["3,5 cm", "7 cm", "14 cm", "On ne peut pas savoir"],
+                    correctAnswer: 1,
+                    explanation: "Les côtés opposés d'un parallélogramme ont la même longueur : $DC = AB = 7$ cm."
                 }
             ]
         },
         {
             id: 'geo-5e-10',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '10. Triangles',
+            simulation: { id: 'triangles-properties', title: 'Propriétés des Triangles' },
             story: "Le triangle est la forme la plus solide de la nature. C'est pourquoi les charpentes et les ponts sont faits de triangles. Il en existe des familles spéciales.",
             content: `
 ### 1. Les Familles de Triangles
@@ -331,12 +392,19 @@ Pour construire un triangle précis, on utilise la règle et le compas (pour rep
                     options: ["90°", "45°", "60°", "Ça dépend"],
                     correctAnswer: 2,
                     explanation: "Comme les 3 angles sont égaux et que la somme fait 180°, 180 / 3 = 60°."
+                },
+                {
+                    id: 'ex-tri-2',
+                    question: "Dans un triangle ABC, l'angle $\\widehat{A} = 50°$ et $\\widehat{B} = 60°$. Que vaut $\\widehat{C}$ ?",
+                    options: ["70°", "80°", "90°", "110°"],
+                    correctAnswer: 0,
+                    explanation: "La somme des 3 angles vaut $180°$ : $180 - (50 + 60) = 70°$."
                 }
             ]
         },
         {
             id: 'geo-5e-11',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '11. Trapèze',
             story: "Le trapèze est le cousin boiteux du parallélogramme. Il n'a qu'une seule paire de côtés parallèles (les bases). L'autre paire fait ce qu'elle veut !",
             content: `
@@ -359,12 +427,19 @@ Quadrilatère ayant deux côtés parallèles appelés **bases** (Grande Base et 
                     options: ["Les hauteurs", "Les bases", "Les diagonales", "Les médianes"],
                     correctAnswer: 1,
                     explanation: "Il y a la grande base (B) et la petite base (b)."
+                },
+                {
+                    id: 'ex-trap-2',
+                    question: "Un trapèze a pour bases 8 cm et 4 cm, et pour hauteur 5 cm. Quelle est son aire ?",
+                    options: ["60 cm²", "30 cm²", "20 cm²", "17 cm²"],
+                    correctAnswer: 1,
+                    explanation: "$\\text{Aire} = \\frac{(8 + 4) \\times 5}{2} = \\frac{12 \\times 5}{2} = 30\\text{ cm}^2$."
                 }
             ]
         },
         {
             id: 'geo-5e-12',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '12. Rectangle',
             story: "Le rectangle est un parallélogramme qui a décidé de se tenir droit. Il a 'redressé' ses angles pour qu'ils soient tous droits (90°). C'est la forme de votre cahier, de votre écran, de votre porte...",
             content: `
@@ -389,12 +464,19 @@ Il a toutes les propriétés du parallélogramme, PLUS :
                     options: ["Elles sont perpendiculaires", "Elles sont de même longueur", "Elles sont parallèles", "L'une est plus grande que l'autre"],
                     correctAnswer: 1,
                     explanation: "C'est ce qui différencie le rectangle d'un parallélogramme quelconque."
+                },
+                {
+                    id: 'ex-rect-2',
+                    question: "Combien d'axes de symétrie possède un rectangle (non carré) ?",
+                    options: ["1", "2", "4", "0"],
+                    correctAnswer: 1,
+                    explanation: "Un rectangle possède 2 axes de symétrie : les médiatrices de sa longueur et de sa largeur."
                 }
             ]
         },
         {
             id: 'geo-5e-13',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '13. Losange',
             story: "Le losange, c'est un carré qui a été un peu écrasé sur les côtés, ou un cerf-volant parfait. Il ne s'occupe pas des angles droits, mais il est obsédé par l'égalité : ses 4 côtés sont tous pareils !",
             content: `
@@ -422,12 +504,19 @@ Il a toutes les propriétés du parallélogramme, PLUS :
                     options: ["De même longueur", "Perpendiculaires", "Parallèles", "Égales aux côtés"],
                     correctAnswer: 1,
                     explanation: "Elles se coupent en leur milieu ET forment un angle droit."
+                },
+                {
+                    id: 'ex-los-2',
+                    question: "Un losange a un côté de 6 cm. Quel est son périmètre ?",
+                    options: ["12 cm", "18 cm", "24 cm", "36 cm"],
+                    correctAnswer: 2,
+                    explanation: "Les 4 côtés sont égaux : $4 \\times 6 = 24$ cm."
                 }
             ]
         },
         {
             id: 'geo-5e-14',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '14. Carré',
             story: "Le carré est l'enfant parfait du Rectangle et du Losange. Il a tout pris ! Les angles droits de papa Rectangle et les côtés égaux de maman Losange. C'est la figure régulière par excellence.",
             content: `
@@ -451,13 +540,21 @@ Un quadrilatère qui a 4 angles droits ET 4 côtés de même longueur.
                     options: ["C'est un rectangle", "C'est un losange", "C'est à la fois un rectangle et un losange", "Il a 4 côtés"],
                     correctAnswer: 2,
                     explanation: "Si on prouve qu'il a les angles droits (rectangle) ET les côtés égaux (losange), c'est gagné."
+                },
+                {
+                    id: 'ex-car-2',
+                    question: "Combien d'axes de symétrie possède un carré ?",
+                    options: ["2", "4", "8", "1"],
+                    correctAnswer: 1,
+                    explanation: "Les 2 médiatrices des côtés plus les 2 diagonales, soit 4 axes de symétrie."
                 }
             ]
         },
         {
             id: 'geo-5e-15',
-            part: 'Partie 2 : Activités Géométriques',
+            part: 'Deuxième Partie : Activités Géométriques',
             title: '15. Géométrie dans l’espace',
+            simulation: { id: 'geometric-shapes', title: 'Solides dans l’espace 3D' },
             story: "Quittons le monde plat de la feuille (2D) pour entrer dans le monde réel (3D) ! Les prismes droits sont comme des boîtes de Toblerone ou des immeubles. Les cylindres sont comme des boîtes de conserve.",
             content: `
 ### 1. Le Prisme Droit
@@ -482,6 +579,13 @@ C'est comme un prisme, mais ses bases sont des disques. On l'obtient en faisant 
                     options: ["Des triangles", "Des cercles", "Des rectangles", "Des losanges"],
                     correctAnswer: 2,
                     explanation: "Les murs d'un prisme droit sont toujours des rectangles verticaux."
+                },
+                {
+                    id: 'ex-esp-2',
+                    question: "Un prisme droit a une base d'aire $12\\text{ cm}^2$ et une hauteur de $5\\text{ cm}$. Quel est son volume ?",
+                    options: ["$17\\text{ cm}^3$", "$60\\text{ cm}^3$", "$30\\text{ cm}^3$", "$20\\text{ cm}^3$"],
+                    correctAnswer: 1,
+                    explanation: "$V = \\text{Aire de la base} \\times h = 12 \\times 5 = 60\\text{ cm}^3$."
                 }
             ]
         }

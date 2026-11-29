@@ -287,7 +287,7 @@ export default function Home() {
 
         <motion.div variants={itemVariants} className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
           {[
-            { label: '6ème', desc: 'Cellule, états de la matière, géométrie', cls: '6e' },
+            { label: '6ème', desc: 'Nombres décimaux, géométrie, cellule, germination', cls: '6e' },
             { label: '5ème', desc: 'Fractions, circulation, volcans', cls: '5e' },
             { label: '4ème', desc: 'Pythagore, densité, atomes', cls: '4e' },
             { label: '3ème (BFEM)', desc: 'Lentilles, pH, Thalès', cls: '3e' },

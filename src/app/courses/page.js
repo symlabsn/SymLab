@@ -948,17 +948,19 @@ function CoursesContent() {
                                             </select>
                                         </div>
 
-                                        {/* Tabs - Masqués pour Data Science Projects */}
-                                        {!selectedCourse.isProject && (
-                                            <div className="flex border-b border-white/10 bg-black/20">
-                                                {selectedCourse.id.includes('entrainement') ? (
-                                                    <div className="flex-1 py-4 text-sm font-bold uppercase tracking-wider text-[#06d6a0] border-t-2 border-[#06d6a0] bg-[#0a0f1e] text-center">
-                                                        ✏️ Exercices
-                                                    </div>
-                                                ) : (
-                                                    <div className="flex-1 py-4 text-sm font-bold uppercase tracking-wider bg-[#0a0f1e] text-[#06d6a0] border-t-2 border-[#06d6a0] text-center">
-                                                        📖 Leçon
-                                                    </div>
+                                        {/* En-tête de section unique (Leçon + Exercices intégrés) */}
+                                        {!selectedCourse.isProject && activeChapter && (
+                                            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-black/20">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-[#06d6a0]">
+                                                    {activeChapter.part || (selectedCourse.id.includes('entrainement') ? '✏️ Exercices' : '📖 Leçon')}
+                                                </span>
+                                                {(activeChapter.defis?.length > 0 || activeChapter.exercises?.length > 0) && !selectedCourse.id.includes('entrainement') && (
+                                                    <a
+                                                        href="#chapter-exercises"
+                                                        className="text-xs font-bold text-gray-300 hover:text-[#06d6a0] transition-colors"
+                                                    >
+                                                        Exercices ({(activeChapter.defis || activeChapter.exercises).length}) ↓
+                                                    </a>
                                                 )}
                                             </div>
                                         )}
@@ -1211,10 +1213,12 @@ function CoursesContent() {
                                                         </div>
                                                     </div>
                                                 )}
-                                                {/* In Training Mode, Show Exercises Below Content */}
-                                                {selectedCourse.id.includes('entrainement') && (
-                                                    <div className="mt-16 pt-10 border-t border-white/10 space-y-8">
-                                                        <h2 className="text-2xl font-bold mb-6">Questions</h2>
+                                                {/* Afficher les exercices d'application dès que le chapitre en contient */}
+                                                {(activeChapter?.defis?.length > 0 || activeChapter?.exercises?.length > 0) && (
+                                                    <div id="chapter-exercises" className="mt-16 pt-10 border-t border-white/10 space-y-8">
+                                                        <h2 className="text-2xl font-bold mb-6">
+                                                            {selectedCourse.id.includes('entrainement') ? 'Questions' : "Exercices d'application"}
+                                                        </h2>
                                                         {(activeChapter?.defis || activeChapter?.exercises || []).map((ex, idx) => (
                                                             <div key={ex.id} className="bg-black/30 rounded-xl p-4 md:p-6 border border-white/10">
                                                                 <div className="flex items-start gap-4 mb-4">

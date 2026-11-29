@@ -92,10 +92,10 @@ Pour additionner, on superpose les virgules verticalement.
                 },
                 {
                     id: 'ex-add-3',
-                    question: "Paul a 2,50€ et trouve 0,80€. Combien a-t-il ?",
-                    options: ["2,130€", "3,30€", "3,00€", "2,80€"],
+                    question: "Awa a 2,50 m de tissu et achète 0,80 m en plus. Quelle longueur totale a-t-elle ?",
+                    options: ["2,130 m", "3,30 m", "3,00 m", "2,80 m"],
                     correctAnswer: 1,
-                    explanation: "2,50 + 0,80 = 3,30€."
+                    explanation: "2,50 + 0,80 = 3,30 m."
                 }
             ]
         },
@@ -108,8 +108,8 @@ Pour additionner, on superpose les virgules verticalement.
 ### 1. Le Principe
 Comme l'addition, on aligne les virgules. Mais attention : l'ordre compte !
 
-> **🛒 Analogie : Rendre la Monnaie**  
-> 10 - 2,5 n'est pas 8,5. C'est 10,0 - 2,5. Pensez argent : 10€ moins 2,50€ fait 7,50€.
+> **🛒 Analogie : Le Jus d'Orange**  
+> $10 - 2,5$ n'est pas $8,5$. C'est $10,0 - 2,5$. Pense à une bouteille de 10 L dont on retire 2,50 L : il reste 7,50 L.
             `,
             summary: [
                 "Le grand nombre est toujours en haut.",
@@ -222,7 +222,7 @@ On multiplie sans s'occuper des virgules. À la fin, on compte le total de chiff
 Quand on abaisse le premier chiffre après la virgule, on met une virgule au quotient.
 
 > **💧 Analogie : Le Partage Équitable**  
-> Pour partager 10€ en 4, on donne 2€ chacun, il reste 2€. On change ces 2€ en 200 centimes, et on donne 50 centimes. Total 2,50€.
+> Pour partager 10 L d'eau en 4 bidons, on verse 2 L dans chacun, il reste 2 L (200 cL). On partage ces 200 cL en 4 : 50 cL chacun. Total : 2,50 L.
             `,
             summary: [
                 "Dès qu'on franchit la virgule au dividende, on la met au quotient.",
@@ -297,15 +297,15 @@ On passe d'une ligne à l'autre en multipliant par le même nombre.
             summary: [
                 "Tableau de proportionnalité = mêmes règles pour toutes les colonnes.",
                 "Produit en croix pour trouver l'inconnu.",
-                "Prix au kilo : si 1kg coûte 5€, 2kg coûtent 10€."
+                "Prix au kilo : si 1 kg coûte 500 F, 2 kg coûtent 1 000 F."
             ],
             exercises: [
                 {
                     id: 'ex-prop-1',
-                    question: "2 livres coûtent 10€. Combien coûtent 3 livres ?",
-                    options: ["15€", "12€", "20€", "13€"],
+                    question: "2 cahiers coûtent 1 000 F. Combien coûtent 3 cahiers ?",
+                    options: ["1 500 F", "1 200 F", "2 000 F", "1 300 F"],
                     correctAnswer: 0,
-                    explanation: "1 livre = 5€. Donc 3 livres = 15€."
+                    explanation: "1 cahier = 500 F. Donc 3 cahiers = 1 500 F."
                 }
             ]
         },
@@ -381,6 +381,7 @@ Abscisse (horizontal) d'abord, Ordonnée (vertical) ensuite.
             part: 'Deuxième Partie : Activités Géométriques',
             title: '11. Introduction à la Géométrie',
             image: '/courses/images/math6e/geo_basics.png',
+            simulation: { id: 'geometric-shapes', title: 'Formes Géométriques' },
             story: "Au commencement, il n'y avait rien. Puis apparut le Point, une poussière d'étoile. Deux points se donnèrent la main pour former un Segment. Puis ils s'élancèrent à l'infini pour devenir une Droite. La géométrie était née !",
             content: `
 ### 1. Les Fondations
@@ -510,6 +511,7 @@ Deux figures sont symétriques par rapport à une droite si elles se superposent
             part: 'Deuxième Partie : Activités Géométriques',
             title: '15. Les Angles',
             image: '/courses/images/math6e/geo_angles.png',
+            simulation: { id: 'angles-measurement', title: 'Mesure des Angles' },
             story: "L'Angle est la mesure de l'ouverture d'une bouche. Une petite bouche pincée est un angle aigu. Une bouche grande ouverte pour crier est un angle obtus. Une bouche fermée est un angle nul.",
             content: `
 ### 1. Types d'Angles
@@ -542,6 +544,7 @@ Deux figures sont symétriques par rapport à une droite si elles se superposent
             id: 'chap-geo-6',
             part: 'Deuxième Partie : Activités Géométriques',
             title: '16. Polygones',
+            simulation: { id: 'geometric-shapes', title: 'Formes Géométriques' },
             story: "La famille Polygone est nombreuse. M. Triangle a 3 côtés. Mme Quadrilatère en a 4. Leurs enfants s'appellent Rectangle, Losange et Carré. Carré est le chouchou, car il est parfait : tous ses côtés et angles sont égaux !",
             content: `
 ### 1. Triangles
@@ -600,6 +603,7 @@ Deux figures sont symétriques par rapport à une droite si elles se superposent
             part: 'Deuxième Partie : Activités Géométriques',
             title: '18. Géométrie dans l\'Espace',
             image: '/courses/images/math6e/geo_solids.png',
+            simulation: { id: 'geometric-shapes', title: 'Formes Géométriques' },
             story: "Nous vivons dans un monde en 3D. Le Cube est un dé à jouer géant. Le Pavé est une brique. Le Cylindre est une boîte de conserve. Ils ont du volume, on peut les remplir d'eau !",
             content: `
 ### 1. Les Solides

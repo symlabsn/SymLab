@@ -11,6 +11,7 @@ export const svt3eData = {
             id: 'svt-3e-01',
             part: 'Partie 1 : Sciences de la Vie',
             title: '1. Le système nerveux',
+            simulation: { id: 'nervous-system', title: 'Système Nerveux 3D' },
             story: `Votre corps est une ville connectée. Le cerveau est la mairie, les nerfs sont les câbles téléphoniques, et les messages électriques circulent à 100 m/s ! C'est le système nerveux qui coordonne tout.`,
             content: `
 ### 1. Organisation
@@ -75,6 +76,7 @@ Myopie (voit flou de loin), Hypermétropie (voit flou de près).
             id: 'svt-3e-03',
             part: 'Partie 1 : Sciences de la Vie',
             title: '3. La Respiration chez l\'Homme',
+            simulation: { id: 'respiration-human', title: 'Respiration Humaine' },
             story: `Inspirer, expirer... 20 000 fois par jour ! Vos poumons sont des éponges géantes qui capturent l'oxygène de l'air et rejettent le CO₂. C'est l'échange gazeux vital.`,
             content: `
 ### 1. Trajet de l'air
@@ -202,6 +204,7 @@ Rein → Uretère → Vessie → Urètre.
             id: 'svt-3e-07',
             part: 'Partie 1 : Sciences de la Vie',
             title: '7. L\'Immunité et la réponse immunitaire',
+            simulation: { id: 'immune-system', title: 'Système Immunitaire' },
             story: `Votre corps est une forteresse assiégée par des millions d'ennemis invisibles (microbes). Heureusement, vous avez une armée : le système immunitaire. Il reconnaît, attaque et se souvient des intrus.`,
             content: `
 ### 1. Les barrières naturelles
@@ -232,6 +235,7 @@ Lymphocytes produisent des anticorps spécifiques contre un antigène précis.
             id: 'svt-3e-08',
             part: 'Partie 1 : Sciences de la Vie',
             title: '8. Le Système immunitaire',
+            simulation: { id: 'immune-system', title: 'Défenses Immunitaires' },
             story: `Votre armée immunitaire a plusieurs corps d'élite : les phagocytes (soldats de première ligne), les lymphocytes B (fabricants d'armes), les lymphocytes T (commandos). Ensemble, ils sont imbattables.`,
             content: `
 ### 1. Organes lymphoïdes
@@ -262,6 +266,7 @@ Lymphocytes produisent des anticorps spécifiques contre un antigène précis.
             id: 'svt-3e-09',
             part: 'Partie 1 : Sciences de la Vie',
             title: '9. Les Groupes sanguins',
+            simulation: { id: 'blood-groups', title: 'Groupes Sanguins' },
             story: `Pourquoi ne peut-on pas transfuser n'importe quel sang à n'importe qui ? Parce que chaque groupe sanguin a des marqueurs différents (A, B, AB, O). Si on se trompe, c'est la catastrophe (agglutination) !`,
             content: `
 ### 1. Système ABO
@@ -363,6 +368,7 @@ Préservatif, dépistage, traitement antirétroviral (ARV).
             id: 'svt-3e-12',
             part: 'Partie 2 : Sciences de la Terre',
             title: '12. La Tectonique des plaques',
+            simulation: { id: 'plate-tectonics', title: 'Tectonique des Plaques 3D' },
             story: `La Terre n'est pas un bloc solide. Sa surface est un puzzle géant de plaques qui bougent lentement (quelques cm par an). Quand elles se rencontrent, ça fait des tremblements de terre et des volcans !`,
             content: `
 ### 1. Structure de la Terre (Rappel)
