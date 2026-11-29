@@ -139,6 +139,117 @@ const baseCollegeSimulations = {
         theory: "Un paysage est constitué d'éléments naturels (relief, végétation, eau) et d'éléments artificiels créés par l'homme (constructions, routes, champs).",
         exercises: []
     },
+    // ========== 5ÈME (SVT) ==========
+    'LivingEnvironment': {
+        title: "Explorer le Cadre de Vie",
+        description: "Analysez les composantes d'un cadre de vie sain ou dégradé",
+        type: "LivingEnvironment",
+        analogy: {
+            title: "L'Aquarium du Quartier",
+            content: "Imaginez votre quartier comme un grand aquarium : les habitants (poissons), les maisons et l'air interagissent. Si l'eau se salit, tout le monde en souffre."
+        },
+        theory: "Le cadre de vie réunit les éléments naturels, les aménagements humains et la gestion des déchets ou des espaces verts qui assurent le bien-être des populations.",
+        exercises: []
+    },
+    'PollutionExplorer': {
+        title: "Explorateur de Pollution",
+        description: "Identifiez les sources de pollution de l'air, de l'eau et des sols",
+        type: "PollutionExplorer",
+        analogy: {
+            title: "La Fièvre de la Planète",
+            content: "Chaque déchet abandonné ou fumée rejetée agit comme une petite poussière dans un moteur : accumulés, ils finissent par perturber tout le système."
+        },
+        theory: "Les pollutions (atmosphérique, hydrique, des sols) ont des origines domestiques, agricoles ou industrielles et menacent la santé et la biodiversité.",
+        exercises: []
+    },
+    'AnimalDiets': {
+        title: "Régimes Alimentaires des Animaux",
+        description: "Comparez les mâchoires et dentitions selon le régime alimentaire",
+        type: "AnimalDiets",
+        analogy: {
+            title: "L'Outil Adapté au Métier",
+            content: "Le lion a des crocs pointus comme des couteaux pour découper la viande, tandis que la vache a des molaires plates comme des meules pour broyer l'herbe."
+        },
+        theory: "La denture et la forme du tube digestif des animaux sont étroitement adaptées à leur régime alimentaire : carnivore, herbivore ou omnivore.",
+        exercises: []
+    },
+    'HumanNutrition': {
+        title: "Nutrition Humaine Interactive",
+        description: "Composez des repas équilibrés selon les besoins de l'organisme",
+        type: "HumanNutrition",
+        analogy: {
+            title: "Le Carburant du Corps",
+            content: "Le corps humain a besoin de glucides pour l'énergie (carburant), de protéines pour grandir (briques) et de vitamines pour se protéger (boucliers)."
+        },
+        theory: "Une alimentation équilibrée associe aliments bâtisseurs, énergétiques et fonctionnels en quantités adaptées à l'âge et à l'activité physique.",
+        exercises: []
+    },
+    'AnimalRespiration': {
+        title: "Respiration Animale",
+        description: "Explorez poumons, branchies, trachées et respiration cutanée",
+        type: "AnimalRespiration",
+        analogy: {
+            title: "Attraper l'Oxygène Partout",
+            content: "Les poissons utilisent des filtres aquatiques (branchies), les insectes des petits tuyaux (trachées) et les mammifères des sacs élastiques (poumons)."
+        },
+        theory: "Quel que soit le milieu de vie (air ou eau), la respiration permet d'absorber le dioxygène et de rejeter le dioxyde de carbone grâce à des organes adaptés.",
+        exercises: []
+    },
+    'AnimalReproduction': {
+        title: "Reproduction Animale",
+        description: "Comparez ovipares, vivipares, fécondation interne et externe",
+        type: "AnimalReproduction",
+        analogy: {
+            title: "La Mission de Continuité",
+            content: "Certains animaux protègent leurs petits dans des œufs (ovipares), d'autres les gardent au chaud dans leur ventre (vivipares) pour assurer la survie de l'espèce."
+        },
+        theory: "La reproduction sexuée chez les animaux repose sur la rencontre d'un gamète mâle et d'un gamète femelle, suivie d'un développement dans l'œuf ou dans l'organisme maternel.",
+        exercises: []
+    },
+    'FlowerReproduction': {
+        title: "Reproduction des Plantes à Fleurs",
+        description: "Observez la pollinisation, la fécondation et la formation du fruit",
+        type: "FlowerReproduction",
+        analogy: {
+            title: "Les Fleurs et leurs Facteurs",
+            content: "Les pétales colorés attirent les abeilles qui jouent le rôle de facteurs en transportant le pollen d'une fleur à l'autre."
+        },
+        theory: "Chez les plantes à fleurs, le pollen produit par les étamines féconde l'ovule du pistil après la pollinisation, transformant la fleur en fruit contenant des graines.",
+        exercises: []
+    },
+    'SporeReproduction': {
+        title: "Reproduction par Spores",
+        description: "Découvrez le cycle de reproduction des fougères et mousses",
+        type: "SporeReproduction",
+        analogy: {
+            title: "Les Graines Invisibles du Vent",
+            content: "Sans fleurs ni graines, les fougères libèrent de minuscules spores légères qui voyagent avec le vent pour donner de nouvelles plantes."
+        },
+        theory: "Les plantes sans fleurs (fougères, mousses) se multiplient grâce à des spores produites dans des sporanges, sans passer par l'étape de la graine.",
+        exercises: []
+    },
+    'SoilScience': {
+        title: "Science et Formation des Sols",
+        description: "Étudiez les horizons du sol, sa perméabilité et son évolution",
+        type: "SoilScience",
+        analogy: {
+            title: "La Peau Vivante de la Terre",
+            content: "Le sol se forme très lentement par le travail d'équipe entre la pluie qui fragmente la roche et les plantes qui enrichissent la couche supérieure en humus."
+        },
+        theory: "Un sol est constitué d'une fraction minérale issue de l'altération de la roche-mère et d'une fraction organique (humus) abritant de nombreux êtres vivants.",
+        exercises: []
+    },
+    'SedimentaryRocks': {
+        title: "Roches Sédimentaires et Ressources",
+        description: "Explorez la formation des strates et la gestion des ressources",
+        type: "SedimentaryRocks",
+        analogy: {
+            title: "Les Pages de l'Histoire Terrestre",
+            content: "Les couches de sédiments empilées au fond des mers sont comme les pages d'un livre qui racontent l'histoire ancienne de la Terre."
+        },
+        theory: "Les roches sédimentaires (calcaire, grès, sable, argile) résultent de l'érosion, du transport, du dépôt et de la diagenèse de sédiments ; elles sont essentielles à la construction.",
+        exercises: []
+    },
     // ========== 6ÈME (Legacy IDs) ==========
     'cell-structure': {
         title: 'Structure de la Cellule',

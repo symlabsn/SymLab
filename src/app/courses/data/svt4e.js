@@ -45,6 +45,7 @@ C'est répondre à nos besoins présents sans compromettre la capacité des gén
             id: 'svt-4e-02',
             part: 'Partie 1 : Sciences de la Vie',
             title: '2. Digestion et absorption intestinale',
+            simulation: { id: 'digestive-system', title: 'Système Digestif 3D' },
             story: "Votre corps est un chantier de construction. La nourriture, ce sont les briques (trop grosses). La digestion, ce sont les ouvriers qui cassent ces grosses briques en poussière de brique (nutriments) pour qu'elles puissent passer par les petites portes (l'intestin).",
             content: `
 ### 1. La Digestion
@@ -72,6 +73,7 @@ C'est le passage des nutriments de l'intestin vers le sang. Cela se passe au niv
             id: 'svt-4e-03',
             part: 'Partie 1 : Sciences de la Vie',
             title: '3. Le sang : composition et maladies',
+            simulation: { id: 'blood-groups', title: 'Groupes Sanguins' },
             story: "Le sang est le 'fleuve de la vie' qui transporte tout dans votre corps. C'est une soupe rouge avec plein d'ingrédients flottants : des transporteurs d'oxygène, des soldats et des pansements.",
             content: `
 ### 1. Composition du sang
@@ -102,6 +104,7 @@ L'**Anémie** est un manque de globules rouges (ou de fer). On est fatigué et p
             id: 'svt-4e-04',
             part: 'Partie 1 : Sciences de la Vie',
             title: '4. La circulation sanguine',
+            simulation: { id: 'blood-circulation', title: 'Circulation Sanguine 3D' },
             story: "Le cœur est une pompe incroyable qui bat 100 000 fois par jour sans jamais s'arrêter. Il envoie le sang faire deux voyages différents : un petit tour aux poumons pour faire le plein d'air, et un grand tour dans tout le corps pour livrer.",
             content: `
 ### 1. Le Cœur
@@ -194,6 +197,7 @@ On mesure deux chiffres (ex: 12/8). C'est la pression quand le cœur se contract
             id: 'svt-4e-07',
             part: 'Partie 1 : Sciences de la Vie',
             title: '7. De la fécondation à la naissance',
+            simulation: { id: 'human-reproduction', title: 'Reproduction Humaine' },
             story: "C'est l'histoire d'une course de millions de spermatozoïdes. Un seul gagnera le droit d'entrer dans l'ovule. De cette fusion naît une cellule unique qui va se diviser pour devenir un bébé complet.",
             content: `
 ### 1. La Fécondation
@@ -256,6 +260,7 @@ Abstinence, calcul du cycle (moins fiable).
             id: 'svt-4e-09',
             part: 'Partie 1 : Sciences de la Vie',
             title: '9. La transmission des caractères héréditaires',
+            simulation: { id: 'genetics-dna', title: 'ADN et Hérédité' },
             story: "Pourquoi avez-vous les yeux de votre mère et le nez de votre père ? Parce que lors de la fabrication, vous avez reçu la moitié du plan de construction de chacun. Ce plan est écrit en code ADN.",
             content: `
 ### 1. Le Support de l'Hérédité
@@ -293,6 +298,7 @@ Certains allèles sont plus forts (Dominants). Si on a un gène Marron et un gè
             id: 'svt-4e-10',
             part: 'Partie 1 : Sciences de la Vie',
             title: '10. Contamination par les microorganismes',
+            simulation: { id: 'immune-system', title: 'Système Immunitaire' },
             story: "Nous vivons dans un monde invisible peuplé de microbes. La plupart sont gentils, mais certains sont des 'méchants' (pathogènes). Votre corps est une forteresse avec des murs (peau) et une armée (système immunitaire).",
             content: `
 ### 1. Les Microbes
@@ -331,6 +337,7 @@ Asepsie (nettoyer), Antisepsie (désinfecter), Vaccination (entraîner l'armée)
             id: 'svt-4e-11',
             part: 'Partie 2 : Sciences de la Terre',
             title: '11. Le Volcanisme',
+            simulation: { id: 'volcano-eruption', title: 'Éruptions Volcaniques 3D' },
             story: "La Terre a chaud ! À l'intérieur, la roche fond et devient du magma. Comme le lait qui bout dans une casserole, ça monte, ça pousse le couvercle et ça déborde. C'est l'éruption.",
             content: `
 ### 1. Magma vs Lave
@@ -393,6 +400,7 @@ Le magma reste coincé et refroidit sur des milliers d'années. Les cristaux dev
             id: 'svt-4e-13',
             part: 'Partie 2 : Sciences de la Terre',
             title: '13. Séismes et Structure du globe',
+            simulation: { id: 'plate-tectonics', title: 'Tectonique des Plaques' },
             story: "La Terre est comme un puzzle géant dont les pièces (plaques tectoniques) bougent. Parfois, elles coincent. La force s'accumule... et CRAC ! Ça casse d'un coup. C'est le tremblement de terre.",
             content: `
 ### 1. Le Séisme
