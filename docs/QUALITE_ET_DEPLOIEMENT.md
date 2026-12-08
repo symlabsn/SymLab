@@ -14,6 +14,11 @@ vérifié à chaque étape. Il complète [`docs/LABO_INVESTIGATION.md`](LABO_INV
 | 5. Production | Vercel, branche `main` | La fusion déclenche la version de production. Elle n'est mise en ligne qu'une fois les vérifications passées (voir § 4). |
 | 6. Surveillance et retour arrière | Vercel | Suivi des erreurs et des visites ; retour instantané à la version précédente si besoin. |
 
+La CI tourne sous Node 24, la même version que Vercel. Le site utilise React 19.2, la version
+que Next.js 15.5 embarque déjà pour les pages : les tests et les outils voient donc le même React
+que les élèves. Les dépendances s'installent sans `legacy-peer-deps` : un conflit de versions
+fait échouer `npm ci` au lieu d'être masqué.
+
 ## 2. Les tests
 
 | Type (cahier des charges) | Outil | Où | Commande |
@@ -166,3 +171,7 @@ arriveront (voir l'architecture modulaire), la chaîne s'enrichira :
   CI à tout le dépôt.
 - Les textes des scènes 3D (`<Text>` de drei) téléchargent leur police depuis un CDN : hors
   connexion, ces étiquettes restent vides (la page, elle, s'affiche ; voir `tests/e2e/fumee.spec.js`).
+- 33 cartes du catalogue `/simulations` mènent à « Simulation non trouvée » : la carte existe
+  mais pas la fiche de la simulation. Le test de fumée tient la liste (`SANS_FICHE`) ; il échoue
+  si une fiche est ajoutée sans retirer l'identifiant de la liste, ou si une nouvelle carte arrive
+  sans fiche. À trancher : écrire ces fiches ou retirer les cartes.
