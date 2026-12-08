@@ -509,7 +509,7 @@
 .labo-lcd-value { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(1.2rem, 5.6vw, 1.7rem); font-weight: 700; line-height: 1.15; white-space: nowrap; }
 .labo-lcd-value small { font-size: .85rem; font-weight: 600; }
 .labo-lcd-note { font-size: 11px; color: color-mix(in srgb, var(--screen-ink) 65%, transparent); }
-.labo-lcd.off .labo-lcd-value { opacity: .3; }
+.labo-lcd.off .labo-lcd-value { opacity: .5; } /* éteint, mais lisible (contraste ≥ 3:1) */
 
 /* Dessins SVG des paillasses */
 .labo-sv-support { fill: var(--mat-bois); }
