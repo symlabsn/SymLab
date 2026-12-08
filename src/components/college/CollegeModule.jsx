@@ -517,6 +517,22 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                 ))}
               </div>
 
+              {/* Parcours 6e : labos 3D en temps réel */}
+              {activeClass === '6e' && (
+                <Link
+                  href="/college/6e"
+                  className="flex items-center gap-3 rounded-2xl border border-[var(--lab)] bg-[var(--lab-soft)] p-4 no-underline"
+                  data-testid="lien-labos-6e"
+                >
+                  <span aria-hidden="true" className="grid place-items-center w-12 h-12 rounded-xl bg-[var(--lab)] text-[var(--on-lab)] font-black">3D</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-bold text-[var(--ink)]">Nouveau : les labos 3D de 6e</span>
+                    <span className="block text-xs text-[var(--muted)]">Solides, globe, cellule, photosynthèse : tout change en direct quand tu règles.</span>
+                  </span>
+                  <span aria-hidden="true" className="font-bold text-[var(--lab)]">→</span>
+                </Link>
+              )}
+
               {/* Matières & Cours de la classe (Maths en premier) */}
               <section className="space-y-3">
                 <div className="flex justify-between items-center">
