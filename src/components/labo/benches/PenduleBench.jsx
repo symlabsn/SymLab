@@ -3,13 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hand, Plus, RotateCcw } from 'lucide-react';
 import { Stopwatch } from '../Tools';
-import { G_DAKAR } from '../investigations';
+import { PENDULUM_DAMPING_S, pendulumPeriod } from '../models';
 import { fmt, isNum, parseNum } from '../stats';
 import { ChipGroup, Flash, Slider, useFlash, useFrame } from './parts';
 
 const MASSES = [20, 50, 100, 200].map((m) => ({ id: m, label: `${m} g` }));
 const ANGLES = [10, 20, 30].map((a) => ({ id: a, label: `${a}°` }));
-const TAU = 90; // s : amortissement faible (fil fin, objet dense)
 
 // Géométrie du dessin (unités SVG)
 const W = 320;
@@ -17,12 +16,6 @@ const H = 292;
 const PX = 160;
 const PY = 22;
 const S = 1.6; // px par cm
-
-/** Période réelle d'un pendule (avec la petite correction due à l'amplitude). */
-function period(Lcm, thetaDeg) {
-  const th = (thetaDeg * Math.PI) / 180;
-  return 2 * Math.PI * Math.sqrt(Lcm / 100 / G_DAKAR) * (1 + (th * th) / 16);
-}
 
 function Protractor() {
   const R = 56;
@@ -67,7 +60,7 @@ export default function PenduleBench({ onRecord }) {
   const [msg, flash] = useFlash();
   const armRef = useRef(null);
   const countRef = useRef(0);
-  const T = period(L, theta);
+  const T = pendulumPeriod(L, theta);
   const Lpx = L * S;
   const r = 5 + 3 * Math.cbrt(m / 20);
 
@@ -95,7 +88,7 @@ export default function PenduleBench({ onRecord }) {
   }, [running, theta, L]);
 
   useFrame(running, (el) => {
-    const a = theta * Math.exp(-el / TAU) * Math.cos((2 * Math.PI * el) / T);
+    const a = theta * Math.exp(-el / PENDULUM_DAMPING_S) * Math.cos((2 * Math.PI * el) / T);
     armRef.current?.setAttribute('transform', `rotate(${a.toFixed(3)} ${PX} ${PY})`);
     const k = Math.floor(el / T);
     if (k !== countRef.current) {

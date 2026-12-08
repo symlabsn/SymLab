@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import InvestigationWorkspace from '@/components/labo/InvestigationWorkspace';
-import { INVESTIGATIONS, getInvestigation } from '@/components/labo/investigations';
+import { INVESTIGATIONS, getInvestigation, isPublished } from '@/components/labo/investigations';
 
 export const dynamicParams = false;
 
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${def.title} · Labo d’investigation SymLab`,
     description: def.summary,
+    ...(isPublished(def) ? {} : { robots: { index: false } }),
   };
 }
 

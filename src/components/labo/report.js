@@ -1,9 +1,9 @@
 // Auto-évaluation des compétences de la démarche scientifique et
 // texte du compte rendu à partager (WhatsApp, SMS, e-mail…).
 
-import { SKILLS, columnsFor } from './investigations';
+import { SKILLS, buildContext, columnsFor, enrichRows } from './investigations';
 import { cellText } from './DataTable';
-import { oneAtATimeRatio } from './stats';
+import { fmt, fmtSig, isNum, oneAtATimeRatio, parseNum, relGap } from './stats';
 
 /** Vérifie la lecture des résultats faite par l'élève, prédiction par prédiction. */
 export function evaluateReadings(def, ctx, inv) {
@@ -79,6 +79,39 @@ export function computeSkills(def, inv, rows, ctx) {
   ];
 }
 
+/** Résultats chiffrés : réponse de l'élève, calcul exact à partir de ses mesures, référence. */
+export function resultSummaries(def, ctx, inv, mode) {
+  const concl = inv.concl || {};
+  return def.results
+    .filter((q) => !q.modes || q.modes.includes(mode))
+    .map((q) => {
+      const expected = q.expected(ctx);
+      const ref = typeof q.ref === 'function' ? q.ref(ctx) : q.ref;
+      const answer = concl.answers?.[q.id];
+      const checked = !!concl.answersChecked?.[q.id];
+      if (q.type === 'choice') {
+        const label = q.options.find((o) => o.id === answer)?.label;
+        const ok = checked && expected ? answer === expected : null;
+        return {
+          q,
+          answerText: label || 'pas de réponse',
+          ok,
+          expectedText: null,
+          refText: null,
+          text: `${q.name} : ${label || 'pas de réponse'}${ok === true ? ' (vérifié)' : ''}`,
+        };
+      }
+      const v = parseNum(answer);
+      const ok = checked && isNum(expected) && isNum(v) ? Math.abs(v - expected) <= q.tol * Math.abs(expected) + 1e-9 : null;
+      const gap = isNum(expected) && isNum(ref) ? relGap(expected, ref) : NaN;
+      const answerText = isNum(v) ? `${String(answer).trim().replace('.', ',')} ${q.unit}` : 'pas de réponse';
+      const expectedText = isNum(expected) ? `${fmtSig(expected, 3)} ${q.unit}` : null;
+      const refText = isNum(ref) ? `${q.refLabel || 'référence'} : ${fmtSig(ref, 3)} ${q.unit}${isNum(gap) ? `, écart ${fmt(gap, 1)} %` : ''}` : null;
+      const extra = [expectedText && `calcul d’après mes mesures : ${expectedText}`, refText].filter(Boolean).join(' ; ');
+      return { q, answerText, ok, expectedText, refText, text: `${q.name} : ${answerText}${extra ? ` (${extra})` : ''}` };
+    });
+}
+
 const VERDICT_TEXT = { validee: 'validée', refutee: 'réfutée', 'non-testee': 'non testée' };
 
 /** Compte rendu en texte brut, lisible dans WhatsApp (gras avec *…*). */
@@ -87,7 +120,7 @@ export function reportText({ def, inv, rows, ctx, profile, results }) {
   const cols = columnsFor(def, mode);
   const lines = [];
   lines.push(`*Compte rendu de TP — ${def.title}*`);
-  lines.push(`SymLab · Labo d’investigation`);
+  lines.push(`SymLab · Labo d’investigation · protocole version ${inv.version || def.version}`);
   const who = [profile?.name, profile?.classe].filter(Boolean).join(', ');
   if (who) lines.push(`Élève : ${who}`);
   lines.push(`Date : ${new Date(inv.completedAt || Date.now()).toLocaleDateString('fr-FR')}`);
@@ -123,6 +156,15 @@ export function reportText({ def, inv, rows, ctx, profile, results }) {
     lines.push(inv.concl.text.trim());
   }
   return lines.join('\n');
+}
+
+/** Compte rendu texte d'une investigation enregistrée (par exemple archivée d'une année précédente). */
+export function savedReportText(def, inv, profile) {
+  const mode = inv.mode || 'virtual';
+  const rows = enrichRows(def, (inv.rows || []).filter((r) => (r.mode || 'virtual') === mode));
+  const ctx = buildContext(def, rows, inv, mode);
+  const results = resultSummaries(def, ctx, inv, mode).map((x) => x.text);
+  return reportText({ def, inv, rows, ctx, profile, results });
 }
 
 /** Copie un texte (presse-papiers, ou ancienne méthode si le navigateur la refuse). */

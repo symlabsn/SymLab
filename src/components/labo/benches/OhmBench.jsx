@@ -3,38 +3,16 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, Plus, Power } from 'lucide-react';
 import { OHM_DIPOLES } from '../investigations';
+import { LAMP_MAX_V, OHM_X_VALUES, solveCircuit } from '../models';
 import { fmt } from '../stats';
 import { ChipGroup, Flash, Lcd, Slider, gauss, useFlash } from './parts';
 
-// Valeurs réelles des composants : proches des valeurs du fabricant, jamais exactes.
-const ACTUAL = { R1: 101.3, R2: 218.4, R3: 466.8 };
-const X_VALUES = [150, 330, 680];
 const CALIBERS = [
   { id: '2A', label: '2 A', max: 2, ra: 0.1, unit: 'A', dec: 3 },
   { id: '200mA', label: '200 mA', max: 0.2, ra: 1, unit: 'mA', dec: 1 },
   { id: '20mA', label: '20 mA', max: 0.02, ra: 10, unit: 'mA', dec: 2 },
 ];
 const SHORT = { R1: 'R₁', R2: 'R₂', R3: 'R₃', X: 'X' };
-const LAMP_MAX = 7.2; // V : au-delà, le filament de la lampe 6 V casse
-
-/** Intensité (A) dans le filament de la lampe sous la tension U (V). */
-const lampI = (U) => (U <= 0 ? 0 : 0.3 * (U / 6) ** 0.55);
-
-function solve({ dipole, UG, closed, burnt, ra, xR }) {
-  if (!closed || UG <= 0 || (dipole === 'lampe' && burnt)) return { U: 0, I: 0 };
-  if (dipole === 'lampe') {
-    let U = UG;
-    let I = 0;
-    for (let k = 0; k < 40; k += 1) {
-      I = lampI(U);
-      U = 0.5 * U + 0.5 * (UG - I * ra);
-    }
-    return { U, I };
-  }
-  const R = dipole === 'X' ? xR * 1.008 : ACTUAL[dipole];
-  const I = UG / (R + ra);
-  return { U: UG - I * ra, I };
-}
 
 function Schematic({ dipole, closed, I, U, burnt, onToggle }) {
   const lamp = dipole === 'lampe';
@@ -96,11 +74,11 @@ export default function OhmBench({ onRecord, bench, setBench }) {
   const [burnt, setBurnt] = useState(false);
   const [noise, setNoise] = useState({ u: 0, i: 0 });
   const [msg, flash] = useFlash();
-  const xR = bench.xR || X_VALUES[0];
+  const xR = bench.xR || OHM_X_VALUES[0];
 
   // La résistance inconnue est tirée au sort une fois pour toutes.
   useEffect(() => {
-    if (!bench.xR) setBench({ xR: X_VALUES[Math.floor(Math.random() * X_VALUES.length)] });
+    if (!bench.xR) setBench({ xR: OHM_X_VALUES[Math.floor(Math.random() * OHM_X_VALUES.length)] });
   }, [bench.xR, setBench]);
 
   // Le dernier chiffre des appareils « bouge » légèrement, comme en vrai.
@@ -111,11 +89,11 @@ export default function OhmBench({ onRecord, bench, setBench }) {
   }, [closed]);
 
   const caliber = CALIBERS.find((c) => c.id === cal);
-  const { U, I } = solve({ dipole, UG, closed, burnt, ra: caliber.ra, xR });
+  const { U, I } = solveCircuit({ dipole, UG, closed, burnt, ra: caliber.ra, xR });
 
   // La lampe grille si on dépasse nettement sa tension nominale.
   useEffect(() => {
-    if (dipole === 'lampe' && closed && !burnt && U > LAMP_MAX) setBurnt(true);
+    if (dipole === 'lampe' && closed && !burnt && U > LAMP_MAX_V) setBurnt(true);
   }, [dipole, closed, burnt, U]);
 
   const uStep = 0.01;

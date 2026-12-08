@@ -9,9 +9,7 @@
 // comme côté client (calculs).
 
 import { factorEffects, fmt, fmtSig, isNum, linearFit, maxOf, mean, minOf, sd } from './stats';
-
-export const G_DAKAR = 9.78; // m/s², intensité de la pesanteur à Dakar (latitude 14,7° N)
-export const G_SCOLAIRE = 9.8; // N/kg, valeur utilisée en classe
+import { BISSAP_COLORS, BISSAP_SOLUTIONS, G_DAKAR, G_SCOLAIRE, HEART_PROFILES, SPRINGS, phClass } from './models';
 
 export const SUBJECTS = {
   pc: { label: 'Physique-Chimie', short: 'PC' },
@@ -36,6 +34,46 @@ export const SKILLS = {
   concl: 'Conclure en s’appuyant sur ses propres mesures',
   comm: 'Communiquer ses résultats dans un compte rendu',
 };
+
+// ---------------------------------------------------------------------------
+// Circuit éditorial (voir docs/LABO_INVESTIGATION.md)
+// ---------------------------------------------------------------------------
+// Chaque investigation porte un numéro de version, l'historique de ses corrections
+// et un statut. Pour la retirer immédiatement (erreur scientifique détectée), passer
+// `status` à 'retiree' avec une explication dans `statusNote`, puis déployer : elle
+// disparaît du labo, et les élèves qui l'avaient commencée voient pourquoi.
+
+export const STATUSES = ['publiee', 'retiree'];
+
+export const COPYRIGHT = '© 2026 SymLab. Textes, protocoles, illustrations et simulations : tous droits réservés.';
+
+/** Crédits par défaut : contenus originaux, sans ressource extérieure. */
+export const DEFAULT_CREDITS = {
+  conception: 'SymLab',
+  illustrations: 'dessins et simulations originaux SymLab',
+};
+
+/** Vrai si l'investigation est visible par les élèves. */
+export const isPublished = (def) => !!def && (def.status ?? 'publiee') === 'publiee';
+
+/** Compare deux numéros de version (« 1.2 » < « 1.10 »). */
+export function compareVersions(a, b) {
+  const pa = String(a ?? '0').split('.').map((x) => parseInt(x, 10) || 0);
+  const pb = String(b ?? '0').split('.').map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return Math.sign(d);
+  }
+  return 0;
+}
+
+/** Corrections publiées depuis la version `since` suivie par l'élève (la plus récente d'abord). */
+export function changesSince(def, since) {
+  if (!since) return [];
+  return (def.changelog || [])
+    .filter((c) => compareVersions(c.version, since) > 0)
+    .sort((a, b) => compareVersions(b.version, a.version));
+}
 
 const UPDOWN = [
   { id: 'up', label: 'augmente' },
@@ -74,6 +112,9 @@ function slope(rows, x, y) {
 // ---------------------------------------------------------------------------
 const pendule = {
   id: 'pendule',
+  version: '1.0',
+  status: 'publiee',
+  changelog: [{ version: '1.0', date: '2026-12-08', note: 'Première version publiée.' }],
   title: 'Le pendule simple',
   subj: 'pc',
   cycle: 'both',
@@ -226,6 +267,9 @@ export const OHM_DIPOLES = [
 
 const ohm = {
   id: 'ohm',
+  version: '1.0',
+  status: 'publiee',
+  changelog: [{ version: '1.0', date: '2026-12-08', note: 'Première version publiée.' }],
   title: 'La loi d’Ohm',
   subj: 'pc',
   cycle: 'both',
@@ -438,13 +482,11 @@ const ohm = {
 // ---------------------------------------------------------------------------
 // 3. RESSORT (LOI DE HOOKE)
 // ---------------------------------------------------------------------------
-export const SPRINGS = {
-  A: { label: 'Ressort A', k: 10, l0: 10.0, limit: 250 },
-  B: { label: 'Ressort B', k: 25, l0: 8.0, limit: 600 },
-};
-
 const ressort = {
   id: 'ressort',
+  version: '1.0',
+  status: 'publiee',
+  changelog: [{ version: '1.0', date: '2026-12-08', note: 'Première version publiée.' }],
   title: 'L’allongement d’un ressort',
   subj: 'pc',
   cycle: 'both',
@@ -645,12 +687,6 @@ const ressort = {
 // ---------------------------------------------------------------------------
 // 4. CŒUR ET EFFORT PHYSIQUE
 // ---------------------------------------------------------------------------
-export const HEART_PROFILES = {
-  sedentaire: { label: 'Élève peu sportif·ve', rest: 84, peak: 168, tau: 1.9, frRest: 18, frPeak: 40 },
-  sportif: { label: 'Élève sportif·ve', rest: 66, peak: 150, tau: 0.9, frRest: 14, frPeak: 32 },
-  moi: { label: 'Moi' },
-};
-
 const PHASES = [
   { id: 'repos', label: 'Repos' },
   { id: 'effort', label: 'Juste après l’effort' },
@@ -678,6 +714,9 @@ function heartSummary(rows) {
 
 const coeur = {
   id: 'coeur',
+  version: '1.0',
+  status: 'publiee',
+  changelog: [{ version: '1.0', date: '2026-12-08', note: 'Première version publiée.' }],
   title: 'Le cœur pendant l’effort',
   subj: 'svt',
   cycle: 'college',
@@ -892,87 +931,6 @@ const coeur = {
 // ---------------------------------------------------------------------------
 // 5. INDICATEUR COLORÉ NATUREL : LE BISSAP
 // ---------------------------------------------------------------------------
-export const BISSAP_COLORS = [
-  { id: 'rouge', label: 'Rouge', hex: '#C62839' },
-  { id: 'rose', label: 'Rose', hex: '#C2457A' },
-  { id: 'violet', label: 'Violet', hex: '#7B4B94' },
-  { id: 'bleu', label: 'Bleu', hex: '#3E62A8' },
-  { id: 'vert', label: 'Vert', hex: '#3E8E5A' },
-  { id: 'jaune', label: 'Jaune', hex: '#C9A52E' },
-];
-
-export const BISSAP_SOLUTIONS = [
-  { id: 'citron', label: 'Jus de citron', short: 'Citron', pH: 2.3 },
-  { id: 'vinaigre', label: 'Vinaigre', pH: 2.9 },
-  { id: 'bouye', label: 'Jus de bouye (pain de singe)', short: 'Bouye', pH: 3.4 },
-  { id: 'soow', label: 'Lait caillé (soow)', short: 'Lait caillé', pH: 4.5 },
-  { id: 'eau', label: 'Eau du robinet', short: 'Eau', pH: 7.0 },
-  { id: 'bicarbonate', label: 'Eau + bicarbonate', short: 'Bicarbonate', pH: 8.3 },
-  { id: 'savon', label: 'Eau savonneuse', short: 'Savon', pH: 9.8 },
-  { id: 'cendre', label: 'Eau de cendre (lessive)', short: 'Cendre', pH: 11.8 },
-  { id: 'mystere', label: 'Solution mystère', short: 'Mystère', pH: null },
-];
-
-export const MYSTERY_PH = [3.1, 7.0, 10.6];
-
-// Teinte des anthocyanes du bissap selon le pH (approximation pédagogique).
-const BISSAP_RAMP = [
-  [1, [205, 30, 52]],
-  [3, [196, 38, 62]],
-  [4.5, [181, 58, 108]],
-  [6, [128, 70, 140]],
-  [7, [104, 76, 150]],
-  [8.3, [70, 92, 168]],
-  [9.8, [52, 128, 126]],
-  [11, [74, 142, 78]],
-  [12.5, [176, 160, 48]],
-  [14, [196, 168, 46]],
-];
-
-/** Couleur (hex) que prend le bissap dans une solution de pH donné. */
-export function bissapColor(pH) {
-  if (!isNum(pH)) return '#7B4B94';
-  const p = Math.max(1, Math.min(14, pH));
-  let i = 0;
-  while (i < BISSAP_RAMP.length - 2 && p > BISSAP_RAMP[i + 1][0]) i += 1;
-  const [p0, c0] = BISSAP_RAMP[i];
-  const [p1, c1] = BISSAP_RAMP[i + 1];
-  const t = (p - p0) / (p1 - p0);
-  const c = c0.map((v, k) => Math.round(v + (c1[k] - v) * t));
-  return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
-}
-
-/** Noms de couleur acceptables pour la teinte d'un pH donné (perception tolérante). */
-export function acceptableColors(pH) {
-  if (pH < 3.8) return ['rouge', 'rose'];
-  if (pH < 5.5) return ['rose', 'rouge', 'violet'];
-  if (pH < 7.6) return ['violet', 'rose', 'bleu'];
-  if (pH < 9) return ['bleu', 'violet'];
-  if (pH < 11.6) return ['vert', 'bleu'];
-  return ['vert', 'jaune'];
-}
-
-/** pH typique d'un liquide réel d'après son nom (pour vérifier un classement sans papier pH). */
-export function typicalPH(name) {
-  const n = String(name || '').toLowerCase();
-  const table = [
-    // Du plus précis au plus général : « eau savonneuse » doit trouver « savon » avant « eau ».
-    ['citron', 2.3], ['vinaigre', 2.9], ['tamarin', 2.8], ['dakhar', 2.8], ['bouye', 3.4], ['pain de singe', 3.4],
-    ['bissap', 3], ['coca', 2.5], ['soda', 3], ['orange', 3.5], ['tomate', 4.3], ['soow', 4.5], ['lait caillé', 4.5],
-    ['bicarbonate', 8.3], ['dentifrice', 9], ['savon', 9.8], ['lessive', 11], ['cendre', 11.8], ['javel', 12.5],
-    ['eau de pluie', 6], ['lait', 6.7], ['sucre', 7], ['sel', 7], ['eau', 7],
-  ];
-  const hit = table.find(([k]) => n.includes(k));
-  return hit ? hit[1] : null;
-}
-
-export function phClass(pH) {
-  if (!isNum(pH)) return null;
-  if (pH < 6.5) return 'acide';
-  if (pH <= 7.5) return 'neutre';
-  return 'basique';
-}
-
 const ACID_IDS = ['citron', 'vinaigre', 'bouye', 'soow', 'tamarin'];
 const BASE_IDS = ['savon', 'cendre', 'bicarbonate'];
 const RED = ['rouge', 'rose'];
@@ -999,6 +957,9 @@ const colorList = (rows) =>
 
 const bissap = {
   id: 'bissap',
+  version: '1.0',
+  status: 'publiee',
+  changelog: [{ version: '1.0', date: '2026-12-08', note: 'Première version publiée.' }],
   title: 'Le bissap, indicateur coloré',
   subj: 'pc',
   cycle: 'both',
@@ -1171,6 +1132,9 @@ const FASTER_SLOWER = [
 
 const reaction = {
   id: 'reaction',
+  version: '1.0',
+  status: 'publiee',
+  changelog: [{ version: '1.0', date: '2026-12-08', note: 'Première version publiée.' }],
   title: 'Mon temps de réaction',
   subj: 'svt',
   cycle: 'both',
@@ -1288,6 +1252,11 @@ const reaction = {
 };
 
 export const INVESTIGATIONS = [pendule, ohm, ressort, coeur, bissap, reaction];
+
+/** Investigations visibles dans le labo (les investigations retirées n'y apparaissent plus). */
+export function publishedInvestigations() {
+  return INVESTIGATIONS.filter(isPublished);
+}
 
 export function getInvestigation(id) {
   return INVESTIGATIONS.find((i) => i.id === id) || null;

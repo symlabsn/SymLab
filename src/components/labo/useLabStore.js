@@ -5,6 +5,7 @@
 // élève puisse expérimenter, même avec un téléphone partagé ou sans forfait.
 
 import { useCallback, useSyncExternalStore } from 'react';
+import { rollover, schoolYearOf } from './cahier';
 
 const KEY = 'symlab-labo-v1';
 const EMPTY = Object.freeze({ profile: { name: '', classe: '' }, inv: {}, free: {} });
@@ -39,20 +40,27 @@ function read() {
     base = EMPTY;
   }
   const site = siteProfile();
-  cache = {
+  const withProfile = {
     ...base,
     profile: { name: base.profile.name || site.name || '', classe: base.profile.classe || site.classe || '' },
   };
+  // Nouvelle année scolaire : les travaux de l'année écoulée sont rangés (jamais effacés).
+  cache = rollover(withProfile, Date.now());
+  if (cache !== withProfile) save(cache);
   return cache;
 }
 
-function write(next) {
-  cache = next;
+function save(next) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
     // Mémoire pleine ou navigation privée : on garde l'état en mémoire pour la séance.
   }
+}
+
+function write(next) {
+  cache = next;
+  save(next);
   listeners.forEach((l) => l());
 }
 
@@ -91,20 +99,20 @@ export function useHydrated() {
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
-/** État d'une investigation guidée. */
-export function useInvestigation(id) {
+/** État d'une investigation guidée ; `version` est la version du protocole notée quand l'élève commence. */
+export function useInvestigation(id, version) {
   const [store, update] = useLabStore();
   const inv = store.inv[id] || null;
 
   const setInv = useCallback(
     (patch) => {
       update((s) => {
-        const prev = s.inv[id] || { createdAt: Date.now(), step: 0, mode: 'virtual', rows: [] };
+        const prev = s.inv[id] || { createdAt: Date.now(), year: schoolYearOf(Date.now()), step: 0, mode: 'virtual', rows: [], ...(version ? { version } : {}) };
         const next = typeof patch === 'function' ? patch(prev) : { ...prev, ...patch };
         return { ...s, inv: { ...s.inv, [id]: { ...next, updatedAt: Date.now() } } };
       });
     },
-    [id, update]
+    [id, update, version]
   );
 
   const reset = useCallback(() => {
