@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import CollegeModule from '@/components/college/CollegeModule';
 import Footer from '@/components/Footer';
-import { FlaskConical, BookOpen, GraduationCap, Atom, Code, ChevronRight, Zap, Clock, Star, ArrowRight } from 'lucide-react';
+import { FlaskConical, BookOpen, GraduationCap, Atom, Code, ChevronRight, Zap, Clock, Star, ArrowRight, TestTubes } from 'lucide-react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -171,6 +171,22 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Labo d'investigation */}
+          <div className="p-4 rounded-xl border" style={{ background: 'var(--sun-soft)', borderColor: 'var(--line)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="pill new">Nouveau</span>
+                <h3 className="font-bold mt-2" style={{ fontFamily: 'var(--display)' }}>Labo d&apos;investigation</h3>
+                <p className="text-sm" style={{ color: 'var(--muted)' }}>
+                  Pendule, loi d&apos;Ohm, ressort, réflexes : formule ton hypothèse, fais tes mesures, trace la droite modèle et rédige ton compte rendu.
+                </p>
+              </div>
+              <Link href="/labo?cycle=lycee" className="btn-sym btn-sym-primary">
+                <TestTubes size={16} /> Expérimenter
+              </Link>
+            </div>
+          </div>
+
           {/* Lien vers les simulations */}
           <div className="p-4 rounded-xl border" style={{ background: 'var(--lab-soft)', borderColor: 'var(--line)' }}>
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -244,7 +260,7 @@ export default function Home() {
             </h1>
 
             <p className="max-w-2xl mx-auto text-lg" style={{ color: 'var(--muted)' }}>
-              Cours interactifs, TP virtuels sur paillasse, simulations 3D et quiz — conforme au programme officiel sénégalais, du BFEM au BAC.
+              Ici, on ne fait pas qu&apos;apprendre les sciences : on les pratique. Investigations où tu fais tes propres mesures, TP virtuels sur paillasse, cours interactifs, simulations 3D et quiz — conformes au programme officiel sénégalais, du BFEM au BAC.
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 pt-4">
@@ -262,8 +278,39 @@ export default function Home() {
               >
                 <Atom size={20} /> Lycée (2nde – Tle)
               </button>
+              <Link href="/labo" className="btn-sym btn-sym-sun text-lg px-8 py-3">
+                <TestTubes size={20} /> Faire une expérience
+              </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* LABO D'INVESTIGATION */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-12">
+        <div className="mission">
+          <div className="mission-art">
+            <TestTubes />
+          </div>
+          <p className="eyebrow">Nouveau · Labo d&apos;investigation</p>
+          <h2>Ne te contente pas d&apos;apprendre les sciences : fais-en.</h2>
+          <p className="mission-text">
+            Choisis une énigme, écris ton hypothèse, mesure sur une paillasse virtuelle réaliste ou avec le matériel de la maison
+            (une ficelle, un ressort, des fleurs de bissap, ton propre cœur), trace ton graphique et conclus à partir de tes propres résultats.
+          </p>
+          <div className="mission-meta">
+            <span>Collège et lycée</span>
+            <span>Virtuel ou pour de vrai</span>
+            <span>Sans compte, même hors connexion</span>
+          </div>
+          <div className="mission-actions">
+            <Link href="/labo" className="btn-sym btn-sym-sun">
+              Commencer une investigation
+            </Link>
+            <Link href="/labo/libre" className="btn-sym btn-sym-onink">
+              Inventer mon expérience
+            </Link>
+          </div>
         </div>
       </section>
 

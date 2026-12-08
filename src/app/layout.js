@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { Analytics } from '@vercel/analytics/react';
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
           <MobileBottomNav />
         </AnalyticsWrapper>
         <Analytics />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
