@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, Lightbulb, X } from 'lucide-react';
-import { BISSAP_COLORS, BISSAP_SOLUTIONS, bissapColor, phClass, typicalPH } from '../investigations';
+import { BISSAP_COLORS, BISSAP_SOLUTIONS, bissapColor, phClass, typicalPH } from '../models';
 import { fmt, isNum } from '../stats';
 
 export const CLASSES = [

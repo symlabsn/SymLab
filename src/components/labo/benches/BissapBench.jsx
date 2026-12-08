@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Droplet, Eraser, Plus, ScrollText } from 'lucide-react';
-import { BISSAP_COLORS, BISSAP_SOLUTIONS, MYSTERY_PH, acceptableColors, bissapColor } from '../investigations';
+import { BISSAP_COLORS, BISSAP_SOLUTIONS, MYSTERY_PH, acceptableColors, bissapColor } from '../models';
 import { fmt, isNum, parseNum } from '../stats';
 import { Flash, useFlash } from './parts';
 

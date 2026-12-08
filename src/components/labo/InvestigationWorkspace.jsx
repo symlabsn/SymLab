@@ -13,9 +13,21 @@ import {
   Lightbulb,
   Lock,
   MonitorSmartphone,
+  RefreshCw,
   RotateCcw,
 } from 'lucide-react';
-import { STEPS, SUBJECTS, buildContext, enrichRows, getInvestigation } from './investigations';
+import {
+  COPYRIGHT,
+  DEFAULT_CREDITS,
+  STEPS,
+  SUBJECTS,
+  buildContext,
+  changesSince,
+  compareVersions,
+  enrichRows,
+  getInvestigation,
+  isPublished,
+} from './investigations';
 import { useHydrated, useInvestigation } from './useLabStore';
 import ExperimentStep from './ExperimentStep';
 import AnalysisStep from './AnalysisStep';
@@ -202,10 +214,67 @@ function HypothesisStep({ def, inv, setInv, locked, onPrev, onNext }) {
 
 const DEFAULT_INV = { step: 0, maxStep: 0, mode: 'virtual', rows: [] };
 
+const longDate = (iso) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Version, historique des corrections, crédits et droits d'auteur de l'investigation. */
+function EditionFooter({ def }) {
+  const credits = { ...DEFAULT_CREDITS, ...(def.credits || {}) };
+  const history = [...(def.changelog || [])].sort((a, b) => compareVersions(b.version, a.version));
+  return (
+    <footer className="labo-edition no-print">
+      <p>
+        Investigation SymLab · version {def.version}
+        {history[0] ? ` du ${longDate(history[0].date)}` : ''} · conception : {credits.conception} · illustrations :{' '}
+        {credits.illustrations}.
+      </p>
+      {history.length > 0 && (
+        <details>
+          <summary>Historique des versions</summary>
+          <ul>
+            {history.map((c) => (
+              <li key={c.version}>
+                Version {c.version} ({longDate(c.date)}) : {c.note}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <p>{COPYRIGHT}</p>
+    </footer>
+  );
+}
+
+/** Investigation retirée (par exemple après une erreur scientifique signalée) : on explique, sans rien effacer. */
+function RetiredNotice({ def, hasWork }) {
+  return (
+    <div className="labo-page">
+      <div className="labo-wrap labo-stack">
+        <div className="labo-warn labo-card labo-update" role="alert">
+          <AlertTriangle size={18} aria-hidden="true" />
+          <div className="labo-stack-sm">
+            <h1 className="labo-h2">« {def.title} » est momentanément retirée</h1>
+            <p>{def.statusNote || 'Notre équipe corrige cette investigation : elle reviendra bientôt.'}</p>
+            {hasWork && <p>Ton travail reste enregistré dans ton cahier de labo : tu le retrouveras à son retour.</p>}
+            <div className="labo-actions">
+              <Link href="/labo" className="btn-sym btn-sym-primary">
+                Voir les autres investigations
+              </Link>
+              <Link href="/labo/cahier" className="btn-sym btn-sym-ghost">
+                Mon cahier de labo
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function InvestigationWorkspace({ id }) {
   const def = getInvestigation(id);
   const hydrated = useHydrated();
-  const { inv: stored, setInv, reset } = useInvestigation(id);
+  const { inv: stored, setInv, reset } = useInvestigation(id, def?.version);
   const inv = stored || DEFAULT_INV;
   const mode = inv.mode || 'virtual';
   const step = Math.min(inv.step || 0, STEPS.length - 1);
@@ -240,6 +309,10 @@ export default function InvestigationWorkspace({ id }) {
   }, [step]);
 
   if (!def) return null;
+  if (!isPublished(def)) return <RetiredNotice def={def} hasWork={!!stored} />;
+
+  // Corrections publiées depuis que l'élève a commencé (les travaux sans version datent de la 1.0).
+  const updates = stored ? changesSince(def, stored.version || '1.0') : [];
 
   const go = (i) => {
     const target = Math.max(0, Math.min(STEPS.length - 1, i));
@@ -276,6 +349,25 @@ export default function InvestigationWorkspace({ id }) {
             <h1 className="labo-h1">{def.title}</h1>
           </div>
         </header>
+
+        {hydrated && updates.length > 0 && (
+          <div className="labo-card labo-update no-print" role="status">
+            <RefreshCw size={18} aria-hidden="true" />
+            <div className="labo-stack-xs">
+              <b>Cette investigation a été mise à jour depuis que tu l’as commencée.</b>
+              <ul>
+                {updates.map((c) => (
+                  <li key={c.version}>
+                    Version {c.version} : {c.note}
+                  </li>
+                ))}
+              </ul>
+              <button type="button" className="btn-sym btn-sym-ghost btn-sym-sm" onClick={() => setInv({ version: def.version })}>
+                J’ai compris
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="no-print">
           <Stepper step={step} maxStep={maxStep} onGo={go} />
@@ -355,6 +447,8 @@ export default function InvestigationWorkspace({ id }) {
             </div>
           </>
         )}
+
+        <EditionFooter def={def} />
       </div>
     </div>
   );

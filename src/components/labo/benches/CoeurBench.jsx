@@ -2,30 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Activity, Pause, Play, Plus, RotateCcw, Watch } from 'lucide-react';
-import { HEART_PROFILES } from '../investigations';
+import { EFFORT_MIN, HEART_PROFILES, heartRates } from '../models';
 import { fmt } from '../stats';
 import { Flash, Lcd, gauss, useFlash } from './parts';
 
 const SPEED = 10; // temps accéléré : 1 s réelle = 10 s simulées
-const EFFORT = 1; // min : 30 flexions en une minute
-const RISE = 0.35; // min : le cœur s'accélère vite au début de l'effort
 const PROFILES = ['sedentaire', 'sportif'];
-
-/** Fréquences cardiaque et respiratoire (par minute) au temps t (min). */
-function physiology(p, s, t) {
-  const P = HEART_PROFILES[p];
-  if (s.effortStart === null || t < s.effortStart) return { fc: P.rest, fr: P.frRest };
-  const end = s.effortStart + EFFORT;
-  const rise = 1 - Math.exp(-(Math.min(t, end) - s.effortStart) / RISE);
-  const fcTop = P.rest + (P.peak - P.rest) * rise;
-  const frTop = P.frRest + (P.frPeak - P.frRest) * rise;
-  if (t <= end) return { fc: fcTop, fr: frTop };
-  const dt = t - end;
-  return {
-    fc: P.rest + (fcTop - P.rest) * Math.exp(-dt / P.tau),
-    fr: P.frRest + (frTop - P.frRest) * Math.exp(-dt / (P.tau * 0.85)),
-  };
-}
 
 function Person({ squat, fc }) {
   const dy = squat ? 18 : 0;
@@ -75,7 +57,7 @@ export default function CoeurBench({ onRecord }) {
       last = now;
       setSim((s) => {
         let t = s.t + dtMin;
-        const end = s.effortStart !== null ? s.effortStart + EFFORT : null;
+        const end = s.effortStart !== null ? s.effortStart + EFFORT_MIN : null;
         if (end !== null && s.t < end && t >= end) {
           return { ...s, t: end, running: false, justEnded: true };
         }
@@ -91,11 +73,11 @@ export default function CoeurBench({ onRecord }) {
   useEffect(() => {
     if (Math.abs(sim.t - lastShow.current) < 0.08 && lastShow.current >= 0) return;
     lastShow.current = sim.t;
-    const v = physiology(profil, sim, sim.t);
+    const v = heartRates(profil, sim, sim.t);
     setWatch({ fc: Math.round(v.fc + gauss(1.5)), fr: Math.max(6, Math.round(v.fr + gauss(0.8))) });
   }, [sim, profil]);
 
-  const end = sim.effortStart !== null ? sim.effortStart + EFFORT : null;
+  const end = sim.effortStart !== null ? sim.effortStart + EFFORT_MIN : null;
   const inEffort = sim.effortStart !== null && sim.t < end;
   const after = end !== null && sim.t >= end;
   const phase = sim.effortStart === null ? 'repos' : inEffort || sim.t - end <= 0.25 ? 'effort' : 'recup';

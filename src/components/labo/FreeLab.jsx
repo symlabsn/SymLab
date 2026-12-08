@@ -21,6 +21,7 @@ import { fitEquation } from './AnalysisStep';
 import { copyText } from './report';
 import { useHydrated, useLabStore, newId } from './useLabStore';
 import { fmt, isNum, linearFit, parseNum } from './stats';
+import { schoolYearOf } from './cahier';
 
 const IDEAS = [
   {
@@ -62,6 +63,7 @@ function blank(id, idea) {
   const now = Date.now();
   return {
     id,
+    year: schoolYearOf(now),
     title: idea?.title || '',
     question: idea?.question || '',
     hypo: '',

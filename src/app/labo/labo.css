@@ -793,3 +793,28 @@
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Années scolaires et circuit éditorial
+   --------------------------------------------------------------------------- */
+.labo-rentree { display: flex; gap: 14px; align-items: flex-start; border-left: 4px solid var(--sun); background: var(--sun-soft); }
+.labo-rentree p { margin: 0; }
+.labo-rentree-ico {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--surface); color: var(--sun-ink);
+}
+.labo-archive > summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; align-items: flex-start; gap: 8px; padding: 2px 0; }
+.labo-archive > summary::-webkit-details-marker { display: none; }
+.labo-archive > summary::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.labo-archive[open] > summary::before { transform: rotate(45deg); }
+.labo-archive[open] > summary { margin-bottom: 10px; }
+.labo-archive-item { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.labo-archive-text {
+  white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; padding: 12px; border-radius: 10px;
+  background: var(--surface-2); font-family: inherit; font-size: var(--fs-sm); line-height: 1.5;
+}
+.labo-edition { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-sm); }
+.labo-edition p { margin: 0; }
+.labo-edition summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.labo-edition ul { margin: 6px 0 0; padding-left: 18px; }
+.labo-update { display: flex; gap: 10px; align-items: flex-start; }

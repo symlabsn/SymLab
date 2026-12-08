@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, RefreshCw, Search, Trash2, Undo2 } from 'lucide-react';
-import { G_SCOLAIRE, SPRINGS } from '../investigations';
+import { SPRINGS, SPRING_MAX_FACTOR, permanentSet, springLength } from '../models';
 import { fmt, isNum, parseNum } from '../stats';
 import { Flash, useFlash, useFrame } from './parts';
 
 const MASS_SET = [10, 20, 50, 100, 200];
-const MAX_FACTOR = 1.4; // masse maximale accrochable = 1,4 × limite d'élasticité
 
 // Dessin : la règle commence (0 cm) au point d'attache du ressort.
 const Y0 = 26;
@@ -15,16 +14,6 @@ const S = 4.8; // px par cm
 const RULER_MAX = 60;
 const SX = 112; // axe du ressort
 const RX = 176; // bord gauche de la règle
-
-/** Longueur d'équilibre (cm) d'un ressort chargé de m grammes. */
-function eqLength(sp, m, extra) {
-  const s = SPRINGS[sp];
-  const elastic = Math.min(m, s.limit);
-  let dl = ((elastic / 1000) * G_SCOLAIRE * 100) / s.k;
-  // Au-delà de la limite d'élasticité, le ressort « cède » : il s'allonge davantage.
-  if (m > s.limit) dl += (((m - s.limit) / 1000) * G_SCOLAIRE * 100 * 1.8) / s.k;
-  return s.l0 + extra + dl;
-}
 
 function springPath(yTop, yBottom, coils = 15, amp = 9) {
   const a = yTop + 6;
@@ -169,8 +158,8 @@ export default function RessortBench({ rows, onRecord, bench, setBench }) {
   const deformed = bench.deformed || {};
   const extra = deformed[sp] || 0;
   const m = masses.reduce((a, b) => a + b, 0);
-  const target = eqLength(sp, m, extra);
-  const maxMass = SPRINGS[sp].limit * MAX_FACTOR;
+  const target = springLength(sp, m, extra);
+  const maxMass = SPRINGS[sp].limit * SPRING_MAX_FACTOR;
   const hasZero = rows.some((r) => r.ressort === sp && r.m === 0);
 
   const add = (mm) => {
@@ -181,12 +170,9 @@ export default function RessortBench({ rows, onRecord, bench, setBench }) {
     const next = m + mm;
     setMasses((p) => [...p, mm]);
     setConfirm(false);
-    const s = SPRINGS[sp];
-    if (next > s.limit) {
-      // Déformation permanente : le ressort ne reviendra plus à sa longueur à vide.
-      const set = Math.min(10, 2 + (8 * (next - s.limit)) / s.limit);
-      if (set > extra) setBench((b) => ({ deformed: { ...(b.deformed || {}), [sp]: Math.round(set * 10) / 10 }, deformedOnce: sp }));
-    }
+    // Au-delà de la limite d'élasticité : déformation permanente, le ressort ne reviendra plus à sa longueur à vide.
+    const set = permanentSet(sp, next);
+    if (set > extra) setBench((b) => ({ deformed: { ...(b.deformed || {}), [sp]: set }, deformedOnce: sp }));
   };
 
   const changeSpring = (v) => {

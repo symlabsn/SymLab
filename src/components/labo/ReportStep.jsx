@@ -21,10 +21,11 @@ import DataTable from './DataTable';
 import { AnalysisChart, ResultCards, computeXY } from './AnalysisStep';
 import { CLASSES, bissapItems } from './analyses/BissapAnalysis';
 import { ReactionStatsTable, reactionGroups } from './analyses/ReactionAnalysis';
-import { BISSAP_COLORS, SUBJECTS, columnsFor } from './investigations';
-import { computeSkills, copyText, evaluateReadings, reportText } from './report';
+import { COPYRIGHT, SUBJECTS, columnsFor } from './investigations';
+import { BISSAP_COLORS } from './models';
+import { computeSkills, copyText, evaluateReadings, reportText, resultSummaries } from './report';
 import { useProfile } from './useLabStore';
-import { fmt, fmtSig, isNum, parseNum, relGap } from './stats';
+import { fmt, isNum } from './stats';
 
 const VERDICT = {
   validee: { cls: 'ok', text: 'validée' },
@@ -37,39 +38,6 @@ const LEVEL = {
   partial: { cls: 'warn', text: 'En cours', Icon: CircleDashed },
   todo: { cls: 'todo', text: 'À travailler', Icon: Circle },
 };
-
-/** Résultats chiffrés : réponse de l'élève, calcul exact à partir de ses mesures, référence. */
-function resultSummaries(def, ctx, inv, mode) {
-  const concl = inv.concl || {};
-  return def.results
-    .filter((q) => !q.modes || q.modes.includes(mode))
-    .map((q) => {
-      const expected = q.expected(ctx);
-      const ref = typeof q.ref === 'function' ? q.ref(ctx) : q.ref;
-      const answer = concl.answers?.[q.id];
-      const checked = !!concl.answersChecked?.[q.id];
-      if (q.type === 'choice') {
-        const label = q.options.find((o) => o.id === answer)?.label;
-        const ok = checked && expected ? answer === expected : null;
-        return {
-          q,
-          answerText: label || 'pas de réponse',
-          ok,
-          expectedText: null,
-          refText: null,
-          text: `${q.name} : ${label || 'pas de réponse'}${ok === true ? ' (vérifié)' : ''}`,
-        };
-      }
-      const v = parseNum(answer);
-      const ok = checked && isNum(expected) && isNum(v) ? Math.abs(v - expected) <= q.tol * Math.abs(expected) + 1e-9 : null;
-      const gap = isNum(expected) && isNum(ref) ? relGap(expected, ref) : NaN;
-      const answerText = isNum(v) ? `${String(answer).trim().replace('.', ',')} ${q.unit}` : 'pas de réponse';
-      const expectedText = isNum(expected) ? `${fmtSig(expected, 3)} ${q.unit}` : null;
-      const refText = isNum(ref) ? `${q.refLabel || 'référence'} : ${fmtSig(ref, 3)} ${q.unit}${isNum(gap) ? `, écart ${fmt(gap, 1)} %` : ''}` : null;
-      const extra = [expectedText && `calcul d’après mes mesures : ${expectedText}`, refText].filter(Boolean).join(' ; ');
-      return { q, answerText, ok, expectedText, refText, text: `${q.name} : ${answerText}${extra ? ` (${extra})` : ''}` };
-    });
-}
 
 function ReportAnalysis({ def, inv, rows, mode }) {
   const obs = inv.analysis?.[mode]?.obs?.trim();
@@ -401,7 +369,9 @@ export default function ReportStep({ def, inv, setInv, rows, mode, ctx, onPrev }
           </ul>
         </section>
 
-        <footer className="labo-report-foot">SymLab · Labo d’investigation · Faire des sciences, pas seulement les apprendre.</footer>
+        <footer className="labo-report-foot">
+          SymLab · Labo d’investigation · Protocole « {def.title} », version {inv.version || def.version}. {COPYRIGHT}
+        </footer>
       </article>
 
       <section className="labo-card labo-stack-sm no-print">

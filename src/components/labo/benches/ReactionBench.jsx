@@ -2,13 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { REACTION_CONDITIONS } from '../investigations';
+import { REACTION } from '../models';
 import { fmt } from '../stats';
 import { ChipGroup, Flash, useFlash } from './parts';
-
-const MIN_DELAY = 1500;
-const MAX_DELAY = 4000;
-const ANTICIPATION = 100; // ms : plus rapide que ça, ce n'est pas une réaction, c'est une anticipation
-const TOO_SLOW = 3000;
 
 const randomSum = () => {
   const a = 23 + Math.floor(Math.random() * 60);
@@ -38,7 +34,7 @@ export default function ReactionBench({ rows, onRecord }) {
       requestAnimationFrame((ts) => {
         goAt.current = ts;
       });
-    }, MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY));
+    }, REACTION.minDelayMs + Math.random() * (REACTION.maxDelayMs - REACTION.minDelayMs));
   };
 
   const hit = (stamp) => {
@@ -53,12 +49,12 @@ export default function ReactionBench({ rows, onRecord }) {
     }
     if (phase === 'go') {
       const rt = goAt.current ? stamp - goAt.current : 0;
-      if (rt < ANTICIPATION) {
+      if (rt < REACTION.anticipationMs) {
         setPhase('void');
         flash('Trop rapide pour être une vraie réaction : tu as anticipé. Essai non compté.', 'bad');
         return;
       }
-      if (rt > TOO_SLOW) {
+      if (rt > REACTION.tooSlowMs) {
         setPhase('void');
         flash('Plus de 3 secondes : essai non compté. Reste concentré·e sur l’écran.', 'bad');
         return;

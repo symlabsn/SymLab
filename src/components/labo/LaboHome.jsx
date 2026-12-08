@@ -20,7 +20,9 @@ import {
   Users,
   WifiOff,
 } from 'lucide-react';
-import { INVESTIGATIONS, STEPS, SUBJECTS } from './investigations';
+import { STEPS, SUBJECTS, publishedInvestigations } from './investigations';
+import { LEVEL_CYCLE, levelFromClasse } from './cahier';
+import RentreeBanner from './Rentree';
 import { LaboIcon } from './LaboIcon';
 import { useHydrated, useLabStore } from './useLabStore';
 import { preloadBenches } from './benches/loaders';
@@ -35,6 +37,8 @@ const STEP_INFO = [
   { Icon: FileText, text: 'À imprimer ou à envoyer à ton professeur.' },
 ];
 
+// Seules les investigations publiées sont listées (une investigation retirée disparaît du labo).
+const INVESTIGATIONS = publishedInvestigations();
 const LAB_PAGES = ['/labo', '/labo/cahier', '/labo/libre', ...INVESTIGATIONS.map((d) => `/labo/${d.id}`)];
 
 const CYCLES = [
@@ -42,21 +46,6 @@ const CYCLES = [
   { id: 'college', label: 'Collège' },
   { id: 'lycee', label: 'Lycée' },
 ];
-const LEVEL_CYCLE = { '6e': 'college', '5e': 'college', '4e': 'college', '3e': 'college', '2nde': 'lycee', '1ère': 'lycee', Tle: 'lycee' };
-
-/** Classe saisie librement par l'élève (« 3e B », « Seconde S »…) → niveau du programme. */
-function levelFromClasse(classe) {
-  const t = (classe || '').trim().toLowerCase();
-  if (/^6/.test(t)) return '6e';
-  if (/^5/.test(t)) return '5e';
-  if (/^4/.test(t)) return '4e';
-  if (/^3/.test(t)) return '3e';
-  if (/^(2|sec)/.test(t)) return '2nde';
-  if (/^(1|prem)/.test(t)) return '1ère';
-  if (/^(t|term)/.test(t)) return 'Tle';
-  return null;
-}
-
 function statusOf(inv) {
   if (!inv) return { cls: 'new', text: 'Nouvelle', cta: 'Commencer' };
   if (inv.completedAt) {
@@ -157,6 +146,8 @@ export default function LaboHome() {
             </li>
           </ul>
         </section>
+
+        {hydrated && <RentreeBanner />}
 
         <section className="labo-stack-sm" aria-labelledby="demarche">
           <h2 id="demarche" className="labo-h2">

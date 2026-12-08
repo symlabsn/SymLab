@@ -2,30 +2,76 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, Download, FlaskConical, NotebookPen, Sparkles, Trash2, Upload } from 'lucide-react';
-import { INVESTIGATIONS, SKILLS, STEPS, buildContext, enrichRows } from './investigations';
-import { computeSkills } from './report';
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, Copy, Download, FlaskConical, NotebookPen, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-react';
+import { INVESTIGATIONS, SKILLS, STEPS, buildContext, enrichRows, getInvestigation, isPublished, publishedInvestigations } from './investigations';
+import { computeSkills, copyText, savedReportText } from './report';
 import { LaboIcon } from './LaboIcon';
+import { archivedYears, isNotebookFile, mergeNotebooks } from './cahier';
+import RentreeBanner from './Rentree';
 import { useHydrated, useLabStore, useProfile } from './useLabStore';
 
-const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+/** Compte rendu d'une investigation d'une année précédente : à relire, copier ou imprimer. */
+function ArchivedReport({ def, inv, profile }) {
+  const [copied, setCopied] = useState(false);
+  const text = savedReportText(def, inv, profile || {});
+  return (
+    <details>
+      <summary className="labo-link-btn">Lire le compte rendu</summary>
+      <pre className="labo-archive-text">{text.replace(/\*/g, '')}</pre>
+      <button type="button" className="btn-sym btn-sym-ghost btn-sym-sm" onClick={async () => setCopied(await copyText(text))}>
+        <Copy size={14} /> {copied ? 'Copié' : 'Copier le texte'}
+      </button>
+    </details>
+  );
+}
 
-/** Fusionne un cahier importé avec celui de l'appareil (la version la plus récente gagne). */
-function merge(cur, imp) {
-  const pick = (a, b) => (!a ? b : !b ? a : (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a);
-  const inv = { ...cur.inv };
-  Object.entries(imp.inv || {}).forEach(([k, v]) => {
-    if (INVESTIGATIONS.some((d) => d.id === k) && isObj(v)) inv[k] = pick(inv[k], v);
-  });
-  const free = { ...cur.free };
-  Object.entries(imp.free || {}).forEach(([k, v]) => {
-    if (isObj(v)) free[k] = pick(free[k], v);
-  });
-  const profile = {
-    name: cur.profile?.name || imp.profile?.name || '',
-    classe: cur.profile?.classe || imp.profile?.classe || '',
-  };
-  return { ...cur, inv, free, profile };
+/** Une année scolaire archivée : investigations (avec leur compte rendu) et expériences libres. */
+function ArchiveYear({ box, onRestoreFree }) {
+  const invs = Object.entries(box.inv || {})
+    .map(([id, inv]) => ({ def: getInvestigation(id), inv }))
+    .filter((e) => e.def);
+  const frees = Object.entries(box.free || {});
+  const parts = [
+    invs.length > 0 && `${invs.length} investigation${invs.length > 1 ? 's' : ''}`,
+    frees.length > 0 && `${frees.length} expérience${frees.length > 1 ? 's' : ''} libre${frees.length > 1 ? 's' : ''}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <details className="labo-card labo-archive">
+      <summary>
+        <span>
+          {box.year}
+          {box.profile?.classe ? ` · ${box.profile.classe}` : ''} <span className="labo-note">({parts})</span>
+        </span>
+      </summary>
+      <ul className="labo-nb-list">
+        {invs.map(({ def, inv }) => (
+          <li key={def.id} className="labo-archive-item">
+            <span className="labo-stack-xs">
+              <b>{def.title}</b>
+              <span className="labo-note">
+                {inv.completedAt ? `Terminée le ${new Date(inv.completedAt).toLocaleDateString('fr-FR')}` : 'Non terminée'} ·{' '}
+                {(inv.rows || []).length} mesures
+              </span>
+            </span>
+            <ArchivedReport def={def} inv={inv} profile={box.profile} />
+          </li>
+        ))}
+        {frees.map(([id, f]) => (
+          <li key={id} className="labo-archive-item">
+            <span className="labo-stack-xs">
+              <b>{f.title || 'Expérience sans titre'}</b>
+              <span className="labo-note">Expérience libre · {(f.rows || []).length} mesures</span>
+            </span>
+            <button type="button" className="btn-sym btn-sym-ghost btn-sym-sm" onClick={() => onRestoreFree(box.year, id)}>
+              <RotateCcw size={14} /> Reprendre cette année
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
 }
 
 export default function Notebook() {
@@ -36,7 +82,7 @@ export default function Notebook() {
   const [confirmClear, setConfirmClear] = useState(false);
   const fileRef = useRef(null);
 
-  const entries = INVESTIGATIONS.map((def) => {
+  const entries = INVESTIGATIONS.filter((def) => isPublished(def) || store.inv[def.id]).map((def) => {
     const inv = store.inv[def.id];
     if (!inv) return { def, inv: null };
     const mode = inv.mode || 'virtual';
@@ -49,6 +95,8 @@ export default function Notebook() {
   const totalRows = started.reduce((a, e) => a + (e.inv.rows || []).length, 0);
   const free = Object.entries(store.free || {}).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
   const skillIds = Object.keys(SKILLS);
+  const years = archivedYears(store);
+  const publishedCount = publishedInvestigations().length;
   const skillCount = Object.fromEntries(
     skillIds.map((id) => [id, done.filter((e) => e.skills.find((s) => s.id === id)?.level === 'ok').length])
   );
@@ -67,6 +115,20 @@ export default function Notebook() {
     setMessage({ tone: 'ok', text: 'Fichier enregistré. Garde-le précieusement (ou envoie-le-toi) pour retrouver ton cahier sur un autre appareil.' });
   };
 
+  const restoreFree = (year, id) =>
+    update((s) => {
+      const box = s.archives?.[year];
+      const f = box?.free?.[id];
+      if (!f) return s;
+      const rest = { ...box.free };
+      delete rest[id];
+      return {
+        ...s,
+        free: { ...s.free, [id]: { ...f, year: s.year, updatedAt: Date.now() } },
+        archives: { ...s.archives, [year]: { ...box, free: rest } },
+      };
+    });
+
   const importFile = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -74,9 +136,9 @@ export default function Notebook() {
     try {
       if (file.size > 5_000_000) throw new Error('trop gros');
       const data = JSON.parse(await file.text());
-      if (!isObj(data) || data.app !== 'symlab-labo' || !isObj(data.inv)) throw new Error('format');
-      update((cur) => merge(cur, data));
-      setMessage({ tone: 'ok', text: 'Cahier importé : tes investigations ont été ajoutées à celles de cet appareil.' });
+      if (!isNotebookFile(data)) throw new Error('format');
+      update((cur) => mergeNotebooks(cur, data, INVESTIGATIONS.map((d) => d.id)));
+      setMessage({ tone: 'ok', text: 'Cahier importé : tes travaux ont été ajoutés à ceux de cet appareil, années précédentes comprises.' });
     } catch {
       setMessage({ tone: 'bad', text: 'Ce fichier n’est pas un cahier de labo SymLab.' });
     }
@@ -99,7 +161,9 @@ export default function Notebook() {
             <NotebookPen size={24} />
           </div>
           <div className="labo-stack-xs">
-            <p className="eyebrow">Gardé sur cet appareil, sans compte</p>
+            <p className="eyebrow">
+              {hydrated && store.year ? `Année scolaire ${store.year} · ` : ''}Gardé sur cet appareil, sans compte
+            </p>
             <h1 className="labo-h1">Mon cahier de labo</h1>
           </div>
         </header>
@@ -111,7 +175,11 @@ export default function Notebook() {
           </label>
           <label className="labo-field">
             <span className="labo-field-label">Classe</span>
-            <input className="input-sym" value={profile.classe} placeholder="3e B" onChange={(e) => setProfile({ classe: e.target.value.slice(0, 30) })} />
+            <input className="input-sym" value={profile.classe} placeholder="3e B" onChange={(e) => {
+                const classe = e.target.value.slice(0, 30);
+                update((s) => ({ ...s, profile: { ...s.profile, classe }, promotion: null }));
+              }}
+            />
           </label>
         </section>
 
@@ -119,12 +187,14 @@ export default function Notebook() {
           <div className="labo-empty">Ouverture du cahier…</div>
         ) : (
           <>
+            <RentreeBanner />
+
             <section className="labo-results">
               <div className="labo-result key">
                 <span className="labo-result-label">Investigations terminées</span>
                 <span className="labo-result-value">
                   {done.length}
-                  <span className="labo-result-unit"> / {INVESTIGATIONS.length}</span>
+                  <span className="labo-result-unit"> / {publishedCount}</span>
                 </span>
               </div>
               <div className="labo-result">
@@ -180,7 +250,9 @@ export default function Notebook() {
                               : `En cours : ${STEPS[inv.step || 0].label.toLowerCase()} · ${(inv.rows || []).length} mesures`}
                         </span>
                       </span>
-                      {inv?.completedAt ? (
+                      {!isPublished(def) ? (
+                        <span className="pill warn">Retirée</span>
+                      ) : inv?.completedAt ? (
                         <span className="pill ok">
                           <Check size={12} /> Fini
                         </span>
@@ -226,6 +298,18 @@ export default function Notebook() {
               )}
             </section>
 
+            {years.length > 0 && (
+              <section className="labo-stack-sm" aria-labelledby="annees-precedentes">
+                <h2 id="annees-precedentes" className="labo-h2">
+                  Mes années précédentes
+                </h2>
+                <p className="labo-note">Tes travaux des années passées restent ici, avec leurs comptes rendus.</p>
+                {years.map((box) => (
+                  <ArchiveYear key={box.year} box={box} onRestoreFree={restoreFree} />
+                ))}
+              </section>
+            )}
+
             <section className="labo-card labo-stack-sm" aria-labelledby="sauvegarde">
               <h2 id="sauvegarde" className="labo-h2">
                 Sauvegarder ou transférer mon cahier
@@ -259,7 +343,7 @@ export default function Notebook() {
                           type="button"
                           className="btn-sym btn-sym-danger btn-sym-sm"
                           onClick={() => {
-                            update((cur) => ({ ...cur, inv: {}, free: {} }));
+                            update((cur) => ({ ...cur, inv: {}, free: {}, archives: {}, promotion: null }));
                             setConfirmClear(false);
                             setMessage({ tone: 'ok', text: 'Cahier effacé.' });
                           }}
