@@ -23,6 +23,15 @@ npm install
 npm run dev
 ```
 
+## Tester
+
+```
+npm test                          # tests unitaires et validation scientifique (Vitest)
+npm run build && npm run test:e2e # parcours, mobile, hors connexion, accessibilité, performance (Playwright)
+```
+
+Chaîne qualité, sécurité et mise en production : [docs/QUALITE_ET_DEPLOIEMENT.md](docs/QUALITE_ET_DEPLOIEMENT.md).
+
 ## Déployer sur Vercel
 
 - Importer ce repo GitHub

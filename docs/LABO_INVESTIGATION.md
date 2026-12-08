@@ -37,9 +37,13 @@ expérience » et encadré), espace collège (`/labo?niveau=4e`…) et espace ly
 ```
 src/app/labo/                  routes, métadonnées, labo.css (mobile d’abord, clair/sombre, impression A4)
 src/components/labo/
-  investigations.js            catalogue : textes, colonnes, prédictions, analyse, résultats, science
+  investigations.js            catalogue : textes, colonnes, prédictions, analyse, résultats, science,
+                               version, statut et historique de chaque investigation
+  models.js                    modèles scientifiques des paillasses (constantes commentées, à faire relire)
   stats.js                     format français, moyenne, régression linéaire, effet d’un facteur
   useLabStore.js               cahier de l’élève dans localStorage (clé symlab-labo-v1), sans compte
+  cahier.js                    années scolaires, passage de classe, archives, fusion de deux cahiers
+  Rentree.jsx                  bannière de rentrée (« Cette année, tu es en… »)
   InvestigationWorkspace.jsx   les 6 étapes ; ExperimentStep / AnalysisStep / ConclusionStep / ReportStep
   benches/                     paillasses virtuelles (une par investigation) + loaders.js
   analyses/                    analyses sur mesure (bissap : classement ; réaction : statistiques)
@@ -51,19 +55,44 @@ public/sw.js                   service worker ; src/app/manifest.js : applicatio
 
 ## Ajouter une investigation
 
-1. Dans `investigations.js`, créer un objet sur le modèle de `pendule` : `id`, `title`, `subj`, `levels`
-   (`'6e'…'3e'`, `'2nde'`, `'1ère'`, `'Tle'`), `duration`, `icon` (voir `LaboIcon.jsx`), `hook`,
+1. Dans `investigations.js`, créer un objet sur le modèle de `pendule` : `id`, `version`, `status`,
+   `changelog`, `title`, `subj`, `levels` (`'6e'…'3e'`, `'2nde'`, `'1ère'`, `'Tle'` ; la physique-chimie
+   commence en 4e dans le programme sénégalais), `duration`, `icon` (voir `LaboIcon.jsx`), `hook`,
    `question`, `minRows`, `modes.virtual` / `modes.real` (matériel, étapes, sécurité), `columns`
    (`kind: 'factor' | 'measure' | 'derived'`), `factors`, `response`, `predictions` (avec `evaluate`),
    `analysis` (`type: 'xy'` ou `'custom'`), `results`, `science`, `errors`, `further` ; l’ajouter à
    `INVESTIGATIONS`.
-2. Créer la paillasse `benches/XxxBench.jsx` (props : `rows`, `onRecord(valeurs)`, `bench`, `setBench`),
+2. Mettre les lois et constantes physiques de la paillasse dans `models.js`, et ajouter dans
+   `tests/science/` un test où des élèves virtuels retrouvent la bonne loi à partir de mesures bruitées.
+3. Créer la paillasse `benches/XxxBench.jsx` (props : `rows`, `onRecord(valeurs)`, `bench`, `setBench`),
    puis l’ajouter à `BENCH_LOADERS` dans `benches/loaders.js` **et** à `BENCHES` dans `ExperimentStep.jsx`
    (toujours via `BENCH_LOADERS`, pour que le fichier préchargé soit celui utilisé hors connexion).
-3. La route `/labo/xxx` est générée automatiquement (`generateStaticParams`) et enregistrée par le
+4. La route `/labo/xxx` est générée automatiquement (`generateStaticParams`) et enregistrée par le
    service worker depuis les liens de `/labo`.
-4. Vérifier sur un écran de téléphone (390 px) : pas de débordement horizontal, parcours complet jusqu’au
-   compte rendu, puis hors connexion (serveur coupé).
+5. Ajouter l’identifiant à `INVESTIGATION_IDS` dans `tests/e2e/fixtures.js` (un test le rappelle), puis
+   `npm test`, `npm run build` et `npm run test:e2e` : cohérence du catalogue, accessibilité, absence de
+   débordement jusqu’à 360 px, hors connexion. Détails : [`QUALITE_ET_DEPLOIEMENT.md`](QUALITE_ET_DEPLOIEMENT.md).
+
+## Années scolaires
+
+- L’année scolaire du cahier change le 1er août (`schoolYearOf` dans `cahier.js`). Les travaux de
+  l’année écoulée passent dans `archives[année]`, avec la classe de l’époque : rien n’est effacé.
+- À la rentrée, une bannière propose la classe suivante (« 4e B » → « 3e », « Tle » → « Études
+  supérieures ») ou de garder la même. Le cahier montre « Mes années précédentes » : comptes rendus
+  relisibles et copiables, expériences libres reprenables.
+- Le fichier de sauvegarde contient aussi les archives ; l’import fusionne les deux cahiers.
+
+## Circuit éditorial
+
+- Chaque investigation a une `version`, un `status` (`'publiee'` ou `'retiree'`) et un `changelog`
+  daté. Le compte rendu de l’élève indique la version du protocole suivi.
+- **Dépublication immédiate** : `status: 'retiree'` et un `statusNote`. L’investigation disparaît des
+  listes ; sa page explique qu’elle est en correction ; le travail des élèves est gardé.
+- Après une correction : nouvelle `version` et entrée dans le `changelog` ; les élèves qui l’avaient
+  commencée voient la liste des corrections.
+- Crédits (`credits`) et mention de droits d’auteur en bas de chaque investigation et compte rendu.
+- Étapes de relecture et de validation : voir le modèle de pull request et
+  [`QUALITE_ET_DEPLOIEMENT.md`](QUALITE_ET_DEPLOIEMENT.md).
 
 ## Hors connexion
 
