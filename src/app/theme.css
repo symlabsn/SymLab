@@ -653,3 +653,14 @@ body:has(.college-bottom-nav) .mobile-bottom-nav,
 body.has-college-nav .mobile-bottom-nav {
   display: none !important;
 }
+
+/* Thème sombre : les grands encadrés « inversés » (mission de l'accueil, accueil du labo,
+   question d'enquête) restent sombres au lieu de devenir de grands blocs clairs. On leur
+   redonne localement le même rapport que dans le thème clair : --ink pour le fond, --bg
+   pour le texte, si bien que tout ce qu'ils contiennent garde ses couleurs prévues. */
+:root[data-theme="dark"] :is(.mission, .labo-hero, .labo-question) {
+  --ink: #12363F;
+  --bg: #E9F3F4;
+  --on-ink-accent: #F5BD3B;
+  border: 1px solid #2A5560;
+}

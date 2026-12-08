@@ -41,12 +41,14 @@ export const viewport = {
   // Pas de maximumScale ni de userScalable: false : les élèves doivent pouvoir zoomer
   // (WCAG 1.4.4). Les scènes 3D gardent leurs gestes (touch-action: none sur le canvas).
   viewportFit: "cover",
-  themeColor: "#0E7C86",
+  // Thème sombre pour tout le site (décembre 2026) : la barre du navigateur
+  // prend la couleur du fond (--bg de theme.css).
+  themeColor: "#08151A",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" suppressHydrationWarning data-theme="light">
+    <html lang="fr" suppressHydrationWarning data-theme="dark">
       <body
         className={`${inter.variable} ${robotoSlab.variable} ${lato.variable} antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning
