@@ -183,7 +183,7 @@ export default function SimulationsPage() {
             {/* Level Selection (College/Lycee) */}
             <div className="sticky top-[64px] z-40 bg-[#020617]/95 backdrop-blur-xl border-b border-white/[0.06]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-                    <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-4 sm:overflow-x-auto sm:pb-2 scrollbar-hide">
                         {Object.entries(simulationsCurriculum).map(([key, data]) => (
                             <motion.button
                                 key={key}
@@ -191,18 +191,18 @@ export default function SimulationsPage() {
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 className={`
-                                    flex items-center gap-3 px-6 py-3.5 rounded-2xl font-bold 
-                                    transition-all duration-300 whitespace-nowrap
+                                    flex items-center gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-3.5 rounded-2xl font-bold
+                                    transition-all duration-300 sm:whitespace-nowrap min-w-0
                                     ${selectedLevel === key
                                         ? 'bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6] text-black shadow-[0_4px_20px_rgba(6,214,160,0.3)]'
                                         : 'glass-card hover:border-white/20 text-slate-300'
                                     }
                                 `}
                             >
-                                <span className="text-2xl">{data.icon}</span>
-                                <div className="text-left">
-                                    <div className="font-bold">{data.title}</div>
-                                    <div className="text-xs opacity-75">{data.subtitle}</div>
+                                <span className="text-xl sm:text-2xl shrink-0">{data.icon}</span>
+                                <div className="text-left min-w-0">
+                                    <div className="font-bold text-sm sm:text-base leading-tight">{data.title}</div>
+                                    <div className="hidden sm:block text-xs opacity-75">{data.subtitle}</div>
                                 </div>
                             </motion.button>
                         ))}
@@ -255,7 +255,7 @@ export default function SimulationsPage() {
                             placeholder="Rechercher une simulation..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="input-premium pl-12"
+                            className="input-premium !pl-12"
                         />
                     </div>
 
@@ -265,7 +265,7 @@ export default function SimulationsPage() {
                         <select
                             value={selectedSubject || ''}
                             onChange={(e) => setSelectedSubject(e.target.value || null)}
-                            className="input-premium pl-12 appearance-none cursor-pointer"
+                            className="input-premium !pl-12 appearance-none cursor-pointer"
                         >
                             <option value="">Toutes les matières</option>
                             {simulationMetadata.subjects.map(subj => (
