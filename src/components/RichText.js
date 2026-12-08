@@ -2,6 +2,8 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+// Feuille de style servie par le site (et non par un CDN) : les formules restent lisibles hors connexion.
+import 'katex/dist/katex.min.css';
 
 export default function RichText({ children, className }) {
     if (!children) return null;

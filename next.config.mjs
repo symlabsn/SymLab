@@ -1,5 +1,20 @@
+// En-têtes de sécurité envoyés avec chaque page (vérifiés par tests/e2e/securite.spec.js).
+// Caméra, micro et capteurs restent permis à SymLab lui-même (expériences sur téléphone),
+// mais refusés aux contenus d'autres sites qui seraient intégrés dans une page.
+const SECURITY_HEADERS = [
+    { key: 'X-Content-Type-Options', value: 'nosniff' },
+    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+    {
+        key: 'Permissions-Policy',
+        value: 'camera=(self), microphone=(self), geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self)',
+    },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Ne pas annoncer la technologie du serveur.
+    poweredByHeader: false,
     eslint: {
         ignoreDuringBuilds: true,
     },
@@ -16,6 +31,9 @@ const nextConfig = {
     experimental: {
         // Optimise les imports de packages volumineux
         optimizePackageImports: ['lucide-react', 'react-markdown', 'recharts'],
+    },
+    async headers() {
+        return [{ source: '/:path*', headers: SECURITY_HEADERS }];
     },
     async redirects() {
         return [

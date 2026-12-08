@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Home, FlaskConical, BookOpen, Code } from 'lucide-react';
+import { Home, FlaskConical, BookOpen, Code, TestTubes } from 'lucide-react';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Accueil', color: 'var(--lab)' },
   { href: '/simulations', icon: FlaskConical, label: 'Simulations', color: 'var(--pc)' },
   { href: '/courses', icon: BookOpen, label: 'Cours', color: 'var(--svt)' },
+  { href: '/labo', icon: TestTubes, label: 'Labo', color: 'var(--lab)' },
   { href: '/programming', icon: Code, label: 'Code', color: 'var(--prog)' },
 ];
 
@@ -69,7 +70,7 @@ export default function MobileBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className="relative flex flex-col items-center justify-center py-2 px-4 rounded-2xl transition-all duration-300 overflow-hidden"
+              className="relative flex flex-col items-center justify-center py-2 px-2 min-w-[56px] rounded-2xl transition-all duration-300 overflow-hidden"
               style={{
                 background: isActive ? 'var(--lab-soft)' : 'transparent',
               }}

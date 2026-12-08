@@ -23,7 +23,6 @@ import { math2sData } from './data/math2s';
 import { math1sData } from './data/math1s';
 import { svt2sData } from './data/svt2s';
 import { svt1sData } from './data/svt1s';
-import { svt1lData } from './data/svt1l';
 import { mathTsData } from './data/mathTs';
 import { svtTsData } from './data/svtTs';
 import { physTsData } from './data/physTs';
@@ -111,7 +110,6 @@ const structuredCourses = {
     'math-1s': math1sData,
     'svt-2s': svt2sData,
     'svt-1s': svt1sData,
-    'svt-1l': svt1lData,
     'math-ts': mathTsData,
     'svt-ts': svtTsData,
     'phys-ts': physTsData,
