@@ -55,9 +55,6 @@ export default function Navbar() {
     })
   };
 
-  // Labos 3D en plein écran : ils ont leur propre en-tête avec retour.
-  if (/^\/college\/6e\/[^/]+/.test(pathname || '')) return null;
-
   return (
     <nav className={`
             fixed top-0 left-0 right-0 z-50 

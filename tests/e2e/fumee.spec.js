@@ -15,11 +15,6 @@ const ROUTES = [
   '/simulations',
   '/programming',
   '/exams',
-  '/college/6e',
-  '/college/6e/solides-espace',
-  '/college/6e/reperage-sphere',
-  '/college/6e/cellule-3d',
-  '/college/6e/photosynthese-3d',
   ...LAB_PAGES,
 ];
 
