@@ -7,6 +7,7 @@ aux examens. Les données sont dans le code :
 - `src/modules/academic/niveaux.js` : niveaux, séries couvertes, années scolaires ;
 - `src/modules/academic/referentiel/` : les programmes, chapitre par chapitre ;
 - `src/modules/assessments/examens.js` : le format du BFEM et du BAC ;
+- `src/modules/assessments/banque/` et `epreuves.js` : exercices et sujets blancs (guide : [`EXERCICES.md`](EXERCICES.md)) ;
 - `tests/unit/referentiel.test.js` : les vérifications (couverture, horaires, barèmes).
 
 ## 1. Périmètre
