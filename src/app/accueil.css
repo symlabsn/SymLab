@@ -1,0 +1,112 @@
+/* Accueil : « dans chaque niveau, 1. cours, exercices et évaluations, 2. simulations 3D ».
+   Couleurs uniquement via les jetons de theme.css (thème sombre pour tout le site). */
+
+.etape-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: .9rem;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.partie {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.espace {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.espace-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+/* Cartes de niveau : même structure pour chaque classe.
+   Téléphone et tablette : nom du niveau à gauche, les deux parties à droite.
+   Ordinateur (4 ou 3 colonnes) : tout empilé. */
+.niveau {
+  background: var(--bg);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+.niveau:hover { transform: none; }
+.niveau-tete { display: grid; gap: 4px; min-width: 0; }
+.niveau-liens { display: grid; gap: 6px; min-width: 0; }
+@media (min-width: 1024px) {
+  .niveau { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: space-between; }
+  .niveau-lien { white-space: nowrap; }
+}
+
+.niveau-lien {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.niveau-lien > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.niveau-lien:hover,
+.niveau-lien:focus-visible {
+  border-color: var(--lab);
+  color: var(--lab);
+}
+
+.niveau-n {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .72rem;
+  background: var(--surface-2);
+  color: var(--muted);
+}

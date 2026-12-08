@@ -254,10 +254,9 @@ paiements en bac à sable. Voir `docs/QUALITE_ET_DEPLOIEMENT.md`, section 6.
 
 ## 10. Points d'attention
 
-- `components/Analytics` contient un mot de passe « administrateur » écrit dans le code
-  envoyé au navigateur. Ce n'est pas une protection : n'importe qui peut le lire, et les
-  données affichées restent celles de l'appareil. Il faudra le remplacer par le rôle
-  `admin` du module `identity` dès que les comptes existeront.
+- Le mode « root » de `components/Analytics` et son mot de passe écrit dans le code ont été
+  retirés : l'accès administrateur passera par le rôle `admin` du module `identity` dès que les
+  comptes existeront.
 - Les liens PDF du catalogue des cours pointent vers des fichiers absents. Les cours de
   mathématiques et de SVT de Terminale sont à scinder par série. Voir
   `docs/PROGRAMMES_SENEGAL.md`, section 6.

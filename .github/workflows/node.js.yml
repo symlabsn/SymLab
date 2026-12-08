@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: 22.x
+  NODE_VERSION: 24.x
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:

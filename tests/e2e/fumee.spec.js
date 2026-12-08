@@ -1,0 +1,113 @@
+// Test de fumée : chaque page du site et chaque simulation du catalogue s'ouvre sans planter,
+// même quand tout ce qui vient d'un autre site (CDN, polices, images d'éclairage 3D) est
+// inaccessible, comme hors connexion ou sur un réseau filtré. C'est le filet de sécurité
+// avant de déplacer du code (monorepo, TypeScript, React 19) : une page cassée échoue ici.
+//
+// Il tourne sur le téléphone Android seulement (l'appareil le plus courant des élèves) :
+// les autres projets n'apporteraient que du temps de CI.
+import { simulationsCurriculum } from '../../src/app/simulations/curriculum.js';
+import { LAB_PAGES, expect, test } from './fixtures.js';
+
+const ROUTES = [
+  '/',
+  '/about',
+  '/courses',
+  '/simulations',
+  '/programming',
+  '/exams',
+  ...LAB_PAGES,
+];
+
+function catalogueIds(node, ids = new Set()) {
+  if (Array.isArray(node)) node.forEach((n) => catalogueIds(n, ids));
+  else if (node && typeof node === 'object') {
+    if (Array.isArray(node.simulations)) node.simulations.forEach((s) => ids.add(s.id));
+    Object.values(node).forEach((n) => catalogueIds(n, ids));
+  }
+  return ids;
+}
+const SIMULATION_IDS = [...catalogueIds(simulationsCurriculum)];
+
+// Cartes du catalogue qui mènent aujourd'hui à « Simulation non trouvée » (décembre 2026) :
+// la carte existe dans curriculum.js mais aucune fiche dans collegeData.js ou lyceeData.js.
+// La liste ne peut que raccourcir : une simulation ajoutée doit en sortir, une nouvelle carte
+// sans fiche fait échouer le test.
+const SANS_FICHE = new Set([
+  'intensite-courant-2nde', 'tension-electrique-2nde', 'aop-2nde', 'equilibre-solide-2nde',
+  'reflexion-refraction-2nde', 'lentilles-2nde', 'concentration-2nde', 'dosage-2nde',
+  'reaction-chimique-2nde', 'tableau-avancement-2nde', 'combustion-2nde', 'synthese-chimique-2nde',
+  'body-effort', 'p1s-travail-puissance', 'p1s-energie-cinetique', 'p1s-energie-mecanique',
+  'p1s-calorimetrie', 'p1s-champ-electrique', 'p1s-energie-electrostatique',
+  'p1s-transferts-energie', 'p1s-condensateur', 'p1s-aop', 'p1s-ondes-mecaniques',
+  'c1s-chimie-organique', 'c1s-alcenes-alcynes', 'c1s-composes-oxygenes', 'c1s-couple-redox',
+  'c1s-classification-potentiels', 'c1s-reactions-redox', 'c1s-voie-seche',
+  'c1s-chimie-industrielle', 'enzymatic-catalysis', 'greenhouse-effect',
+]);
+
+test.beforeEach(async ({ page, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'android', 'test de fumée : téléphone Android seulement');
+  const origin = new URL(baseURL).origin;
+  // Tout ce qui ne vient pas du site lui-même échoue, comme sans réseau extérieur.
+  await page.route('**/*', (route) =>
+    route.request().url().startsWith(origin) ? route.continue() : route.abort('internetdisconnected')
+  );
+});
+
+// Erreur d'une ressource externe bloquée par ce test. Elle ne doit jamais faire planter la page
+// (vérifié par « Application error ») ; elle est notée dans le rapport. Cas connu (décembre 2026) :
+// les textes 3D de drei (<Text>) téléchargent leur police depuis un CDN et restent vides hors ligne.
+const NETWORK_ERROR = /^(Failed to fetch|NetworkError|Load failed)/;
+
+/** Ouvre la page et renvoie les erreurs JavaScript non rattrapées, hors erreurs réseau. */
+async function open(page, url) {
+  const errors = [];
+  let networkErrors = 0;
+  page.on('pageerror', (error) => {
+    if (NETWORK_ERROR.test(error.message)) networkErrors += 1;
+    else errors.push(error.message);
+  });
+  const response = await page.goto(url, { waitUntil: 'load' });
+  expect(response?.status(), `statut HTTP de ${url}`).toBeLessThan(400);
+  // Laisse le temps aux composants chargés après coup (3D, Python) de démarrer ou d'échouer.
+  await page.waitForTimeout(1500);
+  await expect(page.getByText('Application error', { exact: false })).toHaveCount(0);
+  if (networkErrors) {
+    test.info().annotations.push({ type: 'ressource externe', description: `${url} : ${networkErrors} téléchargement(s) externe(s) en échec` });
+  }
+  return errors;
+}
+
+test('le zoom reste permis sur téléphone (WCAG 1.4.4)', async ({ page }) => {
+  await page.goto('/');
+  const viewport = await page.locator('meta[name="viewport"]').getAttribute('content');
+  expect(viewport).not.toMatch(/user-scalable\s*=\s*(no|0)/i);
+  expect(viewport).not.toMatch(/maximum-scale\s*=\s*1(\.0)?\b/i);
+});
+
+test.describe('chaque page s’ouvre sans erreur', () => {
+  for (const url of ROUTES) {
+    test(`page ${url}`, async ({ page }) => {
+      const errors = await open(page, url);
+      expect(errors, `erreurs JavaScript sur ${url}`).toEqual([]);
+    });
+  }
+});
+
+test.describe('chaque simulation du catalogue s’ouvre sans erreur', () => {
+  test('le catalogue liste des simulations', () => {
+    expect(SIMULATION_IDS.length).toBeGreaterThan(100);
+  });
+
+  for (const id of SIMULATION_IDS) {
+    test(`simulation ${id}`, async ({ page }) => {
+      const errors = await open(page, `/simulations/${id}`);
+      expect(errors, `erreurs JavaScript sur /simulations/${id}`).toEqual([]);
+      const missing = await page.getByText('Simulation non trouvée').count();
+      if (SANS_FICHE.has(id)) {
+        expect(missing, `${id} a maintenant une fiche : retirez-la de SANS_FICHE`).toBeGreaterThan(0);
+      } else {
+        expect(missing, `la carte ${id} du catalogue mène à « Simulation non trouvée »`).toBe(0);
+      }
+    });
+  }
+});

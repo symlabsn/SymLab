@@ -29,6 +29,7 @@ import { physTsData } from './data/physTs';
 import { chimieTsData } from './data/chimieTs';
 import { BookOpen, Download, Eye, ChevronRight, GraduationCap, Atom, Calculator, Dna, CheckCircle, XCircle, Menu, ArrowLeft, X, ChevronDown, ChevronUp, Home, Book, Layers, Settings, Play } from 'lucide-react';
 import 'katex/dist/katex.min.css';
+import './lecon.css';
 import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -141,8 +142,6 @@ function CoursesContent() {
     // États Mobile
     const [isMobile, setIsMobile] = useState(false);
     const [showMobileChapters, setShowMobileChapters] = useState(false);
-    const [showMobileNav, setShowMobileNav] = useState(true);
-    const [lastScrollY, setLastScrollY] = useState(0);
 
     // TTS State
     const [isSpeaking, setIsSpeaking] = useState(false);
@@ -150,36 +149,36 @@ function CoursesContent() {
     const [selectedVoice, setSelectedVoice] = useState(null);
     const [frenchVoices, setFrenchVoices] = useState([]);
     const speechRef = useRef(null);
+    const contentScrollRef = useRef(null);
+    const contentCardRef = useRef(null);
 
-    // Scroll to top on mount + détection mobile
+    // Nouveau chapitre : on revient en haut de la leçon (dans le panneau sur grand écran,
+    // dans la page sur téléphone et tablette).
+    const activeChapterId = activeChapter?.id;
+    useEffect(() => {
+        if (!activeChapterId) return;
+        if (contentScrollRef.current) contentScrollRef.current.scrollTop = 0;
+        if (window.innerWidth < 1024 && contentCardRef.current) {
+            const top = contentCardRef.current.getBoundingClientRect().top + window.scrollY - 80;
+            if (window.scrollY > top) window.scrollTo({ top });
+        }
+    }, [activeChapterId]);
+
+    const goToChapter = (chapter) => {
+        if (!chapter) return;
+        setActiveChapter(chapter);
+        setShowExercises(false);
+    };
+
+    // Haut de page à l'ouverture + détection téléphone. (L'ancien masquage de la barre au
+    // défilement ramenait la page en haut à chaque mouvement et n'était affiché nulle part.)
     useEffect(() => {
         window.scrollTo(0, 0);
-
-        // Détection mobile
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
         checkMobile();
         window.addEventListener('resize', checkMobile);
-
-        // Gestion navbar mobile auto-hide on scroll
-        const handleScroll = () => {
-            const currentScrollY = window.scrollY;
-            if (currentScrollY > lastScrollY && currentScrollY > 100) {
-                setShowMobileNav(false);
-            } else {
-                setShowMobileNav(true);
-            }
-            setLastScrollY(currentScrollY);
-        };
-
-        if (isMobile) {
-            window.addEventListener('scroll', handleScroll, { passive: true });
-        }
-
-        return () => {
-            window.removeEventListener('resize', checkMobile);
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, [lastScrollY, isMobile]);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     // Charger les voix françaises (fr-FR uniquement)
     useEffect(() => {
@@ -618,63 +617,47 @@ function CoursesContent() {
 
 
     return (
-        <main className={`min-h-screen bg-[#020617] text-white font-sans selection:bg-[#06d6a0] selection:text-black flex flex-col ${isMobile ? 'pb-20' : ''}`}>
+        <main className={`min-h-screen bg-[var(--bg)] text-[var(--ink)] font-sans selection:bg-[var(--sun-soft)] flex flex-col ${isMobile ? 'pb-20' : ''}`}>
             {/* Animated Background */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#06d6a0] rounded-full blur-[180px] opacity-5 animate-pulse" style={{ animationDuration: '10s' }} />
-                <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#8b5cf6] rounded-full blur-[150px] opacity-5 animate-pulse" style={{ animationDuration: '12s', animationDelay: '3s' }} />
+                <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[var(--lab)] rounded-full blur-[180px] opacity-5 animate-pulse" style={{ animationDuration: '10s' }} />
+                <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[var(--lab)] rounded-full blur-[150px] opacity-5 animate-pulse" style={{ animationDuration: '12s', animationDelay: '3s' }} />
             </div>
 
-            {/* Navbar Premium - Desktop Only on Mobile (replaced by bottom nav) */}
-            <nav className={`fixed top-0 w-full z-50 border-b border-white/[0.06] bg-[#020617]/80 backdrop-blur-xl ${isMobile ? 'hidden' : ''}`}>
-                <div className="max-w-7xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-2 group">
-                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-[#06d6a0] to-[#8b5cf6] flex items-center justify-center font-bold text-white group-hover:scale-110 transition-transform shadow-lg shadow-[#06d6a0]/20">
-                            <BookOpen size={16} className="sm:w-[18px] sm:h-[18px]" />
-                        </div>
-                        <span className="font-bold text-lg sm:text-xl tracking-tight">SymLab <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6]">Cours</span></span>
-                    </Link>
-                    <div className="flex gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-gray-400">
-                        <Link href="/engineering" className="hover:text-white transition-colors hidden sm:block">Ingénierie</Link>
-                        <Link href="/simulations" className="hover:text-white transition-colors">Simulations</Link>
-                        <Link href="/code" className="hover:text-white transition-colors">Notebook</Link>
-                    </div>
-                </div>
-            </nav>
 
-            <div className="flex flex-1 pt-14 sm:pt-16">
+            <div className="flex flex-1 pt-16 sm:pt-18">
                 {/* Sidebar Premium - Levels (Hidden if structured course is open) */}
                 {!selectedCourse && (
-                    <div className="w-64 border-r border-white/[0.06] bg-gradient-to-b from-[#0a0f1e] to-[#020617] hidden md:flex flex-col fixed h-[calc(100vh-4rem)] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10">
+                    <div className="w-64 border-r border-[var(--line)] bg-[var(--surface)] hidden md:flex flex-col fixed h-[calc(100vh-4rem)] overflow-y-auto ">
                         <div className="p-5">
                             {/* Logo Section */}
-                            <div className="flex items-center gap-3 mb-6 pb-5 border-b border-white/5">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#06d6a0]/20 to-[#8b5cf6]/20 flex items-center justify-center border border-white/10">
-                                    <GraduationCap size={20} className="text-[#06d6a0]" />
+                            <div className="flex items-center gap-3 mb-6 pb-5 border-b border-[var(--line)]">
+                                <div className="w-10 h-10 rounded-xl bg-[var(--lab-soft)] flex items-center justify-center border border-[var(--line)]">
+                                    <GraduationCap size={20} className="text-[var(--lab)]" />
                                 </div>
                                 <div>
-                                    <div className="text-xs font-bold text-[#06d6a0] uppercase tracking-widest">Niveaux</div>
+                                    <div className="text-xs font-bold text-[var(--lab)] uppercase tracking-widest">Niveaux</div>
                                 </div>
                             </div>
 
                             {/* Collège Section */}
                             <div className="mb-4">
-                                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 pl-3">📚 Collège</div>
+                                <div className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider mb-2 pl-3">📚 Collège</div>
                                 <div className="space-y-1">
                                     {['6ème', '5ème', '4ème', '3ème'].map((level) => (
                                         <button
                                             key={level}
                                             onClick={() => setActiveLevel(level)}
                                             className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group ${activeLevel === level
-                                                ? 'bg-gradient-to-r from-[#06d6a0]/15 to-[#06d6a0]/5 text-[#06d6a0] border border-[#06d6a0]/20 shadow-lg shadow-[#06d6a0]/5'
-                                                : 'text-slate-400 hover:bg-white/5 hover:text-white border border-transparent'
+                                                ? 'bg-[var(--lab-soft)] text-[var(--lab-strong)] border border-[var(--lab)]'
+                                                : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] border border-transparent'
                                                 }`}
                                         >
                                             <span className="flex items-center gap-2">
-                                                <span className={`w-2 h-2 rounded-full ${activeLevel === level ? 'bg-[#06d6a0]' : 'bg-gray-600 group-hover:bg-gray-400'}`} />
+                                                <span className={`w-2 h-2 rounded-full ${activeLevel === level ? 'bg-[var(--lab)]' : 'bg-[var(--line)] group-hover:bg-[var(--muted)]'}`} />
                                                 {level}
                                             </span>
-                                            {activeLevel === level && <ChevronRight size={14} className="text-[#06d6a0]" />}
+                                            {activeLevel === level && <ChevronRight size={14} className="text-[var(--lab)]" />}
                                         </button>
                                     ))}
                                 </div>
@@ -682,22 +665,22 @@ function CoursesContent() {
 
                             {/* Lycée Section */}
                             <div className="mb-4">
-                                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2 pl-3">🎓 Lycée</div>
+                                <div className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider mb-2 pl-3">🎓 Lycée</div>
                                 <div className="space-y-1">
                                     {['Seconde', 'Première', 'Terminale'].map((level) => (
                                         <button
                                             key={level}
                                             onClick={() => setActiveLevel(level)}
                                             className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group ${activeLevel === level
-                                                ? 'bg-gradient-to-r from-[#8b5cf6]/15 to-[#8b5cf6]/5 text-[#8b5cf6] border border-[#8b5cf6]/20 shadow-lg shadow-[#8b5cf6]/5'
-                                                : 'text-slate-400 hover:bg-white/5 hover:text-white border border-transparent'
+                                                ? 'bg-[var(--lab-soft)] text-[var(--lab-strong)] border border-[var(--lab)]'
+                                                : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] border border-transparent'
                                                 }`}
                                         >
                                             <span className="flex items-center gap-2">
-                                                <span className={`w-2 h-2 rounded-full ${activeLevel === level ? 'bg-[#8b5cf6]' : 'bg-gray-600 group-hover:bg-gray-400'}`} />
+                                                <span className={`w-2 h-2 rounded-full ${activeLevel === level ? 'bg-[var(--lab)]' : 'bg-[var(--line)] group-hover:bg-[var(--muted)]'}`} />
                                                 {level}
                                             </span>
-                                            {activeLevel === level && <ChevronRight size={14} className="text-[#8b5cf6]" />}
+                                            {activeLevel === level && <ChevronRight size={14} className="text-[var(--lab)]" />}
                                         </button>
                                     ))}
                                 </div>
@@ -707,15 +690,15 @@ function CoursesContent() {
                         </div>
 
                         {/* Quick Stats */}
-                        <div className="mt-auto p-5 border-t border-white/5">
+                        <div className="mt-auto p-5 border-t border-[var(--line)]">
                             <div className="grid grid-cols-2 gap-2">
-                                <div className="bg-white/5 rounded-xl p-3 text-center">
-                                    <div className="text-lg font-bold text-[#06d6a0]">{filteredCourses.length}</div>
-                                    <div className="text-[10px] text-gray-500 uppercase">Cours</div>
+                                <div className="bg-[var(--surface-2)] rounded-xl p-3 text-center">
+                                    <div className="text-lg font-bold text-[var(--lab)]">{filteredCourses.length}</div>
+                                    <div className="text-[10px] text-[var(--muted)] uppercase">Cours</div>
                                 </div>
-                                <div className="bg-white/5 rounded-xl p-3 text-center">
-                                    <div className="text-lg font-bold text-[#8b5cf6]">∞</div>
-                                    <div className="text-[10px] text-gray-500 uppercase">Chapitres</div>
+                                <div className="bg-[var(--surface-2)] rounded-xl p-3 text-center">
+                                    <div className="text-lg font-bold text-[var(--lab)]">∞</div>
+                                    <div className="text-[10px] text-[var(--muted)] uppercase">Chapitres</div>
                                 </div>
                             </div>
                         </div>
@@ -723,21 +706,21 @@ function CoursesContent() {
                 )}
 
                 {/* Main Content */}
-                <div className={`flex-1 ${!selectedCourse ? 'md:ml-64' : ''} p-2 sm:p-4 md:p-8 lg:p-12`}>
+                <div className={`flex-1 min-w-0 ${!selectedCourse ? 'md:ml-64' : ''} p-2 sm:p-4 md:p-8 lg:p-12`}>
 
                     {!selectedCourse ? (
                         // COURSE LIST VIEW
                         <>
                             {/* Mobile Level Selector - Premium Style */}
                             <div className="md:hidden mb-4">
-                                <div className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-[#0a0f1e] to-[#0F1115] border border-white/10">
-                                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#06d6a0]/20 to-[#8b5cf6]/20 flex items-center justify-center flex-shrink-0">
-                                        <GraduationCap size={18} className="text-[#06d6a0]" />
+                                <div className="flex items-center gap-3 p-3 rounded-2xl bg-[var(--surface)] shadow-[var(--shadow)] border border-[var(--line)]">
+                                    <div className="w-10 h-10 rounded-xl bg-[var(--lab-soft)] flex items-center justify-center flex-shrink-0">
+                                        <GraduationCap size={18} className="text-[var(--lab)]" />
                                     </div>
                                     <select
                                         value={activeLevel}
                                         onChange={(e) => setActiveLevel(e.target.value)}
-                                        className="flex-1 bg-transparent border-none text-white font-bold focus:outline-none text-base appearance-none cursor-pointer"
+                                        className="flex-1 !bg-transparent !border-none text-[var(--ink)] font-bold focus:outline-none text-base appearance-none cursor-pointer"
                                     >
                                         <optgroup label="📚 Collège">
                                             <option value="6ème">6ème</option>
@@ -752,7 +735,7 @@ function CoursesContent() {
                                         </optgroup>
 
                                     </select>
-                                    <ChevronRight size={18} className="text-gray-500 rotate-90" />
+                                    <ChevronRight size={18} className="text-[var(--muted)] rotate-90" />
                                 </div>
                             </div>
 
@@ -761,12 +744,12 @@ function CoursesContent() {
                                 <div className="flex items-center justify-between flex-wrap gap-3">
                                     <div>
                                         <h1 className="text-2xl sm:text-3xl md:text-4xl font-black flex items-center gap-2 sm:gap-3">
-                                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-gray-400">Cours de</span>
-                                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06d6a0] to-[#8b5cf6]">{activeLevel}</span>
+                                            <span>Cours de</span>
+                                            <span className="text-[var(--lab)]">{activeLevel}</span>
                                         </h1>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-gray-400">
+                                        <span className="px-3 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--line)] text-xs font-bold text-[var(--muted)]">
                                             {filteredCourses.length} cours
                                         </span>
                                     </div>
@@ -780,8 +763,8 @@ function CoursesContent() {
                                         key={subject}
                                         onClick={() => setActiveSubject(subject)}
                                         className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 active:scale-95 ${activeSubject === subject
-                                            ? 'bg-gradient-to-r from-[#06d6a0] to-[#4ade80] text-black shadow-lg shadow-[#06d6a0]/20'
-                                            : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border border-white/5'
+                                            ? 'bg-[var(--lab)] text-[var(--on-lab)] shadow-sm'
+                                            : 'bg-[var(--surface-2)] text-[var(--muted)] hover:bg-[var(--lab-soft)] hover:text-[var(--ink)] border border-[var(--line)]'
                                             }`}
                                     >
                                         {subject}
@@ -795,7 +778,7 @@ function CoursesContent() {
                                     {filteredCourses.map((course, idx) => (
                                         <div
                                             key={course.id}
-                                            className="group relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0F1115] to-[#020617] border border-white/[0.06] p-4 sm:p-5 hover:border-[#06d6a0]/30 transition-all duration-500 active:scale-[0.98] hover:-translate-y-1 sm:hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(6,214,160,0.1)] overflow-hidden cursor-pointer"
+                                            className="group relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] shadow-[var(--shadow)] border border-[var(--line)] p-4 sm:p-5 hover:border-[var(--lab)] transition-all duration-500 active:scale-[0.98] hover:-translate-y-1 sm:hover:-translate-y-2 hover:shadow-[var(--shadow)] overflow-hidden cursor-pointer"
                                             onClick={() => handleCourseSelect(course)}
                                             style={{ animationDelay: `${idx * 50}ms` }}
                                         >
@@ -805,31 +788,31 @@ function CoursesContent() {
                                             </div>
 
                                             {/* Gradient Glow */}
-                                            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#06d6a0] rounded-full blur-[80px] opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none" />
+                                            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[var(--lab)] rounded-full blur-[80px] opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none" />
 
                                             <div className="relative z-10">
                                                 {/* Top Bar: Icon + Title + Subject */}
                                                 <div className="flex items-center gap-3 mb-3">
-                                                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-xl sm:text-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 group-hover:scale-110 group-hover:border-[#06d6a0]/30 transition-all duration-300 shadow-inner flex-shrink-0">
+                                                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-xl sm:text-2xl bg-[var(--surface-2)] border border-[var(--line)] group-hover:scale-110 group-hover:border-[var(--lab)] transition-all duration-300 shadow-inner flex-shrink-0">
                                                         {course.icon}
                                                     </div>
                                                     <div className="flex-1 min-w-0">
-                                                        <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-[#06d6a0] transition-colors truncate">
+                                                        <h3 className="text-sm sm:text-base font-bold text-[var(--ink)] group-hover:text-[var(--lab)] transition-colors line-clamp-2">
                                                             {course.title}
                                                         </h3>
-                                                        <span className="text-[10px] sm:text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                        <span className="text-[10px] sm:text-xs font-medium text-[var(--muted)] uppercase tracking-wider">
                                                             {course.subject}
                                                         </span>
                                                     </div>
                                                 </div>
 
                                                 {/* Bottom: Type + Action */}
-                                                <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                                                <div className="flex items-center justify-between pt-2 border-t border-[var(--line)]">
                                                     <div className="flex items-center gap-1.5">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-[#06d6a0]" />
-                                                        <span className="text-[10px] sm:text-xs text-gray-500 font-medium">{structuredCourses[course.id] ? 'Interactif' : 'PDF'}</span>
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--lab)]" />
+                                                        <span className="text-[10px] sm:text-xs text-[var(--muted)] font-medium">{structuredCourses[course.id] ? 'Interactif' : 'PDF'}</span>
                                                     </div>
-                                                    <div className="flex items-center gap-1 text-[#06d6a0] font-bold text-xs sm:text-sm group-hover:gap-2 transition-all">
+                                                    <div className="flex items-center gap-1 text-[var(--lab)] font-bold text-xs sm:text-sm group-hover:gap-2 transition-all">
                                                         <span>{structuredCourses[course.id] ? 'Commencer' : 'Voir'}</span>
                                                         <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                                                     </div>
@@ -839,12 +822,12 @@ function CoursesContent() {
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-center py-20 bg-[#0F1115] rounded-3xl border border-white/5 border-dashed">
-                                    <div className="w-16 h-16 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-4 text-gray-600">
+                                <div className="text-center py-20 bg-[var(--surface)] rounded-3xl border border-[var(--line)] border-dashed">
+                                    <div className="w-16 h-16 mx-auto rounded-full bg-[var(--surface-2)] flex items-center justify-center mb-4 text-[var(--muted)]">
                                         <BookOpen size={32} />
                                     </div>
-                                    <h3 className="text-xl font-bold text-gray-400 mb-2">Aucun cours disponible</h3>
-                                    <p className="text-gray-600">
+                                    <h3 className="text-xl font-bold text-[var(--muted)] mb-2">Aucun cours disponible</h3>
+                                    <p className="text-[var(--muted)]">
                                         Les ressources pour {activeSubject} en {activeLevel} seront bientôt ajoutées.
                                     </p>
                                 </div>
@@ -852,12 +835,13 @@ function CoursesContent() {
                         </>
                     ) : (
                         // STRUCTURED COURSE VIEW OR PDF VIEWER
-                        <div className="h-[calc(100vh-8rem)] flex flex-col">
+                        <div className="lg:h-[calc(100vh-8rem)] flex flex-col">
                             {/* Header dynamique */}
-                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mb-6">
+                            <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                                 <button
                                     onClick={() => router.push('/courses')}
-                                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white transition-colors"
+                                    aria-label="Retour à la liste des cours"
+                                    className="p-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--lab-soft)] text-[var(--ink)] transition-colors shrink-0"
                                 >
                                     <ArrowLeft size={20} />
                                 </button>
@@ -868,10 +852,10 @@ function CoursesContent() {
                                     </h2>
                                     {selectedCourse.isProject && (
                                         <div className="flex flex-wrap items-center gap-2 mt-2">
-                                            <span className="px-2 py-1 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-400 text-xs font-bold border border-cyan-500/30">
+                                            <span className="px-2 py-1 rounded-full bg-gradient-to-r bg-[var(--pc-soft)] text-[var(--pc)] text-xs font-bold border border-[var(--line)]">
                                                 📊 Data Science Appliquée
                                             </span>
-                                            <span className="px-2 py-1 rounded-full bg-white/5 text-gray-400 text-xs">
+                                            <span className="px-2 py-1 rounded-full bg-[var(--surface-2)] text-[var(--muted)] text-xs">
                                                 Projet #{selectedCourse.projectNumber}
                                             </span>
                                         </div>
@@ -881,13 +865,13 @@ function CoursesContent() {
 
                             {structuredCourses[selectedCourse.id] ? (
                                 // STRUCTURED VIEW (Chapters + Exercises)
-                                <div className="flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 overflow-hidden">
+                                <div className="flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 lg:overflow-hidden lg:min-h-0">
                                     {/* Chapters Sidebar - Hidden on mobile, shown on large screens */}
-                                    <div className="hidden lg:flex lg:flex-col w-80 bg-[#0F1115] rounded-2xl border border-white/10 overflow-hidden max-h-[calc(100vh-12rem)]">
-                                        <div className="p-4 border-b border-white/10 bg-white/5 flex-shrink-0">
-                                            <h3 className="font-bold text-sm uppercase tracking-wider text-gray-400">Chapitres</h3>
+                                    <div className="hidden lg:flex lg:flex-col w-80 bg-[var(--surface)] rounded-2xl border border-[var(--line)] overflow-hidden max-h-[calc(100vh-12rem)]">
+                                        <div className="p-4 border-b border-[var(--line)] bg-[var(--surface-2)] flex-shrink-0">
+                                            <h3 className="font-bold text-sm uppercase tracking-wider text-[var(--muted)]">Chapitres</h3>
                                         </div>
-                                        <div className="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent hover:scrollbar-thumb-white/30">
+                                        <div className="flex-1 overflow-y-auto p-2 space-y-1 ">
                                             {structuredCourses[selectedCourse.id].chapters.map((chapter, index, arr) => {
                                                 const prevChapter = arr[index - 1];
                                                 const showDivider = !prevChapter || prevChapter.part !== chapter.part;
@@ -895,7 +879,7 @@ function CoursesContent() {
                                                 return (
                                                     <div key={chapter.id}>
                                                         {showDivider && chapter.part && (
-                                                            <div className="px-3 py-2 mt-4 mb-2 text-xs font-bold text-[#06d6a0] uppercase tracking-widest bg-[#06d6a0]/5 rounded border border-[#06d6a0]/10 backdrop-blur-sm sticky top-0 z-10 mx-1">
+                                                            <div className="px-3 py-2 mt-4 mb-2 text-xs font-bold text-[var(--lab-strong)] uppercase tracking-widest bg-[var(--lab-soft)] rounded border border-[var(--line)] sticky top-0 z-10 mx-1">
                                                                 {chapter.part}
                                                             </div>
                                                         )}
@@ -905,12 +889,12 @@ function CoursesContent() {
                                                                 setShowExercises(false);
                                                             }}
                                                             className={`w-full text-left p-3 rounded-lg text-sm transition-all border ${activeChapter?.id === chapter.id
-                                                                ? 'bg-[#06d6a0]/10 text-[#06d6a0] font-bold border-[#06d6a0]/30 shadow-lg shadow-[#06d6a0]/10'
-                                                                : 'text-gray-400 border-transparent hover:bg-white/5 hover:text-white hover:border-white/5'
+                                                                ? 'bg-[var(--lab-soft)] text-[var(--lab-strong)] font-bold border-[var(--lab)]'
+                                                                : 'text-[var(--muted)] border-transparent hover:bg-[var(--surface-2)] hover:text-[var(--ink)] hover:border-[var(--line)]'
                                                                 }`}
                                                         >
                                                             <div className="flex items-center gap-3">
-                                                                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${activeChapter?.id === chapter.id ? 'bg-white/20' : 'bg-white/5'}`}>
+                                                                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${activeChapter?.id === chapter.id ? 'bg-[var(--surface)]' : 'bg-[var(--surface-2)]'}`}>
                                                                     {index + 1}
                                                                 </span>
                                                                 {chapter.title.replace(/^\d+\.\s*/, '')}
@@ -923,20 +907,17 @@ function CoursesContent() {
                                     </div>
 
                                     {/* Content Area */}
-                                    <div className="flex-1 bg-[#0F1115] rounded-2xl border border-white/10 flex flex-col overflow-hidden relative">
-                                        {/* Mobile Chapter Selector (Tablet only now) */}
-                                        <div className={`lg:hidden p-4 border-b border-white/10 bg-black/20 ${isMobile ? 'hidden' : ''}`}>
-                                            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
-                                                Chapitre
+                                    <div ref={contentCardRef} className="flex-1 min-w-0 bg-[var(--surface)] rounded-2xl border border-[var(--line)] flex flex-col overflow-clip lg:overflow-hidden relative">
+                                        {/* Choix du chapitre sur téléphone et tablette (la liste latérale n'apparaît que sur grand écran) */}
+                                        <div className="lg:hidden p-3 sm:p-4 border-b border-[var(--line)] bg-[var(--surface-2)]">
+                                            <label htmlFor="choix-chapitre" className="block text-xs font-bold text-[var(--muted)] uppercase tracking-wider mb-2">
+                                                Chapitre {structuredCourses[selectedCourse.id].chapters.findIndex(c => c.id === activeChapter?.id) + 1} sur {structuredCourses[selectedCourse.id].chapters.length}
                                             </label>
                                             <select
+                                                id="choix-chapitre"
                                                 value={activeChapter?.id || ''}
-                                                onChange={(e) => {
-                                                    const chapter = structuredCourses[selectedCourse.id].chapters.find(c => c.id === e.target.value);
-                                                    setActiveChapter(chapter);
-                                                    setShowExercises(false);
-                                                }}
-                                                className="w-full px-3 py-2 rounded-lg bg-[#0F1115] border border-white/10 text-white text-sm focus:border-blue-500 focus:outline-none"
+                                                onChange={(e) => goToChapter(structuredCourses[selectedCourse.id].chapters.find(c => c.id === e.target.value))}
+                                                className="w-full px-3 py-3 rounded-lg !bg-[var(--surface)] !border !border-[var(--line)] text-[var(--ink)] text-base font-semibold focus:!border-[var(--lab)] focus:outline-none"
                                             >
                                                 {structuredCourses[selectedCourse.id].chapters.map((chapter, index) => (
                                                     <option key={chapter.id} value={chapter.id}>
@@ -948,14 +929,14 @@ function CoursesContent() {
 
                                         {/* En-tête de section unique (Leçon + Exercices intégrés) */}
                                         {!selectedCourse.isProject && activeChapter && (
-                                            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-black/20">
-                                                <span className="text-xs font-bold uppercase tracking-wider text-[#06d6a0]">
+                                            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[var(--line)] bg-[var(--surface-2)]">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--lab)]">
                                                     {activeChapter.part || (selectedCourse.id.includes('entrainement') ? '✏️ Exercices' : '📖 Leçon')}
                                                 </span>
                                                 {(activeChapter.defis?.length > 0 || activeChapter.exercises?.length > 0) && !selectedCourse.id.includes('entrainement') && (
                                                     <a
                                                         href="#chapter-exercises"
-                                                        className="text-xs font-bold text-gray-300 hover:text-[#06d6a0] transition-colors"
+                                                        className="text-xs font-bold text-[var(--muted)] hover:text-[var(--lab)] transition-colors"
                                                     >
                                                         Exercices ({(activeChapter.defis || activeChapter.exercises).length}) ↓
                                                     </a>
@@ -964,32 +945,32 @@ function CoursesContent() {
                                         )}
 
                                         {/* Scrollable Content - Always show Lesson */}
-                                        <div className={`flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent ${isMobile ? 'p-4 pb-32' : 'p-8'}`}>
+                                        <div ref={contentScrollRef} className="flex-1 lg:overflow-y-auto p-4 sm:p-6 lg:p-8">
                                             <div className="max-w-4xl mx-auto">
 
-                                                <h2 className="text-2xl md:text-4xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-white leading-tight">
+                                                <h2 className="text-2xl md:text-4xl font-black mb-4 text-[var(--ink)] leading-tight">
                                                     {activeChapter?.title}
                                                 </h2>
 
                                                 {/* Bouton Écouter */}
                                                 {activeChapter?.content && (
-                                                    <div className="flex items-center gap-3 mb-6 p-3 rounded-xl bg-[#2DD4BF]/10 border border-[#2DD4BF]/20">
+                                                    <div className="flex items-center gap-3 mb-6 p-3 rounded-xl bg-[var(--lab-soft)] border border-[var(--line)]">
                                                         <span className="text-xl">🎧</span>
                                                         <div className="flex-1">
-                                                            <div className="text-sm font-medium text-white">Écouter ce chapitre</div>
-                                                            <div className="text-xs text-gray-400">Voix française naturelle</div>
+                                                            <div className="text-sm font-medium text-[var(--ink)]">Écouter ce chapitre</div>
+                                                            <div className="text-xs text-[var(--muted)]">Voix française naturelle</div>
                                                         </div>
                                                         {isSpeaking ? (
                                                             <div className="flex items-center gap-2">
                                                                 <button
                                                                     onClick={togglePause}
-                                                                    className={`p-2 rounded-lg transition-all ${isPaused ? 'bg-yellow-500/20 text-yellow-400' : 'bg-blue-500/20 text-blue-400'}`}
+                                                                    className={`p-2 rounded-lg transition-all ${isPaused ? 'bg-[var(--sun-soft)] text-[var(--sun-ink)]' : 'bg-[var(--pc-soft)] text-[var(--pc)]'}`}
                                                                 >
                                                                     {isPaused ? '▶️' : '⏸️'}
                                                                 </button>
                                                                 <button
                                                                     onClick={stopSpeaking}
-                                                                    className="p-2 rounded-lg bg-red-500/20 text-red-400"
+                                                                    className="p-2 rounded-lg bg-[var(--bad-soft)] text-[var(--bad)]"
                                                                 >
                                                                     ⏹️
                                                                 </button>
@@ -997,7 +978,7 @@ function CoursesContent() {
                                                         ) : (
                                                             <button
                                                                 onClick={() => startSpeaking(activeChapter.content)}
-                                                                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2DD4BF] text-black font-bold hover:bg-[#2DD4BF]/90 transition-all"
+                                                                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--lab)] text-[var(--on-lab)] font-bold hover:bg-[var(--lab-strong)] transition-all"
                                                             >
                                                                 ▶️ Écouter
                                                             </button>
@@ -1005,37 +986,28 @@ function CoursesContent() {
                                                     </div>
                                                 )}
                                                 {activeChapter?.story && (
-                                                    <div className="mb-8 md:mb-10 p-4 md:p-6 rounded-2xl bg-gradient-to-br from-indigo-900/20 to-purple-900/20 border border-indigo-500/20 relative overflow-hidden group hover:border-indigo-500/40 transition-all">
+                                                    <div className="mb-8 md:mb-10 p-4 md:p-6 rounded-2xl bg-[var(--prog-soft)] border border-[var(--line)] relative overflow-hidden group transition-all">
                                                         <div className="absolute top-0 right-0 p-6 text-8xl opacity-5 group-hover:opacity-10 transition-opacity select-none">📖</div>
-                                                        <h3 className="text-lg font-bold text-indigo-300 mb-3 flex items-center gap-2">
+                                                        <h3 className="text-lg font-bold text-[var(--prog)] mb-3 flex items-center gap-2">
                                                             <span className="text-xl">✨</span> La Petite Histoire
                                                         </h3>
-                                                        <p className="text-gray-300 italic leading-relaxed text-base md:text-lg font-serif">
+                                                        <p className="text-[var(--muted)] italic leading-relaxed text-base md:text-lg font-serif">
                                                             &quot;{activeChapter.story}&quot;
                                                         </p>
                                                     </div>
                                                 )}
 
                                                 {/* Main Content */}
-                                                <div className="prose prose-invert prose-sm md:prose-lg max-w-none  
-                                                        prose-headings:text-gray-100 prose-headings:font-bold prose-headings:tracking-tight
-                                                        prose-p:text-gray-300 prose-p:leading-relaxed
-                                                        prose-strong:text-white prose-strong:font-black
-                                                        prose-ul:text-gray-300 prose-li:marker:text-blue-500
-                                                        prose-code:text-[#2DD4BF] prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-mono prose-code:text-sm
-                                                        prose-pre:bg-gradient-to-br prose-pre:from-[#1a1f2e] prose-pre:to-[#0d1117] prose-pre:border prose-pre:border-cyan-500/20 prose-pre:rounded-xl prose-pre:shadow-lg prose-pre:shadow-cyan-500/5
-                                                        prose-img:rounded-xl prose-img:border prose-img:border-white/10 prose-img:mx-auto prose-img:block prose-img:shadow-lg
-                                                        prose-table:border-collapse prose-th:bg-white/5 prose-th:border prose-th:border-white/10 prose-th:px-4 prose-th:py-2
-                                                        prose-td:border prose-td:border-white/10 prose-td:px-4 prose-td:py-2">
+                                                <div className="lecon">
 
                                                     {/* Module Info Banner for Data Science Projects */}
                                                     {selectedCourse.isProject && activeChapter?.part && (
-                                                        <div className="not-prose mb-8 p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 border border-cyan-500/20">
+                                                        <div className="not-prose mb-8 p-4 rounded-xl bg-[var(--pc-soft)] border border-[var(--line)]">
                                                             <div className="flex items-center gap-3">
                                                                 <span className="text-3xl">📚</span>
                                                                 <div>
-                                                                    <div className="text-cyan-400 font-bold text-sm uppercase tracking-wider">{activeChapter.part}</div>
-                                                                    <div className="text-gray-400 text-sm">Objectif : Maîtriser les concepts clés de ce module</div>
+                                                                    <div className="text-[var(--lab-strong)] font-bold text-sm uppercase tracking-wider">{activeChapter.part}</div>
+                                                                    <div className="text-[var(--muted)] text-sm">Objectif : Maîtriser les concepts clés de ce module</div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -1046,15 +1018,15 @@ function CoursesContent() {
                                                         rehypePlugins={[rehypeRaw, rehypeKatex]}
                                                         components={{
                                                             pre: ({ children }) => (
-                                                                <div className="not-prose my-6 rounded-xl overflow-hidden border border-cyan-500/30 shadow-lg shadow-cyan-500/10">
-                                                                    <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-b border-cyan-500/20">
+                                                                <div className="not-prose my-6 rounded-xl overflow-hidden border border-[var(--line)] shadow-sm">
+                                                                    <div className="flex items-center gap-2 px-4 py-2 bg-[var(--device)] border-b border-[var(--line)]">
                                                                         <div className="flex gap-1.5">
                                                                             <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
                                                                             <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                                                                             <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
                                                                         </div>
-                                                                        <span className="text-cyan-400 text-xs font-mono ml-2">Python</span>
-                                                                        <span className="ml-auto text-gray-500 text-xs">💡 Code exécutable</span>
+                                                                        <span className="text-[var(--screen-ink)] text-xs font-mono ml-2">Python</span>
+                                                                        <span className="ml-auto text-[var(--metal)] text-xs">💡 Code exécutable</span>
                                                                     </div>
                                                                     <pre className="!bg-[#0d1117] !m-0 !rounded-none !border-0 p-4 overflow-x-auto text-sm">
                                                                         {children}
@@ -1064,7 +1036,7 @@ function CoursesContent() {
                                                             code: ({ className, children, ...props }) => {
                                                                 const isInline = !className;
                                                                 if (isInline) {
-                                                                    return <code className="text-[#2DD4BF] bg-white/10 px-1.5 py-0.5 rounded font-mono text-sm" {...props}>{children}</code>;
+                                                                    return <code className="text-[var(--lab-strong)] bg-[var(--lab-soft)] px-1.5 py-0.5 rounded font-mono text-sm" {...props}>{children}</code>;
                                                                 }
                                                                 return <code className="font-mono text-sm text-gray-200" {...props}>{children}</code>;
                                                             }
@@ -1076,14 +1048,14 @@ function CoursesContent() {
 
                                                 {/* Key Points / Summary */}
                                                 {activeChapter?.summary && (
-                                                    <div className="mt-12 p-6 rounded-2xl bg-emerald-900/10 border border-emerald-500/20">
-                                                        <h3 className="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">
+                                                    <div className="mt-12 p-6 rounded-2xl bg-[var(--ok-soft)] border border-[var(--line)]">
+                                                        <h3 className="text-lg font-bold text-[var(--ok)] mb-4 flex items-center gap-2">
                                                             <span className="text-xl">💡</span> Ce qu&apos;il faut retenir
                                                         </h3>
                                                         <ul className="space-y-3">
                                                             {activeChapter.summary.map((point, idx) => (
-                                                                <li key={idx} className="flex items-start gap-3 text-gray-300 text-base">
-                                                                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2.5 shrink-0"></div>
+                                                                <li key={idx} className="flex items-start gap-3 text-[var(--muted)] text-base">
+                                                                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] mt-2.5 shrink-0"></div>
                                                                     <div className="flex-1">
                                                                         <ReactMarkdown
                                                                             remarkPlugins={[remarkMath]}
@@ -1100,13 +1072,13 @@ function CoursesContent() {
 
                                                 {/* Analogie Pédagogique */}
                                                 {activeChapter?.analogy && (
-                                                    <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-amber-900/20 via-orange-900/10 to-yellow-900/20 border border-amber-500/20 relative overflow-hidden group hover:border-amber-500/40 transition-all">
+                                                    <div className="mt-12 p-6 rounded-2xl bg-[var(--sun-soft)] border border-[var(--line)] relative overflow-hidden group transition-all">
                                                         <div className="absolute top-0 right-0 p-6 text-8xl opacity-5 group-hover:opacity-10 transition-opacity select-none">🌍</div>
-                                                        <h3 className="text-lg font-bold text-amber-300 mb-4 flex items-center gap-2">
+                                                        <h3 className="text-lg font-bold text-[var(--sun-ink)] mb-4 flex items-center gap-2">
                                                             <span className="text-2xl">{activeChapter.analogy.title.split(' ')[0]}</span>
                                                             {activeChapter.analogy.title.replace(/^[^\s]+\s/, '')}
                                                         </h3>
-                                                        <div className="prose prose-invert prose-sm max-w-none prose-strong:text-amber-200 prose-strong:font-bold prose-p:text-gray-300 prose-p:leading-relaxed">
+                                                        <div className="lecon lecon-compacte">
                                                             <ReactMarkdown
                                                                 remarkPlugins={[remarkMath]}
                                                                 rehypePlugins={[rehypeRaw, rehypeKatex]}
@@ -1119,24 +1091,24 @@ function CoursesContent() {
 
                                                 {/* Lien vers la Simulation */}
                                                 {activeChapter?.simulation && (
-                                                    <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-cyan-900/30 via-blue-900/20 to-purple-900/20 border border-cyan-500/30 relative overflow-hidden group hover:scale-[1.01] transition-all cursor-pointer">
+                                                    <div className="mt-12 p-4 sm:p-6 rounded-2xl bg-[var(--lab-soft)] border border-[var(--lab)] relative overflow-hidden group hover:scale-[1.01] transition-all cursor-pointer">
                                                         <Link href={`/simulations/${activeChapter.simulation.id}?returnTo=courses&chapter=${activeChapter.id}`}>
-                                                            <div className="flex items-center gap-6">
-                                                                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-blue-500/30 flex items-center justify-center text-5xl border border-cyan-500/20 group-hover:scale-110 transition-transform shadow-lg shadow-cyan-500/10">
+                                                            <div className="flex items-center gap-3 sm:gap-6">
+                                                                <div className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-[var(--surface)] flex items-center justify-center text-3xl sm:text-5xl border border-[var(--line)] group-hover:scale-110 transition-transform shadow-sm">
                                                                     🎮
                                                                 </div>
-                                                                <div className="flex-1">
-                                                                    <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">
+                                                                <div className="flex-1 min-w-0">
+                                                                    <div className="text-xs font-bold text-[var(--lab-strong)] uppercase tracking-wider mb-1">
                                                                         🚀 Simulation Interactive
                                                                     </div>
-                                                                    <h4 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">
+                                                                    <h4 className="text-lg sm:text-xl font-bold text-[var(--ink)] mb-1 group-hover:text-[var(--lab)] transition-colors break-words">
                                                                         {activeChapter.simulation.title}
                                                                     </h4>
-                                                                    <p className="text-sm text-gray-400">
+                                                                    <p className="text-sm text-[var(--muted)]">
                                                                         Expérimente ce concept en 3D pour mieux le comprendre !
                                                                     </p>
                                                                 </div>
-                                                                <div className="text-3xl group-hover:translate-x-2 transition-transform">
+                                                                <div className="text-2xl sm:text-3xl shrink-0 group-hover:translate-x-2 transition-transform">
                                                                     →
                                                                 </div>
                                                             </div>
@@ -1147,11 +1119,11 @@ function CoursesContent() {
                                                 {/* Image Interactive du Chapitre */}
                                                 {activeChapter?.image && (
                                                     <div className="mt-12 group">
-                                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                                                        <div className="text-xs font-bold text-[var(--prog)] uppercase tracking-wider mb-3 flex items-center gap-2">
                                                             <span className="text-lg">🖼️</span> Illustration Interactive
                                                         </div>
                                                         <div
-                                                            className="relative rounded-2xl overflow-hidden border-2 border-purple-500/30 shadow-2xl shadow-purple-500/10 cursor-zoom-in transition-all duration-500 hover:border-purple-500/60 hover:shadow-purple-500/30"
+                                                            className="relative rounded-2xl overflow-hidden border border-[var(--line)] shadow-[var(--shadow)] cursor-zoom-in transition-all duration-500 hover:border-[var(--lab)]"
                                                             onClick={(e) => {
                                                                 const img = e.currentTarget.querySelector('img');
                                                                 if (img) {
@@ -1213,14 +1185,14 @@ function CoursesContent() {
                                                 )}
                                                 {/* Afficher les exercices d'application dès que le chapitre en contient */}
                                                 {(activeChapter?.defis?.length > 0 || activeChapter?.exercises?.length > 0) && (
-                                                    <div id="chapter-exercises" className="mt-16 pt-10 border-t border-white/10 space-y-8">
+                                                    <div id="chapter-exercises" className="mt-16 pt-10 border-t border-[var(--line)] space-y-8">
                                                         <h2 className="text-2xl font-bold mb-6">
                                                             {selectedCourse.id.includes('entrainement') ? 'Questions' : "Exercices d'application"}
                                                         </h2>
                                                         {(activeChapter?.defis || activeChapter?.exercises || []).map((ex, idx) => (
-                                                            <div key={ex.id} className="bg-black/30 rounded-xl p-4 md:p-6 border border-white/10">
+                                                            <div key={ex.id} className="bg-[var(--surface)] rounded-xl p-4 md:p-6 border border-[var(--line)]">
                                                                 <div className="flex items-start gap-4 mb-4">
-                                                                    <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
+                                                                    <span className="w-8 h-8 rounded-full bg-[var(--lab)] text-[var(--on-lab)] flex items-center justify-center font-bold text-sm shrink-0">
                                                                         {idx + 1}
                                                                     </span>
                                                                     <div className="text-lg font-medium pt-1">
@@ -1237,10 +1209,10 @@ function CoursesContent() {
 
                                                                         let btnClass = "w-full text-left p-4 rounded-lg border transition-all ";
                                                                         if (isSelected) {
-                                                                            if (isCorrect) btnClass += "bg-green-500/20 border-green-500 text-green-400";
-                                                                            else btnClass += "bg-red-500/20 border-red-500 text-red-400";
+                                                                            if (isCorrect) btnClass += "bg-[var(--ok-soft)] border-[var(--ok)] text-[var(--ok)]";
+                                                                            else btnClass += "bg-[var(--bad-soft)] border-[var(--bad)] text-[var(--bad)]";
                                                                         } else {
-                                                                            btnClass += "bg-white/5 border-white/10 hover:bg-white/10";
+                                                                            btnClass += "bg-[var(--surface)] border-[var(--line)] hover:bg-[var(--lab-soft)]";
                                                                         }
 
                                                                         return (
@@ -1270,7 +1242,7 @@ function CoursesContent() {
                                                                 </div>
 
                                                                 {quizAnswers[`${activeChapter.id}-${ex.id}`] !== undefined && (
-                                                                    <div className={`mt-4 ml-0 md:ml-12 p-4 rounded-lg text-sm ${quizResults[`${activeChapter.id}-${ex.id}`] ? 'bg-green-900/20 text-green-300' : 'bg-red-900/20 text-red-300'}`}>
+                                                                    <div className={`mt-4 ml-0 md:ml-12 p-4 rounded-lg text-sm ${quizResults[`${activeChapter.id}-${ex.id}`] ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--bad-soft)] text-[var(--bad)]'}`}>
                                                                         <strong>Explication :</strong>
                                                                         <span className="inline-block ml-1">
                                                                             <ReactMarkdown
@@ -1287,12 +1259,37 @@ function CoursesContent() {
                                                         ))}
                                                     </div>
                                                 )}
+
+                                                {/* Chapitre précédent / suivant */}
+                                                {(() => {
+                                                    const chapters = structuredCourses[selectedCourse.id].chapters;
+                                                    const i = chapters.findIndex(c => c.id === activeChapter?.id);
+                                                    const prev = i > 0 ? chapters[i - 1] : null;
+                                                    const next = i >= 0 && i < chapters.length - 1 ? chapters[i + 1] : null;
+                                                    if (!prev && !next) return null;
+                                                    return (
+                                                        <nav aria-label="Changer de chapitre" className="mt-12 pt-6 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                            {prev ? (
+                                                                <button onClick={() => goToChapter(prev)} className="text-left p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--lab)] hover:bg-[var(--lab-soft)] transition-colors">
+                                                                    <span className="block text-xs font-bold uppercase tracking-wider text-[var(--muted)]">← Chapitre précédent</span>
+                                                                    <span className="block mt-1 font-bold text-[var(--ink)]">{prev.title}</span>
+                                                                </button>
+                                                            ) : <span className="hidden sm:block" />}
+                                                            {next && (
+                                                                <button onClick={() => goToChapter(next)} className="text-left sm:text-right p-4 rounded-xl border border-[var(--lab)] bg-[var(--lab-soft)] hover:bg-[var(--surface)] transition-colors">
+                                                                    <span className="block text-xs font-bold uppercase tracking-wider text-[var(--lab-strong)]">Chapitre suivant →</span>
+                                                                    <span className="block mt-1 font-bold text-[var(--ink)]">{next.title}</span>
+                                                                </button>
+                                                            )}
+                                                        </nav>
+                                                    );
+                                                })()}
                                             </div>
                                         </div>
                                     </div>
                                 </div>) : (
                                 // FALLBACK PDF VIEWER
-                                <div className="flex-1 bg-[#0F1115] rounded-2xl border border-white/10 overflow-hidden">
+                                <div className="flex-1 bg-[var(--surface)] rounded-2xl border border-[var(--line)] overflow-hidden">
                                     <iframe
                                         src={selectedCourse.file}
                                         className="w-full h-full"
@@ -1308,13 +1305,13 @@ function CoursesContent() {
             {/* Floating Audio Player */}
             {isSpeaking && (
                 <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-                    <div className="flex items-center gap-4 px-5 py-3 rounded-full bg-[#0F1115] border border-[#2DD4BF]/30 shadow-lg">
-                        <div className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse"></div>
-                        <span className="text-sm text-gray-300">Lecture en cours</span>
-                        <button onClick={togglePause} className={`p-2 rounded-full ${isPaused ? 'bg-yellow-500/20 text-yellow-400' : 'bg-blue-500/20 text-blue-400'}`}>
+                    <div className="flex items-center gap-4 px-5 py-3 rounded-full bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow)]">
+                        <div className="w-2 h-2 rounded-full bg-[var(--lab)] animate-pulse"></div>
+                        <span className="text-sm text-[var(--muted)]">Lecture en cours</span>
+                        <button onClick={togglePause} className={`p-2 rounded-full ${isPaused ? 'bg-[var(--sun-soft)] text-[var(--sun-ink)]' : 'bg-[var(--pc-soft)] text-[var(--pc)]'}`}>
                             {isPaused ? '▶️' : '⏸️'}
                         </button>
-                        <button onClick={stopSpeaking} className="p-2 rounded-full bg-red-500/20 text-red-400">
+                        <button onClick={stopSpeaking} className="p-2 rounded-full bg-[var(--bad-soft)] text-[var(--bad)]">
                             ⏹️
                         </button>
                     </div>
@@ -1326,7 +1323,7 @@ function CoursesContent() {
 
 export default function CoursesPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-black flex items-center justify-center text-[#2DD4BF]">Chargement...</div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[var(--bg)] flex items-center justify-center text-[var(--lab)]">Chargement...</div>}>
             <CoursesContent />
         </Suspense>
     );
