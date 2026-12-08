@@ -29,7 +29,8 @@ function Tube({ color, selected, label, title, onClick, tested }) {
       type="button"
       className="labo-tube"
       aria-pressed={selected}
-      aria-label={`${title || label}${tested ? ', déjà noté' : ''}`}
+      // Le nom lu commence par le texte affiché (« Savon »), puis précise (« eau savonneuse »).
+      aria-label={`${label}${title && title !== label ? ` (${title.toLowerCase()})` : ''}${tested ? ', déjà noté' : ''}`}
       title={title}
       onClick={onClick}
     >

@@ -20,15 +20,15 @@
   --sun-ink: #6A4700;
   --on-sun: #2A1C00;
   --on-ink-accent: #F2A900;
-  --ok: #1E7C49;
+  --ok: #1A6E40;
   --ok-soft: #D9EFE2;
-  --bad: #B5412B;
+  --bad: #A63B26;
   --bad-soft: #F6DED8;
-  --warn: #965F08;
+  --warn: #8A5706;
   --warn-soft: #F9E9CC;
   --pc: #2361A6;
   --pc-soft: #DAE7F5;
-  --svt: #1E7C49;
+  --svt: #1A6E40;
   --svt-soft: #D9EFE2;
   --ma: #A63460;
   --ma-soft: #F4DCE5;
@@ -199,15 +199,15 @@
   --sun-ink: #6A4700;
   --on-sun: #2A1C00;
   --on-ink-accent: #F2A900;
-  --ok: #1E7C49;
+  --ok: #1A6E40;
   --ok-soft: #D9EFE2;
-  --bad: #B5412B;
+  --bad: #A63B26;
   --bad-soft: #F6DED8;
-  --warn: #965F08;
+  --warn: #8A5706;
   --warn-soft: #F9E9CC;
   --pc: #2361A6;
   --pc-soft: #DAE7F5;
-  --svt: #1E7C49;
+  --svt: #1A6E40;
   --svt-soft: #D9EFE2;
   --ma: #A63460;
   --ma-soft: #F4DCE5;
@@ -374,7 +374,7 @@ h1, h2, h3, h4, h5, h6 {
 .pill.ok { background: var(--ok-soft); color: var(--ok); }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
 .pill.bad { background: var(--bad-soft); color: var(--bad); }
-.pill.new { background: var(--lab-soft); color: var(--lab); }
+.pill.new { background: var(--lab-soft); color: var(--lab-strong); }
 
 /* Mission du jour */
 .mission {
