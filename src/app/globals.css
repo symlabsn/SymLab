@@ -2590,3 +2590,10 @@ textarea {
     display: none;
   }
 }
+
+/* Réduire les animations (réglage du téléphone ou de l'ordinateur) : pas de défilement animé. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -53,7 +53,7 @@ export function useMissions(fiche, state) {
     return () => clearTimeout(t);
   }, [toast]);
 
-  return { live, done, toast };
+  return { live, done, toast, ready };
 }
 
 /** Sans WebGL (vieux téléphone, pilote bloqué), le labo reste utilisable sans la scène. */
@@ -87,7 +87,7 @@ export default function Sim3DShell({ simId, state, stage, hud, controls, retenir
     const t = setTimeout(() => setHintOn(false), 6000);
     return () => clearTimeout(t);
   }, []);
-  const { live, done, toast } = useMissions(fiche, state);
+  const { live, done, toast, ready } = useMissions(fiche, state);
   const chapters = fiche.refs.map((r) => findItem(r)).filter(Boolean);
   const nDone = fiche.missions.filter((m) => done.has(m.id)).length;
 
@@ -98,7 +98,9 @@ export default function Sim3DShell({ simId, state, stage, hud, controls, retenir
   ];
 
   return (
-    <main className="s3d" data-subject={fiche.subject}>
+    // data-ready passe à « true » une fois la page hydratée : avant, un curseur déplacé
+    // n'atteint pas React (les tests de bout en bout attendent ce signal).
+    <main className="s3d" data-subject={fiche.subject} data-ready={ready ? 'true' : 'false'}>
       <header className="s3d-top">
         <Link href={`/college/6e?matiere=${fiche.subject}`} className="s3d-back" aria-label="Retour au parcours 6e">
           <ArrowLeft size={20} aria-hidden="true" />

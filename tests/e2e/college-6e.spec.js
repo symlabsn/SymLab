@@ -6,6 +6,17 @@ import { expect, test } from './fixtures.js';
 const pasDeDebordement = (page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 
+// Le site fait défiler la page en douceur (scroll-behavior: smooth). Sous WebKit, Playwright
+// clique alors pendant que la page glisse encore sous la scène et les onglets collants, et le clic
+// se perd. Avec « réduire les animations », le site défile d'un coup (voir globals.css).
+test.use({ reducedMotion: 'reduce' });
+
+/** Ouvre un labo 3D et attend qu'il soit hydraté : un réglage fait avant serait perdu. */
+async function ouvrirLabo(page, chemin) {
+  await page.goto(chemin);
+  await expect(page.locator('main.s3d')).toHaveAttribute('data-ready', 'true');
+}
+
 test('hub 6e : labos 3D de maths puis de SVT, programme par chapitres', async ({ page }) => {
   await page.goto('/college/6e');
   await expect(page.getByRole('heading', { level: 1, name: 'Sixième' })).toBeVisible();
@@ -29,7 +40,7 @@ test('hub 6e : labos 3D de maths puis de SVT, programme par chapitres', async ({
 });
 
 test('solides : le volume suit les curseurs et la mission se valide en direct', async ({ page }) => {
-  await page.goto('/college/6e/solides-espace');
+  await ouvrirLabo(page, '/college/6e/solides-espace');
   const hud = page.locator('.s3d-hud');
   await expect(hud).toContainText('Volume 30 cm³');
   await expect(page.locator('.s3d-stage canvas')).toBeVisible();
@@ -51,13 +62,14 @@ test('solides : le volume suit les curseurs et la mission se valide en direct', 
 
   // Les réussites restent sur l'appareil.
   await page.reload();
+  await expect(page.locator('main.s3d')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('tab', { name: /Missions/ }).click();
   await expect(page.getByRole('tab', { name: /Missions/ })).toContainText('2/4');
   expect(await pasDeDebordement(page)).toBe(true);
 });
 
 test('sphère : trouver Dakar avec la latitude et la longitude', async ({ page }) => {
-  await page.goto('/college/6e/reperage-sphere');
+  await ouvrirLabo(page, '/college/6e/reperage-sphere');
   await page.getByLabel(/^Latitude/).fill('15');
   await page.getByLabel(/^Longitude/).fill('-17');
   await expect(page.locator('.s3d-hud')).toContainText('15° N ; 17° O');
@@ -67,7 +79,7 @@ test('sphère : trouver Dakar avec la latitude et la longitude', async ({ page }
 });
 
 test('cellule : nommer le noyau, comparer, puis 2¹⁰ cellules', async ({ page }) => {
-  await page.goto('/college/6e/cellule-3d');
+  await ouvrirLabo(page, '/college/6e/cellule-3d');
   await page.getByRole('button', { name: 'Noyau', exact: true }).click();
   await expect(page.locator('.s3d-card').filter({ hasText: 'Commande la vie de la cellule' })).toBeVisible();
 
@@ -86,7 +98,7 @@ test('cellule : nommer le noyau, comparer, puis 2¹⁰ cellules', async ({ page 
 });
 
 test('photosynthèse : le facteur limitant change en direct', async ({ page }) => {
-  await page.goto('/college/6e/photosynthese-3d');
+  await ouvrirLabo(page, '/college/6e/photosynthese-3d');
   const hud = page.locator('.s3d-hud');
   await expect(hud).toContainText('Limité par Dioxyde de carbone');
 
