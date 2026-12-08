@@ -7,3 +7,9 @@ node_modules
 /test-results
 /playwright-report
 /blob-report
+
+# Journaux et sorties ponctuelles (ne pas versionner)
+/*.log
+/lint_*
+/build_*.txt
+/*_output.*
