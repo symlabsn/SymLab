@@ -1,15 +1,15 @@
 // Validation scientifique : le bissap, indicateur coloré naturel (anthocyanes).
 import { describe, expect, it } from 'vitest';
-import { getInvestigation } from '@/components/labo/investigations';
 import {
+  acceptableColors,
   BISSAP_COLORS,
   BISSAP_SOLUTIONS,
-  MYSTERY_PH,
-  acceptableColors,
   bissapColor,
+  getInvestigation,
+  MYSTERY_PH,
   phClass,
   typicalPH,
-} from '@/components/labo/models';
+} from '@/modules/lab';
 import { analyse, verdicts } from './helpers';
 
 const def = getInvestigation('bissap');

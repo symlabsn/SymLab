@@ -27,7 +27,7 @@ import {
   enrichRows,
   getInvestigation,
   isPublished,
-} from './investigations';
+} from '@/modules/lab';
 import { useHydrated, useInvestigation } from './useLabStore';
 import ExperimentStep from './ExperimentStep';
 import AnalysisStep from './AnalysisStep';
@@ -35,7 +35,7 @@ import ConclusionStep from './ConclusionStep';
 import ReportStep from './ReportStep';
 import { LaboIcon } from './LaboIcon';
 import { BENCH_LOADERS } from './benches/loaders';
-import { whenOfflineReady } from './offline';
+import { whenOfflineReady } from '@/modules/sync';
 
 /** Barre des 6 étapes de la démarche scientifique. */
 function Stepper({ step, maxStep, onGo }) {

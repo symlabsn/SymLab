@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { REACTION_CONDITIONS } from '../investigations';
-import { REACTION } from '../models';
-import { fmt } from '../stats';
+import { fmt, REACTION, REACTION_CONDITIONS } from '@/modules/lab';
 import { ChipGroup, Flash, useFlash } from './parts';
 
 const randomSum = () => {

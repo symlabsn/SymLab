@@ -4,7 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, Minus, Plus } from 'lucide-react';
-import { fmt } from '../stats';
+import { fmt } from '@/modules/lab';
 
 const roundTo = (v, step) => {
   const dec = String(step).includes('.') ? String(step).split('.')[1].length : 0;

@@ -1,7 +1,7 @@
 'use client';
 
 import { GraduationCap } from 'lucide-react';
-import { AFTER_BAC, confirmPromotion, nextClasse } from './cahier';
+import { AFTER_BAC, confirmPromotion, nextClasse } from '@/modules/experiments';
 import { useLabStore } from './useLabStore';
 
 /** Bandeau de rentrée : l'année écoulée est rangée dans le cahier, l'élève confirme sa classe. */

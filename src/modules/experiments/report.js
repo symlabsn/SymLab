@@ -1,9 +1,9 @@
 // Auto-évaluation des compétences de la démarche scientifique et
 // texte du compte rendu à partager (WhatsApp, SMS, e-mail…).
 
-import { SKILLS, buildContext, columnsFor, enrichRows } from './investigations';
-import { cellText } from './DataTable';
-import { fmt, fmtSig, isNum, oneAtATimeRatio, parseNum, relGap } from './stats';
+import {
+  SKILLS, buildContext, cellText, columnsFor, enrichRows, fmt, fmtSig, isNum, oneAtATimeRatio, parseNum, relGap,
+} from '../lab/index.js';
 
 /** Vérifie la lecture des résultats faite par l'élève, prédiction par prédiction. */
 export function evaluateReadings(def, ctx, inv) {

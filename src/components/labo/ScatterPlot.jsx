@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import { decimalsForStep, fmt, isNum, niceTicks } from './stats';
+import { decimalsForStep, fmt, isNum, niceTicks } from '@/modules/lab';
 import { useWidth } from './useWidth';
 
 const SERIES_COLORS = ['var(--chart-pt)', 'var(--chart-fit)'];

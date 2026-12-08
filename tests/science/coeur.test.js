@@ -1,7 +1,6 @@
 // Validation scientifique : fréquences cardiaque et respiratoire pendant un effort.
 import { describe, expect, it } from 'vitest';
-import { getInvestigation } from '@/components/labo/investigations';
-import { EFFORT_MIN, HEART_PROFILES, heartRates } from '@/components/labo/models';
+import { EFFORT_MIN, getInvestigation, HEART_PROFILES, heartRates } from '@/modules/lab';
 import { analyse, gaussian, rng, verdicts } from './helpers';
 
 const def = getInvestigation('coeur');

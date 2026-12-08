@@ -43,7 +43,7 @@ WebKit (iPhone) n'est lancé que si `CI` ou `PW_WEBKIT=1` est défini, après
 ### Validation scientifique
 
 Les modèles des paillasses virtuelles sont réunis dans
-[`src/components/labo/models.js`](../src/components/labo/models.js), avec leurs constantes
+[`src/modules/lab/models.js`](../src/modules/lab/models.js), avec leurs constantes
 commentées, pour qu'un spécialiste les relise sans lire l'interface. Les tests de
 `tests/science/` font travailler des « élèves virtuels » : ils prennent des mesures bruitées
 (générateur aléatoire à graine, donc reproductible), et l'analyse de la plateforme doit
@@ -122,7 +122,7 @@ Réglages recommandés (à faire une fois, dans GitHub et Vercel) :
 ### Retirer immédiatement un contenu scientifique erroné
 
 Pour une investigation du labo : passer son `status` à `'retiree'` (avec un `statusNote`
-expliquant pourquoi) dans `src/components/labo/investigations.js`, puis publier en urgence.
+expliquant pourquoi) dans `src/modules/lab/investigations.js`, puis publier en urgence.
 Elle disparaît aussitôt des listes, sa page explique qu'elle est en correction, et le travail
 des élèves est conservé. Une fois corrigée : nouvelle `version`, entrée dans le `changelog`,
 `status: 'publiee'`. Les élèves qui l'avaient commencée sont prévenus des corrections.

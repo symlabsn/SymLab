@@ -11,7 +11,7 @@ import {
   nextClasse,
   rollover,
   schoolYearOf,
-} from '@/components/labo/cahier';
+} from '@/modules/experiments';
 
 // Dates locales à midi : le résultat ne dépend pas du fuseau horaire de la machine.
 const at = (y, m, d) => new Date(y, m - 1, d, 12).getTime();

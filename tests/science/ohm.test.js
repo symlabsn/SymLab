@@ -1,7 +1,15 @@
 // Validation scientifique : loi d'Ohm et lampe à filament.
 import { describe, expect, it } from 'vitest';
-import { OHM_DIPOLES, getInvestigation } from '@/components/labo/investigations';
-import { LAMP_MAX_V, OHM_ACTUAL, OHM_X_FACTOR, OHM_X_VALUES, lampCurrent, solveCircuit } from '@/components/labo/models';
+import {
+  getInvestigation,
+  LAMP_MAX_V,
+  lampCurrent,
+  OHM_ACTUAL,
+  OHM_DIPOLES,
+  OHM_X_FACTOR,
+  OHM_X_VALUES,
+  solveCircuit,
+} from '@/modules/lab';
 import { analyse, gaussian, reading, rng, shareOf, verdicts } from './helpers';
 
 const def = getInvestigation('ohm');

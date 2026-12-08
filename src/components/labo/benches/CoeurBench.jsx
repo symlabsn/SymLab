@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Activity, Pause, Play, Plus, RotateCcw, Watch } from 'lucide-react';
-import { EFFORT_MIN, HEART_PROFILES, heartRates } from '../models';
-import { fmt } from '../stats';
+import { EFFORT_MIN, fmt, HEART_PROFILES, heartRates } from '@/modules/lab';
 import { Flash, Lcd, gauss, useFlash } from './parts';
 
 const SPEED = 10; // temps accéléré : 1 s réelle = 10 s simulées

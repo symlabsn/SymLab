@@ -2,8 +2,7 @@
 
 import { useRef } from 'react';
 import { Lightbulb } from 'lucide-react';
-import { REACTION_CONDITIONS } from '../investigations';
-import { decimalsForStep, fmt, isNum, maxOf, mean, minOf, niceTicks, sd } from '../stats';
+import { decimalsForStep, fmt, isNum, maxOf, mean, minOf, niceTicks, REACTION_CONDITIONS, sd } from '@/modules/lab';
 import { useWidth } from '../useWidth';
 
 const ROW_H = 46;

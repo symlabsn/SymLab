@@ -21,11 +21,9 @@ import DataTable from './DataTable';
 import { AnalysisChart, ResultCards, computeXY } from './AnalysisStep';
 import { CLASSES, bissapItems } from './analyses/BissapAnalysis';
 import { ReactionStatsTable, reactionGroups } from './analyses/ReactionAnalysis';
-import { COPYRIGHT, SUBJECTS, columnsFor } from './investigations';
-import { BISSAP_COLORS } from './models';
-import { computeSkills, copyText, evaluateReadings, reportText, resultSummaries } from './report';
+import { BISSAP_COLORS, columnsFor, COPYRIGHT, fmt, isNum, SUBJECTS } from '@/modules/lab';
+import { computeSkills, copyText, evaluateReadings, reportText, resultSummaries } from '@/modules/experiments';
 import { useProfile } from './useLabStore';
-import { fmt, isNum } from './stats';
 
 const VERDICT = {
   validee: { cls: 'ok', text: 'validée' },

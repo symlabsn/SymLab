@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
-import { fmt } from './stats';
+import { fmt } from '@/modules/lab';
 
 function fmtClock(s) {
   const m = Math.floor(s / 60);

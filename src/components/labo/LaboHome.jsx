@@ -20,13 +20,13 @@ import {
   Users,
   WifiOff,
 } from 'lucide-react';
-import { STEPS, SUBJECTS, publishedInvestigations } from './investigations';
-import { LEVEL_CYCLE, levelFromClasse } from './cahier';
+import { STEPS, SUBJECTS, publishedInvestigations } from '@/modules/lab';
+import { LEVEL_CYCLE, levelFromClasse } from '@/modules/experiments';
 import RentreeBanner from './Rentree';
 import { LaboIcon } from './LaboIcon';
 import { useHydrated, useLabStore } from './useLabStore';
 import { preloadBenches } from './benches/loaders';
-import { warmOffline, whenOfflineReady } from './offline';
+import { warmOffline, whenOfflineReady } from '@/modules/sync';
 
 const STEP_INFO = [
   { Icon: CircleHelp, text: 'Une énigme du quotidien à résoudre.' },

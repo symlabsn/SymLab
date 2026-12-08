@@ -18,10 +18,9 @@ import DataTable from './DataTable';
 import ScatterPlot from './ScatterPlot';
 import { Stopwatch } from './Tools';
 import { fitEquation } from './AnalysisStep';
-import { copyText } from './report';
+import { copyText, schoolYearOf } from '@/modules/experiments';
 import { useHydrated, useLabStore, newId } from './useLabStore';
-import { fmt, isNum, linearFit, parseNum } from './stats';
-import { schoolYearOf } from './cahier';
+import { fmt, isNum, linearFit, parseNum } from '@/modules/lab';
 
 const IDEAS = [
   {
