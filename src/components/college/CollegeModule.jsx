@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   CLASSES_COLLEGE,
   SUBJ_INFO,
@@ -39,6 +40,7 @@ import {
   Wifi,
   Sparkles,
   Play,
+  TestTubes,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'symlab-college-v1';
@@ -631,6 +633,24 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                   </div>
                 </section>
               )}
+
+              {/* Labo d'investigation : l'élève fait lui-même l'expérience */}
+              <Link
+                href={`/labo?niveau=${encodeURIComponent(activeClass)}`}
+                className="card-sym"
+                style={{ gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center', gap: 14, color: 'var(--ink)', textDecoration: 'none' }}
+              >
+                <span className="row-ico" style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--sun-soft)', color: 'var(--sun-ink)' }}>
+                  <TestTubes size={22} />
+                </span>
+                <span className="grid gap-0.5">
+                  <b style={{ fontFamily: 'var(--display)' }}>Labo d&apos;investigation</b>
+                  <span className="text-sm" style={{ color: 'var(--muted)' }}>
+                    Pose une question, fais tes propres mesures, trace ton graphique et conclus : sur paillasse virtuelle ou avec le matériel de la maison.
+                  </span>
+                </span>
+                <ChevronRight size={18} style={{ color: 'var(--lab)' }} />
+              </Link>
 
               {/* Progression & Niveau */}
               <section className="level">

@@ -28,6 +28,7 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Accueil', href: '/', icon: '🏠' },
     { name: 'Cours', href: '/courses', icon: '📚' },
+    { name: 'Labo', href: '/labo', icon: '🧪' },
     { name: 'Simulations', href: '/simulations', icon: '🔬' },
     { name: 'Programmation', href: '/programming', icon: '💻' },
   ];
