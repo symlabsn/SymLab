@@ -5,15 +5,13 @@ import { usePathname } from 'next/navigation';
 
 const AnalyticsContext = createContext(null);
 
-// Mot de passe root
-const ROOT_PASSWORD = 'SymLab2025';
-
 // Clés de stockage
 const STORAGE_KEYS = {
     USER_DATA: 'symlab_user_data',
     ANALYTICS: 'symlab_analytics',
     SESSION_ID: 'symlab_session_id',
-    IS_ROOT: 'symlab_is_root',
+    // Ancien mode « root » (mot de passe écrit dans le code, retiré) : la clé est effacée au chargement.
+    LEGACY_IS_ROOT: 'symlab_is_root',
     VISITED: 'symlab_visited',
     CURRENT_SESSION: 'symlab_current_session',
 };
@@ -56,7 +54,6 @@ export function AnalyticsProvider({ children }) {
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showFeedbackModal, setShowFeedbackModal] = useState(false);
     const [userData, setUserData] = useState(null);
-    const [isRoot, setIsRoot] = useState(false);
     const [analytics, setAnalytics] = useState([]);
     const [sessionId, setSessionId] = useState(null);
     const [sessionStart, setSessionStart] = useState(null);
@@ -67,7 +64,6 @@ export function AnalyticsProvider({ children }) {
     const sessionIdRef = useRef(null);
     const sessionStartRef = useRef(null);
     const userDataRef = useRef(null);
-    const isRootRef = useRef(false);
     const pagesVisitedRef = useRef([]);
     const currentPageRef = useRef(null);
     const currentPageStartRef = useRef(null);
@@ -76,21 +72,16 @@ export function AnalyticsProvider({ children }) {
     useEffect(() => { sessionIdRef.current = sessionId; }, [sessionId]);
     useEffect(() => { sessionStartRef.current = sessionStart; }, [sessionStart]);
     useEffect(() => { userDataRef.current = userData; }, [userData]);
-    useEffect(() => { isRootRef.current = isRoot; }, [isRoot]);
 
     // Charger les données au démarrage
     useEffect(() => {
         if (typeof window === 'undefined') return;
 
         const stored = localStorage.getItem(STORAGE_KEYS.USER_DATA);
-        const storedRoot = localStorage.getItem(STORAGE_KEYS.IS_ROOT);
         const storedAnalytics = localStorage.getItem(STORAGE_KEYS.ANALYTICS);
         const visited = sessionStorage.getItem(STORAGE_KEYS.VISITED);
 
-        if (storedRoot === 'true') {
-            setIsRoot(true);
-            isRootRef.current = true;
-        }
+        localStorage.removeItem(STORAGE_KEYS.LEGACY_IS_ROOT);
 
         if (storedAnalytics) {
             try {
@@ -103,12 +94,17 @@ export function AnalyticsProvider({ children }) {
         if (stored) {
             try {
                 const data = JSON.parse(stored);
+                // Minimisation : le nom de famille n'est plus demandé ; on efface celui déjà enregistré.
+                if ('nom' in data) {
+                    delete data.nom;
+                    localStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(data));
+                }
                 setUserData(data);
                 userDataRef.current = data;
             } catch (e) {
                 console.error('Error parsing user data', e);
             }
-        } else if (!visited && storedRoot !== 'true') {
+        } else if (!visited) {
             // Première visite, afficher le modal de bienvenue
             setShowWelcomeModal(true);
         }
@@ -189,7 +185,7 @@ export function AnalyticsProvider({ children }) {
 
     // Sauvegarder les données de session dans localStorage (final)
     const saveSessionData = useCallback(() => {
-        if (!userDataRef.current || isRootRef.current) return;
+        if (!userDataRef.current) return;
         if (!sessionIdRef.current) return;
 
         // Finaliser la page en cours
@@ -280,27 +276,9 @@ export function AnalyticsProvider({ children }) {
         setTimeout(() => saveSessionData(), 100);
     };
 
-    // Connexion root
-    const loginAsRoot = (password) => {
-        if (password === ROOT_PASSWORD) {
-            localStorage.setItem(STORAGE_KEYS.IS_ROOT, 'true');
-            setIsRoot(true);
-            isRootRef.current = true;
-            return true;
-        }
-        return false;
-    };
-
-    // Déconnexion root
-    const logoutRoot = () => {
-        localStorage.removeItem(STORAGE_KEYS.IS_ROOT);
-        setIsRoot(false);
-        isRootRef.current = false;
-    };
-
     // Soumettre le feedback
     const submitFeedback = (feedback) => {
-        if (!userDataRef.current || isRootRef.current) return;
+        if (!userDataRef.current) return;
 
         const currentAnalytics = JSON.parse(localStorage.getItem(STORAGE_KEYS.ANALYTICS) || '[]');
         const lastIndex = currentAnalytics.findIndex(a => a.sessionId === sessionIdRef.current);
@@ -400,7 +378,7 @@ export function AnalyticsProvider({ children }) {
 
     // Demander feedback avant de quitter
     const requestFeedback = () => {
-        if (!isRoot && userData && !sessionStorage.getItem('feedback_given')) {
+        if (userData && !sessionStorage.getItem('feedback_given')) {
             setShowFeedbackModal(true);
         }
     };
@@ -409,20 +387,16 @@ export function AnalyticsProvider({ children }) {
         <AnalyticsContext.Provider
             value={{
                 userData,
-                isRoot,
                 analytics,
                 showWelcomeModal,
                 showFeedbackModal,
                 setShowWelcomeModal,
                 setShowFeedbackModal,
                 registerUser,
-                loginAsRoot,
-                logoutRoot,
                 submitFeedback,
                 getStats,
                 clearAnalytics,
                 requestFeedback,
-                ROOT_PASSWORD,
             }}
         >
             {children}
@@ -438,4 +412,3 @@ export function useAnalytics() {
     return context;
 }
 
-export { ROOT_PASSWORD };

@@ -86,11 +86,11 @@ plus lent) :
   l'artefact `rapport-zap`. Il ne bloque pas encore ; une fois les premières alertes traitées
   (notamment l'absence de `Content-Security-Policy`), on pourra rendre certaines règles
   bloquantes avec un fichier de règles (`-c`).
-- **Point d'attention** : le mot de passe de l'espace « root » des statistiques est écrit en
-  clair dans le code envoyé au navigateur (`src/components/Analytics/AnalyticsProvider.js`).
-  N'importe qui peut le lire ; il ne protège que des statistiques gardées dans le navigateur
-  lui-même. Une vraie protection demandera une authentification côté serveur (module
-  « Identity and Access Management »).
+- **Pas de mot de passe dans le code** : l'ancien espace « root » des statistiques et la page de
+  maintenance, protégés par des mots de passe écrits dans le code envoyé au navigateur, ont été
+  retirés (décembre 2026). Un accès administrateur viendra avec l'authentification côté serveur
+  (module « Identity and Access Management »). Ces mots de passe restent lisibles dans l'historique
+  Git du dépôt public : ils ne doivent plus servir nulle part.
 
 ## 4. Mise en production, surveillance et retour arrière (Vercel)
 
