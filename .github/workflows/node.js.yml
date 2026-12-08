@@ -1,33 +1,146 @@
-# This workflow will build the Next.js application
-# It runs on push to main branch
+# Chaîne qualité de SymLab : chaque version est vérifiée avant d'être proposée aux élèves.
+# Détail et procédure de mise en production : docs/QUALITE_ET_DEPLOIEMENT.md
+#
+#   build     lint du labo, tests unitaires et de validation scientifique, compilation
+#   e2e       parcours d'élèves sur Android, ordinateur et iPhone, hors connexion,
+#             accessibilité, performance, en-têtes de sécurité
+#   securite  audit des dépendances et scan OWASP ZAP de la version compilée
 
-name: Next.js Build Check
+name: Qualité
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ['main', 'claude/**']
   pull_request:
-    branches: [ "main" ]
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualite-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22.x
+  NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
   build:
+    name: Vérifications et compilation
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Use Node.js 20.x
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20.x
-        cache: 'npm'
-    
-    - name: Install dependencies
-      run: npm ci
-    
-    - name: Build Next.js app
-      run: npm run build
-      env:
-        CI: true
-        # Skip linting during build to avoid failures
-        NEXT_LINT: false
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint (modules, labo et tests)
+        run: npx eslint src/modules src/components/labo src/app/labo src/app/exams tests playwright.config.mjs vitest.config.mjs
+
+      - name: Tests unitaires et validation scientifique
+        run: npm test
+
+      - name: Compiler le site
+        run: npm run build
+
+      - name: Rapport des tests unitaires
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-vitest
+          path: test-results/vitest
+          if-no-files-found: ignore
+          retention-days: 14
+
+  e2e:
+    name: Tests de bout en bout
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Installer Chromium et WebKit
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Compiler le site
+        run: npm run build
+
+      - name: Parcours, mobile, hors connexion, accessibilité, performance, sécurité
+        run: npx playwright test
+
+      - name: Rapport Playwright (captures d'écran comprises)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-playwright
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 14
+
+  securite:
+    name: Sécurité
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Audit des dépendances de production
+        run: |
+          npm audit --omit=dev || true
+          # Bloquant à partir de « critique » : les failles connues et acceptées sont
+          # listées dans docs/QUALITE_ET_DEPLOIEMENT.md.
+          npm audit --omit=dev --audit-level=critical
+
+      - name: Compiler et démarrer le site
+        run: |
+          npm run build
+          npm run start -- -p 3000 > next.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3000/labo && exit 0
+            sleep 2
+          done
+          cat next.log
+          exit 1
+
+      - name: Scan OWASP ZAP (passif)
+        run: |
+          mkdir -p zap && chmod 777 zap
+          # -I : les alertes sont rapportées sans bloquer ; une erreur du scan, elle, bloque.
+          docker run --rm --network=host -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://localhost:3000 -m 2 -I \
+            -r zap-rapport.html -J zap-rapport.json
+
+      - name: Rapport ZAP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-zap
+          path: zap
+          if-no-files-found: ignore
+          retention-days: 14

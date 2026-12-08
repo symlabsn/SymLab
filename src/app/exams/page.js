@@ -1,293 +1,290 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import examsData from './examsData';
+// Préparer le BFEM et le BAC : sujets blancs et exercices de la banque SymLab
+// (module assessments), corrigés et vérifiés. Les sujets officiels sont cités par un lien.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RichText from '@/components/RichText';
+import { findItem, SUBJECTS } from '@/modules/academic';
+import {
+  DIFFICULTIES, EXERCISES, MOCK_EXAMS, OFFICIAL_PAPERS, checkAnswer, durationOf, exercisesOf, pointsOfExercise,
+} from '@/modules/assessments';
+import { isPublished } from '@/modules/content';
+
+const EXAM_FILTERS = [
+  { id: 'tout', label: 'Tout' },
+  { id: 'bfem', label: 'BFEM (3e)' },
+  { id: 'S1', label: 'BAC S1' },
+  { id: 'S2', label: 'BAC S2' },
+];
+const SUBJECT_FILTERS = [{ id: 'tout', label: 'Toutes les matières' }, ...Object.entries(SUBJECTS).map(([id, s]) => ({ id, label: s.label }))];
+
+const fmt = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
+const pts = (n) => `${fmt(n)} pt${n > 1 ? 's' : ''}`;
+const minutes = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')}` : ''}` : `${m} min`);
+
+function examLabel(item) {
+  if (item.exam === 'bfem') return 'BFEM';
+  return `BAC ${(item.series || []).join('-')}`;
+}
+
+function matches(item, exam, subject) {
+  if (subject !== 'tout' && item.subject !== subject) return false;
+  if (exam === 'tout') return true;
+  if (exam === 'bfem') return item.exam === 'bfem';
+  return item.exam === 'bac' && (item.series || []).includes(exam);
+}
+
+function chapterTitles(refs) {
+  return [...new Set(refs.map((r) => findItem(r)?.item.title).filter(Boolean))];
+}
+
+function Pills({ children }) {
+  return <div className="flex flex-wrap gap-2 mt-4">{children}</div>;
+}
+
+function Pill({ children, tone = 'neutral' }) {
+  const tones = {
+    neutral: 'bg-white/5 text-gray-300 border-white/10',
+    bac: 'bg-yellow-500/10 text-yellow-300 border-yellow-500/30',
+    bfem: 'bg-[#2DD4BF]/10 text-[#5EEAD4] border-[#2DD4BF]/30',
+  };
+  return <span className={`px-2.5 py-1 rounded-md text-xs font-bold border ${tones[tone]}`}>{children}</span>;
+}
+
+function Card({ item, kind, onOpen }) {
+  const exs = kind === 'mock' ? exercisesOf(item) : [item];
+  const total = exs.reduce((t, e) => t + pointsOfExercise(e), 0);
+  const duration = kind === 'mock' ? durationOf(item) : item.duration;
+  const chapters = chapterTitles(exs.flatMap((e) => e.refs));
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen({ kind, item })}
+      className="text-left group bg-[#0A0A0A] rounded-3xl border border-white/10 p-6 hover:border-[#2DD4BF]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2DD4BF] transition-colors"
+    >
+      <div className="flex flex-wrap gap-2 mb-4">
+        <Pill tone={item.exam === 'bac' ? 'bac' : 'bfem'}>{examLabel(item)}</Pill>
+        <Pill>{SUBJECTS[item.subject].label}</Pill>
+      </div>
+      <h3 className="text-xl font-bold !text-white mb-2 group-hover:!text-[#5EEAD4]">{item.title}</h3>
+      <p className="text-sm text-gray-300">
+        {kind === 'mock' ? `${exs.length} exercices · ` : `${DIFFICULTIES[item.difficulty]} · `}
+        {pts(total)} · environ {minutes(duration)}
+      </p>
+      <Pills>{chapters.slice(0, 3).map((c) => <Pill key={c}>{c}</Pill>)}</Pills>
+    </button>
+  );
+}
+
+const FEEDBACK = {
+  juste: { text: 'Juste !', className: 'text-emerald-300' },
+  faux: { text: 'Pas encore : vérifie ton calcul, puis réessaie.', className: 'text-orange-300' },
+  illisible: { text: 'Écris un nombre, par exemple 4,8 ou 37/80 ou 5,76×10^6.', className: 'text-orange-300' },
+};
+
+function Question({ exId, q, index, showCorrection, results, setResult }) {
+  const [input, setInput] = useState('');
+  const key = `${exId}:${q.id}`;
+  const result = results[key];
+  const inputId = `rep-${exId}-${q.id}`;
+  return (
+    <li className="py-4 border-t border-white/10">
+      <div className="flex gap-3 items-baseline">
+        <span className="font-bold text-[#5EEAD4] shrink-0">{q.id.length <= 3 ? q.id : index + 1}.</span>
+        <div className="flex-1 min-w-0">
+          <RichText className="text-gray-200 leading-relaxed">{q.text}</RichText>
+          <span className="text-xs text-gray-400">({pts(q.points)})</span>
+          {q.answer && !showCorrection && (
+            <form
+              className="mt-3 flex flex-wrap items-center gap-2"
+              onSubmit={(e) => { e.preventDefault(); setResult(key, checkAnswer(q, input).status); }}
+            >
+              <label htmlFor={inputId} className="text-sm text-gray-300">
+                {q.answer.label ? `${q.answer.label} =` : 'Ta réponse :'}
+              </label>
+              <input
+                id={inputId}
+                inputMode="decimal"
+                autoComplete="off"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                className="w-32 px-3 py-2 rounded-lg bg-black border border-white/20 text-white focus:border-[#2DD4BF] outline-none"
+              />
+              {q.answer.unit && <span className="text-sm text-gray-300">{q.answer.unit}</span>}
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#2DD4BF] text-black text-sm font-bold">Vérifier</button>
+              <span role="status" className={`text-sm font-medium ${FEEDBACK[result]?.className || ''}`}>{FEEDBACK[result]?.text || ''}</span>
+            </form>
+          )}
+          {showCorrection && (
+            <div className="mt-3 p-4 rounded-xl bg-[#2DD4BF]/5 border border-[#2DD4BF]/20">
+              <RichText className="text-gray-200 leading-relaxed">{q.solution}</RichText>
+            </div>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function Exercise({ ex, number, showCorrection, results, setResult }) {
+  return (
+    <section className="mb-10" aria-labelledby={`ex-${ex.id}`}>
+      <h3 id={`ex-${ex.id}`} className="text-xl font-bold !text-white mb-1">
+        {number ? `Exercice ${number} — ` : ''}{ex.title} <span className="text-sm font-medium text-gray-400">({pts(pointsOfExercise(ex))})</span>
+      </h3>
+      <p className="text-xs text-gray-400 mb-3">Programme : {chapterTitles(ex.refs).join(' ; ')}</p>
+      {ex.statement && <RichText className="text-gray-200 leading-relaxed">{ex.statement}</RichText>}
+      <ol className="mt-2 list-none p-0">
+        {ex.questions.map((q, i) => (
+          <Question key={q.id} exId={ex.id} q={q} index={i} showCorrection={showCorrection} results={results} setResult={setResult} />
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Viewer({ open, onClose }) {
+  const [showCorrection, setShowCorrection] = useState(false);
+  const [results, setResults] = useState({});
+  const closeRef = useRef(null);
+  const { kind, item } = open;
+  const exs = kind === 'mock' ? exercisesOf(item) : [item];
+  const auto = exs.flatMap((e) => e.questions.filter((q) => q.answer).map((q) => `${e.id}:${q.id}`));
+  const right = auto.filter((k) => results[k] === 'juste').length;
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [onClose]);
+
+  const tab = (value, label) => (
+    <button
+      type="button"
+      aria-pressed={showCorrection === value}
+      onClick={() => setShowCorrection(value)}
+      className={`flex-1 md:flex-none px-5 py-2 rounded-lg text-sm font-bold ${showCorrection === value ? 'bg-white text-black' : 'text-gray-300 hover:text-white'}`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-stretch md:items-center justify-center md:p-8">
+      <div className="absolute inset-0 bg-black/90" onClick={onClose} aria-hidden="true" />
+      <div role="dialog" aria-modal="true" aria-labelledby="sujet-titre" className="relative w-full max-w-4xl md:h-[88vh] bg-[#121212] md:rounded-3xl border border-white/10 flex flex-col overflow-hidden">
+        <header className="flex items-start justify-between gap-4 px-5 md:px-8 py-4 border-b border-white/10">
+          <div>
+            <h2 id="sujet-titre" className="text-lg md:text-xl font-bold !text-white">{item.title}</h2>
+            <p className="text-sm text-gray-300">
+              {examLabel(item)} · {SUBJECTS[item.subject].label} · {pts(exs.reduce((t, e) => t + pointsOfExercise(e), 0))} · environ {minutes(kind === 'mock' ? durationOf(item) : item.duration)}
+            </p>
+          </div>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="Fermer" className="w-10 h-10 shrink-0 rounded-full bg-white/10 text-white hover:bg-white/20">✕</button>
+        </header>
+        <div className="flex gap-1 p-1.5 mx-5 md:mx-8 mt-4 bg-black rounded-xl border border-white/10 self-stretch md:self-start">
+          {tab(false, 'Sujet')}
+          {tab(true, 'Corrigé')}
+        </div>
+        <div className="flex-1 overflow-y-auto px-5 md:px-8 py-6">
+          {!showCorrection && auto.length > 0 && (
+            <p className="mb-6 text-sm text-gray-300">
+              Cherche d’abord sur ta feuille. Les résultats numériques peuvent être vérifiés ici : {right} / {auto.length} juste{right > 1 ? 's' : ''}.
+            </p>
+          )}
+          {exs.map((ex, i) => (
+            <Exercise key={ex.id} ex={ex} number={kind === 'mock' ? i + 1 : null} showCorrection={showCorrection}
+              results={results} setResult={(k, v) => setResults((r) => ({ ...r, [k]: v }))} />
+          ))}
+          <p className="text-xs text-gray-400 border-t border-white/10 pt-4">
+            Sujet d’entraînement original SymLab, conforme au programme officiel ; ce n’est pas un sujet officiel. Une erreur ? Signale-la à ton professeur ou à l’équipe SymLab.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ExamsPage() {
-    const [filterType, setFilterType] = useState('ALL'); // ALL, BFEM, BAC, BAC S1, BAC S2
-    const [filterSubject, setFilterSubject] = useState('ALL'); // ALL, Mathématiques, Physique-Chimie
-    const [selectedExam, setSelectedExam] = useState(null); // For the modal
-    const [showCorrection, setShowCorrection] = useState(false); // Toggle between Subject and Correction
+  const [exam, setExam] = useState('tout');
+  const [subject, setSubject] = useState('tout');
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
 
-    // Effects for body scroll lock
-    const [isExamOpen, setIsExamOpen] = useState(false);
+  const mocks = useMemo(() => MOCK_EXAMS.filter((m) => isPublished(m) && matches(m, exam, subject)), [exam, subject]);
+  const exercises = useMemo(() => EXERCISES.filter((e) => isPublished(e) && matches(e, exam, subject)), [exam, subject]);
+  const official = OFFICIAL_PAPERS.filter((p) => matches(p, exam, subject));
 
-    useEffect(() => {
-        if (isExamOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-    }, [isExamOpen]);
+  const filterRow = (options, value, set, label) => (
+    <div role="group" aria-label={label} className="flex flex-wrap bg-white/5 p-1.5 rounded-2xl gap-1">
+      {options.map((o) => (
+        <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => set(o.id)}
+          className={`px-4 py-2 rounded-xl text-sm font-bold ${value === o.id ? 'bg-[#2DD4BF] text-black' : 'text-gray-300 hover:text-white hover:bg-white/5'}`}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
 
-    const filteredExams = examsData.filter(exam => {
-        const typeMatch = filterType === 'ALL' || exam.type === filterType || (filterType === 'BAC' && exam.type.startsWith('BAC'));
-        const subjectMatch = filterSubject === 'ALL' || exam.subject === filterSubject;
-        return typeMatch && subjectMatch;
-    });
+  return (
+    <main className="min-h-screen bg-black text-white">
+      <section className="pt-32 pb-12 px-4 max-w-5xl mx-auto text-center">
+        <p className="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 mb-6">Sujets d’entraînement corrigés</p>
+        <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight !text-white">Préparer le BFEM et le BAC</h1>
+        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          Des sujets blancs au format des épreuves officielles et des exercices rattachés au programme du Sénégal
+          (3e, Terminales S1 et S2). Chaque résultat numérique des corrigés est vérifié par le calcul.
+        </p>
+      </section>
 
-    const openExam = (exam) => {
-        setSelectedExam(exam);
-        setShowCorrection(false);
-        setIsExamOpen(true);
-    };
+      <section className="sticky top-16 z-30 bg-black/90 backdrop-blur border-y border-white/10 py-3 mb-10">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row gap-3 justify-between">
+          {filterRow(EXAM_FILTERS, exam, setExam, 'Examen')}
+          {filterRow(SUBJECT_FILTERS, subject, setSubject, 'Matière')}
+        </div>
+      </section>
 
-    const closeExam = () => {
-        setSelectedExam(null);
-        setShowCorrection(false);
-        setIsExamOpen(false);
-    };
-
-    return (
-        <main className="min-h-screen bg-black text-white selection:bg-[#2DD4BF] selection:text-black">
-            {/* --- Hero Section with Background Glow --- */}
-            <div className="relative pt-32 pb-20 px-4 overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[#2DD4BF]/10 blur-[120px] rounded-full pointer-events-none" />
-
-                <section className="relative max-w-7xl mx-auto text-center z-10">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8 hover:bg-white/10 transition-colors cursor-default">
-                        <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse" />
-                        <span className="text-gray-300 text-sm font-medium tracking-wide">BANQUE D&apos;ÉPREUVES OFFICIELLES</span>
-                    </div>
-
-                    <h1 className="text-5xl md:text-7xl font-black mb-8 tracking-tight">
-                        Préparez votre<br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#2DD4BF] to-[#818CF8] animate-gradient-x">
-                            Réussite aux Examens
-                        </span>
-                    </h1>
-
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                        Accédez gratuitement aux sujets corrigés du BFEM et du BAC (S1, S2).
-                        Une ressource indispensable pour s&apos;entraîner en conditions réelles.
-                    </p>
-                </section>
+      <div className="max-w-6xl mx-auto px-4 pb-20 space-y-14">
+        <section aria-labelledby="titre-blancs">
+          <h2 id="titre-blancs" className="text-2xl font-bold mb-2 !text-white">Sujets blancs</h2>
+          <p className="text-gray-300 mb-6 text-sm">Un sujet complet, sur 20 points, à faire dans le temps de l’épreuve.</p>
+          {mocks.length ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {mocks.map((m) => <Card key={m.id} item={m} kind="mock" onOpen={setOpen} />)}
             </div>
+          ) : <p className="text-gray-400">Pas encore de sujet blanc pour ce choix : entraîne-toi avec les exercices ci-dessous.</p>}
+        </section>
 
-            {/* --- Filters Section --- */}
-            <section className="sticky top-20 z-30 bg-black/80 backdrop-blur-xl border-y border-white/5 py-4 mb-12">
-                <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-                    {/* Type Filter */}
-                    <div className="flex bg-white/5 p-1.5 rounded-2xl gap-1">
-                        {['ALL', 'BFEM', 'BAC S1', 'BAC S2'].map(type => (
-                            <button
-                                key={type}
-                                onClick={() => setFilterType(type)}
-                                className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${filterType === type
-                                    ? 'bg-[#2DD4BF] text-black shadow-lg shadow-[#2DD4BF]/20 scale-105'
-                                    : 'text-gray-400 hover:text-white hover:bg-white/5'
-                                    }`}
-                            >
-                                {type === 'ALL' ? 'Tout' : type}
-                            </button>
-                        ))}
-                    </div>
+        <section aria-labelledby="titre-exercices">
+          <h2 id="titre-exercices" className="text-2xl font-bold mb-2 !text-white">Exercices par chapitre</h2>
+          <p className="text-gray-300 mb-6 text-sm">{exercises.length} exercice{exercises.length > 1 ? 's' : ''}, du plus simple au type examen.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {exercises.map((e) => <Card key={e.id} item={e} kind="exercise" onOpen={setOpen} />)}
+          </div>
+        </section>
 
-                    {/* Subject Filter */}
-                    <div className="flex bg-white/5 p-1.5 rounded-2xl gap-1 overflow-x-auto max-w-full">
-                        {['ALL', 'Mathématiques', 'Physique-Chimie'].map(subject => (
-                            <button
-                                key={subject}
-                                onClick={() => setFilterSubject(subject)}
-                                className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-300 whitespace-nowrap ${filterSubject === subject
-                                    ? 'bg-[#818CF8] text-white shadow-lg shadow-[#818CF8]/20 scale-105'
-                                    : 'text-gray-400 hover:text-white hover:bg-white/5'
-                                    }`}
-                            >
-                                {subject === 'ALL' ? 'Toutes les matières' : subject}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-            </section>
+        {official.length > 0 && (
+          <section aria-labelledby="titre-officiels" className="rounded-3xl border border-white/10 p-6">
+            <h2 id="titre-officiels" className="text-xl font-bold mb-2 !text-white">Sujets officiels</h2>
+            <p className="text-gray-300 text-sm mb-4">Les sujets des examens appartiennent à leurs éditeurs : ils se consultent sur leur site.</p>
+            <ul className="space-y-2 text-sm">
+              {official.map((p) => (
+                <li key={p.url}>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-[#5EEAD4] underline underline-offset-4">
+                    {examLabel(p)} · {SUBJECTS[p.subject].label} · {p.session}
+                  </a>{' '}
+                  <span className="text-gray-400">({p.publisher})</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
 
-            {/* --- Content Grid --- */}
-            <div className="max-w-7xl mx-auto px-4 pb-20">
-                {filteredExams.length === 0 ? (
-                    <div className="text-center py-20">
-                        <p className="text-2xl text-gray-500 font-bold">Aucun sujet trouvé pour ces critères.</p>
-                        <button
-                            onClick={() => { setFilterType('ALL'); setFilterSubject('ALL') }}
-                            className="mt-4 text-[#2DD4BF] hover:underline"
-                        >
-                            Réinitialiser les filtres
-                        </button>
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredExams.map((exam) => (
-                            <div
-                                key={exam.id}
-                                onClick={() => openExam(exam)}
-                                className="group relative bg-[#0A0A0A] rounded-3xl border border-white/5 overflow-hidden hover:border-[#2DD4BF]/30 transition-all duration-500 hover:shadow-2xl hover:shadow-[#2DD4BF]/5 hover:-translate-y-2 cursor-pointer"
-                            >
-                                {/* Card Header with Color Splash */}
-                                <div className={`h-2 w-full ${exam.type.includes('BAC') ? 'bg-gradient-to-r from-yellow-400 to-orange-500' : 'bg-gradient-to-r from-[#2DD4BF] to-teal-500'}`} />
-
-                                <div className="p-8">
-                                    <div className="flex justify-between items-start mb-6">
-                                        <div className="flex gap-2">
-                                            <span className={`px-3 py-1 rounded-lg text-xs font-bold tracking-wider ${exam.type.includes('BAC')
-                                                ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'
-                                                : 'bg-[#2DD4BF]/10 text-[#2DD4BF] border border-[#2DD4BF]/20'
-                                                }`}>
-                                                {exam.type}
-                                            </span>
-                                            <span className="px-3 py-1 rounded-lg bg-white/5 text-gray-400 text-xs font-bold border border-white/10">
-                                                {exam.subject.substring(0, 4).toUpperCase()}.
-                                            </span>
-                                        </div>
-                                        <div className="flex items-center gap-1 text-xs font-bold text-gray-500">
-                                            <span className="w-2 h-2 rounded-full bg-gray-700" />
-                                            {exam.duration}
-                                        </div>
-                                    </div>
-
-                                    <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#2DD4BF] transition-colors leading-tight">
-                                        {exam.title}
-                                    </h3>
-
-                                    <p className="text-gray-400 text-sm leading-relaxed mb-6 line-clamp-2">
-                                        {exam.description}
-                                    </p>
-
-                                    {/* Topics Pills */}
-                                    <div className="flex flex-wrap gap-2 mt-auto">
-                                        {exam.topics.slice(0, 3).map((topic, i) => (
-                                            <span key={i} className="px-2.5 py-1 rounded-md bg-white/5 text-xs text-gray-300 border border-white/5 group-hover:border-white/20 transition-colors">
-                                                {topic}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Hover Action */}
-                                <div className="absolute bottom-0 left-0 w-full h-1 bg-[#2DD4BF] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            {/* --- Premium Modal --- */}
-            {selectedExam && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
-                    {/* Backdrop */}
-                    <div
-                        className="absolute inset-0 bg-black/90 backdrop-blur-md transition-opacity duration-300"
-                        onClick={closeExam}
-                    />
-
-                    {/* Modal Content */}
-                    <div
-                        className="relative w-full max-w-5xl h-[85vh] bg-[#121212] rounded-[32px] border border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-300"
-                    >
-                        {/* Header */}
-                        <div className="flex items-center justify-between px-8 py-6 border-b border-white/5 bg-[#1A1A1A]">
-                            <div className="flex items-center gap-4">
-                                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg ${selectedExam.type.includes('BAC')
-                                    ? 'bg-gradient-to-br from-yellow-400 to-orange-600 text-white'
-                                    : 'bg-gradient-to-br from-[#2DD4BF] to-teal-600 text-black'
-                                    }`}>
-                                    {selectedExam.type.charAt(0)}
-                                </div>
-                                <div>
-                                    <h2 className="text-xl font-bold text-white">{selectedExam.title}</h2>
-                                    <p className="text-sm text-gray-400 font-medium">{selectedExam.subject} • {selectedExam.duration}</p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4">
-                                {/* Toggle Switch */}
-                                <div className="hidden md:flex bg-black p-1 rounded-xl border border-white/10">
-                                    <button
-                                        onClick={() => setShowCorrection(false)}
-                                        className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${!showCorrection ? 'bg-white text-black shadow-md' : 'text-gray-400 hover:text-white'
-                                            }`}
-                                    >
-                                        Sujet
-                                    </button>
-                                    <button
-                                        onClick={() => setShowCorrection(true)}
-                                        className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${showCorrection ? 'bg-[#2DD4BF] text-black shadow-md' : 'text-gray-400 hover:text-white'
-                                            }`}
-                                    >
-                                        Correction
-                                    </button>
-                                </div>
-
-                                <button
-                                    onClick={closeExam}
-                                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
-                                >
-                                    ✕
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* Mobile Toggle (Visible only on small screens) */}
-                        <div className="md:hidden flex border-b border-white/5 bg-black">
-                            <button
-                                onClick={() => setShowCorrection(false)}
-                                className={`flex-1 py-4 text-sm font-bold border-b-2 transition-all ${!showCorrection ? 'text-white border-white' : 'text-gray-500 border-transparent'
-                                    }`}
-                            >
-                                SUJET
-                            </button>
-                            <button
-                                onClick={() => setShowCorrection(true)}
-                                className={`flex-1 py-4 text-sm font-bold border-b-2 transition-all ${showCorrection ? 'text-[#2DD4BF] border-[#2DD4BF]' : 'text-gray-500 border-transparent'
-                                    }`}
-                            >
-                                CORRECTION
-                            </button>
-                        </div>
-
-                        {/* Scrollable Content */}
-                        <div className="flex-1 overflow-y-auto bg-[#0A0A0A] custom-scrollbar">
-                            <div className="max-w-4xl mx-auto p-8 md:p-12">
-                                {showCorrection ? (
-                                    <div className="animate-in slide-in-from-right-4 fade-in duration-300">
-                                        <div className="mb-8 p-6 rounded-2xl bg-gradient-to-br from-[#2DD4BF]/10 to-transparent border border-[#2DD4BF]/20 flex gap-4 items-start">
-                                            <span className="text-2xl">💡</span>
-                                            <div>
-                                                <h3 className="text-[#2DD4BF] font-bold text-lg mb-1">Corrigé Détaillé</h3>
-                                                <p className="text-sm text-gray-400 leading-relaxed">
-                                                    Voici les éléments de réponse. Assurez-vous d&apos;avoir bien cherché par vous-même avant de consulter la solution !
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="prose prose-invert prose-lg max-w-none">
-                                            <RichText>{selectedExam.correction}</RichText>
-                                        </div>
-                                    </div>
-                                ) : (
-                                    <div className="animate-in slide-in-from-left-4 fade-in duration-300">
-                                        <div className="prose prose-invert prose-lg max-w-none">
-                                            <RichText>{selectedExam.content}</RichText>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Footer for actions like Print (fake) */}
-                        <div className="p-4 border-t border-white/5 bg-[#121212] flex justify-between items-center text-xs text-gray-500 px-8">
-                            <span>SymLab Official • {selectedExam.id}</span>
-                            <div className="flex gap-4">
-                                <button className="hover:text-white transition-colors flex gap-2 items-center">
-                                    <span>🖨️</span> Imprimer
-                                </button>
-                                <button className="hover:text-white transition-colors flex gap-2 items-center">
-                                    <span>⬇️</span> PDF
-                                </button>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            )}
-        </main>
-    );
+      {open && <Viewer key={`${open.kind}-${open.item.id}`} open={open} onClose={close} />}
+    </main>
+  );
 }
