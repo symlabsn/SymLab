@@ -6,40 +6,13 @@
 // effacés : ils restent consultables, imprimables et exportables) et l'élève confirme
 // sa nouvelle classe. Il garde ainsi son historique scientifique de la 6e au bac, et après.
 
-export const LEVELS = ['6e', '5e', '4e', '3e', '2nde', '1ère', 'Tle'];
-export const LEVEL_CYCLE = { '6e': 'college', '5e': 'college', '4e': 'college', '3e': 'college', '2nde': 'lycee', '1ère': 'lycee', Tle: 'lycee' };
-export const AFTER_BAC = 'Études supérieures';
+// Niveaux, classes et années scolaires appartiennent au module « academic » ;
+// le cahier les reprend tels quels (voir docs/ARCHITECTURE.md).
+import {
+  AFTER_BAC, LEVELS, LEVEL_CYCLE, levelFromClasse, nextClasse, schoolYearOf,
+} from '../../modules/academic/niveaux.js';
 
-/** Mois (0 = janvier) où commence une nouvelle année dans le cahier : août. */
-const NEW_YEAR_MONTH = 7;
-
-/** Année scolaire d'une date : « 2026-2027 » du 1er août 2026 au 31 juillet 2027. */
-export function schoolYearOf(date) {
-  const d = new Date(date);
-  const y = d.getFullYear();
-  return d.getMonth() >= NEW_YEAR_MONTH ? `${y}-${y + 1}` : `${y - 1}-${y}`;
-}
-
-/** Classe saisie librement par l'élève (« 3e B », « Seconde S », « Tle L2 »…) → niveau du programme. */
-export function levelFromClasse(classe) {
-  const t = String(classe || '').trim().toLowerCase();
-  if (/^6/.test(t)) return '6e';
-  if (/^5/.test(t)) return '5e';
-  if (/^4/.test(t)) return '4e';
-  if (/^3/.test(t)) return '3e';
-  if (/^(2|sec)/.test(t)) return '2nde';
-  if (/^(1|prem)/.test(t)) return '1ère';
-  if (/^(t|term)/.test(t)) return 'Tle';
-  return null;
-}
-
-/** Classe proposée l'année suivante (« 4e B » → « 3e », « Tle » → « Études supérieures »), ou null. */
-export function nextClasse(classe) {
-  const lv = levelFromClasse(classe);
-  if (!lv) return null;
-  const i = LEVELS.indexOf(lv);
-  return i === LEVELS.length - 1 ? AFTER_BAC : LEVELS[i + 1];
-}
+export { AFTER_BAC, LEVELS, LEVEL_CYCLE, levelFromClasse, nextClasse, schoolYearOf };
 
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const recent = (a, b) => (!a ? b : !b ? a : (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a);
