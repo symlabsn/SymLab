@@ -39,6 +39,9 @@ const DraggableHtmlPanel = ({ children, title, className = "", initialPos = null
         // Utiliser un délai court pour s'assurer que le DOM est prêt
         const timer = setTimeout(() => {
             setMounted(true);
+            // Sur téléphone, le panneau s'ouvre replié en barre au bas de l'écran : la scène 3D
+            // reste visible et l'élève l'ouvre d'un toucher.
+            if (window.innerWidth < 768) setIsMinimized(true);
             // Définir la position initiale côté client
             if (initialPos) {
                 setPosition(initialPos);
@@ -170,9 +173,11 @@ const DraggableHtmlPanel = ({ children, title, className = "", initialPos = null
                 top: isMobilePanel ? 'auto' : `${position.y}px`,
                 bottom: isMobilePanel ? '12px' : 'auto',
                 transform: isMobilePanel ? 'translateX(-50%)' : 'none',
-                minWidth: isMinimized ? (isMobilePanel ? '180px' : '150px') : '240px',
+                minWidth: isMinimized ? (isMobilePanel ? '240px' : '150px') : '240px',
+                width: isMobilePanel ? '95vw' : 'auto',
                 maxWidth: isMobilePanel ? '95vw' : '440px',
                 maxHeight: isMobilePanel && !isMinimized ? '50vh' : 'auto',
+                marginBottom: isMobilePanel ? 'env(safe-area-inset-bottom)' : 0,
                 pointerEvents: 'auto',
                 userSelect: isDragging ? 'none' : 'auto'
             }}
@@ -180,10 +185,12 @@ const DraggableHtmlPanel = ({ children, title, className = "", initialPos = null
             onClick={(e) => e.stopPropagation()}
         >
             {/* Header draggable */}
+            {/* Sur téléphone le panneau est posé en bas (pas de glisser) : toucher la barre l'ouvre ou le replie. */}
             <div
-                className="flex items-center justify-between px-3 py-2 bg-gradient-to-r from-[#00F5D4]/30 to-purple-500/30 border-b border-white/20 cursor-grab active:cursor-grabbing select-none"
-                onMouseDown={handleMouseDown}
-                onTouchStart={handleTouchStart}
+                className={`flex items-center justify-between px-3 py-2 bg-gradient-to-r from-[#00F5D4]/30 to-purple-500/30 border-b border-white/20 select-none ${isMobilePanel ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
+                onMouseDown={isMobilePanel ? undefined : handleMouseDown}
+                onTouchStart={isMobilePanel ? undefined : handleTouchStart}
+                onClick={isMobilePanel ? () => setIsMinimized(!isMinimized) : undefined}
             >
                 <span className="text-sm font-bold text-[#00F5D4] flex items-center gap-1.5 truncate">
                     <span className="text-base">☰</span>
@@ -192,17 +199,19 @@ const DraggableHtmlPanel = ({ children, title, className = "", initialPos = null
                 <div className="flex items-center gap-1">
                     {/* Bouton Minimiser */}
                     <button
-                        onClick={() => setIsMinimized(!isMinimized)}
-                        className="no-drag w-6 h-6 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs transition-all"
+                        onClick={(e) => { e.stopPropagation(); setIsMinimized(!isMinimized); }}
+                        className="no-drag w-10 h-10 md:w-6 md:h-6 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm md:text-xs transition-all"
                         title={isMinimized ? "Agrandir" : "Réduire"}
+                        aria-label={isMinimized ? "Ouvrir les réglages" : "Replier les réglages"}
+                        aria-expanded={!isMinimized}
                     >
                         {isMinimized ? '🔼' : '🔽'}
                     </button>
                     {/* Bouton Fermer (Conditionnel) */}
                     {showCloseButton && (
                         <button
-                            onClick={handleClose}
-                            className="no-drag w-6 h-6 rounded bg-red-500/20 hover:bg-red-500/40 flex items-center justify-center text-xs text-red-400 transition-all"
+                            onClick={(e) => { e.stopPropagation(); handleClose(); }}
+                            className="no-drag w-10 h-10 md:w-6 md:h-6 rounded bg-red-500/20 hover:bg-red-500/40 flex items-center justify-center text-xs text-red-400 transition-all"
                             title="Fermer"
                         >
                             ✕
@@ -213,7 +222,7 @@ const DraggableHtmlPanel = ({ children, title, className = "", initialPos = null
 
             {/* Contenu (caché si minimisé) */}
             {!isMinimized && (
-                <div className={`p-3 overflow-y-auto no-drag custom-scrollbar ${isMobilePanel ? 'max-h-[70vh]' : 'max-h-[60vh]'}`}>
+                <div className={`p-3 overflow-y-auto no-drag custom-scrollbar ${isMobilePanel ? 'max-h-[calc(50vh-56px)]' : 'max-h-[60vh]'}`}>
                     {children}
                 </div>
             )}
@@ -221,7 +230,7 @@ const DraggableHtmlPanel = ({ children, title, className = "", initialPos = null
             {/* Indicateur minimisé sur mobile - barre de réouverture */}
             {isMinimized && isMobilePanel && (
                 <div className="px-3 py-1.5 text-center border-t border-white/10">
-                    <span className="text-[10px] text-gray-400">Appuyez sur 🔼 pour agrandir</span>
+                    <span className="text-xs text-gray-300">Touchez la barre pour ouvrir les réglages</span>
                 </div>
             )}
 

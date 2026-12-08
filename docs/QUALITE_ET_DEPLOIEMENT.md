@@ -14,6 +14,11 @@ vérifié à chaque étape. Il complète [`docs/LABO_INVESTIGATION.md`](LABO_INV
 | 5. Production | Vercel, branche `main` | La fusion déclenche la version de production. Elle n'est mise en ligne qu'une fois les vérifications passées (voir § 4). |
 | 6. Surveillance et retour arrière | Vercel | Suivi des erreurs et des visites ; retour instantané à la version précédente si besoin. |
 
+La CI tourne sous Node 24, la même version que Vercel. Le site utilise React 19.2, la version
+que Next.js 15.5 embarque déjà pour les pages : les tests et les outils voient donc le même React
+que les élèves. Les dépendances s'installent sans `legacy-peer-deps` : un conflit de versions
+fait échouer `npm ci` au lieu d'être masqué.
+
 ## 2. Les tests
 
 | Type (cahier des charges) | Outil | Où | Commande |
@@ -86,11 +91,11 @@ plus lent) :
   l'artefact `rapport-zap`. Il ne bloque pas encore ; une fois les premières alertes traitées
   (notamment l'absence de `Content-Security-Policy`), on pourra rendre certaines règles
   bloquantes avec un fichier de règles (`-c`).
-- **Point d'attention** : le mot de passe de l'espace « root » des statistiques est écrit en
-  clair dans le code envoyé au navigateur (`src/components/Analytics/AnalyticsProvider.js`).
-  N'importe qui peut le lire ; il ne protège que des statistiques gardées dans le navigateur
-  lui-même. Une vraie protection demandera une authentification côté serveur (module
-  « Identity and Access Management »).
+- **Pas de mot de passe dans le code** : l'ancien espace « root » des statistiques et la page de
+  maintenance, protégés par des mots de passe écrits dans le code envoyé au navigateur, ont été
+  retirés (décembre 2026). Un accès administrateur viendra avec l'authentification côté serveur
+  (module « Identity and Access Management »). Ces mots de passe restent lisibles dans l'historique
+  Git du dépôt public : ils ne doivent plus servir nulle part.
 
 ## 4. Mise en production, surveillance et retour arrière (Vercel)
 
@@ -164,5 +169,9 @@ arriveront (voir l'architecture modulaire), la chaîne s'enrichira :
 - `npx eslint .` signale 31 erreurs dans du code antérieur au labo. La CI ne lint pour
   l'instant que le labo et les tests ; à résorber progressivement, puis étendre le lint de la
   CI à tout le dépôt.
-- KaTeX est chargé depuis un CDN externe sur certaines pages : ces formules ne s'affichent pas
-  hors connexion.
+- Les textes des scènes 3D (`<Text>` de drei) téléchargent leur police depuis un CDN : hors
+  connexion, ces étiquettes restent vides (la page, elle, s'affiche ; voir `tests/e2e/fumee.spec.js`).
+- 33 cartes du catalogue `/simulations` mènent à « Simulation non trouvée » : la carte existe
+  mais pas la fiche de la simulation. Le test de fumée tient la liste (`SANS_FICHE`) ; il échoue
+  si une fiche est ajoutée sans retirer l'identifiant de la liste, ou si une nouvelle carte arrive
+  sans fiche. À trancher : écrire ces fiches ou retirer les cartes.
