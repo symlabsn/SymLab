@@ -36,7 +36,7 @@ export default function MobileBottomNav() {
   }, [lastScrollY]);
 
   // Don't show on simulation detail pages (fullscreen 3D)
-  if (pathname.includes('/simulations/') && pathname !== '/simulations') {
+  if ((pathname.includes('/simulations/') && pathname !== '/simulations') || /^\/college\/6e\/[^/]+/.test(pathname)) {
     return null;
   }
 

@@ -43,7 +43,7 @@ jobs:
         run: npm ci
 
       - name: Lint (modules, labo et tests)
-        run: npx eslint src/modules src/components/labo src/app/labo src/app/exams tests playwright.config.mjs vitest.config.mjs
+        run: npx eslint src/modules src/components/labo src/components/sim3d src/app/labo src/app/exams src/app/college tests playwright.config.mjs vitest.config.mjs
 
       - name: Tests unitaires et validation scientifique
         run: npm test
