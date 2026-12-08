@@ -26,18 +26,6 @@ const StopIcon = () => (
     </svg>
 );
 
-const CodeIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-    </svg>
-);
-
-const BookIcon = () => (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-    </svg>
-);
-
 const VolumeUpIcon = () => (
     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -263,16 +251,6 @@ function ProgrammingContent() {
                             SymLab <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00F5D4] to-[#7C3AED]">Python</span>
                         </span>
                     </Link>
-                    <div className="flex items-center gap-6">
-                        <Link href="/code" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 hover:text-white transition-all text-sm font-medium">
-                            <CodeIcon />
-                            <span className="hidden md:inline">Notebook</span>
-                        </Link>
-                        <Link href="/engineering" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#00F5D4] to-[#00D9A8] text-black font-bold text-sm hover:shadow-lg hover:shadow-[#00F5D4]/20 transition-all">
-                            <BookIcon />
-                            <span className="hidden md:inline">Projets</span>
-                        </Link>
-                    </div>
                 </div>
             </nav>
 
@@ -671,43 +649,6 @@ function ProgrammingContent() {
                         )}
                     </div>
                 ))}
-            </section>
-
-            {/* CTA Section */}
-            <section className="relative z-10 max-w-4xl mx-auto px-4 pb-32">
-                <div className="relative rounded-3xl border border-[#00F5D4]/30 bg-gradient-to-br from-[#0F1115] via-[#020617] to-[#0F1115] p-8 md:p-12 text-center overflow-hidden">
-                    {/* Background decoration */}
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-[#00F5D4] rounded-full blur-[100px] opacity-10" />
-                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#7C3AED] rounded-full blur-[100px] opacity-10" />
-
-                    <div className="relative z-10">
-                        <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[#00F5D4]/20 to-[#7C3AED]/20 flex items-center justify-center text-5xl border border-white/10">
-                            🚀
-                        </div>
-                        <h2 className="text-3xl md:text-4xl font-black text-white mb-4">
-                            Prêt à coder ?
-                        </h2>
-                        <p className="text-gray-400 text-lg mb-8 max-w-md mx-auto">
-                            Ouvrez le notebook Python interactif et commencez à expérimenter avec SymPy
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/code"
-                                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-black bg-gradient-to-r from-[#00F5D4] to-[#00D9A8] hover:shadow-2xl hover:shadow-[#00F5D4]/30 transition-all transform hover:scale-105"
-                            >
-                                <CodeIcon />
-                                Ouvrir le Notebook
-                            </Link>
-                            <Link
-                                href="/engineering"
-                                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-all"
-                            >
-                                <BookIcon />
-                                Voir les Projets
-                            </Link>
-                        </div>
-                    </div>
-                </div>
             </section>
 
             {/* Floating Audio Player */}
