@@ -47,7 +47,7 @@ abonnement vise un événement que personne ne publie.
 | `lab` | Scientific Laboratory Engine | actif | Investigations, modèles des paillasses, statistiques de mesure | Labo `/labo` |
 | `simulations` | Simulation Management | prévu | Fiches des simulations, rattachement aux programmes | Pages `/simulations` |
 | `experiments` | Experiment Sessions | actif | Cahier de labo, comptes rendus, archives par année | Cahier `/labo/cahier` |
-| `assessments` | Assessments and Evaluations | socle | Format du BFEM et du BAC, exercices, tentatives, notes | Page `/exams` (à rattacher) |
+| `assessments` | Assessments and Evaluations | actif | Format du BFEM et du BAC, banque d'exercices vérifiés, épreuves blanches, correction des réponses | Page `/exams` ; guide [`EXERCICES.md`](EXERCICES.md) |
 | `billing` | Subscription and Billing | socle | Offres, abonnements calés sur l'année scolaire | — |
 | `payments` | Payment Gateway | socle | Paiements indépendants du prestataire, notifications, remboursements | — |
 | `licenses` | License Management | socle | Licences d'établissement, places attribuées aux élèves | — |
@@ -231,7 +231,7 @@ le plus récent de chaque investigation et ne perd jamais une archive.
 | Phase | Contenu | Modules |
 |---|---|---|
 | 0, fait | Labo d'investigation, référentiel des programmes, format du BFEM et du BAC, architecture | `lab`, `experiments`, `academic`, `assessments`, `content`, `sync` |
-| 1 | Exercices et épreuves blanches BFEM (3e) et BAC (S1, S2) en local ; cours de Terminale scindés par série | `assessments`, `courses`, `content` |
+| 1, en cours | Exercices et épreuves blanches BFEM (3e) et BAC (S1, S2) en local (socle fait : 33 exercices, 8 sujets blancs) ; cours de Terminale scindés par série | `assessments`, `courses`, `content` |
 | 2 | Comptes, consentement parental, synchronisation du cahier, journal d'audit ; choix de la base de données et de l'envoi de codes de connexion | `identity`, `users`, `guardians`, `sync`, `security` |
 | 3 | Établissements, classes, travaux donnés, tableaux de bord des enseignants | `institutions`, `classrooms`, `analytics` |
 | 4 | Abonnements, paiement par mobile money, factures, licences d'établissement | `billing`, `payments`, `invoices`, `licenses` |
