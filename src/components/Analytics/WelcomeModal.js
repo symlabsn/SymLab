@@ -17,15 +17,12 @@ const niveaux = [
 ];
 
 export default function WelcomeModal() {
-    const { showWelcomeModal, setShowWelcomeModal, registerUser, loginAsRoot, ROOT_PASSWORD } = useAnalytics();
+    const { showWelcomeModal, registerUser } = useAnalytics();
     const [step, setStep] = useState(1);
     const [formData, setFormData] = useState({
         prenom: '',
-        nom: '',
         niveau: '',
     });
-    const [rootPassword, setRootPassword] = useState('');
-    const [showRootLogin, setShowRootLogin] = useState(false);
     const [error, setError] = useState('');
 
     if (!showWelcomeModal) return null;
@@ -48,17 +45,6 @@ export default function WelcomeModal() {
         }
     };
 
-    const handleRootLogin = (e) => {
-        e.preventDefault();
-        if (loginAsRoot(rootPassword)) {
-            setShowWelcomeModal(false);
-        } else {
-            setError('Mot de passe incorrect');
-        }
-    };
-
-
-
     return (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
             <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-white/10 shadow-2xl">
@@ -79,47 +65,10 @@ export default function WelcomeModal() {
                         </p>
                     </div>
 
-                    {showRootLogin ? (
-                        <form onSubmit={handleRootLogin} className="space-y-6">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-300 mb-2">
-                                    Mot de passe administrateur
-                                </label>
-                                <input
-                                    type="password"
-                                    value={rootPassword}
-                                    onChange={(e) => setRootPassword(e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#00F5D4] focus:outline-none focus:ring-2 focus:ring-[#00F5D4]/20 transition-all"
-                                    placeholder="••••••••••"
-                                    autoFocus
-                                />
-                            </div>
-
-                            {error && (
-                                <p className="text-red-400 text-sm text-center">{error}</p>
-                            )}
-
-                            <div className="flex gap-3">
-                                <button
-                                    type="button"
-                                    onClick={() => { setShowRootLogin(false); setError(''); }}
-                                    className="flex-1 px-6 py-3 rounded-xl bg-white/5 text-gray-400 font-medium hover:bg-white/10 transition-all"
-                                >
-                                    Retour
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-[#00F5D4] to-purple-500 text-black font-bold hover:opacity-90 transition-all"
-                                >
-                                    Connexion
-                                </button>
-                            </div>
-                        </form>
-                    ) : (
                         <form onSubmit={handleSubmit} className="space-y-6">
                             {step === 1 ? (
                                 <>
-                                    {/* Étape 1 : Nom et Prénom */}
+                                    {/* Étape 1 : Prénom (le nom de famille n'est pas demandé : minimisation) */}
                                     <div className="space-y-4">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -132,18 +81,6 @@ export default function WelcomeModal() {
                                                 className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#00F5D4] focus:outline-none focus:ring-2 focus:ring-[#00F5D4]/20 transition-all"
                                                 placeholder="Votre prénom"
                                                 autoFocus
-                                            />
-                                        </div>
-                                        <div>
-                                            <label className="block text-sm font-medium text-gray-300 mb-2">
-                                                Nom <span className="text-gray-500">(optionnel)</span>
-                                            </label>
-                                            <input
-                                                type="text"
-                                                value={formData.nom}
-                                                onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
-                                                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#00F5D4] focus:outline-none focus:ring-2 focus:ring-[#00F5D4]/20 transition-all"
-                                                placeholder="Votre nom de famille"
                                             />
                                         </div>
                                     </div>
@@ -208,17 +145,7 @@ export default function WelcomeModal() {
                                 </button>
                             </div>
                         </form>
-                    )}
 
-                    {/* Footer */}
-                    <div className="mt-6 pt-6 border-t border-white/10 flex justify-center text-xs text-gray-500">
-                        <button
-                            onClick={() => { setShowRootLogin(true); setError(''); }}
-                            className="hover:text-[#00F5D4] transition-colors"
-                        >
-                            🔐 Admin
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>

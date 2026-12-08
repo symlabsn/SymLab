@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { AnalyticsDashboard } from '@/components/Analytics';
 import Footer from '@/components/Footer';
 
 export default function AboutPage() {
@@ -600,23 +599,6 @@ export default function AboutPage() {
                             </div>
                         )}
                     </div>
-                </div>
-            </section>
-
-            {/* ============================================ */}
-            {/* SECTION ANALYTICS */}
-            {/* ============================================ */}
-            <section className="relative z-10 py-20 border-t border-white/10" id="analytics">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-8">
-                        <h2 className="text-3xl md:text-4xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-pink-500">
-                            📊 Analytics & Statistiques
-                        </h2>
-                        <p className="text-gray-400">
-                            Suivi des utilisateurs et des interactions avec la plateforme
-                        </p>
-                    </div>
-                    <AnalyticsDashboard />
                 </div>
             </section>
 
