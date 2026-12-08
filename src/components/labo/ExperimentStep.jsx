@@ -5,10 +5,9 @@ import dynamic from 'next/dynamic';
 import { AlertTriangle, ArrowLeft, ArrowRight, ClipboardList, Home, MonitorSmartphone, Plus } from 'lucide-react';
 import DataTable from './DataTable';
 import { Countdown, Stopwatch } from './Tools';
-import { columnsFor } from './investigations';
+import { columnsFor, fmt, isNum, oneAtATimeRatio, parseNum } from '@/modules/lab';
 import { newId } from './useLabStore';
 import { BENCH_LOADERS } from './benches/loaders';
-import { fmt, isNum, oneAtATimeRatio, parseNum } from './stats';
 
 function BenchLoading() {
   return <div className="labo-empty">Installation de la paillasse…</div>;

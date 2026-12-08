@@ -5,7 +5,7 @@
 // élève puisse expérimenter, même avec un téléphone partagé ou sans forfait.
 
 import { useCallback, useSyncExternalStore } from 'react';
-import { rollover, schoolYearOf } from './cahier';
+import { rollover, schoolYearOf } from '@/modules/experiments';
 
 const KEY = 'symlab-labo-v1';
 const EMPTY = Object.freeze({ profile: { name: '', classe: '' }, inv: {}, free: {} });

@@ -1,8 +1,8 @@
 'use client';
 
 import { ArrowLeft, ArrowRight, BookOpen, Check, CircleHelp, Lightbulb, Target, X } from 'lucide-react';
-import { evaluateReadings } from './report';
-import { fmt, fmtSig, isNum, parseNum, relGap } from './stats';
+import { evaluateReadings } from '@/modules/experiments';
+import { fmt, fmtSig, isNum, parseNum, relGap } from '@/modules/lab';
 
 const STARTERS = [
   'Mes mesures montrent que ',

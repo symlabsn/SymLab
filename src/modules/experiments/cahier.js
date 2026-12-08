@@ -10,7 +10,7 @@
 // le cahier les reprend tels quels (voir docs/ARCHITECTURE.md).
 import {
   AFTER_BAC, LEVELS, LEVEL_CYCLE, levelFromClasse, nextClasse, schoolYearOf,
-} from '../../modules/academic/niveaux.js';
+} from '../academic/niveaux.js';
 
 export { AFTER_BAC, LEVELS, LEVEL_CYCLE, levelFromClasse, nextClasse, schoolYearOf };
 

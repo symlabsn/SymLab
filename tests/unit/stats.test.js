@@ -15,7 +15,7 @@ import {
   parseNum,
   relGap,
   sd,
-} from '@/components/labo/stats';
+} from '@/modules/lab';
 
 const NNBSP = ' '; // espace fine insécable : séparateur des milliers en français
 

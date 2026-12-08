@@ -4,8 +4,7 @@ import { ArrowLeft, ArrowRight, Lightbulb, Sparkles } from 'lucide-react';
 import ScatterPlot from './ScatterPlot';
 import BissapAnalysis from './analyses/BissapAnalysis';
 import ReactionAnalysis from './analyses/ReactionAnalysis';
-import { columnsFor } from './investigations';
-import { fmt, fmtSig, isNum, linearFit } from './stats';
+import { columnsFor, fmt, fmtSig, isNum, linearFit } from '@/modules/lab';
 
 const CUSTOM = { bissap: BissapAnalysis, reaction: ReactionAnalysis };
 

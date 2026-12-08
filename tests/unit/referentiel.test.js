@@ -1,6 +1,6 @@
 // Référentiel des programmes officiels du Sénégal et format des examens (BFEM, BAC S1 et S2).
 import { describe, expect, it } from 'vitest';
-import { LEVELS as CAHIER_LEVELS, schoolYearOf as cahierYear } from '@/components/labo/cahier';
+import { LEVELS as CAHIER_LEVELS, schoolYearOf as cahierYear } from '@/modules/experiments';
 import { LEVELS, SERIES, SERIES_BY_LEVEL, isCovered, schoolYearOf, seriesFromClasse } from '@/modules/academic/niveaux';
 import {
   CONFIDENCE, PROGRAMMES, SOURCES, SUBJECTS, findItem, hoursOf, itemsOf, levelsOf, programmeById, programmeOf, programmesFor,

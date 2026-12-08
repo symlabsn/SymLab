@@ -14,7 +14,7 @@ import {
   investigationsForLevel,
   isPublished,
   publishedInvestigations,
-} from '@/components/labo/investigations';
+} from '@/modules/lab';
 import { BENCH_LOADERS } from '@/components/labo/benches/loaders';
 import { LABO_ICON_NAMES } from '@/components/labo/LaboIcon';
 

@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AlertTriangle, Plus, Power } from 'lucide-react';
-import { OHM_DIPOLES } from '../investigations';
-import { LAMP_MAX_V, OHM_X_VALUES, solveCircuit } from '../models';
-import { fmt } from '../stats';
+import { fmt, LAMP_MAX_V, OHM_DIPOLES, OHM_X_VALUES, solveCircuit } from '@/modules/lab';
 import { ChipGroup, Flash, Lcd, Slider, gauss, useFlash } from './parts';
 
 const CALIBERS = [

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import InvestigationWorkspace from '@/components/labo/InvestigationWorkspace';
-import { INVESTIGATIONS, getInvestigation, isPublished } from '@/components/labo/investigations';
+import { INVESTIGATIONS, getInvestigation, isPublished } from '@/modules/lab';
 
 export const dynamicParams = false;
 

@@ -34,35 +34,45 @@ expérience » et encadré), espace collège (`/labo?niveau=4e`…) et espace ly
 
 ## Organisation du code
 
+La logique, sans React, est dans les modules (voir [`ARCHITECTURE.md`](ARCHITECTURE.md)) ;
+l’interface est dans `src/components/labo` et `src/app/labo`.
+
 ```
-src/app/labo/                  routes, métadonnées, labo.css (mobile d’abord, clair/sombre, impression A4)
-src/components/labo/
+src/modules/lab/               moteur du labo (@/modules/lab)
   investigations.js            catalogue : textes, colonnes, prédictions, analyse, résultats, science,
-                               version, statut et historique de chaque investigation
+                               chapitres du programme (refs), version, statut et historique
   models.js                    modèles scientifiques des paillasses (constantes commentées, à faire relire)
   stats.js                     format français, moyenne, régression linéaire, effet d’un facteur
-  useLabStore.js               cahier de l’élève dans localStorage (clé symlab-labo-v1), sans compte
+  table.js                     en-têtes et valeurs du tableau de mesures
+src/modules/experiments/       travail de l’élève (@/modules/experiments)
   cahier.js                    années scolaires, passage de classe, archives, fusion de deux cahiers
+  report.js                    compétences, texte du compte rendu
+src/modules/content/           circuit éditorial commun (version, statut, historique, crédits)
+src/modules/sync/offline.js    préparation du hors-connexion (service worker)
+src/app/labo/                  routes, métadonnées, labo.css (mobile d’abord, clair/sombre, impression A4)
+src/components/labo/
+  useLabStore.js               cahier de l’élève dans localStorage (clé symlab-labo-v1), sans compte
   Rentree.jsx                  bannière de rentrée (« Cette année, tu es en… »)
   InvestigationWorkspace.jsx   les 6 étapes ; ExperimentStep / AnalysisStep / ConclusionStep / ReportStep
   benches/                     paillasses virtuelles (une par investigation) + loaders.js
   analyses/                    analyses sur mesure (bissap : classement ; réaction : statistiques)
-  DataTable, ScatterPlot, Tools (chronomètre, minuteur), report.js (compétences, texte du compte rendu)
+  DataTable, ScatterPlot, Tools (chronomètre, minuteur)
   LaboHome, FreeLab, Notebook  accueil, expérience libre, cahier
-  offline.js                   préparation du hors-connexion (service worker)
 public/sw.js                   service worker ; src/app/manifest.js : application installable
 ```
 
 ## Ajouter une investigation
 
-1. Dans `investigations.js`, créer un objet sur le modèle de `pendule` : `id`, `version`, `status`,
-   `changelog`, `title`, `subj`, `levels` (`'6e'…'3e'`, `'2nde'`, `'1ère'`, `'Tle'` ; la physique-chimie
-   commence en 4e dans le programme sénégalais), `duration`, `icon` (voir `LaboIcon.jsx`), `hook`,
+1. Dans `src/modules/lab/investigations.js`, créer un objet sur le modèle de `pendule` : `id`, `version`,
+   `status`, `changelog`, `title`, `subj`, `levels` (`'6e'…'3e'`, `'2nde'`, `'1ère'`, `'Tle'` ; la
+   physique-chimie commence en 4e dans le programme sénégalais), `refs` (chapitres du programme servis,
+   par exemple `'pc-3e:P6'` : voir [`PROGRAMMES_SENEGAL.md`](PROGRAMMES_SENEGAL.md)), `duration`, `icon`
+   (voir `LaboIcon.jsx`), `hook`,
    `question`, `minRows`, `modes.virtual` / `modes.real` (matériel, étapes, sécurité), `columns`
    (`kind: 'factor' | 'measure' | 'derived'`), `factors`, `response`, `predictions` (avec `evaluate`),
    `analysis` (`type: 'xy'` ou `'custom'`), `results`, `science`, `errors`, `further` ; l’ajouter à
    `INVESTIGATIONS`.
-2. Mettre les lois et constantes physiques de la paillasse dans `models.js`, et ajouter dans
+2. Mettre les lois et constantes physiques de la paillasse dans `src/modules/lab/models.js`, et ajouter dans
    `tests/science/` un test où des élèves virtuels retrouvent la bonne loi à partir de mesures bruitées.
 3. Créer la paillasse `benches/XxxBench.jsx` (props : `rows`, `onRecord(valeurs)`, `bench`, `setBench`),
    puis l’ajouter à `BENCH_LOADERS` dans `benches/loaders.js` **et** à `BENCHES` dans `ExperimentStep.jsx`
@@ -75,7 +85,7 @@ public/sw.js                   service worker ; src/app/manifest.js : applicatio
 
 ## Années scolaires
 
-- L’année scolaire du cahier change le 1er août (`schoolYearOf` dans `cahier.js`). Les travaux de
+- L’année scolaire du cahier change le 1er août (`schoolYearOf`, module `academic`). Les travaux de
   l’année écoulée passent dans `archives[année]`, avec la classe de l’époque : rien n’est effacé.
 - À la rentrée, une bannière propose la classe suivante (« 4e B » → « 3e », « Tle » → « Études
   supérieures ») ou de garder la même. Le cahier montre « Mes années précédentes » : comptes rendus

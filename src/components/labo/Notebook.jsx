@@ -3,10 +3,16 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, Copy, Download, FlaskConical, NotebookPen, RotateCcw, Sparkles, Trash2, Upload } from 'lucide-react';
-import { INVESTIGATIONS, SKILLS, STEPS, buildContext, enrichRows, getInvestigation, isPublished, publishedInvestigations } from './investigations';
-import { computeSkills, copyText, savedReportText } from './report';
+import { INVESTIGATIONS, SKILLS, STEPS, buildContext, enrichRows, getInvestigation, isPublished, publishedInvestigations } from '@/modules/lab';
+import {
+  archivedYears,
+  computeSkills,
+  copyText,
+  isNotebookFile,
+  mergeNotebooks,
+  savedReportText,
+} from '@/modules/experiments';
 import { LaboIcon } from './LaboIcon';
-import { archivedYears, isNotebookFile, mergeNotebooks } from './cahier';
 import RentreeBanner from './Rentree';
 import { useHydrated, useLabStore, useProfile } from './useLabStore';
 

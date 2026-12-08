@@ -1,6 +1,6 @@
 // Outils des tests de validation scientifique : un « élève virtuel » qui mesure
 // avec les imprécisions d'un vrai instrument, et l'analyse faite par le labo.
-import { buildContext, enrichRows } from '@/components/labo/investigations';
+import { buildContext, enrichRows } from '@/modules/lab';
 
 /** Générateur pseudo-aléatoire reproductible (mulberry32) : mêmes tirages à chaque exécution. */
 export function rng(seed = 1) {

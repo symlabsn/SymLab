@@ -1,7 +1,7 @@
 // Compte rendu et auto-évaluation des compétences de la démarche scientifique.
 import { describe, expect, it } from 'vitest';
-import { getInvestigation } from '@/components/labo/investigations';
-import { computeSkills, evaluateReadings, reportText, savedReportText } from '@/components/labo/report';
+import { getInvestigation } from '@/modules/lab';
+import { computeSkills, evaluateReadings, reportText, savedReportText } from '@/modules/experiments';
 import { analyse } from '../science/helpers';
 
 const def = getInvestigation('pendule');

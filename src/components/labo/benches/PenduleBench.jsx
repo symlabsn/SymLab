@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hand, Plus, RotateCcw } from 'lucide-react';
 import { Stopwatch } from '../Tools';
-import { PENDULUM_DAMPING_S, pendulumPeriod } from '../models';
-import { fmt, isNum, parseNum } from '../stats';
+import { fmt, isNum, parseNum, PENDULUM_DAMPING_S, pendulumPeriod } from '@/modules/lab';
 import { ChipGroup, Flash, Slider, useFlash, useFrame } from './parts';
 
 const MASSES = [20, 50, 100, 200].map((m) => ({ id: m, label: `${m} g` }));

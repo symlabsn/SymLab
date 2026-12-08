@@ -1,7 +1,6 @@
 // Validation scientifique : pesanteur et pendule simple.
 import { describe, expect, it } from 'vitest';
-import { getInvestigation } from '@/components/labo/investigations';
-import { G_DAKAR, G_SCOLAIRE, pendulumPeriod } from '@/components/labo/models';
+import { G_DAKAR, G_SCOLAIRE, getInvestigation, pendulumPeriod } from '@/modules/lab';
 import { analyse, gaussian, rng, shareOf, verdicts } from './helpers';
 
 const def = getInvestigation('pendule');

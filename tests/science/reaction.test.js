@@ -1,7 +1,6 @@
 // Validation scientifique : temps de réaction (écran ou règle qui tombe).
 import { describe, expect, it } from 'vitest';
-import { getInvestigation } from '@/components/labo/investigations';
-import { G_SCOLAIRE, REACTION } from '@/components/labo/models';
+import { G_SCOLAIRE, getInvestigation, REACTION } from '@/modules/lab';
 import { analyse, gaussian, rng, verdicts } from './helpers';
 
 const def = getInvestigation('reaction');

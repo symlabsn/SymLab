@@ -1,26 +1,7 @@
 'use client';
 
 import { Trash2 } from 'lucide-react';
-import { fmt, isNum } from './stats';
-
-/** En-tête de colonne : « Longueur L (cm) ». */
-export function colHeader(col) {
-  const sym = col.sym ? ` ${col.sym}` : '';
-  const unit = col.unit ? ` (${col.unit})` : '';
-  return `${col.label}${sym}${unit}`;
-}
-
-/** Valeur affichée d'une cellule (nombre à la française, libellé d'option, texte). */
-export function cellText(col, row) {
-  const v = row[col.key];
-  if (v === null || v === undefined || v === '') return '—';
-  if (col.options) {
-    const opt = col.options.find((o) => o.id === v);
-    return opt ? opt.label : String(v);
-  }
-  if (isNum(v)) return fmt(v, col.decimals ?? 2);
-  return String(v);
-}
+import { cellText, colHeader } from '@/modules/lab';
 
 /**
  * Tableau de mesures de l'élève : c'est la « vue tableau » de chaque graphique.

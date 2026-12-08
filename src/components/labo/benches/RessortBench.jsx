@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, RefreshCw, Search, Trash2, Undo2 } from 'lucide-react';
-import { SPRINGS, SPRING_MAX_FACTOR, permanentSet, springLength } from '../models';
-import { fmt, isNum, parseNum } from '../stats';
+import { fmt, isNum, parseNum, permanentSet, SPRING_MAX_FACTOR, springLength, SPRINGS } from '@/modules/lab';
 import { Flash, useFlash, useFrame } from './parts';
 
 const MASS_SET = [10, 20, 50, 100, 200];

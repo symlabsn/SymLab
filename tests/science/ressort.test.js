@@ -1,7 +1,6 @@
 // Validation scientifique : loi de Hooke et limite d'élasticité.
 import { describe, expect, it } from 'vitest';
-import { getInvestigation } from '@/components/labo/investigations';
-import { G_SCOLAIRE, SPRINGS, SPRING_MAX_FACTOR, permanentSet, springLength } from '@/components/labo/models';
+import { G_SCOLAIRE, getInvestigation, permanentSet, SPRING_MAX_FACTOR, springLength, SPRINGS } from '@/modules/lab';
 import { analyse, gaussian, reading, rng, shareOf, verdicts } from './helpers';
 
 const def = getInvestigation('ressort');

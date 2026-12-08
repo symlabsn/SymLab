@@ -8,6 +8,9 @@
 // Ce module ne dépend pas de React : il est lisible côté serveur (métadonnées)
 // comme côté client (calculs).
 
+import {
+  COPYRIGHT, DEFAULT_CREDITS, STATUSES, changesSince, compareVersions, isPublished,
+} from '../content/index.js';
 import { factorEffects, fmt, fmtSig, isNum, linearFit, maxOf, mean, minOf, sd } from './stats';
 import { BISSAP_COLORS, BISSAP_SOLUTIONS, G_DAKAR, G_SCOLAIRE, HEART_PROFILES, SPRINGS, phClass } from './models';
 
@@ -36,44 +39,12 @@ export const SKILLS = {
 };
 
 // ---------------------------------------------------------------------------
-// Circuit éditorial (voir docs/LABO_INVESTIGATION.md)
+// Circuit éditorial : règles communes à tous les contenus (module « content »)
 // ---------------------------------------------------------------------------
 // Chaque investigation porte un numéro de version, l'historique de ses corrections
-// et un statut. Pour la retirer immédiatement (erreur scientifique détectée), passer
-// `status` à 'retiree' avec une explication dans `statusNote`, puis déployer : elle
-// disparaît du labo, et les élèves qui l'avaient commencée voient pourquoi.
-
-export const STATUSES = ['publiee', 'retiree'];
-
-export const COPYRIGHT = '© 2026 SymLab. Textes, protocoles, illustrations et simulations : tous droits réservés.';
-
-/** Crédits par défaut : contenus originaux, sans ressource extérieure. */
-export const DEFAULT_CREDITS = {
-  conception: 'SymLab',
-  illustrations: 'dessins et simulations originaux SymLab',
-};
-
-/** Vrai si l'investigation est visible par les élèves. */
-export const isPublished = (def) => !!def && (def.status ?? 'publiee') === 'publiee';
-
-/** Compare deux numéros de version (« 1.2 » < « 1.10 »). */
-export function compareVersions(a, b) {
-  const pa = String(a ?? '0').split('.').map((x) => parseInt(x, 10) || 0);
-  const pb = String(b ?? '0').split('.').map((x) => parseInt(x, 10) || 0);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
-    const d = (pa[i] || 0) - (pb[i] || 0);
-    if (d) return Math.sign(d);
-  }
-  return 0;
-}
-
-/** Corrections publiées depuis la version `since` suivie par l'élève (la plus récente d'abord). */
-export function changesSince(def, since) {
-  if (!since) return [];
-  return (def.changelog || [])
-    .filter((c) => compareVersions(c.version, since) > 0)
-    .sort((a, b) => compareVersions(b.version, a.version));
-}
+// et un statut (« publiee » ou « retiree »). Ces règles sont reprises ici pour que
+// le labo les expose avec son catalogue.
+export { COPYRIGHT, DEFAULT_CREDITS, STATUSES, changesSince, compareVersions, isPublished };
 
 const UPDOWN = [
   { id: 'up', label: 'augmente' },
@@ -119,6 +90,7 @@ const pendule = {
   subj: 'pc',
   cycle: 'both',
   levels: ['3e', '2nde', '1ère', 'Tle'],
+  refs: ['pc-tle-s:P11'],
   duration: 35,
   icon: 'Timer',
   summary: 'Chronomètre un pendule et découvre de quoi dépend la durée d’une oscillation. Bonus : mesure g, la pesanteur à Dakar.',
@@ -274,6 +246,7 @@ const ohm = {
   subj: 'pc',
   cycle: 'both',
   levels: ['3e', '2nde'],
+  refs: ['pc-3e:P6', 'pc-2nde-s:P5'],
   duration: 35,
   icon: 'Zap',
   summary: 'Branche voltmètre et ampèremètre, trace la caractéristique U = f(I) et démasque une résistance inconnue.',
@@ -491,6 +464,7 @@ const ressort = {
   subj: 'pc',
   cycle: 'both',
   levels: ['4e', '2nde'],
+  refs: ['pc-4e:P4', 'pc-2nde-s:P9'],
   duration: 30,
   icon: 'Ruler',
   summary: 'Accroche des masses, lis la règle et découvre comment fonctionne le peson du marché.',
@@ -721,6 +695,7 @@ const coeur = {
   subj: 'svt',
   cycle: 'college',
   levels: ['5e', '4e', '3e'],
+  refs: ['svt-4e:L4', 'svt-3e:L4'],
   duration: 25,
   icon: 'HeartPulse',
   summary: 'Mesure ton pouls et ta respiration au repos, après 30 flexions et pendant la récupération.',
@@ -964,6 +939,7 @@ const bissap = {
   subj: 'pc',
   cycle: 'both',
   levels: ['3e', '2nde'],
+  refs: ['pc-3e:C2', 'pc-2nde-s:C9'],
   duration: 30,
   icon: 'Droplets',
   summary: 'Fabrique un indicateur coloré avec des fleurs de bissap et classe les liquides de la cuisine.',
@@ -1139,6 +1115,7 @@ const reaction = {
   subj: 'svt',
   cycle: 'both',
   levels: ['4e', '3e', '2nde'],
+  refs: ['svt-3e:L1'],
   duration: 20,
   icon: 'Gauge',
   summary: 'Ton téléphone mesure ton temps de réaction au millième de seconde. Main dominante, autre main, distraction : compare !',
