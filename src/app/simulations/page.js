@@ -418,15 +418,6 @@ export default function SimulationsPage() {
                         </p>
 
                         <div className="flex flex-wrap gap-4 justify-center">
-                            <Link href="/code">
-                                <motion.button
-                                    className="btn-primary"
-                                    whileHover={{ scale: 1.03 }}
-                                    whileTap={{ scale: 0.97 }}
-                                >
-                                    💻 Notebook Python
-                                </motion.button>
-                            </Link>
                             <Link href="/programming">
                                 <motion.button
                                     className="btn-secondary"
