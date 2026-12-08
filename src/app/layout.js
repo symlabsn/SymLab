@@ -1,7 +1,7 @@
-import { Inter, Roboto_Slab, Lato } from "next/font/google";
 // Formules : la feuille de style de KaTeX vient du paquet npm, pas d'un CDN, pour
 // s'afficher aussi hors connexion.
 import "katex/dist/katex.min.css";
+import "./polices/polices.css";
 import "./globals.css";
 import "./theme.css";
 import Navbar from "@/components/Navbar";
@@ -10,20 +10,6 @@ import MobileBottomNav from "@/components/MobileBottomNav";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { Analytics } from '@vercel/analytics/react';
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const robotoSlab = Roboto_Slab({ 
-  subsets: ["latin"], 
-  weight: ["400", "600", "700", "800"], 
-  variable: "--font-roboto-slab",
-  display: "swap"
-});
-const lato = Lato({ 
-  subsets: ["latin"], 
-  weight: ["300", "400", "700", "900"], 
-  variable: "--font-lato",
-  display: "swap"
-});
 
 export const metadata = {
   title: "SymLab - Laboratoire STEM & Sciences Sénégal (Collège & Lycée)",
@@ -50,7 +36,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" suppressHydrationWarning data-theme="dark">
       <body
-        className={`${inter.variable} ${robotoSlab.variable} ${lato.variable} antialiased min-h-screen flex flex-col`}
+        className="antialiased min-h-screen flex flex-col"
         suppressHydrationWarning
       >
         <AnalyticsWrapper>
