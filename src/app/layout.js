@@ -1,4 +1,7 @@
 import { Inter, Roboto_Slab, Lato } from "next/font/google";
+// Formules : la feuille de style de KaTeX vient du paquet npm, pas d'un CDN, pour
+// s'afficher aussi hors connexion.
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./theme.css";
 import Navbar from "@/components/Navbar";
@@ -35,8 +38,8 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // Pas de maximumScale ni de userScalable: false : les élèves doivent pouvoir zoomer
+  // (WCAG 1.4.4). Les scènes 3D gardent leurs gestes (touch-action: none sur le canvas).
   viewportFit: "cover",
   themeColor: "#0E7C86",
 };
@@ -44,11 +47,6 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" suppressHydrationWarning data-theme="light">
-      <head>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossOrigin="anonymous" />
-        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossOrigin="anonymous"></script>
-        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossOrigin="anonymous"></script>
-      </head>
       <body
         className={`${inter.variable} ${robotoSlab.variable} ${lato.variable} antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning

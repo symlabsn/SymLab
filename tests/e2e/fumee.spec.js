@@ -82,6 +82,13 @@ async function open(page, url) {
   return errors;
 }
 
+test('le zoom reste permis sur téléphone (WCAG 1.4.4)', async ({ page }) => {
+  await page.goto('/');
+  const viewport = await page.locator('meta[name="viewport"]').getAttribute('content');
+  expect(viewport).not.toMatch(/user-scalable\s*=\s*(no|0)/i);
+  expect(viewport).not.toMatch(/maximum-scale\s*=\s*1(\.0)?\b/i);
+});
+
 test.describe('chaque page s’ouvre sans erreur', () => {
   for (const url of ROUTES) {
     test(`page ${url}`, async ({ page }) => {
