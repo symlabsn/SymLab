@@ -247,7 +247,8 @@ function ProgrammingContent() {
             </div>
 
             {/* Navbar */}
-            <nav className="fixed top-0 w-full z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+            {/* Barre propre à la page, sous l'en-tête commun du site (elle ne le recouvre plus). */}
+            <nav aria-label="Programmation" className="relative z-20 mt-16 sm:mt-18 border-b border-white/10 bg-black/60 backdrop-blur-xl">
                 <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-3 group">
                         <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-2 ring-[#00F5D4]/30 group-hover:ring-[#00F5D4]/60 transition-all">
@@ -276,7 +277,7 @@ function ProgrammingContent() {
             </nav>
 
             {/* Hero Section Premium */}
-            <section className="relative pt-32 pb-16 px-4 overflow-hidden">
+            <section className="relative pt-12 pb-16 px-4 overflow-hidden">
                 {/* Hero Image Background */}
                 <div className="absolute inset-0 opacity-30">
                     <Image
