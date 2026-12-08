@@ -97,7 +97,7 @@ Cette version marque une transformation complète de SymLab avec un design révo
 
 ### 📚 Documentation
 
-- **REFONTE_DESIGN.md** : Documentation technique complète
+- **docs/archive/REFONTE_DESIGN.md** : Documentation technique complète
 - **CHANGELOG.md** : Ce fichier
 - **README.md** : À mettre à jour
 
