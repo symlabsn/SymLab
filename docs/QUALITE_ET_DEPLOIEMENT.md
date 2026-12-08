@@ -164,5 +164,5 @@ arriveront (voir l'architecture modulaire), la chaîne s'enrichira :
 - `npx eslint .` signale 31 erreurs dans du code antérieur au labo. La CI ne lint pour
   l'instant que le labo et les tests ; à résorber progressivement, puis étendre le lint de la
   CI à tout le dépôt.
-- KaTeX est chargé depuis un CDN externe sur certaines pages : ces formules ne s'affichent pas
-  hors connexion.
+- Les textes des scènes 3D (`<Text>` de drei) téléchargent leur police depuis un CDN : hors
+  connexion, ces étiquettes restent vides (la page, elle, s'affiche ; voir `tests/e2e/fumee.spec.js`).
