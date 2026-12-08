@@ -154,6 +154,17 @@ export default function SimulationsPage() {
                             </div>
                         </div>
 
+                        {/* Parcours par niveau : la 6e d'abord */}
+                        <Link
+                            href="/college/6e"
+                            className="mt-6 inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-white text-slate-900 font-bold no-underline"
+                            data-testid="lien-labos-6e"
+                        >
+                            <span className="grid place-items-center w-9 h-9 rounded-xl bg-teal-700 text-white text-xs font-black" aria-hidden="true">3D</span>
+                            Labos 3D de 6e en temps réel
+                            <span aria-hidden="true">→</span>
+                        </Link>
+
                         {/* User level (if gamification enabled) */}
                         {userData?.xp > 0 && (
                             <div className="inline-flex items-center gap-3 mt-6 px-5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10">

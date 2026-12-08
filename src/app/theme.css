@@ -238,9 +238,13 @@ body {
   font-family: var(--body);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--display);
-  color: var(--ink);
+/* Dans la couche « base » : une classe utilitaire (text-white sur une page
+   sombre, par exemple) l'emporte toujours sur cette couleur par défaut. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--display);
+    color: var(--ink);
+  }
 }
 
 .eyebrow {

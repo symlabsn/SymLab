@@ -45,7 +45,7 @@ abonnement vise un événement que personne ne publie.
 | `classrooms` | Classroom Management | prévu | Classes d'une année, élèves, enseignants, travaux donnés | — |
 | `courses` | Course Management | socle | Catalogue des cours rattaché aux programmes, progression | Pages `/courses` |
 | `lab` | Scientific Laboratory Engine | actif | Investigations, modèles des paillasses, statistiques de mesure | Labo `/labo` |
-| `simulations` | Simulation Management | prévu | Fiches des simulations, rattachement aux programmes | Pages `/simulations` |
+| `simulations` | Simulation Management | actif | Fiches des simulations rattachées aux chapitres, modèles des labos 3D et missions (6e d’abord, voir `docs/LABOS_3D.md`) | Pages `/simulations`, `/college/6e` |
 | `experiments` | Experiment Sessions | actif | Cahier de labo, comptes rendus, archives par année | Cahier `/labo/cahier` |
 | `assessments` | Assessments and Evaluations | actif | Format du BFEM et du BAC, banque d'exercices vérifiés, épreuves blanches, correction des réponses | Page `/exams` ; guide [`EXERCICES.md`](EXERCICES.md) |
 | `billing` | Subscription and Billing | socle | Offres, abonnements calés sur l'année scolaire | — |

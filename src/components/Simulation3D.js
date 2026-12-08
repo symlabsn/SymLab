@@ -3,7 +3,7 @@ import { useRef, useMemo, useState, useEffect } from 'react';
 import * as THREE from 'three';
 
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, Environment, Stars, Text, Line, Html } from '@react-three/drei';
+import { OrbitControls, PerspectiveCamera, Stars, Text, Line, Html } from '@react-three/drei';
 import DraggableHtmlPanel from './DraggableHtmlPanel';
 import { DNAHelix } from './DNAHelix';
 import { LensOptics } from './LensOptics';
@@ -4652,7 +4652,9 @@ export default function Simulation3D({ type = 'atom', config = {} }) {
 
                     {/* Lumières Premium */}
                     <ambientLight intensity={0.4} />
-                    <Environment preset="city" />
+                    {/* Éclairage d'ambiance local : l'ancien <Environment preset> téléchargeait
+                        une image HDR sur Internet et faisait planter la page hors connexion. */}
+                    <hemisphereLight args={['#dff6ff', '#1b2a31', 0.8]} />
                     <pointLight position={[10, 10, 10]} intensity={1.5} color="#fff" />
                     <pointLight position={[-10, 5, -10]} intensity={1} color="#00F5D4" />
                     <spotLight position={[0, 15, 0]} angle={0.4} penumbra={1} intensity={2} castShadow />
