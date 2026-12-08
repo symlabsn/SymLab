@@ -1143,6 +1143,11 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
                 </p>
               </div>
 
+              {/* Pas encore de comptes enseignants : les élèves et les scores ci-dessous sont fictifs. */}
+              <p role="note" className="p-3 rounded-xl text-sm font-semibold bg-[var(--sun-soft)] text-[var(--sun-ink)] border border-[var(--line)]">
+                Maquette de l&apos;espace enseignant (en préparation) : les élèves, les scores et le code de classe affichés sont fictifs.
+              </p>
+
               {/* Choix classe prof */}
               <div className="seg" role="group" aria-label="Classe suivie">
                 {CLASSES_COLLEGE.map(c => (
