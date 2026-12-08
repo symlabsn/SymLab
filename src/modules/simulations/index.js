@@ -25,12 +25,6 @@ export const levelOfKey = (key) => LEVEL_KEYS[key] || null;
  */
 export const SIMULATION_FIELDS = ['id', 'title', 'level', 'subject', 'refs', 'version', 'status', 'offline'];
 
-export * from './catalogue6e.js';
-export * as solides from './modeles/solides.js';
-export * as sphere from './modeles/sphere.js';
-export * as photosynthese from './modeles/photosynthese.js';
-export * as cellule from './modeles/cellule.js';
-
 /**
  * Problèmes d'une fiche de simulation : champs obligatoires, circuit éditorial,
  * rattachement à des chapitres qui existent au niveau et dans la matière annoncés.
