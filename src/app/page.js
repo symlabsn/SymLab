@@ -7,43 +7,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-  ArrowRight,
-  Atom,
-  Award,
-  BookOpen,
-  Bot,
-  Calculator,
-  ChevronRight,
-  CircleCheck,
-  ClipboardList,
-  CodeXml,
-  FlaskConical,
-  GraduationCap,
-  Activity,
-  LayoutDashboard,
-  Leaf,
-  LifeBuoy,
-  Medal,
-  Settings,
-  Star,
-  TrendingUp,
-  Trophy,
-  WifiOff,
-  Brain,
-  Box,
-} from 'lucide-react';
+import { ArrowRight, Atom, BookOpen, ChevronRight, CircleCheck } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { CLASSES } from '@/app/bibliotheque/classes';
-import {
-  DrapeauSenegal,
-  Globe,
-  IllustrationMaths,
-  IllustrationPC,
-  IllustrationSVT,
-  Molecule,
-} from '@/components/accueil/Illustrations';
+import { Molecule } from '@/components/accueil/Illustrations';
 import './accueil.css';
+
+// Images recadrées dans la maquette de Momar (décembre 2026), en public/images/accueil/maquette.
+const IMG = (nom) => `/images/accueil/maquette/${nom}.webp`;
 
 // La physique-chimie commence en 4e au collège.
 const MATIERES = [
@@ -51,8 +22,9 @@ const MATIERES = [
     id: 'ma',
     nom: 'Mathématiques',
     devise: 'Comprendre • Calculer • Résoudre',
-    Icon: Calculator,
-    Illustration: IllustrationMaths,
+    ico: IMG('ico-maths'),
+    illus: IMG('illus-maths'),
+    taille: [616, 276],
     college: '6e – 3e',
     points: ['Cours interactifs', 'Visualisations 2D et 3D', 'Exercices corrigés'],
   },
@@ -60,8 +32,9 @@ const MATIERES = [
     id: 'pc',
     nom: 'Physique-Chimie',
     devise: 'Observer • Expérimenter • Comprendre',
-    Icon: Atom,
-    Illustration: IllustrationPC,
+    ico: IMG('ico-pc'),
+    illus: IMG('illus-pc'),
+    taille: [586, 276],
     college: '4e – 3e',
     points: ['Simulations interactives', 'Manipulations virtuelles', 'TP guidés'],
   },
@@ -69,8 +42,9 @@ const MATIERES = [
     id: 'svt',
     nom: 'SVT',
     devise: 'Explorer • Découvrir • Comprendre',
-    Icon: Leaf,
-    Illustration: IllustrationSVT,
+    ico: IMG('ico-svt'),
+    illus: IMG('illus-svt'),
+    taille: [596, 292],
     college: '6e – 3e',
     points: ['Simulations immersives', 'Modèles 3D du vivant', 'TP guidés'],
   },
@@ -82,16 +56,14 @@ const RACCOURCIS = [
     texte: 'Expériences en 3D, manipulations et mesures',
     action: 'Accéder au labo',
     href: '/laboratoire',
-    Icon: Box,
-    teinte: 'lab',
+    ico: IMG('rac-labo'),
   },
   {
     titre: 'Guides & Manuels',
     texte: 'En attendant les guides, les cours sont dans la Bibliothèque',
     action: 'Voir les cours',
     href: '/bibliotheque',
-    Icon: BookOpen,
-    teinte: 'lab',
+    ico: IMG('rac-guides'),
     bientot: true,
   },
   {
@@ -99,34 +71,43 @@ const RACCOURCIS = [
     texte: 'TP guidés et enquêtes du labo, liés aux chapitres',
     action: 'Voir les TP',
     href: '/laboratoire#tp',
-    Icon: ClipboardList,
-    teinte: 'lab',
+    ico: IMG('rac-tp'),
   },
   {
     titre: 'Évaluations & Examens',
     texte: 'Quiz et sujets blancs pour préparer le BFEM et le BAC',
     action: 'S’entraîner',
     href: '/exams',
-    Icon: Trophy,
-    teinte: 'sun',
+    ico: IMG('rac-eval'),
   },
   {
     titre: 'Mon Parcours',
     texte: 'Suivre ma progression et obtenir des badges',
     action: 'Voir mon parcours',
     href: '/espace',
-    Icon: TrendingUp,
-    teinte: 'ok',
+    ico: IMG('rac-parcours'),
   },
 ];
 
+const ETAPES = [
+  { texte: 'Apprendre à son rythme', ico: IMG('ban-apprendre') },
+  { texte: 'Expérimenter virtuellement', ico: IMG('ban-experimenter') },
+  { texte: 'Comprendre profondément', ico: IMG('ban-comprendre') },
+  { texte: 'Réussir ses examens et ses projets', ico: IMG('ban-reussir') },
+];
+
+// Petite image décorative de la maquette, affichée à la taille fixée par la feuille de style.
+function Ico({ src, className }) {
+  return <Image src={src} alt="" width={96} height={96} className={className} />;
+}
+
 const MON_ESPACE = [
-  { label: 'Tableau de bord', href: '/espace', Icon: LayoutDashboard },
-  { label: 'Mes activités', href: '/espace#activites', Icon: Activity },
-  { label: 'Mes badges', href: '/espace#badges', Icon: Award },
-  { label: 'Mes certificats', href: '/espace#certificats', Icon: Medal },
-  { label: 'Paramètres', href: '/espace#parametres', Icon: Settings },
-  { label: 'Aide & Support', href: '/aide', Icon: LifeBuoy },
+  { label: 'Tableau de bord', href: '/espace', ico: IMG('esp-tableau') },
+  { label: 'Mes activités', href: '/espace#activites', ico: IMG('esp-activites') },
+  { label: 'Mes badges', href: '/espace#badges', ico: IMG('esp-badges') },
+  { label: 'Mes certificats', href: '/espace#certificats', ico: IMG('esp-certificats') },
+  { label: 'Paramètres', href: '/espace#parametres', ico: IMG('esp-parametres') },
+  { label: 'Aide & Support', href: '/aide', ico: IMG('esp-aide') },
 ];
 
 export default function Accueil() {
@@ -138,7 +119,7 @@ export default function Accueil() {
       <section className="acc-hero" aria-labelledby="acc-titre">
         <div className="acc-hero-in">
           <div className="acc-hero-texte">
-            <h1 id="acc-titre">Le premier laboratoire virtuel de sciences au Sénégal</h1>
+            <h1 id="acc-titre">Comprendre les sciences en les expérimentant</h1>
             <p className="acc-hero-sous">Simulations • Expériences • Apprentissage interactif</p>
             <Link href="/bibliotheque" className="acc-cta">
               Commencer maintenant <ArrowRight size={18} aria-hidden="true" />
@@ -146,25 +127,23 @@ export default function Accueil() {
           </div>
 
           <div className="acc-hero-visuel">
-            <DrapeauSenegal className="acc-drapeau" />
-            <div className="acc-photo">
-              <Image
-                src="/images/accueil/eleves-labo.webp"
-                alt="Des élèves en tenue traditionnelle manipulent des modèles d’atomes et de molécules en hologramme dans une salle de classe."
-                width={720}
-                height={720}
-                priority
-                sizes="(min-width: 1180px) 420px, (min-width: 640px) 60vw, 92vw"
-              />
-            </div>
-            <Globe className="acc-globe" />
-            <Molecule className="acc-molecule" />
+            <Image
+              src="/images/accueil/eleves-maquette.webp"
+              alt="Trois élèves en chemise blanche découvrent les sciences : l’un porte un casque de réalité virtuelle, les deux autres regardent une tablette, à côté d’un globe terrestre lumineux."
+              width={1584}
+              height={420}
+              priority
+              sizes="(min-width: 1180px) 780px, 100vw"
+            />
           </div>
 
-          <p className="acc-devise" aria-label="Apprendre autrement, construire demain">
-            <span>Apprendre autrement,</span>
-            <span>Construire demain</span>
-          </p>
+          <div className="acc-hero-droite">
+            <Molecule className="acc-molecule" />
+            <p className="acc-devise" aria-label="Apprendre autrement, construire demain">
+              <span>Apprendre autrement,</span>
+              <span>Construire demain</span>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -172,17 +151,17 @@ export default function Accueil() {
         {/* ===== MON ESPACE (colonne de gauche sur ordinateur) ===== */}
         <aside className="acc-espace" aria-label="Mon espace">
           <ul>
-            {MON_ESPACE.map(({ label, href, Icon }, i) => (
+            {MON_ESPACE.map(({ label, href, ico }, i) => (
               <li key={href}>
                 <Link href={href} className={`acc-espace-lien ${i === 0 ? 'acc-espace-lien-1' : ''}`}>
-                  <Icon size={20} aria-hidden="true" />
+                  <Ico src={ico} className="acc-espace-ico" />
                   <span>{label}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <Link href="/aide#hors-ligne" className="acc-horsligne">
-            <WifiOff size={20} aria-hidden="true" />
+            <Ico src={IMG('esp-horsligne')} className="acc-horsligne-ico" />
             <span>
               Mode hors ligne
               <small>Disponible pour le labo</small>
@@ -199,7 +178,7 @@ export default function Accueil() {
               </span>
               <div className="acc-biblio-titres">
                 <h2 id="acc-biblio-titre">Bibliothèque Scientifique</h2>
-                <p>Cours, exercices, TP et ressources pédagogiques selon le programme sénégalais</p>
+                <p>Cours, exercices, TP et ressources pédagogiques selon le programme officiel</p>
               </div>
               <div className="acc-cycle" role="group" aria-label="Cycle">
                 <button type="button" aria-pressed={cycle === 'college'} onClick={() => setCycle('college')}>
@@ -220,15 +199,17 @@ export default function Accueil() {
                 {/* Programmation Python */}
                 <article className="acc-carte acc-carte-prog">
                   <div className="acc-carte-tete">
-                    <span className="acc-carte-ico" aria-hidden="true">
-                      <CodeXml size={26} />
-                    </span>
+                    <Ico src={IMG('ico-python')} className="acc-carte-ico" />
                     <div>
-                      <h3>Programmation Python</h3>
+                      <h3>
+                        <Link href="/programming" className="acc-lien-carte">
+                          Programmation Python
+                        </Link>
+                      </h3>
                       <p>Coder • Analyser • Innover</p>
                     </div>
                   </div>
-                  <div className="acc-carte-corps">
+                  <div className="acc-carte-corps acc-prog-corps">
                     <pre className="acc-code" aria-label="Exemple de code SymPy">
                       <code>
                         <span className="k">from</span> sympy <span className="k">import</span> *{'\n'}x = symbols(
@@ -236,36 +217,38 @@ export default function Accueil() {
                         solve(x**2 - 1, x)
                       </code>
                     </pre>
+                    <Image
+                      src={IMG('prog-portable')}
+                      alt=""
+                      width={230}
+                      height={224}
+                      className="acc-portable"
+                    />
                     <ul className="acc-points">
                       <li>
                         <CircleCheck size={16} aria-hidden="true" /> Module SymPy
                       </li>
                       <li>
-                        <CircleCheck size={16} aria-hidden="true" /> Exemples de code commentés
+                        <CircleCheck size={16} aria-hidden="true" /> Exemples commentés
                       </li>
                       <li>
                         <CircleCheck size={16} aria-hidden="true" /> Projets pratiques
                       </li>
                     </ul>
-                    <Link href="/programming" className="acc-bouton acc-bouton-plein acc-bouton-sm">
-                      Ouvrir Python & SymPy <ChevronRight size={16} aria-hidden="true" />
-                    </Link>
                   </div>
                 </article>
 
                 {/* IA & Sciences : rien n'existe encore */}
                 <article className="acc-carte acc-carte-ia">
                   <div className="acc-carte-tete">
-                    <span className="acc-carte-ico" aria-hidden="true">
-                      <Brain size={26} />
-                    </span>
+                    <Ico src={IMG('ico-ia')} className="acc-carte-ico" />
                     <div>
                       <h3>IA & Sciences</h3>
                       <p>Explorer l’IA pour la science</p>
+                      <span className="pill warn acc-carte-bientot">En préparation</span>
                     </div>
                   </div>
                   <div className="acc-carte-corps acc-ia-corps">
-                    <span className="pill warn">En préparation</span>
                     <ul className="acc-points">
                       <li>
                         <CircleCheck size={16} aria-hidden="true" /> Assistants intelligents
@@ -277,7 +260,7 @@ export default function Accueil() {
                         <CircleCheck size={16} aria-hidden="true" /> Projets innovants
                       </li>
                     </ul>
-                    <Bot size={64} className="acc-robot" aria-hidden="true" />
+                    <Image src={IMG('ia-robot')} alt="" width={190} height={228} className="acc-robot" />
                   </div>
                 </article>
               </div>
@@ -287,11 +270,9 @@ export default function Accueil() {
 
         {/* ===== RACCOURCIS ===== */}
         <section className="acc-raccourcis" aria-label="Raccourcis">
-          {RACCOURCIS.map(({ titre, texte, action, href, Icon, teinte, bientot }) => (
+          {RACCOURCIS.map(({ titre, texte, action, href, ico, bientot }) => (
             <article key={titre} className="acc-raccourci">
-              <span className={`acc-raccourci-ico ${teinte}`} aria-hidden="true">
-                <Icon size={30} />
-              </span>
+              <Ico src={ico} className="acc-raccourci-ico" />
               <div className="acc-raccourci-txt">
                 <h3>
                   {titre}
@@ -310,30 +291,25 @@ export default function Accueil() {
         <section className="acc-bandeau" aria-label="SymLab en bref">
           <div className="acc-bandeau-etapes">
             <p className="acc-bandeau-titre">
-              <Star size={30} fill="currentColor" aria-hidden="true" />
+              <Ico src={IMG('ban-etoile')} className="acc-bandeau-etoile" />
               <span>Une plateforme complète pour réussir en sciences !</span>
             </p>
             <ol>
-              <li>
-                <GraduationCap size={26} aria-hidden="true" /> Apprendre à son rythme
-              </li>
-              <li>
-                <FlaskConical size={26} aria-hidden="true" /> Expérimenter virtuellement
-              </li>
-              <li>
-                <Brain size={26} aria-hidden="true" /> Comprendre profondément
-              </li>
-              <li>
-                <Medal size={26} aria-hidden="true" /> Réussir ses examens et ses projets
-              </li>
+              {ETAPES.map(({ texte, ico }) => (
+                <li key={texte}>
+                  <Ico src={ico} className="acc-bandeau-ico-etape" /> {texte}
+                </li>
+              ))}
             </ol>
           </div>
           <div className="acc-bandeau-carte">
             <p>
               <b>SymLab</b>
-              <span>L’avenir des sciences au Sénégal</span>
+              <span>L’avenir des sciences commence ici</span>
             </p>
-            <DrapeauSenegal className="acc-bandeau-drapeau" />
+            <span className="acc-bandeau-ico" aria-hidden="true">
+              <Atom size={30} />
+            </span>
           </div>
         </section>
       </div>
@@ -346,14 +322,12 @@ export default function Accueil() {
 // Carte d'une matière : l'accès collège et l'accès lycée, comme sur la maquette ;
 // le cycle choisi en haut de la Bibliothèque met son bouton en avant.
 function CarteMatiere({ matiere, cycle }) {
-  const { id, nom, devise, Icon, Illustration, college, points } = matiere;
+  const { id, nom, devise, ico, illus, taille, college, points } = matiere;
   const classes = CLASSES[cycle].filter((k) => !k.matieres || k.matieres.includes(id));
   return (
     <article className={`acc-carte acc-carte-${id}`}>
       <div className="acc-carte-tete">
-        <span className="acc-carte-ico" aria-hidden="true">
-          <Icon size={26} />
-        </span>
+        <Ico src={ico} className="acc-carte-ico" />
         <div>
           <h3>{nom}</h3>
           <p>{devise}</p>
@@ -391,7 +365,14 @@ function CarteMatiere({ matiere, cycle }) {
           ))}
         </ul>
         <div className="acc-illus-cadre">
-          <Illustration className="acc-illus" />
+          <Image
+            src={illus}
+            alt=""
+            width={taille[0]}
+            height={taille[1]}
+            className="acc-illus"
+            sizes="(min-width: 1180px) 290px, (min-width: 700px) 45vw, 92vw"
+          />
         </div>
         <ul className="acc-points">
           {points.map((p) => (

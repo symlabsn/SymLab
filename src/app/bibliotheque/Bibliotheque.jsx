@@ -50,7 +50,7 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp }) {
     <>
       <div className="rub">
         <header className="rub-tete">
-          <p className="eyebrow">Programme officiel du Sénégal</p>
+          <p className="eyebrow">Programme officiel</p>
           <h1>Bibliothèque scientifique</h1>
           <p>
             Cours, exercices, TP et ressources pédagogiques, classe par classe : mathématiques, physique-chimie et SVT.

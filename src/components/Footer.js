@@ -40,7 +40,7 @@ export default function Footer() {
               SymLab
             </Link>
             <p className="mt-3 text-sm" style={{ color: 'var(--muted)' }}>
-              Explorer • Expérimenter • Réussir. Les sciences du collège et du lycée, selon le programme sénégalais.
+              Explorer • Expérimenter • Réussir. Les sciences du collège et du lycée, selon le programme officiel.
             </p>
           </div>
 
@@ -89,10 +89,7 @@ export default function Footer() {
           style={{ borderColor: 'var(--line)' }}
         >
           <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            © 2026 SymLab Sénégal. Tous droits réservés.
-          </p>
-          <p className="text-xs" style={{ color: 'var(--muted)' }}>
-            Programme conforme au curriculum officiel du Sénégal.
+            © 2026 SymLab. Tous droits réservés.
           </p>
         </div>
       </div>
