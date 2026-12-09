@@ -72,7 +72,7 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 | L8 | Comment obtenir une nouvelle plante ? | Brouillon | non | oui | - | - |
 | L9 | Le paludisme | Brouillon | non | oui | - | - |
 | L10 | L’ascaridiase | Brouillon | non | oui | - | - |
-| L11 | Le choléra | Brouillon | non | oui | - | - |
+| L11 | Le choléra | Brouillon | non | oui | 1 | - |
 | L12 | Les éléments du paysage et la diversité des paysages | Brouillon | non | oui | - | - |
 
 ### Mathématiques, 5e (`maths-5e`)
@@ -144,15 +144,15 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
 | P1 | Introduction aux sciences physiques | À venir | non | non | - | - |
-| P2 | Grandeurs physiques et mesures | À venir | non | non | - | - |
+| P2 | Grandeurs physiques et mesures | À venir | non | non | 1 | - |
 | P3 | Masse, masse volumique et densité | À venir | non | non | - | - |
 | P4 | Poids, relation entre poids et masse | À venir | non | non | - | - |
-| P5 | Introduction à l’électricité : courant, intensité et tension | À venir | non | non | - | - |
+| P5 | Introduction à l’électricité : courant, intensité et tension | À venir | non | non | 1 | - |
 | P6 | Sources et récepteurs de lumière | À venir | non | non | - | - |
 | P7 | Propagation rectiligne de la lumière | À venir | non | non | - | - |
 | P8 | Réflexion et réfraction de la lumière | À venir | non | non | - | - |
-| C1 | Mélanges et corps purs | À venir | non | non | - | - |
-| C2 | Structure de la matière | À venir | non | non | - | - |
+| C1 | Mélanges et corps purs | À venir | non | non | 1 | - |
+| C2 | Structure de la matière | À venir | non | non | 1 | - |
 | C3 | Mole et grandeurs molaires | À venir | non | non | - | - |
 | C4 | Réaction chimique | À venir | non | non | - | - |
 
@@ -273,7 +273,7 @@ Source : Cours SymLab existants (seconde et première). Confiance : à vérifier
 | P9 | Généralités sur les forces | À venir | non | non | - | - |
 | P10 | Poids et masse | À venir | non | non | - | - |
 | P11 | Équilibre d’un solide soumis à trois forces non parallèles | À venir | non | non | - | - |
-| P12 | Équilibre d’un solide mobile autour d’un axe fixe | À venir | non | non | - | - |
+| P12 | Équilibre d’un solide mobile autour d’un axe fixe | À venir | non | non | 1 | - |
 | P13 | Propagation rectiligne de la lumière | À venir | non | non | - | - |
 | P14 | Réflexion de la lumière | À venir | non | non | - | - |
 | P15 | Réfraction et dispersion de la lumière | À venir | non | non | - | - |

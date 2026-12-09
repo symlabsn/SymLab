@@ -32,7 +32,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
-| 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer | ⏳ |
+| 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer (6 simulations rattachées ailleurs) | ⏳ |
 | 5e | ⏳ | ➖ à confirmer | ⏳ |
 | 4e | ⏳ | ⏳ | ⏳ |
 | 3e | ⏳ | ⏳ | ⏳ |

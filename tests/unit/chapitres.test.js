@@ -16,6 +16,8 @@ import { CONTENUS, contenuDe } from '@/contenus';
 import { DEMOS, WIDGETS, WIDGET_IDS } from '@/components/maths/registre';
 import { lireNombre, normaliser, verifier } from '@/components/chapitre/reponses';
 import { ecrireFr } from '@/lib/maths/nombres';
+import { simulationsCurriculum } from '@/app/simulations/curriculum';
+import { FICHES_PAR_PROGRAMME } from '@/modules/courses/fiches';
 
 const tousLesChapitres = () =>
   CLASSES_BIBLIO.flatMap((c) =>
@@ -103,6 +105,45 @@ describe('Catalogue des chapitres', () => {
 
   it('une fiche absente vaut « pas commencé »', () => {
     expect(ficheDe('maths-tle-s1:inconnu')).toMatchObject({ statut: 'not_started', contenu: false });
+  });
+});
+
+// Identifiants des simulations du catalogue, avec leur niveau (clé du catalogue).
+function simulationsDuCatalogue() {
+  const parId = {};
+  for (const cycle of Object.values(simulationsCurriculum)) {
+    for (const [niveau, n] of Object.entries(cycle.levels || {})) {
+      for (const [matiere, m] of Object.entries(n.subjects || {})) {
+        for (const x of m.simulations || []) parId[x.id] = `${niveau}/${matiere}`;
+      }
+    }
+  }
+  return parId;
+}
+
+describe('Simulations rattachées aux chapitres', () => {
+  const catalogue = simulationsDuCatalogue();
+
+  it('chaque simulation citée par une fiche existe dans le catalogue', () => {
+    const inconnues = Object.entries(FICHES_PAR_PROGRAMME).flatMap(([programme, fiches]) =>
+      Object.entries(fiches).flatMap(([code, f]) => (f.simulations || []).filter((id) => !catalogue[id]).map((id) => `${programme}:${code} → ${id}`)),
+    );
+    expect(inconnues).toEqual([]);
+  });
+
+  it('plus aucune simulation n’est rangée en physique-chimie de 6e, et aucune n’a disparu', () => {
+    expect(Object.keys(simulationsCurriculum.college.levels.sixieme.subjects)).not.toContain('physique');
+    expect(catalogue).toMatchObject({
+      'water-purification': 'sixieme/svt',
+      'mixture-separation': 'quatrieme/physique',
+      'states-of-matter': 'quatrieme/physique',
+      'volume-mass': 'quatrieme/physique',
+      'simple-circuits': 'quatrieme/physique',
+      'simple-machines': 'seconde/physique',
+    });
+    expect(ficheDe('svt-6e:L11').simulations).toEqual(['water-purification']);
+    expect(ficheDe('pc-4e:C1').simulations).toEqual(['mixture-separation']);
+    expect(ficheDe('pc-2nde-s:P12').simulations).toEqual(['simple-machines']);
   });
 });
 

@@ -27,7 +27,22 @@ Aucune à ce jour (9 décembre 2026). Tous les chapitres sont au plus au statut
 | 2026-12-09 | Licence des fascicules ADEM | « CC BY 4.0 » remplacé par « à vérifier » : les PDF V10.17 ne portent aucune licence (« gratuit », « interdit à la vente ») et le portail SENPROF n'a pas pu être relu | PDF fournis le 9 décembre 2026 | À confirmer auprès de l'éditeur |
 | 2026-12-09 | Programme `svt-6e` | Sommaire comparé : 12 leçons conformes, aucun changement | Sommaire du fascicule SVT 6e V10.17 | Comparaison par SymLab |
 | 2026-12-09 | Pages V2 de mathématiques 6e (A1 à G9) | Périmètre de chaque chapitre comparé aux notions et exercices du fascicule ; contenus écrits par SymLab, sans reprise de texte ni d'exercice | Fascicule Mathématiques 6e V10.17 | Comparaison par SymLab (pas une relecture humaine) |
-| 2026-12-09 | Physique-chimie en 6e et 5e | Pas de programme dans le référentiel : les sciences physiques commencent en 4e (programme d'août 2008). Trois simulations du catalogue sont classées « 6e physique-chimie » ; elles seront rattachées à un chapitre existant au lot 3 | Programme de sciences physiques d'août 2008 (cité dans `docs/PROGRAMMES_SENEGAL.md`) | À confirmer par un enseignant |
+| 2026-12-09 | Physique-chimie en 6e et 5e | Pas de programme dans le référentiel : les sciences physiques commencent en 4e (programme d'août 2008). Six simulations du catalogue étaient classées « 6e physique-chimie » ; elles sont rattachées au lot 3 (ligne suivante) | Programme de sciences physiques d'août 2008 (cité dans `docs/PROGRAMMES_SENEGAL.md`) | À confirmer par un enseignant |
+
+## Rattachement des simulations de « 6e physique-chimie » (lot 3)
+
+Rattachements proposés par SymLab d'après le titre des chapitres du référentiel et le
+contenu de chaque simulation ; à confirmer par un enseignant. Aucune simulation n'a été
+supprimée : chacune garde son adresse `/simulations/<id>`.
+
+| Simulation | Nouveau classement du catalogue | Chapitre (fiche) | Raison |
+|---|---|---|---|
+| `water-purification` (purification de l'eau) | 6e, SVT | `svt-6e:L11` Le choléra | eau potable : décantation, filtration, désinfection, pour prévenir le choléra |
+| `mixture-separation` (séparation des mélanges) | 4e, physique-chimie | `pc-4e:C1` Mélanges et corps purs | filtration, décantation, évaporation |
+| `states-of-matter` (états de la matière) | 4e, physique-chimie | `pc-4e:C2` Structure de la matière | modèle moléculaire des états solide, liquide, gaz |
+| `volume-mass` (masse et volume) | 4e, physique-chimie | `pc-4e:P2` Grandeurs physiques et mesures | mesure de la masse (balance) et du volume (éprouvette) |
+| `simple-circuits` (circuits simples) | 4e, physique-chimie | `pc-4e:P5` Introduction à l'électricité | piles, lampes, circuit fermé |
+| `simple-machines` (levier) | Seconde, physique | `pc-2nde-s:P12` Équilibre d'un solide mobile autour d'un axe fixe | loi des moments (F1 × d1 = F2 × d2) |
 
 ## Vérifications automatiques en place
 
@@ -40,6 +55,8 @@ Aucune à ce jour (9 décembre 2026). Tous les chapitres sont au plus au statut
   `maths-solides.test.js`, `maths-sphere.test.js` : calculs des visualisations de 6e
   (opérations posées, priorités, proportionnalité, repère, figures, solides, coordonnées
   géographiques).
+- `tests/unit/chapitres.test.js` (simulations rattachées) : chaque simulation citée par une
+  fiche existe dans le catalogue ; plus aucune n'est rangée en physique-chimie de 6e.
 - `tests/unit/contenus-calculs.test.js` : chaque égalité ou comparaison numérique écrite
   dans un chapitre est recalculée exactement.
 - `tests/unit/referentiel.test.js` : cohérence du référentiel des programmes.

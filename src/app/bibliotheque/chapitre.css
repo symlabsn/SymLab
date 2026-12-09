@@ -110,3 +110,8 @@ a.chx-ligne:hover, a.chx-ligne:focus-visible { border-color: var(--lab); }
 /* Ancre d'un chapitre dans la liste (lien depuis la recherche) */
 .chx-ancre { scroll-margin-top: 90px; }
 .chx-ancre:target .chx-ligne, .chx-ancre[data-cible] .chx-ligne { border-color: var(--lab); box-shadow: 0 0 0 3px var(--lab-soft); }
+
+/* Simulations rattachées à un chapitre, sous sa ligne. */
+.chx-sims { margin: 4px 0 0; padding: 0 14px; font-size: .8rem; color: var(--muted); }
+.chx-sims a { color: var(--lab); font-weight: 700; }
+.chx-sims span { white-space: nowrap; }

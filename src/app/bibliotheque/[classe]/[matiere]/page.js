@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BookOpen, ChevronRight, Info } from 'lucide-react';
@@ -6,12 +7,23 @@ import AncreChapitre from '@/components/chapitre/AncreChapitre';
 import StatutChapitre from '@/components/chapitre/StatutChapitre';
 import { EtatVide } from '@/components/etats/Etats';
 import { courses } from '@/app/courses/courseData';
+import { simulationsCurriculum } from '@/app/simulations/curriculum';
 import { SOURCES } from '@/modules/academic';
 import { STATUTS_CHAPITRE } from '@/modules/content';
 import {
   CLASSES_BIBLIO, MATIERES_V2, chapitresDe, classeBiblio, coursesOfProgramme, couvertureDe, matiereV2, programmeDe,
 } from '@/modules/courses';
 import '../../chapitre.css';
+
+// Titre de chaque simulation du catalogue, pour les simulations rattachées aux chapitres.
+const TITRES_SIMULATIONS = {};
+(function lire(n) {
+  if (Array.isArray(n)) n.forEach(lire);
+  else if (n && typeof n === 'object') {
+    if (Array.isArray(n.simulations)) n.simulations.forEach((x) => { TITRES_SIMULATIONS[x.id] = x.title; });
+    Object.values(n).forEach(lire);
+  }
+})(simulationsCurriculum);
 
 // Toutes les combinaisons classe × matière sont générées à la compilation ; une matière
 // non enseignée dans une classe affiche pourquoi, sans chapitres inventés.
@@ -89,7 +101,7 @@ export default async function ChapitresPage({ params }) {
           <section className="rub-section">
             <EtatVide
               titre={`Pas de ${m.label.toLowerCase()} en ${c.label}`}
-              texte="Selon le programme de sciences physiques d’août 2008, la physique-chimie commence en 4e. À confirmer par un enseignant : SymLab ne crée pas de chapitres hors programme."
+              texte="Selon le programme de sciences physiques d’août 2008, la physique-chimie commence en 4e. À confirmer par un enseignant : SymLab ne crée pas de chapitres hors programme. Les simulations autrefois classées ici sont rattachées aux chapitres qui les traitent : purification de l’eau en SVT 6e (le choléra) ; mélanges, états de la matière, masse et volume, circuits électriques en physique-chimie 4e ; levier en Seconde S."
               action={{ href: '/bibliotheque/4e/physique-chimie', label: 'Physique-chimie 4e' }}
             />
           </section>
@@ -176,6 +188,18 @@ export default async function ChapitresPage({ params }) {
                         ) : (
                           <div className="chx-ligne">{corps}</div>
                         )}
+                        {ch.fiche.simulations.length ? (
+                          <p className="chx-sims">
+                            {ch.fiche.simulations.length > 1 ? 'Simulations liées' : 'Simulation liée'} :{' '}
+                            {ch.fiche.simulations.map((id, i) => (
+                              <Fragment key={id}>
+                                {i ? ', ' : ''}
+                                <Link href={`/simulations/${id}`}>{TITRES_SIMULATIONS[id] || id}</Link>
+                              </Fragment>
+                            ))}{' '}
+                            <span>(version précédente, non relue)</span>
+                          </p>
+                        ) : null}
                       </li>
                     );
                   })}
