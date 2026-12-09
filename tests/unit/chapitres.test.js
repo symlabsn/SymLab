@@ -14,6 +14,7 @@ import {
 } from '@/modules/courses';
 import { CONTENUS, contenuDe } from '@/contenus';
 import { DEMOS, WIDGETS, WIDGET_IDS } from '@/components/maths/registre';
+import { DEMOS_SVT } from '@/components/svt/registre-svt';
 import { lireNombre, normaliser, verifier } from '@/components/chapitre/reponses';
 import { ecrireFr } from '@/lib/maths/nombres';
 import { simulationsCurriculum } from '@/app/simulations/curriculum';
@@ -197,11 +198,11 @@ describe('Contenus V2 en 14 parties', () => {
   });
 });
 
-describe('Visualisations de mathématiques', () => {
+describe('Visualisations de mathématiques et activités de SVT', () => {
   it('chaque visualisation du contrat a un composant et une démonstration', () => {
     expect(Object.keys(WIDGETS).sort()).toEqual([...WIDGET_IDS].sort());
-    expect(Object.keys(DEMOS).sort()).toEqual([...WIDGET_IDS].sort());
-    for (const [id, d] of Object.entries(DEMOS)) {
+    expect([...Object.keys(DEMOS), ...Object.keys(DEMOS_SVT)].sort()).toEqual([...WIDGET_IDS].sort());
+    for (const [id, d] of Object.entries({ ...DEMOS, ...DEMOS_SVT })) {
       expect(d.titre, id).toBeTruthy();
       expect(d.description, id).toBeTruthy();
       expect(typeof d.props, id).toBe('object');

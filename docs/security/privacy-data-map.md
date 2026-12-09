@@ -12,9 +12,12 @@ CDP, à faire avant l'ouverture des comptes).
 | `symlab-labo-v1` | `src/components/labo/useLabStore.js` | prénom et classe si l'élève les écrit ; enquêtes, mesures, comptes rendus ; travaux des années précédentes | oui (prénom, travaux) |
 | `symlab-college-v1` | `src/components/college/CollegeModule.jsx` | points, badges, chapitres terminés, simulations ouvertes | travaux de l'élève |
 | `symlab_gamification` | `src/components/Gamification.jsx` | points et badges des défis | travaux de l'élève |
-| `symlab-bibliotheque-v1` | `src/components/chapitre/useProgressionChapitre.js` | pour chaque chapitre V2 : date d'ouverture, exercices réussis, meilleur score au quiz, chapitre terminé | travaux de l'élève |
+| `symlab-bibliotheque-v1` | `src/components/chapitre/useProgressionChapitre.js` | pour chaque chapitre V2 : date d'ouverture, exercices réussis, meilleur score au quiz, chapitre terminé ; réponses écrites dans la fiche d'activité (`fiche.champs`), réponses attendues consultées (`fiche.vus`), indices ouverts (`fiche.indices`) | travaux de l'élève ; oui si l'élève écrit des informations personnelles dans une réponse libre |
 | `notes_<simulation>` | `src/app/simulations/[id]/page.js` | notes libres de l'élève | oui si l'élève y écrit des informations personnelles |
 | `symlab_user_data` | ancienne fenêtre d'accueil (retirée en décembre 2026) ; lue par `useLabStore` | prénom, nom, classe | oui ; n'est plus écrite |
+
+Les fiches d'activité imprimées portent une ligne « Nom et prénom, classe, date » à remplir à la
+main sur le papier : ce n'est pas un champ du site, rien n'est enregistré.
 
 Rien de tout cela n'est envoyé à un serveur SymLab. Effacement : bouton de la page
 `/confidentialite` (`src/app/confidentialite/EffacerDonnees.jsx`), qui supprime les clés

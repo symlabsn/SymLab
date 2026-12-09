@@ -3,10 +3,12 @@
 // (statut dans src/modules/courses/fiches, relectures dans docs/curriculum/validation-log.md).
 import maths6eGeometriques from './maths-6e/geometriques.js';
 import maths6eNumeriques from './maths-6e/numeriques.js';
+import svt6e from './svt-6e/index.js';
 
 export const CONTENUS = {
   ...maths6eNumeriques,
   ...maths6eGeometriques,
+  ...svt6e,
 };
 
 export const contenuDe = (ref) => CONTENUS[ref] || null;

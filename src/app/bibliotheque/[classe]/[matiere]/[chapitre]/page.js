@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ChevronLeft, ChevronRight, FlaskConical, TriangleAlert } from 'lucide-react';
 import Footer from '@/components/Footer';
 import Exercices from '@/components/chapitre/Exercices';
+import FicheResume from '@/components/chapitre/FicheResume';
 import Progression from '@/components/chapitre/Progression';
 import Quiz from '@/components/chapitre/Quiz';
 import StatutChapitre from '@/components/chapitre/StatutChapitre';
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }) {
 }
 
 const ESSENTIEL = { definition: 'Définition', propriete: 'Propriété', regle: 'Règle', methode: 'Méthode', formule: 'Formule', vocabulaire: 'Vocabulaire' };
-const ACTIVITE = { visualisation: 'Activité de visualisation', investigation: 'Investigation', tp: 'Fiche TP', observation: 'Fiche d’observation', analyse: 'Analyse de documents' };
+const ACTIVITE = { visualisation: 'Activité de visualisation', investigation: 'Investigation', tp: 'Travaux pratiques', observation: 'Observation', analyse: 'Analyse de documents' };
 
 function Bloc({ id, children }) {
   const i = PARTIES_CHAPITRE.findIndex((p) => p.id === id);
@@ -236,6 +237,7 @@ export default async function ChapitrePage({ params }) {
                   <Texte>{q.reponse}</Texte>
                 </details>
               ))}
+              {contenu.fiche ? <FicheResume fiche={contenu.fiche} href={`${lien(ch)}/fiche`} /> : null}
             </Bloc>
 
             <Bloc id="simulation">
