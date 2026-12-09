@@ -101,3 +101,45 @@ test('la planche de géométrie se manipule au clavier : M rejoint la médiatric
   await expect(M).toHaveAttribute('aria-label', /M\(5,5 ; 6,5\)/);
   await expect(planche).toContainText('MA = MB : M est à égale distance de A et de B');
 });
+
+const SVT_L4 = '/bibliotheque/6e/svt/l4-la-production-d-aliments-par-les-vegetaux-chlorophylliens';
+
+test('le microscope virtuel : l’objectif change le grossissement et le champ', async ({ page }) => {
+  await page.goto('/bibliotheque/6e/svt/l7-introduction-aux-notions-de-cellule-et-de-division-cellulaire');
+  const micro = page.locator('#visualisations figure').first();
+  await expect(micro.locator('[data-pret]')).toHaveCount(1);
+  await expect(micro).toContainText('Grossissement ×40 (oculaire ×10, objectif ×4)');
+  await expect(micro).toContainText('champ d’environ 4,5 mm');
+  await micro.getByRole('button', { name: 'Objectif ×40' }).click();
+  await expect(micro).toContainText('Grossissement ×400');
+  await expect(micro).toContainText('champ d’environ 0,45 mm');
+});
+
+test('le test de l’amidon : seule la partie verte éclairée devient bleu-noir', async ({ page }) => {
+  await page.goto(SVT_L4);
+  const exp = page.locator('#visualisations figure').first();
+  await expect(exp.locator('[data-pret]')).toHaveCount(1);
+  // Sans mise à l'obscurité préalable, l'amidon déjà présent colore aussi la partie cachée.
+  await exp.getByRole('button', { name: 'Faire le test à l’eau iodée' }).click();
+  await expect(exp).toContainText('partie verte sous le cache : bleu-noir');
+  await exp.getByRole('button', { name: '48 h à l’obscurité avant' }).press('Enter');
+  await exp.getByRole('button', { name: 'Faire le test à l’eau iodée' }).click();
+  await expect(exp).toContainText('partie verte éclairée : bleu-noir');
+  await expect(exp).toContainText('partie verte sous le cache : brun-jaune');
+});
+
+test('la fiche de TP : réponse attendue après un essai, réponses gardées sur l’appareil', async ({ page }) => {
+  await page.goto(`${SVT_L4}/fiche`);
+  await expect(page.locator('.fiche[data-pret]')).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('mettre en évidence l’amidon');
+  const voir = page.getByRole('button', { name: 'Voir la réponse attendue' }).first();
+  await expect(voir).toBeDisabled();
+  await page.locator('#f-hypothese').fill('La feuille fabrique de l’amidon à la lumière.');
+  await expect(voir).toBeEnabled();
+  await voir.click();
+  await expect(page.getByText('Hypothèses possibles')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.fiche[data-pret]')).toHaveCount(1);
+  await expect(page.locator('#f-hypothese')).toHaveValue('La feuille fabrique de l’amidon à la lumière.');
+  await expect(page.getByText('Hypothèses possibles')).toBeVisible();
+});
