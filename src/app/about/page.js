@@ -148,7 +148,7 @@ export default function AboutPage() {
     ];
 
     return (
-        <main className="min-h-screen bg-black text-white overflow-x-hidden">
+        <main data-theme="dark" className="min-h-screen bg-black text-white overflow-x-hidden">
             {/* Navbar */}
             {/* Barre propre à la page, sous l'en-tête commun du site (elle ne le recouvre plus). */}
             <nav aria-label="À propos" className="relative z-20 mt-16 sm:mt-18 border-b border-white/10 backdrop-blur-xl bg-black/70">
