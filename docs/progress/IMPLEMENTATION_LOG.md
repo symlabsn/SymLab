@@ -170,3 +170,48 @@ Les heures sont celles de Dakar (UTC).
   `claude/symlab-v2-apercu-17968149847003` a été poussée pour un aperçu Vercel ; la
   production n'a pas changé.
 
+### Lot 4 : collège 5e, mathématiques
+
+- **Pages de chapitre** : les 15 chapitres du programme `maths-5e` (A1 à A6, G1 à G9) ont
+  leur page V2 dans `src/contenus/maths-5e/`, au statut `interactive_draft`. Contenus
+  originaux ; la page d'exercices ADEM 5e en ligne (SENPROF) n'a servi qu'à vérifier les
+  notions au programme (lien seulement).
+- **Calculs testés** (`src/lib/maths/arithmetique.js`, `expression.js`, `geometrie.js`,
+  `solides.js`) : diviseurs, nombres premiers, critères de divisibilité, PGCD, PPCM,
+  fractions (simplifier, comparer, opérations), puissances dans les expressions, symétrie
+  centrale, angles, prisme droit et cylindre.
+- **Visualisations** : diviseurs et crible d'Ératosthène, fractions (barres et carré
+  unité), prisme droit et cylindre (vue, patron qui se replie, aire et volume), boutons
+  d'exposant dans l'arbre de calcul ; scènes de la planche : symétrie centrale, angles et
+  parallèles, parallélogramme et formes particulières, trapèze isocèle ou rectangle.
+- **Design system** : règle commune des curseurs (piste et poignée visibles sur téléphone),
+  boutons inactifs grisés ; longueurs des côtés gardées dans la planche.
+
+### Lot 4 : collège 5e, physique-chimie
+
+- Pas de physique-chimie en 5e (programme d'août 2008, à confirmer) : la page
+  `/bibliotheque/5e/physique-chimie` l'explique ; la phrase sur les anciennes simulations
+  ne s'affiche plus qu'en 6e, seule classe concernée.
+
+### Lot 4 : collège 5e, SVT
+
+- **Matériel** (`docs/lab/equipment-catalog.md`, valeurs indicatives marquées) : test au
+  dioxyde de carbone (eau de chaux et BBT, air inspiré et expiré, bocaux avec animaux et
+  témoins), sol (sédimentation par la loi de Stokes, perméabilité de trois sols), roches
+  (acide, acier, goutte d'eau, loupe sur six roches ; grains de sable et transport),
+  aliments (eau iodée, Fehling, papier, biuret, nitrate d'argent ; valeur énergétique d'un
+  repas). Modèles dans `src/lib/svt/` (`respiration.js`, `sol.js`, `roches.js`,
+  `aliments.js`), testés par `tests/unit/svt-5e.test.js`.
+- **Leçons L1 à L12** : contenus originaux au statut `interactive_draft`, chacun avec sa
+  fiche (TP pour L4, L5, L9, L10, L11, L12 ; investigation pour L2 ; observation ou analyse
+  ailleurs). Objectifs vérifiés sur le fascicule SVT 5e en ligne (lien seulement). Exemples
+  sénégalais vérifiés par recherche en ligne (`docs/curriculum/validation-log.md`).
+- **Retouches après relecture des captures** : sur téléphone, le tri place la liste des
+  catégories sous chaque élément ; « BBT » et « Fehling » gardent leurs majuscules dans les
+  textes générés.
+- **Contrôle des calculs écrits** : le signe « ÷ » est recalculé comme « : ».
+- **Tests** : `npx vitest run` : 599 sur 599 ; lint propre ; bout en bout Android 311 sur
+  311 (pages 5e, fiches et 4 démonstrations dans le test de fumée ; dioxyde de carbone,
+  sédimentation, perméabilité, roches et sables, aliments testés en interaction). Pages
+  vérifiées à 390 px et 1440 px, aucune erreur de console.
+

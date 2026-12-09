@@ -16,8 +16,8 @@ et pédagogique par une personne habilitée reste à faire (voir
 | 1 | Cadre global : design system, navigation, accueil, responsive, espaces, permissions, états | ✅ | reste sombre : `/programming` (refait au lot 12) et les panneaux de `/simulations/[id]` (moteur de labo) |
 | 2 | Bibliothèque et modèle de contenu, recherche, pages de chapitre, registre des sources, matrice de couverture | ✅ | gabarit en 14 parties ; premier chapitre (6e Maths A1) en brouillon interactif ; matrice générée par test |
 | 3 | Collège 6e | ✅ | Maths : 19 chapitres, 11 visualisations ; PC : pas de programme, 6 simulations rattachées ailleurs ; SVT : 12 leçons, matériel virtuel (microscope, amidon, germination), fiches à remplir et imprimer |
-| 4 | Collège 5e | 🔄 | Maths, puis PC (pas de programme, à confirmer), puis SVT |
-| 5 | Collège 4e | ⏳ | |
+| 4 | Collège 5e | ✅ | Maths : 15 chapitres, 3 nouvelles visualisations et 4 scènes de la planche ; PC : pas de programme ; SVT : 12 leçons avec fiches, 4 paillasses (dioxyde de carbone, sol, roches, aliments) |
+| 5 | Collège 4e | 🔄 | Maths, puis PC (premier niveau avec un programme de sciences physiques), puis SVT |
 | 6 | Collège 3e | ⏳ | |
 | 7 | Lycée Seconde S | ⏳ | |
 | 8 | Lycée Première S1 | ⏳ | |
@@ -33,7 +33,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
 | 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer (6 simulations rattachées ailleurs) | ✅ 12/12 avec fiches (brouillons non relus) |
-| 5e | ⏳ | ➖ à confirmer | ⏳ |
+| 5e | ✅ 15/15 (brouillons non relus) | ➖ à confirmer | ✅ 12/12 avec fiches (brouillons non relus) |
 | 4e | ⏳ | ⏳ | ⏳ |
 | 3e | ⏳ | ⏳ | ⏳ |
 | Seconde S | ⏳ | ⏳ | ⏳ |

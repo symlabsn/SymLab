@@ -9,6 +9,10 @@ export const WIDGETS_SVT = {
   'cle-determination': () => import('./CleDetermination'),
   'experience-amidon': () => import('./ExperienceAmidon'),
   germination: () => import('./Germination'),
+  'test-co2': () => import('./TestCO2'),
+  'sol-labo': () => import('./SolLabo'),
+  'roches-labo': () => import('./RochesLabo'),
+  'aliments-labo': () => import('./AlimentsLabo'),
 };
 
 export const WIDGET_IDS_SVT = Object.keys(WIDGETS_SVT);
@@ -85,5 +89,29 @@ export const DEMOS_SVT = {
         { nom: 'La pintade', description: 'Corps couvert de plumes, deux pattes, un bec.', groupe: 'Oiseaux' },
       ],
     },
+  },
+  'test-co2': {
+    titre: 'Eau de chaux et BBT : le dioxyde de carbone de la respiration',
+    description: 'Comparer l’air expiré et l’air de la salle, un bocal de criquets et son témoin, un poisson dans l’eau et son témoin.',
+    consigne: 'Fais avancer le temps et compare chaque montage à son témoin.',
+    props: { montages: ['air-ambiant', 'air-expire', 'bocal-criquets', 'bocal-temoin'] },
+  },
+  'sol-labo': {
+    titre: 'Sédimentation d’un échantillon de sol',
+    description: 'Agiter un sol dans une éprouvette d’eau et observer l’ordre de dépôt des graviers, sables, limons et argiles.',
+    consigne: 'Choisis un sol et observe l’éprouvette à plusieurs moments.',
+    props: { mode: 'sedimentation' },
+  },
+  'roches-labo': {
+    titre: 'Tests sur des roches sédimentaires',
+    description: 'Acide, pointe en acier, goutte d’eau et loupe : remplir le tableau de résultats et trouver l’origine de chaque roche.',
+    consigne: 'Fais les quatre tests sur chaque échantillon.',
+    props: { mode: 'tests' },
+  },
+  'aliments-labo': {
+    titre: 'Tests des aliments',
+    description: 'Eau iodée, liqueur de Fehling, papier, biuret et nitrate d’argent sur six échantillons, dont un témoin.',
+    consigne: 'Teste d’abord l’eau distillée (témoin), puis chaque aliment.',
+    props: { mode: 'tests' },
   },
 };

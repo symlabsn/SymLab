@@ -29,6 +29,10 @@ Aucune à ce jour (9 décembre 2026). Tous les chapitres sont au plus au statut
 | 2026-12-09 | Pages V2 de mathématiques 6e (A1 à G9) | Périmètre de chaque chapitre comparé aux notions et exercices du fascicule ; contenus écrits par SymLab, sans reprise de texte ni d'exercice | Fascicule Mathématiques 6e V10.17 | Comparaison par SymLab (pas une relecture humaine) |
 | 2026-12-09 | Pages V2 de SVT 6e (L1 à L12) et matériel virtuel | Périmètre de chaque leçon comparé aux objectifs du fascicule ; contenus, fiches et modèles (microscope, amidon, germination) écrits par SymLab ; seuils et durées marqués indicatifs dans `docs/lab/equipment-catalog.md`, à confirmer | Fascicule SVT 6e V10.17 (objectifs seulement) | Comparaison par SymLab (pas une relecture humaine) |
 | 2026-12-09 | Physique-chimie en 6e et 5e | Pas de programme dans le référentiel : les sciences physiques commencent en 4e (programme d'août 2008). Six simulations du catalogue étaient classées « 6e physique-chimie » ; elles sont rattachées au lot 3 (ligne suivante) | Programme de sciences physiques d'août 2008 (cité dans `docs/PROGRAMMES_SENEGAL.md`) | À confirmer par un enseignant |
+| 2026-12-09 | Programme `maths-5e` | 15 chapitres (A1 à A6, G1 à G9) comparés aux notions de la page d'exercices ADEM 5e en ligne ; aucun changement du référentiel | SENPROF, Mathématiques 5e (licence CC BY-SA 4.0 affichée, à confirmer ; lien seulement) | Comparaison par SymLab (pas une relecture humaine) |
+| 2026-12-09 | Programme `svt-5e` | 12 leçons comparées aux objectifs du fascicule en ligne (`SVT_5.xhtml`, `SVT_5_1.xhtml`) ; aucun changement | SENPROF, SVT 5e (licence CC BY 4.0 affichée, à confirmer ; lien seulement) | Comparaison par SymLab (pas une relecture humaine) |
+| 2026-12-09 | Pages V2 de mathématiques 5e et de SVT 5e, matériel virtuel de SVT 5e | Contenus, fiches et modèles (dioxyde de carbone, sol, roches, aliments) écrits par SymLab ; durées et volumes marqués indicatifs dans `docs/lab/equipment-catalog.md`, à confirmer | Objectifs des pages SENPROF seulement | Comparaison par SymLab (pas une relecture humaine) |
+| 2026-12-09 | Exemples sénégalais des leçons SVT 5e L9, L11, L12 | Sols « dior » (sableux, anciennes dunes) et « deck » (plus argileux, dépressions) du bassin arachidier ; calcaire extrait à Pout (région de Thiès) pour le ciment ; phosphates de Taïba et Lam-Lam (région de Thiès) ; sel par évaporation dans les marais salants du Saloum (Kaolack) et au lac Rose | Résultats de recherche en ligne : études pédologiques IRD (horizon.documentation.ird.fr), décret 2006-361 et arrêté 005494 sur vie-publique.sn, article « Mining industry of Senegal » (Wikipédia), article VertigO 2017 sur Taïba, articles du Soleil sur le sel de Kaolack (2026) | Vérification par recherche en ligne, documents non lus en entier ; à confirmer par un enseignant |
 
 ## Rattachement des simulations de « 6e physique-chimie » (lot 3)
 
@@ -64,6 +68,11 @@ supprimée : chacune garde son adresse `/simulations/<id>`.
 - `tests/unit/svt-activites.test.js` : modèles du matériel de SVT (grossissement, champ,
   netteté, tailles des cellules, test de l'amidon, conditions de la germination, tri,
   mise en ordre, clé de détermination).
+- `tests/unit/maths-arithmetique.test.js` : diviseurs, nombres premiers, PGCD, PPCM,
+  critères de divisibilité (5e).
+- `tests/unit/svt-5e.test.js` : test au dioxyde de carbone, sédimentation (loi de Stokes),
+  perméabilité, tests sur les roches, grains de sable, tests des aliments, valeur
+  énergétique (5e).
 - `problemesFiche` (dans `tests/unit/chapitres.test.js`) : chaque chapitre de SVT ou de
   physique-chimie a une fiche d'activité complète (problème, hypothèses pour un TP,
   matériel, sécurité, protocole, tableau, questions avec réponses, conclusion, critères,

@@ -13,6 +13,10 @@
 .svt-tri li[data-etat='faux'] { border-color: var(--bad); background: var(--bad-soft); }
 .svt-tri select { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: var(--surface); color: var(--ink); max-width: 12.5rem; }
 .svt-tri small { grid-column: 1 / -1; color: var(--muted); }
+@media (max-width: 520px) {
+  .svt-tri li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .svt-tri select { max-width: none; width: 100%; }
+}
 
 /* Mise en ordre */
 .svt-ordre { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: etape; }
@@ -53,3 +57,17 @@
 .svt-pot fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
 .svt-pot .chip { min-height: 32px; padding: 2px 8px; font-size: .78rem; }
 .svt-txt { font: 600 12px/1.1 var(--sans, sans-serif); fill: var(--ink); }
+
+/* Paillasses de 5e : tableaux de résultats et portions d'un repas */
+.svt-tableau-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.svt-tableau { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); min-width: 520px; }
+.svt-tableau caption { text-align: left; padding-bottom: 6px; }
+.svt-tableau th, .svt-tableau td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.svt-tableau thead th { background: var(--surface-2); }
+.svt-tableau tbody th { font-weight: 700; background: var(--surface); }
+.svt-tableau td { background: var(--surface); }
+.svt-portion { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; margin: 0; display: grid; gap: 8px; background: var(--surface); }
+.svt-portion legend { font-weight: 800; padding: 0 4px; }
+.svt-champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.svt-champs label { display: grid; gap: 4px; font-size: var(--fs-sm); font-weight: 700; }
+.svt-champs .input-sym { width: 100%; }
