@@ -143,3 +143,82 @@ test('la fiche de TP : réponse attendue après un essai, réponses gardées sur
   await expect(page.locator('#f-hypothese')).toHaveValue('La feuille fabrique de l’amidon à la lumière.');
   await expect(page.getByText('Hypothèses possibles')).toBeVisible();
 });
+
+// Lot 4 : les quatre paillasses de SVT 5e (modèles testés dans tests/unit/svt-5e.test.js).
+const SVT5 = '/bibliotheque/5e/svt/';
+
+/** La n-ième visualisation de la page, une fois active. */
+async function visualisation(page, n) {
+  const fig = page.locator('#visualisations figure').filter({ has: page.locator('[data-pret]') }).nth(n);
+  await expect(fig.locator('[data-pret]')).toHaveCount(1);
+  return fig;
+}
+
+test('SVT 5e, dioxyde de carbone : l’air expiré trouble l’eau de chaux bien avant l’air de la salle', async ({ page }) => {
+  await page.goto(`${SVT5}l5-la-respiration-chez-les-animaux-adaptation-aux-differents-milieux`);
+  const fig = await visualisation(page, 0);
+  await expect(fig.getByRole('region', { name: /Air expiré/ })).toContainText('Eau de chaux : limpide');
+  const curseur = fig.getByRole('slider');
+  await curseur.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(curseur).toHaveAttribute('aria-valuetext', '1 min');
+  await expect(fig.getByRole('region', { name: /Air expiré/ })).toContainText('Eau de chaux : troublée');
+  await expect(fig.getByRole('region', { name: /Air de la salle/ })).toContainText('Eau de chaux : limpide');
+});
+
+test('SVT 5e, sédimentation : les grains se déposent du plus gros au plus fin', async ({ page }) => {
+  await page.goto(`${SVT5}l9-les-sols-diversite-et-importance`);
+  const fig = await visualisation(page, 0);
+  await fig.getByRole('group', { name: 'Échantillon de sol' }).getByRole('button', { name: 'Sol argileux' }).click();
+  const moment = fig.getByRole('group', { name: 'Moment de l’observation' });
+  await moment.getByRole('button', { name: '30 minutes' }).click();
+  await expect(fig.locator('.svt-bilan')).toContainText(/sables, limons\. Eau trouble \(40\s%/);
+  await moment.getByRole('button', { name: '2 jours' }).click();
+  await expect(fig.locator('.svt-bilan')).toContainText('sables, limons, argiles. Eau claire');
+});
+
+test('SVT 5e, perméabilité : l’eau traverse le sol sableux bien plus vite que le sol argileux', async ({ page }) => {
+  await page.goto(`${SVT5}l10-la-genese-et-l-evolution-des-sols`);
+  const fig = await visualisation(page, 1);
+  const curseur = fig.getByRole('slider');
+  await curseur.focus();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(curseur).toHaveAttribute('aria-valuetext', '5 minutes');
+  await expect(fig.getByRole('region', { name: 'Sol sableux' })).toContainText(/Recueilli : 80\smL/);
+  await expect(fig.getByRole('region', { name: 'Sol argileux' })).toContainText(/Recueilli : 4,7\smL/);
+});
+
+test('SVT 5e, roches et sables : effervescence du calcaire, grains ronds-mats des dunes', async ({ page }) => {
+  await page.goto(`${SVT5}l11-origine-des-roches-sedimentaires`);
+  const sables = await visualisation(page, 0);
+  await sables.getByRole('button', { name: 'Sable d’une dune de l’intérieur des terres' }).click();
+  await sables.getByRole('button', { name: 'Grains non usés' }).click();
+  await expect(sables.locator('.svt-bilan')).toHaveAttribute('data-ok', 'non');
+  await sables.getByRole('button', { name: 'Grains ronds-mats' }).click();
+  await expect(sables.locator('.svt-bilan')).toHaveAttribute('data-ok', 'oui');
+  const tests = await visualisation(page, 2);
+  const acide = tests.getByRole('button', { name: 'Une goutte d’acide chlorhydrique dilué' });
+  await tests.getByRole('button', { name: 'Grès', exact: true }).click();
+  await acide.click();
+  await expect(tests).toContainText('Pas de bulles.');
+  await tests.getByRole('button', { name: 'Calcaire coquillier' }).click();
+  await acide.click();
+  await expect(tests).toContainText('Effervescence vive : beaucoup de bulles.');
+  await expect(tests.getByRole('row', { name: /Calcaire coquillier/ })).toContainText('Effervescence vive');
+});
+
+test('SVT 5e, aliments : le test du papier révèle les lipides, la valeur énergétique se recalcule', async ({ page }) => {
+  await page.goto(`${SVT5}l4-les-besoins-de-l-organisme-et-les-consequences-d-une-mauvaise-alimentation`);
+  const tests = await visualisation(page, 0);
+  await tests.getByRole('button', { name: 'Huile d’arachide' }).click();
+  await tests.getByRole('button', { name: 'Frottement sur du papier, puis séchage' }).click();
+  await expect(tests).toContainText('Test positif : l’échantillon contient des lipides (graisses).');
+  await tests.getByRole('button', { name: 'Eau iodée' }).click();
+  await expect(tests).toContainText('Test négatif');
+  const energie = await visualisation(page, 1);
+  await expect(energie.locator('.svt-bilan')).toContainText(/Total du repas : 2\s797 kJ/);
+  await energie.getByRole('group', { name: 'Fruit' }).getByLabel('Glucides (g)').fill('30');
+  await expect(energie.getByRole('group', { name: 'Fruit' })).toContainText('= 527 kJ');
+  await expect(energie.locator('.svt-bilan')).toContainText(/Total du repas : 2\s967 kJ/);
+});

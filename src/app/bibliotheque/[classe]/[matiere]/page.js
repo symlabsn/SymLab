@@ -101,7 +101,11 @@ export default async function ChapitresPage({ params }) {
           <section className="rub-section">
             <EtatVide
               titre={`Pas de ${m.label.toLowerCase()} en ${c.label}`}
-              texte="Selon le programme de sciences physiques d’août 2008, la physique-chimie commence en 4e. À confirmer par un enseignant : SymLab ne crée pas de chapitres hors programme. Les simulations autrefois classées ici sont rattachées aux chapitres qui les traitent : purification de l’eau en SVT 6e (le choléra) ; mélanges, états de la matière, masse et volume, circuits électriques en physique-chimie 4e ; levier en Seconde S."
+              texte={`Selon le programme de sciences physiques d’août 2008, la physique-chimie commence en 4e. À confirmer par un enseignant : SymLab ne crée pas de chapitres hors programme.${
+                c.id === '6e'
+                  ? ' Les simulations autrefois classées ici sont rattachées aux chapitres qui les traitent : purification de l’eau en SVT 6e (le choléra) ; mélanges, états de la matière, masse et volume, circuits électriques en physique-chimie 4e ; levier en Seconde S.'
+                  : ''
+              }`}
               action={{ href: '/bibliotheque/4e/physique-chimie', label: 'Physique-chimie 4e' }}
             />
           </section>

@@ -14,7 +14,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
-| 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 à venir |
+| 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 4e | 14 : 14 à venir | 12 : 12 à venir | 13 : 13 à venir |
 | 3e | 13 : 13 à venir | 11 : 11 à venir | 15 : 15 à venir |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
@@ -23,7 +23,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 292 à venir, 46 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 280 à venir, 58 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -103,18 +103,18 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| L1 | Le cadre de vie | À venir | non | non | - | - |
-| L2 | Les pollutions et leurs conséquences | À venir | non | non | - | - |
-| L3 | L’alimentation chez les animaux : adaptation aux différents régimes | À venir | non | non | - | - |
-| L4 | Les besoins de l’organisme et les conséquences d’une mauvaise alimentation | À venir | non | non | - | - |
-| L5 | La respiration chez les animaux : adaptation aux différents milieux | À venir | non | non | - | - |
-| L6 | La reproduction chez les animaux : poule, vache, criquet | À venir | non | non | - | - |
-| L7 | La reproduction chez les plantes à fleurs | À venir | non | non | - | - |
-| L8 | La reproduction chez les plantes sans fleurs | À venir | non | non | - | - |
-| L9 | Les sols, diversité et importance | À venir | non | non | - | - |
-| L10 | La genèse et l’évolution des sols | À venir | non | non | - | - |
-| L11 | Origine des roches sédimentaires | À venir | non | non | - | - |
-| L12 | Importance et gestion des roches sédimentaires | À venir | non | non | - | - |
+| L1 | Le cadre de vie | Brouillon interactif | oui | oui | - | - |
+| L2 | Les pollutions et leurs conséquences | Brouillon interactif | oui | oui | - | - |
+| L3 | L’alimentation chez les animaux : adaptation aux différents régimes | Brouillon interactif | oui | oui | - | - |
+| L4 | Les besoins de l’organisme et les conséquences d’une mauvaise alimentation | Brouillon interactif | oui | oui | - | - |
+| L5 | La respiration chez les animaux : adaptation aux différents milieux | Brouillon interactif | oui | oui | - | - |
+| L6 | La reproduction chez les animaux : poule, vache, criquet | Brouillon interactif | oui | oui | - | - |
+| L7 | La reproduction chez les plantes à fleurs | Brouillon interactif | oui | oui | - | - |
+| L8 | La reproduction chez les plantes sans fleurs | Brouillon interactif | oui | oui | - | - |
+| L9 | Les sols, diversité et importance | Brouillon interactif | oui | oui | - | - |
+| L10 | La genèse et l’évolution des sols | Brouillon interactif | oui | oui | - | - |
+| L11 | Origine des roches sédimentaires | Brouillon interactif | oui | oui | - | - |
+| L12 | Importance et gestion des roches sédimentaires | Brouillon interactif | oui | oui | - | - |
 
 ### Mathématiques, 4e (`maths-4e`)
 

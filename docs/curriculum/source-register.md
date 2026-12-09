@@ -34,6 +34,17 @@ versionnés dans le dépôt (droits de diffusion non établis).
 | Réutilisation | À vérifier. Usage retenu : référence du programme (titres et ordre des chapitres) ; aucune reprise de texte, d’exercice ou de figure | Idem |
 | Validation | Sommaire comparé au référentiel le 9 décembre 2026 : 19 chapitres (A1 à A10, G1 à G9) ; le chapitre « Angles » (G5) manquait et a été ajouté | Sommaire comparé : 12 leçons (L1 à L12), conformes au référentiel |
 
+## Pages en ligne consultées pour la 5e (lot 4)
+
+Aucun fascicule de 5e n'a été fourni. Les versions en ligne du projet ADEM Dakar sur SENPROF
+ont servi à vérifier le périmètre des chapitres ; elles sont citées par un lien, sans reprise
+de texte, d'exercice ou de figure.
+
+| Document | Adresse | Consultation | Mention affichée | Usage retenu |
+|---|---|---|---|---|
+| Mathématiques 5e, page d'exercices ADEM | https://senprof.education.sn/ADEM/Math%C3%A9matiques%205e/ | 9 décembre 2026 | Licence CC BY-SA 4.0 affichée, à confirmer | Notions au programme ; lien seulement |
+| SVT 5e, fascicule ADEM en ligne | https://senprof.education.sn/ADEM/SVT%205e/activities/SVT_5.xhtml (leçons 1 à 8) et `SVT_5_1.xhtml` (leçons 9 à 12) | 9 décembre 2026 | Licence CC BY 4.0 affichée, à confirmer | Objectifs des 12 leçons ; lien seulement |
+
 ## Sources du référentiel des programmes
 
 Les dates de consultation sont celles de la recherche de décembre 2026 (voir
@@ -64,3 +75,5 @@ registre avant toute modification du référentiel.
 |---|---|---|---|---|
 | Page V2 « Nombres décimaux arithmétiques » (6e, maths, A1) : cours, exemples, exercices, quiz | SymLab, brouillon rédigé avec l’aide d’une IA | 9 décembre 2026 | Contenu original SymLab | Brouillon interactif, non relu |
 | Visualisations « droite graduée » et « tableau de numération » | SymLab | 9 décembre 2026 | Code original SymLab | Testées automatiquement (`tests/unit/maths-nombres.test.js`) ; non relues par un enseignant |
+| Pages V2 de 6e (lot 3) : 19 chapitres de mathématiques, 12 leçons de SVT avec fiches ; matériel virtuel (microscope, amidon, germination) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
+| Pages V2 de 5e (lot 4) : 15 chapitres de mathématiques, 12 leçons de SVT avec fiches ; visualisations (diviseurs, fractions, prisme et cylindre) et matériel virtuel (dioxyde de carbone, sol, roches, aliments) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |

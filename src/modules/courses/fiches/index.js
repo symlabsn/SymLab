@@ -4,6 +4,7 @@ import maths5e from './maths-5e.js';
 import maths6e from './maths-6e.js';
 import pc2ndeS from './pc-2nde-s.js';
 import pc4e from './pc-4e.js';
+import svt5e from './svt-5e.js';
 import svt6e from './svt-6e.js';
 
 export const FICHES_PAR_PROGRAMME = {
@@ -12,4 +13,5 @@ export const FICHES_PAR_PROGRAMME = {
   'pc-4e': pc4e,
   'pc-2nde-s': pc2ndeS,
   'svt-6e': svt6e,
+  'svt-5e': svt5e,
 };

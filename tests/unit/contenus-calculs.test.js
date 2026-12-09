@@ -28,6 +28,8 @@ const normaliser = (t) =>
     // Puissances écrites en LaTeX : « 2^{10} », « 3^2 ».
     .replace(/\^\{(\d+)\}|\^(\d)/g, (_, a, b) => enExposant(a ?? b))
     .replace(/\\div/g, ':')
+    // Le signe « ÷ » (écrit en SVT) est la même division que « : ».
+    .replace(/÷/g, ':')
     .replace(/\\[,;!]/g, ' ')
     .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' ($1 : $2) ')
     .replace(/\\text\{[^}]*\}/g, ' ')
