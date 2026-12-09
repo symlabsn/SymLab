@@ -45,9 +45,9 @@ function Pills({ children }) {
 
 function Pill({ children, tone = 'neutral' }) {
   const tones = {
-    neutral: 'bg-white/5 text-gray-300 border-white/10',
-    bac: 'bg-yellow-500/10 text-yellow-300 border-yellow-500/30',
-    bfem: 'bg-[#2DD4BF]/10 text-[#5EEAD4] border-[#2DD4BF]/30',
+    neutral: 'bg-[var(--surface-2)] text-[var(--muted)] border-[var(--line)]',
+    bac: 'bg-[var(--sun-soft)] text-[var(--sun-ink)] border-[var(--sun-soft)]',
+    bfem: 'bg-[var(--pc-soft)] text-[var(--pc)] border-[var(--pc-soft)]',
   };
   return <span className={`px-2.5 py-1 rounded-md text-xs font-bold border ${tones[tone]}`}>{children}</span>;
 }
@@ -61,14 +61,14 @@ function Card({ item, kind, onOpen }) {
     <button
       type="button"
       onClick={() => onOpen({ kind, item })}
-      className="text-left group bg-[#0A0A0A] rounded-3xl border border-white/10 p-6 hover:border-[#2DD4BF]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2DD4BF] transition-colors"
+      className="text-left group bg-[var(--surface)] shadow-[var(--shadow)] rounded-3xl border border-[var(--line)] p-6 hover:border-[var(--lab)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--lab)] transition-colors"
     >
       <div className="flex flex-wrap gap-2 mb-4">
         <Pill tone={item.exam === 'bac' ? 'bac' : 'bfem'}>{examLabel(item)}</Pill>
         <Pill>{SUBJECTS[item.subject].label}</Pill>
       </div>
-      <h3 className="text-xl font-bold !text-white mb-2 group-hover:!text-[#5EEAD4]">{item.title}</h3>
-      <p className="text-sm text-gray-300">
+      <h3 className="text-xl font-bold !text-[var(--ink)] mb-2 group-hover:!text-[var(--lab)]">{item.title}</h3>
+      <p className="text-sm text-[var(--muted)]">
         {kind === 'mock' ? `${exs.length} exercices · ` : `${DIFFICULTIES[item.difficulty]} · `}
         {pts(total)} · environ {minutes(duration)}
       </p>
@@ -78,9 +78,9 @@ function Card({ item, kind, onOpen }) {
 }
 
 const FEEDBACK = {
-  juste: { text: 'Juste !', className: 'text-emerald-300' },
-  faux: { text: 'Pas encore : vérifie ton calcul, puis réessaie.', className: 'text-orange-300' },
-  illisible: { text: 'Écris un nombre, par exemple 4,8 ou 37/80 ou 5,76×10^6.', className: 'text-orange-300' },
+  juste: { text: 'Juste !', className: 'text-[var(--ok)]' },
+  faux: { text: 'Pas encore : vérifie ton calcul, puis réessaie.', className: 'text-[var(--bad)]' },
+  illisible: { text: 'Écris un nombre, par exemple 4,8 ou 37/80 ou 5,76×10^6.', className: 'text-[var(--bad)]' },
 };
 
 function Question({ exId, q, index, showCorrection, results, setResult }) {
@@ -89,18 +89,18 @@ function Question({ exId, q, index, showCorrection, results, setResult }) {
   const result = results[key];
   const inputId = `rep-${exId}-${q.id}`;
   return (
-    <li className="py-4 border-t border-white/10">
+    <li className="py-4 border-t border-[var(--line)]">
       <div className="flex gap-3 items-baseline">
-        <span className="font-bold text-[#5EEAD4] shrink-0">{q.id.length <= 3 ? q.id : index + 1}.</span>
+        <span className="font-bold text-[var(--lab)] shrink-0">{q.id.length <= 3 ? q.id : index + 1}.</span>
         <div className="flex-1 min-w-0">
-          <RichText className="text-gray-200 leading-relaxed">{q.text}</RichText>
-          <span className="text-xs text-gray-400">({pts(q.points)})</span>
+          <RichText className="text-[var(--ink)] leading-relaxed">{q.text}</RichText>
+          <span className="text-xs text-[var(--muted)]">({pts(q.points)})</span>
           {q.answer && !showCorrection && (
             <form
               className="mt-3 flex flex-wrap items-center gap-2"
               onSubmit={(e) => { e.preventDefault(); setResult(key, checkAnswer(q, input).status); }}
             >
-              <label htmlFor={inputId} className="text-sm text-gray-300">
+              <label htmlFor={inputId} className="text-sm text-[var(--muted)]">
                 {q.answer.label ? `${q.answer.label} =` : 'Ta réponse :'}
               </label>
               <input
@@ -109,16 +109,16 @@ function Question({ exId, q, index, showCorrection, results, setResult }) {
                 autoComplete="off"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="w-32 px-3 py-2 rounded-lg bg-black border border-white/20 text-white focus:border-[#2DD4BF] outline-none"
+                className="w-32 px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] focus:border-[var(--lab)] outline-none"
               />
-              {q.answer.unit && <span className="text-sm text-gray-300">{q.answer.unit}</span>}
-              <button type="submit" className="px-4 py-2 rounded-lg bg-[#2DD4BF] text-black text-sm font-bold">Vérifier</button>
+              {q.answer.unit && <span className="text-sm text-[var(--muted)]">{q.answer.unit}</span>}
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[var(--lab)] text-[var(--on-lab)] text-sm font-bold">Vérifier</button>
               <span role="status" className={`text-sm font-medium ${FEEDBACK[result]?.className || ''}`}>{FEEDBACK[result]?.text || ''}</span>
             </form>
           )}
           {showCorrection && (
-            <div className="mt-3 p-4 rounded-xl bg-[#2DD4BF]/5 border border-[#2DD4BF]/20">
-              <RichText className="text-gray-200 leading-relaxed">{q.solution}</RichText>
+            <div className="mt-3 p-4 rounded-xl bg-[var(--lab-soft)] border border-[var(--lab-soft)]">
+              <RichText className="text-[var(--ink)] leading-relaxed">{q.solution}</RichText>
             </div>
           )}
         </div>
@@ -130,11 +130,11 @@ function Question({ exId, q, index, showCorrection, results, setResult }) {
 function Exercise({ ex, number, showCorrection, results, setResult }) {
   return (
     <section className="mb-10" aria-labelledby={`ex-${ex.id}`}>
-      <h3 id={`ex-${ex.id}`} className="text-xl font-bold !text-white mb-1">
-        {number ? `Exercice ${number} — ` : ''}{ex.title} <span className="text-sm font-medium text-gray-400">({pts(pointsOfExercise(ex))})</span>
+      <h3 id={`ex-${ex.id}`} className="text-xl font-bold !text-[var(--ink)] mb-1">
+        {number ? `Exercice ${number} — ` : ''}{ex.title} <span className="text-sm font-medium text-[var(--muted)]">({pts(pointsOfExercise(ex))})</span>
       </h3>
-      <p className="text-xs text-gray-400 mb-3">Programme : {chapterTitles(ex.refs).join(' ; ')}</p>
-      {ex.statement && <RichText className="text-gray-200 leading-relaxed">{ex.statement}</RichText>}
+      <p className="text-xs text-[var(--muted)] mb-3">Programme : {chapterTitles(ex.refs).join(' ; ')}</p>
+      {ex.statement && <RichText className="text-[var(--ink)] leading-relaxed">{ex.statement}</RichText>}
       <ol className="mt-2 list-none p-0">
         {ex.questions.map((q, i) => (
           <Question key={q.id} exId={ex.id} q={q} index={i} showCorrection={showCorrection} results={results} setResult={setResult} />
@@ -166,7 +166,7 @@ function Viewer({ open, onClose }) {
       type="button"
       aria-pressed={showCorrection === value}
       onClick={() => setShowCorrection(value)}
-      className={`flex-1 md:flex-none px-5 py-2 rounded-lg text-sm font-bold ${showCorrection === value ? 'bg-white text-black' : 'text-gray-300 hover:text-white'}`}
+      className={`flex-1 md:flex-none px-5 py-2 rounded-lg text-sm font-bold ${showCorrection === value ? 'bg-[var(--lab)] text-[var(--on-lab)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'}`}
     >
       {label}
     </button>
@@ -174,24 +174,24 @@ function Viewer({ open, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-stretch md:items-center justify-center md:p-8">
-      <div className="absolute inset-0 bg-black/90" onClick={onClose} aria-hidden="true" />
-      <div role="dialog" aria-modal="true" aria-labelledby="sujet-titre" className="relative w-full max-w-4xl md:h-[88vh] bg-[#121212] md:rounded-3xl border border-white/10 flex flex-col overflow-hidden">
-        <header className="flex items-start justify-between gap-4 px-5 md:px-8 py-4 border-b border-white/10">
+      <div className="absolute inset-0 bg-[rgb(13_27_51_/_0.6)]" onClick={onClose} aria-hidden="true" />
+      <div role="dialog" aria-modal="true" aria-labelledby="sujet-titre" className="relative w-full max-w-4xl md:h-[88vh] bg-[var(--surface)] md:rounded-3xl border border-[var(--line)] flex flex-col overflow-hidden">
+        <header className="flex items-start justify-between gap-4 px-5 md:px-8 py-4 border-b border-[var(--line)]">
           <div>
-            <h2 id="sujet-titre" className="text-lg md:text-xl font-bold !text-white">{item.title}</h2>
-            <p className="text-sm text-gray-300">
+            <h2 id="sujet-titre" className="text-lg md:text-xl font-bold !text-[var(--ink)]">{item.title}</h2>
+            <p className="text-sm text-[var(--muted)]">
               {examLabel(item)} · {SUBJECTS[item.subject].label} · {pts(exs.reduce((t, e) => t + pointsOfExercise(e), 0))} · environ {minutes(kind === 'mock' ? durationOf(item) : item.duration)}
             </p>
           </div>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label="Fermer" className="w-10 h-10 shrink-0 rounded-full bg-white/10 text-white hover:bg-white/20">✕</button>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="Fermer" className="w-10 h-10 shrink-0 rounded-full bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--line)]">✕</button>
         </header>
-        <div className="flex gap-1 p-1.5 mx-5 md:mx-8 mt-4 bg-black rounded-xl border border-white/10 self-stretch md:self-start">
+        <div className="flex gap-1 p-1.5 mx-5 md:mx-8 mt-4 bg-[var(--surface-2)] rounded-xl border border-[var(--line)] self-stretch md:self-start">
           {tab(false, 'Sujet')}
           {tab(true, 'Corrigé')}
         </div>
         <div className="flex-1 overflow-y-auto px-5 md:px-8 py-6">
           {!showCorrection && auto.length > 0 && (
-            <p className="mb-6 text-sm text-gray-300">
+            <p className="mb-6 text-sm text-[var(--muted)]">
               Cherche d’abord sur ta feuille. Les résultats numériques peuvent être vérifiés ici : {right} / {auto.length} juste{right > 1 ? 's' : ''}.
             </p>
           )}
@@ -199,7 +199,7 @@ function Viewer({ open, onClose }) {
             <Exercise key={ex.id} ex={ex} number={kind === 'mock' ? i + 1 : null} showCorrection={showCorrection}
               results={results} setResult={(k, v) => setResults((r) => ({ ...r, [k]: v }))} />
           ))}
-          <p className="text-xs text-gray-400 border-t border-white/10 pt-4">
+          <p className="text-xs text-[var(--muted)] border-t border-[var(--line)] pt-4">
             Sujet d’entraînement original SymLab, conforme au programme officiel ; ce n’est pas un sujet officiel. Une erreur ? Signale-la à ton professeur ou à l’équipe SymLab.
           </p>
         </div>
@@ -219,10 +219,10 @@ export default function ExamsPage() {
   const official = OFFICIAL_PAPERS.filter((p) => matches(p, exam, subject));
 
   const filterRow = (options, value, set, label) => (
-    <div role="group" aria-label={label} className="flex flex-wrap bg-white/5 p-1.5 rounded-2xl gap-1">
+    <div role="group" aria-label={label} className="flex flex-wrap bg-[var(--surface-2)] p-1.5 rounded-2xl gap-1">
       {options.map((o) => (
         <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => set(o.id)}
-          className={`px-4 py-2 rounded-xl text-sm font-bold ${value === o.id ? 'bg-[#2DD4BF] text-black' : 'text-gray-300 hover:text-white hover:bg-white/5'}`}>
+          className={`px-4 py-2 rounded-xl text-sm font-bold ${value === o.id ? 'bg-[var(--lab)] text-[var(--on-lab)]' : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]'}`}>
           {o.label}
         </button>
       ))}
@@ -230,17 +230,17 @@ export default function ExamsPage() {
   );
 
   return (
-    <main data-theme="dark" className="min-h-screen bg-black text-white">
+    <div className="min-h-screen">
       <section className="pt-32 pb-12 px-4 max-w-5xl mx-auto text-center">
-        <p className="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 mb-6">Sujets d’entraînement corrigés</p>
-        <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight !text-white">Préparer le BFEM et le BAC</h1>
-        <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+        <p className="inline-block px-4 py-2 rounded-full bg-[var(--lab-soft)] border border-[var(--line)] text-sm text-[var(--lab-strong)] mb-6">Sujets d’entraînement corrigés</p>
+        <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight !text-[var(--ink)]">Préparer le BFEM et le BAC</h1>
+        <p className="text-lg text-[var(--muted)] max-w-2xl mx-auto leading-relaxed">
           Des sujets blancs au format des épreuves officielles et des exercices rattachés au programme du Sénégal
           (3e, Terminales S1 et S2). Chaque résultat numérique des corrigés est vérifié par le calcul.
         </p>
       </section>
 
-      <section className="sticky top-16 z-30 bg-black/90 backdrop-blur border-y border-white/10 py-3 mb-10">
+      <section className="sticky top-16 z-30 bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur border-y border-[var(--line)] py-3 mb-10">
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row gap-3 justify-between">
           {filterRow(EXAM_FILTERS, exam, setExam, 'Examen')}
           {filterRow(SUBJECT_FILTERS, subject, setSubject, 'Matière')}
@@ -249,34 +249,34 @@ export default function ExamsPage() {
 
       <div className="max-w-6xl mx-auto px-4 pb-20 space-y-14">
         <section aria-labelledby="titre-blancs">
-          <h2 id="titre-blancs" className="text-2xl font-bold mb-2 !text-white">Sujets blancs</h2>
-          <p className="text-gray-300 mb-6 text-sm">Un sujet complet, sur 20 points, à faire dans le temps de l’épreuve.</p>
+          <h2 id="titre-blancs" className="text-2xl font-bold mb-2 !text-[var(--ink)]">Sujets blancs</h2>
+          <p className="text-[var(--muted)] mb-6 text-sm">Un sujet complet, sur 20 points, à faire dans le temps de l’épreuve.</p>
           {mocks.length ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {mocks.map((m) => <Card key={m.id} item={m} kind="mock" onOpen={setOpen} />)}
             </div>
-          ) : <p className="text-gray-400">Pas encore de sujet blanc pour ce choix : entraîne-toi avec les exercices ci-dessous.</p>}
+          ) : <p className="text-[var(--muted)]">Pas encore de sujet blanc pour ce choix : entraîne-toi avec les exercices ci-dessous.</p>}
         </section>
 
         <section aria-labelledby="titre-exercices">
-          <h2 id="titre-exercices" className="text-2xl font-bold mb-2 !text-white">Exercices par chapitre</h2>
-          <p className="text-gray-300 mb-6 text-sm">{exercises.length} exercice{exercises.length > 1 ? 's' : ''}, du plus simple au type examen.</p>
+          <h2 id="titre-exercices" className="text-2xl font-bold mb-2 !text-[var(--ink)]">Exercices par chapitre</h2>
+          <p className="text-[var(--muted)] mb-6 text-sm">{exercises.length} exercice{exercises.length > 1 ? 's' : ''}, du plus simple au type examen.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {exercises.map((e) => <Card key={e.id} item={e} kind="exercise" onOpen={setOpen} />)}
           </div>
         </section>
 
         {official.length > 0 && (
-          <section aria-labelledby="titre-officiels" className="rounded-3xl border border-white/10 p-6">
-            <h2 id="titre-officiels" className="text-xl font-bold mb-2 !text-white">Sujets officiels</h2>
-            <p className="text-gray-300 text-sm mb-4">Les sujets des examens appartiennent à leurs éditeurs : ils se consultent sur leur site.</p>
+          <section aria-labelledby="titre-officiels" className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6">
+            <h2 id="titre-officiels" className="text-xl font-bold mb-2 !text-[var(--ink)]">Sujets officiels</h2>
+            <p className="text-[var(--muted)] text-sm mb-4">Les sujets des examens appartiennent à leurs éditeurs : ils se consultent sur leur site.</p>
             <ul className="space-y-2 text-sm">
               {official.map((p) => (
                 <li key={p.url}>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-[#5EEAD4] underline underline-offset-4">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-[var(--lab)] underline underline-offset-4">
                     {examLabel(p)} · {SUBJECTS[p.subject].label} · {p.session}
                   </a>{' '}
-                  <span className="text-gray-400">({p.publisher})</span>
+                  <span className="text-[var(--muted)]">({p.publisher})</span>
                 </li>
               ))}
             </ul>
@@ -285,6 +285,6 @@ export default function ExamsPage() {
       </div>
 
       {open && <Viewer key={`${open.kind}-${open.item.id}`} open={open} onClose={close} />}
-    </main>
+    </div>
   );
 }

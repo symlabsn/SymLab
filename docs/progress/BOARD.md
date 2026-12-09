@@ -12,9 +12,9 @@ et pédagogique par une personne habilitée reste à faire (voir
 
 | Lot | Contenu | Statut | Notes |
 |---|---|---|---|
-| 0 | Reprise de l'état, lancement local, tableau de suivi | 🔄 | voir `STARTING-STATE.md` et `LOCAL-DEV.md` |
-| 1 | Cadre global : design system, navigation, accueil, responsive, espaces, permissions, états | ⏳ | |
-| 2 | Bibliothèque et modèle de contenu, recherche, pages de chapitre, registre des sources, matrice de couverture | ⏳ | |
+| 0 | Reprise de l'état, lancement local, tableau de suivi | ✅ | voir `STARTING-STATE.md` et `LOCAL-DEV.md` |
+| 1 | Cadre global : design system, navigation, accueil, responsive, espaces, permissions, états | ✅ | reste sombre : `/programming` (refait au lot 12) et les panneaux de `/simulations/[id]` (moteur de labo) |
+| 2 | Bibliothèque et modèle de contenu, recherche, pages de chapitre, registre des sources, matrice de couverture | 🔄 | |
 | 3 | Collège 6e | ⏳ | |
 | 4 | Collège 5e | ⏳ | |
 | 5 | Collège 4e | ⏳ | |

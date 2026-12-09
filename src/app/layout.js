@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import BandeauHorsLigne from "@/components/etats/BandeauHorsLigne";
 import { Analytics } from '@vercel/analytics/react';
 
 export const metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
       >
         <Navbar />
+        <BandeauHorsLigne />
         <main className="main-content flex-1">{children}</main>
         <MobileBottomNav />
         <Analytics />

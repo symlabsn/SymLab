@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X, Search, CircleUserRound } from 'lucide-react';
-import { NAV_PRINCIPALE, estActif } from './navigation';
+import { navigationPour, estActif } from './navigation';
+import { useLabStore } from './labo/useLabStore';
 
 // Logo : une fiole avec un atome, au trait blanc (maquette d'accueil).
 export function LogoSymLab({ className = '' }) {
@@ -31,6 +32,9 @@ export function LogoSymLab({ className = '' }) {
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOuvert, setMenuOuvert] = useState(false);
+  // Classe gardée sur l'appareil (Mon espace, cahier de labo) : le menu s'y adapte.
+  const [{ profile }] = useLabStore();
+  const rubriques = navigationPour(profile);
 
   // Le menu du téléphone se referme quand on change de page.
   useEffect(() => {
@@ -66,7 +70,7 @@ export default function Navbar() {
         </Link>
 
         <ul className="site-liens">
-          {NAV_PRINCIPALE.map((item) => {
+          {rubriques.map((item) => {
             const Icon = item.icon;
             const actif = estActif(item, pathname);
             return (
@@ -115,7 +119,7 @@ export default function Navbar() {
       {menuOuvert && (
         <div id="menu-site" className="site-menu">
           <ul>
-            {NAV_PRINCIPALE.map((item) => {
+            {rubriques.map((item) => {
               const Icon = item.icon;
               const actif = estActif(item, pathname);
               return (
