@@ -443,9 +443,15 @@ export function CircuitElectriqueSeconde() {
 
             {components.includes('L') && (
                 <group position={[0, -1, 0]}>
-                    <Sphere args={[0.4]} material-color={circuitClosed ? "#FFFF00" : "#444"}
-                        material-emissive={circuitClosed ? "#FFFF00" : "black"}
-                        material-emissiveIntensity={current / 50} />
+                    {/* Matériau standard explicite : le matériau par défaut (MeshBasicMaterial) n'a pas
+                        d'uniforme « emissive », et three.js plantait à chaque image (« reading 'value' »). */}
+                    <Sphere args={[0.4]}>
+                        <meshStandardMaterial
+                            color={circuitClosed ? "#FFFF00" : "#444"}
+                            emissive={circuitClosed ? "#FFFF00" : "#000000"}
+                            emissiveIntensity={current / 50}
+                        />
+                    </Sphere>
                     <Text position={[0, -0.6, 0]} fontSize={0.2} color="white">Lampe</Text>
                 </group>
             )}

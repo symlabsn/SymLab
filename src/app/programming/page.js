@@ -226,7 +226,7 @@ function ProgrammingContent() {
     const totalChapters = pythonCurriculum.length;
 
     return (
-        <main className="min-h-screen bg-[#020617] text-white overflow-hidden">
+        <main data-theme="dark" className="min-h-screen bg-[#020617] text-white overflow-hidden">
             {/* Animated Background */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden">
                 <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#00F5D4] rounded-full blur-[180px] opacity-10 animate-pulse" style={{ animationDuration: '8s' }} />

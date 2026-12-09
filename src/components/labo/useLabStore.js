@@ -13,7 +13,8 @@ const EMPTY = Object.freeze({ profile: { name: '', classe: '' }, inv: {}, free: 
 let cache = null;
 const listeners = new Set();
 
-// Nom et classe déjà donnés à l'accueil du site : repris par défaut dans le cahier de labo.
+// Prénom et classe donnés à l'ancienne fenêtre d'accueil du site (retirée en décembre 2026),
+// s'ils sont encore sur l'appareil : repris par défaut dans le cahier de labo.
 const SITE_LEVELS = { '6eme': '6e', '5eme': '5e', '4eme': '4e', '3eme': '3e', '2nde': '2nde', '1ere': '1ère', tle: 'Tle' };
 
 function siteProfile() {

@@ -984,7 +984,7 @@ export default function SimulationDetailPage({ params }) {
 
     if (!resolvedParams) {
         return (
-            <div className="min-h-screen bg-black text-white flex items-center justify-center">
+            <div data-theme="dark" className="min-h-screen bg-black text-white flex items-center justify-center">
                 <div className="text-center">
                     <div className="animate-spin text-6xl mb-4">⚛️</div>
                     <p className="text-gray-400">Chargement...</p>
@@ -1011,7 +1011,7 @@ export default function SimulationDetailPage({ params }) {
     );
 
     return (
-        <main className={`min-h-screen bg-gradient-to-br from-black via-slate-950 to-black text-white ${isMobile ? 'pb-0' : ''}`}>
+        <main data-theme="dark" className={`min-h-screen bg-gradient-to-br from-black via-slate-950 to-black text-white ${isMobile ? 'pb-0' : ''}`}>
             <HideFooterStyle />
             {/* Navbar améliorée - Cachée sur mobile (remplacée par bottom navbar) */}
             <nav id="simulation-desktop-nav" className={`border-b border-white/10 backdrop-blur-xl bg-black/80 sticky top-0 z-50 ${isMobile ? 'hidden' : ''}`}>

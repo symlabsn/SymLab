@@ -102,7 +102,7 @@ export default function SimulationsPage() {
     const filteredSimulations = getAllSimulations();
 
     return (
-        <main className="min-h-screen bg-[#020617] text-white">
+        <main data-theme="dark" className="min-h-screen bg-[#020617] text-white">
             {/* Hero Section */}
             <div className="relative overflow-hidden border-b border-white/[0.06]">
                 {/* Animated background orbs */}

@@ -4,37 +4,42 @@
    ======================================== */
 
 :root {
-  /* Design System : Palette Carnet de TP / Paillasse de laboratoire */
-  --bg: #F1F6F6;
+  /* Interface claire, bleu scientifique comme couleur principale, un accent par discipline
+     (maquette d'accueil et plan du site, décembre 2026). */
+  --nav-1: #0A2257;
+  --nav-2: #1346A8;
+  --nav-ink: #FFFFFF;
+  --nav-muted: #C9D8F5;
+  --bg: #F2F6FC;
   --surface: #FFFFFF;
-  --surface-2: #E5EEEE;
-  --ink: #0F2A33;
-  --muted: #526D75;
-  --line: #CFDEDF;
-  --lab: #0E7C86;
-  --lab-strong: #095C64;
-  --lab-soft: #D4EBEC;
+  --surface-2: #E7EEF8;
+  --ink: #0D1B33;
+  --muted: #4A5B76;
+  --line: #D2DCEB;
+  --lab: #1553C1;
+  --lab-strong: #0E3F98;
+  --lab-soft: #DDE8FB;
   --on-lab: #FFFFFF;
-  --sun: #F2A900;
-  --sun-soft: #FFEFC2;
+  --sun: #F5B000;
+  --sun-soft: #FFF1C7;
   --sun-ink: #6A4700;
   --on-sun: #2A1C00;
-  --on-ink-accent: #F2A900;
-  --ok: #1A6E40;
-  --ok-soft: #D9EFE2;
+  --on-ink-accent: #F5B000;
+  --ok: #1A7437;
+  --ok-soft: #DFF3E4;
   --bad: #A63B26;
   --bad-soft: #F6DED8;
   --warn: #8A5706;
   --warn-soft: #F9E9CC;
-  --pc: #2361A6;
-  --pc-soft: #DAE7F5;
-  --svt: #1A6E40;
-  --svt-soft: #D9EFE2;
-  --ma: #A63460;
-  --ma-soft: #F4DCE5;
-  --prog: #7C3AED;
-  --prog-soft: #EDE9FE;
-  --grid: rgb(14 124 134 / .09);
+  --pc: #0A716D;
+  --pc-soft: #DCF2EF;
+  --svt: #1A7437;
+  --svt-soft: #DFF3E4;
+  --ma: #3347CF;
+  --ma-soft: #E3E6FB;
+  --prog: #6D3FD9;
+  --prog-soft: #ECE6FD;
+  --grid: rgb(21 83 193 / .08);
   --device: #263A41;
   --screen: #0A171B;
   --screen-ink: #7DF0C8;
@@ -44,10 +49,10 @@
   --water: #A8D6E8;
   --water-line: #3B8AAD;
   --ray: #DD5F22;
-  --image: #0E7C86;
+  --image: #1553C1;
   --night: #1B2A31;
   --frost: #DCEEF8;
-  --shadow: 0 1px 2px rgb(15 42 51 / .06), 0 8px 24px rgb(15 42 51 / .08);
+  --shadow: 0 1px 2px rgb(13 27 51 / .06), 0 8px 24px rgb(20 60 140 / .09);
 
   /* Couleurs physiques des objets du labo */
   --mat-fer: #8B959B;
@@ -71,7 +76,8 @@
   --huile: #E6C342;
 
   /* Typographie */
-  --display: var(--font-roboto-slab), "Roboto Slab", Rockwell, Georgia, serif;
+  --display: var(--font-lato), "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --script: "Caveat", "Segoe Print", "Bradley Hand", cursive;
   --body: var(--font-lato), "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --fs-xs: .75rem;
@@ -135,7 +141,10 @@
   }
 }
 
-:root[data-theme="dark"] {
+/* Aussi sur un bloc : les anciennes pages sombres (simulations, programmation, examens,
+   à propos) gardent leurs couleurs en attendant leur passage au thème clair. */
+:root[data-theme="dark"],
+[data-theme="dark"] {
   --bg: #08151A;
   --surface: #0F2027;
   --surface-2: #152C34;
@@ -184,36 +193,36 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #F1F6F6;
+  --bg: #F2F6FC;
   --surface: #FFFFFF;
-  --surface-2: #E5EEEE;
-  --ink: #0F2A33;
-  --muted: #526D75;
-  --line: #CFDEDF;
-  --lab: #0E7C86;
-  --lab-strong: #095C64;
-  --lab-soft: #D4EBEC;
+  --surface-2: #E7EEF8;
+  --ink: #0D1B33;
+  --muted: #4A5B76;
+  --line: #D2DCEB;
+  --lab: #1553C1;
+  --lab-strong: #0E3F98;
+  --lab-soft: #DDE8FB;
   --on-lab: #FFFFFF;
-  --sun: #F2A900;
-  --sun-soft: #FFEFC2;
+  --sun: #F5B000;
+  --sun-soft: #FFF1C7;
   --sun-ink: #6A4700;
   --on-sun: #2A1C00;
-  --on-ink-accent: #F2A900;
-  --ok: #1A6E40;
-  --ok-soft: #D9EFE2;
+  --on-ink-accent: #F5B000;
+  --ok: #1A7437;
+  --ok-soft: #DFF3E4;
   --bad: #A63B26;
   --bad-soft: #F6DED8;
   --warn: #8A5706;
   --warn-soft: #F9E9CC;
-  --pc: #2361A6;
-  --pc-soft: #DAE7F5;
-  --svt: #1A6E40;
-  --svt-soft: #D9EFE2;
-  --ma: #A63460;
-  --ma-soft: #F4DCE5;
-  --prog: #7C3AED;
-  --prog-soft: #EDE9FE;
-  --grid: rgb(14 124 134 / .09);
+  --pc: #0A716D;
+  --pc-soft: #DCF2EF;
+  --svt: #1A7437;
+  --svt-soft: #DFF3E4;
+  --ma: #3347CF;
+  --ma-soft: #E3E6FB;
+  --prog: #6D3FD9;
+  --prog-soft: #ECE6FD;
+  --grid: rgb(21 83 193 / .08);
   --device: #263A41;
   --screen: #0A171B;
   --screen-ink: #7DF0C8;
@@ -223,10 +232,10 @@
   --water: #A8D6E8;
   --water-line: #3B8AAD;
   --ray: #DD5F22;
-  --image: #0E7C86;
+  --image: #1553C1;
   --night: #1B2A31;
   --frost: #DCEEF8;
-  --shadow: 0 1px 2px rgb(15 42 51 / .06), 0 8px 24px rgb(15 42 51 / .08);
+  --shadow: 0 1px 2px rgb(13 27 51 / .06), 0 8px 24px rgb(20 60 140 / .09);
   color-scheme: light;
 }
 

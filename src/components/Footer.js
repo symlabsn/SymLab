@@ -1,69 +1,82 @@
-'use client';
-
 import Link from 'next/link';
+import { NAV_PRINCIPALE } from './navigation';
+
+const COLONNES = [
+  {
+    titre: 'Plan du site',
+    liens: NAV_PRINCIPALE.map(({ href, label }) => ({ href, label })),
+  },
+  {
+    titre: 'Apprendre',
+    liens: [
+      { href: '/bibliotheque?cycle=college', label: 'Collège (6e – 3e)' },
+      { href: '/bibliotheque?cycle=lycee', label: 'Lycée (2nde S – Tle S)' },
+      { href: '/simulations', label: 'Simulations 3D' },
+      { href: '/labo', label: 'Labo d’investigation' },
+      { href: '/exams', label: 'Sujets blancs BFEM et BAC' },
+    ],
+  },
+  {
+    titre: 'Espaces',
+    liens: [
+      { href: '/espace', label: 'Mon espace' },
+      { href: '/enseignant', label: 'Espace enseignant' },
+      { href: '/etablissements', label: 'Établissements' },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
     <footer className="mt-16 py-12 border-t" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-          {/* Logo Column */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="text-2xl font-black tracking-tighter" style={{ fontFamily: 'var(--display)', color: 'var(--lab)' }}>
-              SYMLAB
+            <Link
+              href="/"
+              className="text-2xl font-black"
+              style={{ fontFamily: 'var(--display)', color: 'var(--lab)' }}
+            >
+              SymLab
             </Link>
-            <p className="mt-4 text-sm" style={{ color: 'var(--muted)' }}>
-              La plateforme éducative STEM du Sénégal — Collège & Lycée.
+            <p className="mt-3 text-sm" style={{ color: 'var(--muted)' }}>
+              Explorer • Expérimenter • Réussir. Les sciences du collège et du lycée, selon le programme officiel.
             </p>
           </div>
 
-          {/* Collège */}
-          <div>
-            <h4 className="font-bold mb-4" style={{ color: 'var(--ink)' }}>Collège</h4>
-            <ul className="space-y-2">
-              {[
-                { name: 'Cours 6ème – 3ème', href: '/courses' },
-                { name: 'Simulations Collège', href: '/simulations?level=college' },
-                { name: 'TP Virtuels', href: '/' },
-              ].map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm transition-colors" style={{ color: 'var(--muted)' }}>
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {COLONNES.map((col) => (
+            <div key={col.titre}>
+              <h2 className="font-bold mb-3 text-base" style={{ color: 'var(--ink)' }}>
+                {col.titre}
+              </h2>
+              <ul className="space-y-2">
+                {col.liens.map((lien) => (
+                  <li key={lien.href}>
+                    <Link href={lien.href} className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
+                      {lien.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* Lycée */}
           <div>
-            <h4 className="font-bold mb-4" style={{ color: 'var(--ink)' }}>Lycée</h4>
-            <ul className="space-y-2">
-              {[
-                { name: 'Cours Seconde – Tle', href: '/courses' },
-                { name: 'Simulations Lycée', href: '/simulations?level=lycee' },
-                { name: 'Python Lab', href: '/programming' },
-              ].map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm transition-colors" style={{ color: 'var(--muted)' }}>
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-bold mb-4" style={{ color: 'var(--ink)' }}>Contact</h4>
+            <h2 className="font-bold mb-3 text-base" style={{ color: 'var(--ink)' }}>
+              Contact
+            </h2>
             <ul className="space-y-2">
               <li>
-                <Link href="/about" className="text-sm transition-colors" style={{ color: 'var(--muted)' }}>
+                <Link href="/about" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
                   À propos
                 </Link>
               </li>
               <li>
-                <a href="mailto:contact@symlab.sn" className="text-sm transition-colors" style={{ color: 'var(--muted)' }}>
+                <a
+                  href="mailto:contact@symlab.sn"
+                  className="text-sm hover:underline"
+                  style={{ color: 'var(--muted)' }}
+                >
                   contact@symlab.sn
                 </a>
               </li>
@@ -71,12 +84,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4" style={{ borderColor: 'var(--line)' }}>
+        <div
+          className="pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4"
+          style={{ borderColor: 'var(--line)' }}
+        >
           <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            © 2026 SymLab Sénégal. Tous droits réservés.
-          </p>
-          <p className="text-xs" style={{ color: 'var(--muted)' }}>
-            Programme conforme au curriculum officiel du Sénégal.
+            © 2026 SymLab. Tous droits réservés.
           </p>
         </div>
       </div>

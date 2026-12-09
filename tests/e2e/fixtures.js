@@ -7,18 +7,9 @@ export const NOTEBOOK_KEY = 'symlab-labo-v1';
 export const INVESTIGATION_IDS = ['pendule', 'ohm', 'ressort', 'coeur', 'bissap', 'reaction'];
 export const LAB_PAGES = ['/labo', '/labo/cahier', '/labo/libre', ...INVESTIGATION_IDS.map((id) => `/labo/${id}`)];
 
-/** Le visiteur est déjà inscrit : la fenêtre d'accueil du site ne cache pas le labo. */
-export const test = base.extend({
-  // (Le second argument est le « use » de Playwright, renommé pour ne pas être pris pour un hook React.)
-  page: async ({ page }, provide) => {
-    await page.addInitScript(() => {
-      if (!window.localStorage.getItem('symlab_user_data')) {
-        window.localStorage.setItem('symlab_user_data', JSON.stringify({ firstName: 'Élève', lastName: 'Test', id: 'user_e2e' }));
-      }
-    });
-    await provide(page);
-  },
-});
+// Le site s'ouvre sans fenêtre d'identification (retirée en décembre 2026) : les tests
+// utilisent la page de Playwright telle quelle.
+export const test = base;
 
 /** Place un cahier de labo dans le navigateur avant le premier chargement (une seule fois par onglet). */
 export async function seedNotebook(page, store) {

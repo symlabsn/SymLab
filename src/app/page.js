@@ -1,483 +1,387 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+// Accueil (maquette de Momar, décembre 2026) : en-tête bleu, Bibliothèque scientifique
+// par matière, programmation, raccourcis vers le labo, les TP, les évaluations et le parcours.
+// Tout ce qui n'existe pas encore est marqué « En préparation ».
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import CollegeModule from '@/components/college/CollegeModule';
+import Image from 'next/image';
+import { ArrowRight, Atom, BookOpen, ChevronRight, CircleCheck } from 'lucide-react';
 import Footer from '@/components/Footer';
-import { FlaskConical, BookOpen, GraduationCap, Atom, Code, ChevronRight, ArrowRight, ClipboardCheck, Users } from 'lucide-react';
+import { CLASSES } from '@/app/bibliotheque/classes';
+import { Molecule } from '@/components/accueil/Illustrations';
 import './accueil.css';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.05 }
-  }
-};
+// Images recadrées dans la maquette de Momar (décembre 2026), en public/images/accueil/maquette.
+const IMG = (nom) => `/images/accueil/maquette/${nom}.webp`;
 
-const itemVariants = {
-  hidden: { y: 30, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 90, damping: 16 }
-  }
-};
-
-// Niveaux du collège (la physique-chimie commence en 4e)
-const COLLEGE_LEVELS = [
-  { id: '6e', label: '6e', matieres: 'Maths · SVT' },
-  { id: '5e', label: '5e', matieres: 'Maths · SVT' },
-  { id: '4e', label: '4e', matieres: 'Maths · Physique-Chimie · SVT' },
-  { id: '3e', label: '3e', exam: 'BFEM', matieres: 'Maths · Physique-Chimie · SVT' },
-];
-
-// Données des niveaux du lycée
-const LYCEE_LEVELS = [
+// La physique-chimie commence en 4e au collège.
+const MATIERES = [
   {
-    id: 'seconde',
-    label: 'Seconde S',
-    matieres: 'Maths · Physique · Chimie · SVT',
-    desc: 'Programme scientifique officiel : Mathématiques, Physique, Chimie, SVT.',
-    subjects: [
-      { name: 'Mathématiques', id: 'math-2s', icon: '📐', color: 'ma' },
-      { name: 'Physique', id: 'phys-2s', icon: '⚛️', color: 'pc' },
-      { name: 'Chimie', id: 'chimie-2s', icon: '🧪', color: 'pc' },
-      { name: 'SVT', id: 'svt-2s', icon: '🌿', color: 'svt' },
-    ]
+    id: 'ma',
+    nom: 'Mathématiques',
+    devise: 'Comprendre • Calculer • Résoudre',
+    ico: IMG('ico-maths'),
+    illus: IMG('illus-maths'),
+    taille: [616, 276],
+    college: '6e – 3e',
+    points: ['Cours interactifs', 'Visualisations 2D et 3D', 'Exercices corrigés'],
   },
   {
-    id: 'premiere',
-    label: 'Première S',
-    matieres: 'Maths · Physique · Chimie · SVT',
-    desc: 'Programme scientifique officiel : Mathématiques, Physique, Chimie, SVT.',
-    subjects: [
-      { name: 'Mathématiques', id: 'math-1s', icon: '📐', color: 'ma' },
-      { name: 'Physique', id: 'phys-1s', icon: '⚛️', color: 'pc' },
-      { name: 'Chimie', id: 'chimie-1s', icon: '🧪', color: 'pc' },
-      { name: 'SVT', id: 'svt-1s', icon: '🌿', color: 'svt' },
-    ]
+    id: 'pc',
+    nom: 'Physique-Chimie',
+    devise: 'Observer • Expérimenter • Comprendre',
+    ico: IMG('ico-pc'),
+    illus: IMG('illus-pc'),
+    taille: [586, 276],
+    college: '4e – 3e',
+    points: ['Simulations interactives', 'Manipulations virtuelles', 'TP guidés'],
   },
   {
-    id: 'terminale',
-    label: 'Terminale S',
-    exam: 'BAC',
-    matieres: 'Maths · Physique · Chimie · SVT',
-    desc: 'Préparation intensive au BAC : Mathématiques, Physique, Chimie, SVT.',
-    subjects: [
-      { name: 'Mathématiques', id: 'math-ts', icon: '📐', color: 'ma' },
-      { name: 'Physique', id: 'phys-ts', icon: '⚛️', color: 'pc' },
-      { name: 'Chimie', id: 'chimie-ts', icon: '🧪', color: 'pc' },
-      { name: 'SVT', id: 'svt-ts', icon: '🌿', color: 'svt' },
-    ]
-  }
+    id: 'svt',
+    nom: 'SVT',
+    devise: 'Explorer • Découvrir • Comprendre',
+    ico: IMG('ico-svt'),
+    illus: IMG('illus-svt'),
+    taille: [596, 292],
+    college: '6e – 3e',
+    points: ['Simulations immersives', 'Modèles 3D du vivant', 'TP guidés'],
+  },
 ];
 
-export default function Home() {
-  const [activeSection, setActiveSection] = useState('home'); // 'home' | 'college' | 'lycee'
-  const [collegeClass, setCollegeClass] = useState('6e');
-  const [collegeTab, setCollegeTab] = useState('home');
-  const [lyceeLevel, setLyceeLevel] = useState('seconde');
+const RACCOURCIS = [
+  {
+    titre: 'Laboratoire Virtuel 3D',
+    texte: 'Expériences en 3D, manipulations et mesures',
+    action: 'Accéder au labo',
+    href: '/laboratoire',
+    ico: IMG('rac-labo'),
+  },
+  {
+    titre: 'Guides & Manuels',
+    texte: 'En attendant les guides, les cours sont dans la Bibliothèque',
+    action: 'Voir les cours',
+    href: '/bibliotheque',
+    ico: IMG('rac-guides'),
+    bientot: true,
+  },
+  {
+    titre: 'Fiches de TP',
+    texte: 'TP guidés et enquêtes du labo, liés aux chapitres',
+    action: 'Voir les TP',
+    href: '/laboratoire#tp',
+    ico: IMG('rac-tp'),
+  },
+  {
+    titre: 'Évaluations & Examens',
+    texte: 'Quiz et sujets blancs pour préparer le BFEM et le BAC',
+    action: 'S’entraîner',
+    href: '/exams',
+    ico: IMG('rac-eval'),
+  },
+  {
+    titre: 'Mon Parcours',
+    texte: 'Suivre ma progression et obtenir des badges',
+    action: 'Voir mon parcours',
+    href: '/espace',
+    ico: IMG('rac-parcours'),
+  },
+];
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [activeSection]);
-  useEffect(() => {
-    const handleGoHome = () => {
-      setCollegeTab('home');
-      setActiveSection('home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-    window.addEventListener('symlab-go-home', handleGoHome);
-    return () => window.removeEventListener('symlab-go-home', handleGoHome);
-  }, []);
+const ETAPES = [
+  { texte: 'Apprendre à son rythme', ico: IMG('ban-apprendre') },
+  { texte: 'Expérimenter virtuellement', ico: IMG('ban-experimenter') },
+  { texte: 'Comprendre profondément', ico: IMG('ban-comprendre') },
+  { texte: 'Réussir ses examens et ses projets', ico: IMG('ban-reussir') },
+];
 
+// Petite image décorative de la maquette, affichée à la taille fixée par la feuille de style.
+function Ico({ src, className }) {
+  return <Image src={src} alt="" width={96} height={96} className={className} />;
+}
 
-  // =================== VUE COLLÈGE (DÉLÉGATION AU MODULE) ===================
-  if (activeSection === 'college') {
-    return (
-      <div className="min-h-screen pt-16 sm:pt-18" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
-        <CollegeModule
-          initialClass={collegeClass}
-          initialTab={collegeTab}
-          onClassChange={setCollegeClass}
-          onBack={() => { setCollegeTab('home'); setActiveSection('home'); }}
-        />
-      </div>
-    );
-  }
+const MON_ESPACE = [
+  { label: 'Tableau de bord', href: '/espace', ico: IMG('esp-tableau') },
+  { label: 'Mes activités', href: '/espace#activites', ico: IMG('esp-activites') },
+  { label: 'Mes badges', href: '/espace#badges', ico: IMG('esp-badges') },
+  { label: 'Mes certificats', href: '/espace#certificats', ico: IMG('esp-certificats') },
+  { label: 'Paramètres', href: '/espace#parametres', ico: IMG('esp-parametres') },
+  { label: 'Aide & Support', href: '/aide', ico: IMG('esp-aide') },
+];
 
-  // =================== VUE LYCÉE ===================
-  if (activeSection === 'lycee') {
-    const currentLevel = LYCEE_LEVELS.find(l => l.id === lyceeLevel);
-
-    return (
-      <div className="min-h-screen pt-16 sm:pt-18" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
-        {/* Barre de navigation interne du lycée */}
-        <div className="border-b bg-[var(--surface)] sticky top-16 sm:top-18 z-30" style={{ borderColor: 'var(--line)' }}>
-          <div className="max-w-5xl mx-auto px-4 flex items-center gap-4 py-2">
-            <button
-              type="button"
-              onClick={() => setActiveSection('home')}
-              className="flex items-center gap-1 text-sm font-bold hover:underline"
-              style={{ color: 'var(--lab)' }}
-            >
-              ← Accueil
-            </button>
-            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Lycée</span>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto px-4 py-6 space-y-8">
-          {/* En-tête */}
-          <div className="space-y-3">
-            <div className="space-y-1">
-              <p className="eyebrow">Programme officiel du Sénégal</p>
-              <h1 className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)', color: 'var(--ink)' }}>
-                Lycée scientifique
-              </h1>
-            </div>
-
-            {/* Sélecteur de niveau */}
-            <div className="seg" role="group" aria-label="Niveau">
-              {LYCEE_LEVELS.map(l => (
-                <button
-                  key={l.id}
-                  type="button"
-                  aria-pressed={l.id === lyceeLevel}
-                  onClick={() => setLyceeLevel(l.id)}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Partie 1 : cours, exercices et évaluations */}
-          <section className="space-y-3" aria-labelledby="lycee-partie-1">
-            <div className="flex items-center gap-3">
-              <span className="etape-num" aria-hidden="true">1</span>
-              <div>
-                <h2 id="lycee-partie-1" className="text-lg sm:text-xl font-bold" style={{ fontFamily: 'var(--display)' }}>
-                  Cours, exercices et évaluations
-                </h2>
-                <p className="text-sm" style={{ color: 'var(--muted)' }}>{currentLevel?.label} · {currentLevel?.desc}</p>
-              </div>
-            </div>
-
-            <div className="list-sym">
-              {currentLevel?.subjects.map((subj) => (
-                <Link
-                  key={subj.id}
-                  href={`/courses?course=${subj.id}`}
-                  className="row-sym hover:bg-[var(--surface-2)] transition-colors"
-                >
-                  <span className={`row-ico ${subj.color}`}>
-                    <span className="text-lg">{subj.icon}</span>
-                  </span>
-                  <div>
-                    <div className="row-title">{subj.name}</div>
-                    <div className="row-meta">
-                      <span>Chapitres du programme · Exercices corrigés</span>
-                    </div>
-                  </div>
-                  <ChevronRight size={18} style={{ color: 'var(--muted)' }} />
-                </Link>
-              ))}
-              <Link href="/exams" className="row-sym hover:bg-[var(--surface-2)] transition-colors">
-                <span className="row-ico ma">
-                  <ClipboardCheck size={18} />
-                </span>
-                <div>
-                  <div className="row-title">Évaluations</div>
-                  <div className="row-meta">
-                    <span>Sujets blancs pour préparer le BAC</span>
-                  </div>
-                </div>
-                <ChevronRight size={18} style={{ color: 'var(--muted)' }} />
-              </Link>
-            </div>
-          </section>
-
-          {/* Partie 2 : simulations 3D */}
-          <section className="space-y-3" aria-labelledby="lycee-partie-2">
-            <div className="flex items-center gap-3">
-              <span className="etape-num" aria-hidden="true">2</span>
-              <div>
-                <h2 id="lycee-partie-2" className="text-lg sm:text-xl font-bold" style={{ fontFamily: 'var(--display)' }}>
-                  Simulations 3D
-                </h2>
-                <p className="text-sm" style={{ color: 'var(--muted)' }}>Pour voir et manipuler ce que dit le cours.</p>
-              </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <EspaceEleve href="/simulations?level=lycee" />
-              <EspaceEnseignant />
-            </div>
-          </section>
-
-          {/* Aussi au lycée */}
-          <div className="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3" style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
-            <div className="min-w-0">
-              <h3 className="font-bold" style={{ fontFamily: 'var(--display)' }}>Programmation Python</h3>
-              <p className="text-sm" style={{ color: 'var(--muted)' }}>Algorithmique et Python scientifique, en complément des maths et de la physique.</p>
-            </div>
-            <Link href="/programming" className="btn-sym btn-sym-ghost">
-              <Code size={16} /> Ouvrir
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // =================== VUE ACCUEIL PRINCIPALE ===================
-  const ouvrirCollege = (cls, tab = 'home') => {
-    setCollegeClass(cls);
-    setCollegeTab(tab);
-    setActiveSection('college');
-  };
+export default function Accueil() {
+  const [cycle, setCycle] = useState('college');
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
-      {/* EN-TÊTE */}
-      <section className="relative overflow-hidden border-b" style={{ borderColor: 'var(--line)' }}>
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-1/4 w-96 h-96 rounded-full opacity-20 blur-[100px]" style={{ background: 'var(--lab)' }} />
-          <div className="absolute top-40 right-1/4 w-80 h-80 rounded-full opacity-15 blur-[80px]" style={{ background: 'var(--sun)' }} />
-        </div>
-
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-16 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <p className="eyebrow">Plateforme STEM · Sénégal</p>
-
-            <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight"
-              style={{ fontFamily: 'var(--display)', color: 'var(--ink)' }}
-            >
-              Le Labo Scientifique
-              <br />
-              <span style={{ color: 'var(--lab)' }}>du Collège au Lycée</span>
-            </h1>
-
-            <p className="max-w-2xl mx-auto text-lg" style={{ color: 'var(--muted)' }}>
-              Dans chaque niveau et chaque matière : des cours, des exercices et des évaluations conformes au programme du Sénégal, puis des simulations 3D pour manipuler, observer et mesurer.
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => ouvrirCollege(collegeClass)}
-                className="btn-sym btn-sym-primary text-lg px-8 py-3"
-              >
-                <GraduationCap size={20} /> Collège (6e – 3e)
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveSection('lycee')}
-                className="btn-sym btn-sym-ghost text-lg px-8 py-3"
-              >
-                <Atom size={20} /> Lycée (2nde – Tle)
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* DANS CHAQUE NIVEAU : 1. APPRENDRE, 2. EXPÉRIMENTER */}
-      <motion.section
-        className="max-w-5xl mx-auto px-4 sm:px-6 py-14"
-        aria-labelledby="titre-parcours"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <motion.div variants={itemVariants} className="space-y-2 mb-8">
-          <p className="eyebrow">Dans chaque niveau, quelle que soit la matière</p>
-          <h2 id="titre-parcours" className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)' }}>
-            Apprendre, puis expérimenter
-          </h2>
-        </motion.div>
-
-        <ol className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          {/* Partie 1 */}
-          <motion.li variants={itemVariants} className="partie">
-            <div className="flex items-center gap-3">
-              <span className="etape-num" aria-hidden="true">1</span>
-              <h3 className="text-lg font-bold" style={{ fontFamily: 'var(--display)' }}>Cours, exercices et évaluations</h3>
-            </div>
-            <p className="text-sm" style={{ color: 'var(--muted)' }}>
-              Les chapitres du programme officiel, des exercices corrigés et des évaluations pour vérifier ce que tu as compris.
-            </p>
-            <ul className="flex flex-wrap gap-1.5" aria-label="Matières">
-              <li className="tag ma">Mathématiques</li>
-              <li className="tag pc">Physique-Chimie</li>
-              <li className="tag svt">SVT</li>
-            </ul>
-            <div className="flex flex-wrap gap-2 mt-auto pt-1">
-              <Link href="/courses" className="btn-sym btn-sym-ghost btn-sym-sm">
-                <BookOpen size={14} /> Les cours
-              </Link>
-              <Link href="/exams" className="btn-sym btn-sym-ghost btn-sym-sm">
-                <ClipboardCheck size={14} /> Sujets blancs BFEM et BAC
-              </Link>
-            </div>
-          </motion.li>
-
-          {/* Partie 2 */}
-          <motion.li variants={itemVariants} className="partie">
-            <div className="flex items-center gap-3">
-              <span className="etape-num" aria-hidden="true">2</span>
-              <h3 className="text-lg font-bold" style={{ fontFamily: 'var(--display)' }}>Simulations 3D</h3>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <EspaceEleve href="/simulations" />
-              <EspaceEnseignant onVoirMaquette={() => ouvrirCollege('6e', 'prof')} />
-            </div>
-          </motion.li>
-        </ol>
-      </motion.section>
-
-      {/* CHOISIR SON NIVEAU */}
-      <motion.section
-        className="border-t py-14"
-        style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}
-        aria-labelledby="titre-niveaux"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
-          <motion.div variants={itemVariants} className="space-y-2">
-            <p className="eyebrow">Choisis ton niveau</p>
-            <h2 id="titre-niveaux" className="text-2xl sm:text-3xl font-black" style={{ fontFamily: 'var(--display)' }}>
-              De la 6e à la Terminale
-            </h2>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="space-y-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Collège</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {COLLEGE_LEVELS.map(niveau => (
-                <CarteNiveau
-                  key={niveau.id}
-                  niveau={niveau}
-                  onCours={() => ouvrirCollege(niveau.id)}
-                  simulationsHref="/simulations?level=college"
-                />
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="space-y-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Lycée</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {LYCEE_LEVELS.map(niveau => (
-                <CarteNiveau
-                  key={niveau.id}
-                  niveau={niveau}
-                  onCours={() => { setLyceeLevel(niveau.id); setActiveSection('lycee'); }}
-                  simulationsHref="/simulations?level=lycee"
-                />
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* AUSSI SUR SYMLAB */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <div className="p-5 rounded-xl border flex flex-wrap items-center justify-between gap-4" style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
-          <div className="min-w-0">
-            <p className="eyebrow">Aussi sur SymLab</p>
-            <h2 className="font-bold text-lg" style={{ fontFamily: 'var(--display)' }}>Programmation Python</h2>
-            <p className="text-sm" style={{ color: 'var(--muted)' }}>Algorithmique et Python scientifique, en complément des maths et de la physique.</p>
+    <div className="acc">
+      {/* ===== EN-TÊTE ===== */}
+      <section className="acc-hero" aria-labelledby="acc-titre">
+        <div className="acc-hero-in">
+          <div className="acc-hero-texte">
+            <h1 id="acc-titre">Comprendre les sciences en les expérimentant</h1>
+            <p className="acc-hero-sous">Simulations • Expériences • Apprentissage interactif</p>
+            <Link href="/bibliotheque" className="acc-cta">
+              Commencer maintenant <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-          <Link href="/programming" className="btn-sym btn-sym-ghost">
-            <Code size={16} /> Ouvrir
-          </Link>
+
+          <div className="acc-hero-visuel">
+            <Image
+              src="/images/accueil/eleves-maquette.webp"
+              alt="Trois élèves en chemise blanche découvrent les sciences : l’un porte un casque de réalité virtuelle, les deux autres regardent une tablette, à côté d’un globe terrestre lumineux."
+              width={1584}
+              height={420}
+              priority
+              sizes="(min-width: 1180px) 780px, 100vw"
+            />
+          </div>
+
+          <div className="acc-hero-droite">
+            <Molecule className="acc-molecule" />
+            <p className="acc-devise" aria-label="Apprendre autrement, construire demain">
+              <span>Apprendre autrement,</span>
+              <span>Construire demain</span>
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Pied de page uniquement sur l'accueil principal */}
+      <div className="acc-corps">
+        {/* ===== MON ESPACE (colonne de gauche sur ordinateur) ===== */}
+        <aside className="acc-espace" aria-label="Mon espace">
+          <ul>
+            {MON_ESPACE.map(({ label, href, ico }, i) => (
+              <li key={href}>
+                <Link href={href} className={`acc-espace-lien ${i === 0 ? 'acc-espace-lien-1' : ''}`}>
+                  <Ico src={ico} className="acc-espace-ico" />
+                  <span>{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/aide#hors-ligne" className="acc-horsligne">
+            <Ico src={IMG('esp-horsligne')} className="acc-horsligne-ico" />
+            <span>
+              Mode hors ligne
+              <small>Disponible pour le labo</small>
+            </span>
+          </Link>
+        </aside>
+
+        <div className="acc-principal">
+          {/* ===== BIBLIOTHÈQUE SCIENTIFIQUE ===== */}
+          <section className="acc-biblio" aria-labelledby="acc-biblio-titre">
+            <div className="acc-biblio-tete">
+              <span className="acc-biblio-ico" aria-hidden="true">
+                <BookOpen size={30} />
+              </span>
+              <div className="acc-biblio-titres">
+                <h2 id="acc-biblio-titre">Bibliothèque Scientifique</h2>
+                <p>Cours, exercices, TP et ressources pédagogiques selon le programme officiel</p>
+              </div>
+              <div className="acc-cycle" role="group" aria-label="Cycle">
+                <button type="button" aria-pressed={cycle === 'college'} onClick={() => setCycle('college')}>
+                  <b>Collège</b> (6e – 3e)
+                </button>
+                <button type="button" aria-pressed={cycle === 'lycee'} onClick={() => setCycle('lycee')}>
+                  <b>Lycée</b> (Seconde S → Terminale S2)
+                </button>
+              </div>
+            </div>
+
+            <div className="acc-matieres">
+              {MATIERES.map((m) => (
+                <CarteMatiere key={m.id} matiere={m} cycle={cycle} />
+              ))}
+
+              <div className="acc-colonne">
+                {/* Programmation Python */}
+                <article className="acc-carte acc-carte-prog">
+                  <div className="acc-carte-tete">
+                    <Ico src={IMG('ico-python')} className="acc-carte-ico" />
+                    <div>
+                      <h3>
+                        <Link href="/programming" className="acc-lien-carte">
+                          Programmation Python
+                        </Link>
+                      </h3>
+                      <p>Coder • Analyser • Innover</p>
+                    </div>
+                  </div>
+                  <div className="acc-carte-corps acc-prog-corps">
+                    <pre className="acc-code" aria-label="Exemple de code SymPy">
+                      <code>
+                        <span className="k">from</span> sympy <span className="k">import</span> *{'\n'}x = symbols(
+                        <span className="s">&apos;x&apos;</span>){'\n'}
+                        solve(x**2 - 1, x)
+                      </code>
+                    </pre>
+                    <Image
+                      src={IMG('prog-portable')}
+                      alt=""
+                      width={230}
+                      height={224}
+                      className="acc-portable"
+                    />
+                    <ul className="acc-points">
+                      <li>
+                        <CircleCheck size={16} aria-hidden="true" /> Module SymPy
+                      </li>
+                      <li>
+                        <CircleCheck size={16} aria-hidden="true" /> Exemples commentés
+                      </li>
+                      <li>
+                        <CircleCheck size={16} aria-hidden="true" /> Projets pratiques
+                      </li>
+                    </ul>
+                  </div>
+                </article>
+
+                {/* IA & Sciences : rien n'existe encore */}
+                <article className="acc-carte acc-carte-ia">
+                  <div className="acc-carte-tete">
+                    <Ico src={IMG('ico-ia')} className="acc-carte-ico" />
+                    <div>
+                      <h3>IA & Sciences</h3>
+                      <p>Explorer l’IA pour la science</p>
+                      <span className="pill warn acc-carte-bientot">En préparation</span>
+                    </div>
+                  </div>
+                  <div className="acc-carte-corps acc-ia-corps">
+                    <ul className="acc-points">
+                      <li>
+                        <CircleCheck size={16} aria-hidden="true" /> Assistants intelligents
+                      </li>
+                      <li>
+                        <CircleCheck size={16} aria-hidden="true" /> Analyse de données
+                      </li>
+                      <li>
+                        <CircleCheck size={16} aria-hidden="true" /> Projets innovants
+                      </li>
+                    </ul>
+                    <Image src={IMG('ia-robot')} alt="" width={190} height={228} className="acc-robot" />
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* ===== RACCOURCIS ===== */}
+        <section className="acc-raccourcis" aria-label="Raccourcis">
+          {RACCOURCIS.map(({ titre, texte, action, href, ico, bientot }) => (
+            <article key={titre} className="acc-raccourci">
+              <Ico src={ico} className="acc-raccourci-ico" />
+              <div className="acc-raccourci-txt">
+                <h3>
+                  {titre}
+                  {bientot && <span className="pill warn">En préparation</span>}
+                </h3>
+                <p>{texte}</p>
+                <Link href={href} className="acc-bouton acc-bouton-plein acc-bouton-sm">
+                  {action} <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* ===== BANDEAU ===== */}
+        <section className="acc-bandeau" aria-label="SymLab en bref">
+          <div className="acc-bandeau-etapes">
+            <p className="acc-bandeau-titre">
+              <Ico src={IMG('ban-etoile')} className="acc-bandeau-etoile" />
+              <span>Une plateforme complète pour réussir en sciences !</span>
+            </p>
+            <ol>
+              {ETAPES.map(({ texte, ico }) => (
+                <li key={texte}>
+                  <Ico src={ico} className="acc-bandeau-ico-etape" /> {texte}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="acc-bandeau-carte">
+            <p>
+              <b>SymLab</b>
+              <span>L’avenir des sciences commence ici</span>
+            </p>
+            <span className="acc-bandeau-ico" aria-hidden="true">
+              <Atom size={30} />
+            </span>
+          </div>
+        </section>
+      </div>
+
       <Footer />
     </div>
   );
 }
 
-// =================== BLOCS RÉUTILISÉS ===================
-
-// Le laboratoire de l'élève : manipuler en SVT et physique-chimie, visualiser en maths.
-function EspaceEleve({ href }) {
+// Carte d'une matière : l'accès collège et l'accès lycée, comme sur la maquette ;
+// le cycle choisi en haut de la Bibliothèque met son bouton en avant.
+function CarteMatiere({ matiere, cycle }) {
+  const { id, nom, devise, ico, illus, taille, college, points } = matiere;
+  const classes = CLASSES[cycle].filter((k) => !k.matieres || k.matieres.includes(id));
   return (
-    <div className="espace">
-      <span className="espace-ico" style={{ background: 'var(--lab-soft)', color: 'var(--lab)' }}>
-        <FlaskConical size={20} />
-      </span>
-      <h4 className="font-bold" style={{ fontFamily: 'var(--display)' }}>Le laboratoire de l&apos;élève</h4>
-      <p className="text-sm" style={{ color: 'var(--muted)' }}>
-        Manipuler, observer, mesurer et expérimenter en SVT et en physique-chimie. En maths, des visualisations qui accompagnent le cours.
-      </p>
-      <Link href={href} className="btn-sym btn-sym-primary btn-sym-sm mt-auto justify-self-start">
-        Ouvrir le labo <ArrowRight size={14} />
-      </Link>
-    </div>
-  );
-}
-
-// L'espace enseignant : pas encore de comptes ; on montre la maquette du collège si elle est proposée.
-function EspaceEnseignant({ onVoirMaquette }) {
-  return (
-    <div className="espace">
-      <div className="flex items-start justify-between gap-2">
-        <span className="espace-ico" style={{ background: 'var(--sun-soft)', color: 'var(--sun-ink)' }}>
-          <Users size={20} />
-        </span>
-        <span className="pill warn">En préparation</span>
-      </div>
-      <h4 className="font-bold" style={{ fontFamily: 'var(--display)' }}>L&apos;espace enseignant</h4>
-      <p className="text-sm" style={{ color: 'var(--muted)' }}>
-        Gestion des classes, préparation des TP, distribution des travaux et suivi des élèves.
-      </p>
-      {onVoirMaquette && (
-        <button type="button" onClick={onVoirMaquette} className="btn-sym btn-sym-ghost btn-sym-sm mt-auto justify-self-start">
-          Voir la maquette
-        </button>
-      )}
-    </div>
-  );
-}
-
-// Carte d'un niveau : la même structure pour chaque classe (1. cours, 2. simulations 3D).
-function CarteNiveau({ niveau, onCours, simulationsHref }) {
-  return (
-    <div className="card-sym niveau">
-      <div className="niveau-tete">
-        <div className="flex items-center gap-2 flex-wrap">
-          <h4 className="font-black text-xl" style={{ fontFamily: 'var(--display)' }}>{niveau.label}</h4>
-          {niveau.exam && <span className="tag neutral">{niveau.exam}</span>}
+    <article className={`acc-carte acc-carte-${id}`}>
+      <div className="acc-carte-tete">
+        <Ico src={ico} className="acc-carte-ico" />
+        <div>
+          <h3>{nom}</h3>
+          <p>{devise}</p>
         </div>
-        <p className="text-xs" style={{ color: 'var(--muted)' }}>{niveau.matieres}</p>
       </div>
-      <div className="niveau-liens">
-        <button type="button" onClick={onCours} className="niveau-lien">
-          <span><span className="niveau-n" aria-hidden="true">1</span> Cours et exercices</span>
-          <ChevronRight size={16} aria-hidden="true" />
-        </button>
-        <Link href={simulationsHref} className="niveau-lien">
-          <span><span className="niveau-n" aria-hidden="true">2</span> Simulations 3D</span>
-          <ChevronRight size={16} aria-hidden="true" />
-        </Link>
+      <div className="acc-carte-corps">
+        <div className="acc-niveaux">
+          <Link
+            href={`/bibliotheque?cycle=college&matiere=${id}`}
+            className={`acc-niveau ${cycle === 'college' ? 'acc-niveau-choisi' : ''}`}
+          >
+            <span>
+              {college}
+              <small>(Collège)</small>
+            </span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </Link>
+          <Link
+            href={`/bibliotheque?cycle=lycee&matiere=${id}`}
+            className={`acc-niveau ${cycle === 'lycee' ? 'acc-niveau-choisi' : ''}`}
+          >
+            <span>
+              Seconde S → Terminale S2<small>(Lycée)</small>
+            </span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="acc-classes" aria-label={`${nom} : choisir une classe`}>
+          {classes.map((k) => (
+            <li key={k.id}>
+              <Link href={`/bibliotheque?cycle=${cycle}&classe=${k.id}&matiere=${id}`} className="acc-classe">
+                {k.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="acc-illus-cadre">
+          <Image
+            src={illus}
+            alt=""
+            width={taille[0]}
+            height={taille[1]}
+            className="acc-illus"
+            sizes="(min-width: 1180px) 290px, (min-width: 700px) 45vw, 92vw"
+          />
+        </div>
+        <ul className="acc-points">
+          {points.map((p) => (
+            <li key={p}>
+              <CircleCheck size={16} aria-hidden="true" /> {p}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </article>
   );
 }
