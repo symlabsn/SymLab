@@ -22,6 +22,12 @@ export const PARTIES_CHAPITRE = [
 export const TYPES_ESSENTIEL = ['definition', 'propriete', 'regle', 'methode', 'formule', 'vocabulaire'];
 export const TYPES_REPONSE = ['nombre', 'choix', 'texte', 'libre'];
 export const TYPES_ACTIVITE = ['visualisation', 'investigation', 'tp', 'observation', 'analyse'];
+// Fiche d'activité (TP, observation, investigation ou analyse) : obligatoire en SVT et en
+// physique-chimie (cahier des charges, section 10.5). Un chapitre sans manipulation a une
+// fiche d'observation ou d'analyse, jamais un « TP » forcé.
+export const TYPES_FICHE = ['tp', 'observation', 'investigation', 'analyse'];
+export const DISCIPLINES_AVEC_FICHE = /^(svt|pc)-/;
+
 export const DROITS_REFERENCE = ['contenu original SymLab', 'lien seulement', 'citation courte', 'licence libre vérifiée'];
 
 const texte = (t, min = 3) => typeof t === 'string' && t.trim().length >= min;
@@ -36,6 +42,31 @@ function problemesReponse(r, ou) {
     p.push(`${ou} : choix mal formé`);
   }
   if (r.type === 'texte' && !liste(r.attendu, 1)) p.push(`${ou} : réponses attendues absentes`);
+  return p;
+}
+
+/** Problèmes d'une fiche d'activité ; une liste vide veut dire qu'elle est complète. */
+export function problemesFiche(f) {
+  const p = [];
+  if (!f || !TYPES_FICHE.includes(f.type)) return ['fiche : type tp, observation, investigation ou analyse'];
+  if (!texte(f.titre, 8) || !texte(f.duree, 3)) p.push('fiche : titre et durée');
+  if (!liste(f.objectifs, 1)) p.push('fiche : objectifs');
+  if (!liste(f.prerequis, 1)) p.push('fiche : prérequis');
+  if (!texte(f.problematique, 15)) p.push('fiche : problématique');
+  if (['tp', 'investigation'].includes(f.type) && !liste(f.hypotheses, 1)) p.push('fiche : hypothèse à formuler');
+  if (!liste([...(f.materiel?.virtuel || []), ...(f.materiel?.reel || [])], 1)) p.push('fiche : matériel');
+  if (!liste(f.securite, 1)) p.push('fiche : consignes de sécurité');
+  if (!liste(f.protocole, 3)) p.push('fiche : protocole en trois étapes ou plus');
+  const t = f.tableau;
+  if (f.type === 'tp' && !t) p.push('fiche : tableau de mesures ou de résultats');
+  if (t && (!liste(t.colonnes, 2) || !t.colonnes.every((c) => texte(c.nom, 2)) || !liste(t.lignes, 1) || !t.lignes.every((l) => Array.isArray(l) && l.length === t.colonnes.length))) {
+    p.push('fiche : tableau mal formé (colonnes nommées, lignes complètes)');
+  }
+  if (!liste(f.observations, 1)) p.push('fiche : observations à noter');
+  if (!liste(f.questions, 2) || !f.questions.every((q) => texte(q.question) && texte(q.reponse))) p.push('fiche : questions d’exploitation, avec réponse');
+  if (!texte(f.conclusion, 30)) p.push('fiche : conclusion attendue');
+  if (!liste(f.criteres, 2)) p.push('fiche : critères d’évaluation');
+  if (!liste(f.sources, 1)) p.push('fiche : sources et version du modèle');
   return p;
 }
 
@@ -81,5 +112,6 @@ export function problemesContenu(c, { widgets } = {}) {
     }
   });
   if (!liste(c.references, 1) || !c.references.every((r) => texte(r.titre) && DROITS_REFERENCE.includes(r.droits))) p.push('références : au moins une, avec ses droits');
+  if (c.fiche || DISCIPLINES_AVEC_FICHE.test(c.ref.split(':')[0])) p.push(...problemesFiche(c.fiche));
   return p;
 }

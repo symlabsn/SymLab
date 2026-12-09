@@ -4,12 +4,14 @@
 // Contrat de chaque visualisation (props, comportement) : docs/math/math-visualization-plan.md.
 import { DEMOS_GEOMETRIE, WIDGETS_GEOMETRIE } from './registre-geometrie';
 import { DEMOS_NOMBRES, WIDGETS_NOMBRES } from './registre-nombres';
+import { WIDGETS_SVT, WIDGET_IDS_SVT } from '@/components/svt/registre-svt';
 
 export const WIDGETS = {
   'droite-graduee': () => import('./DroiteGraduee'),
   'tableau-numeration': () => import('./TableauNumeration'),
   ...WIDGETS_NOMBRES,
   ...WIDGETS_GEOMETRIE,
+  ...WIDGETS_SVT,
 };
 
 /** Identifiants que les contenus peuvent utiliser : le contrat du plan des visualisations. */
@@ -25,9 +27,11 @@ export const WIDGET_IDS = [
   'planche-geometrie',
   'solides',
   'sphere-reperage',
+  // Activités et matériel de SVT (démonstrations dans src/components/svt/registre-svt.js).
+  ...WIDGET_IDS_SVT,
 ];
 
-/** Démonstration de chaque visualisation (page /maths/visualisations/[id]). */
+/** Démonstration de chaque visualisation de maths (page /maths/visualisations/[id]). */
 export const DEMOS = {
   'droite-graduee': {
     titre: 'Droite graduée avec zoom',

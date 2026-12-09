@@ -14,7 +14,7 @@ const SUR_APPAREIL = [
   ['Cahier de labo', 'symlab-labo-v1', 'Prénom et classe si l’élève les écrit, enquêtes, mesures, comptes rendus'],
   ['Progrès du collège', 'symlab-college-v1', 'Points d’expérience, badges, chapitres terminés, simulations ouvertes'],
   ['Défis et points', 'symlab_gamification', 'Points et badges des défis'],
-  ['Progression dans les chapitres', 'symlab-bibliotheque-v1', 'Date d’ouverture des chapitres, exercices réussis, meilleur score aux quiz, chapitres marqués comme terminés'],
+  ['Progression dans les chapitres', 'symlab-bibliotheque-v1', 'Date d’ouverture des chapitres, exercices réussis, meilleur score aux quiz, chapitres marqués comme terminés, réponses écrites dans les fiches d’activité (hypothèses, tableaux, observations, conclusions)'],
   ['Notes de simulation', 'notes_…', 'Notes écrites par l’élève dans une simulation'],
   ['Ancienne fiche d’accueil', 'symlab_user_data', 'Prénom, nom et classe saisis dans l’ancienne fenêtre d’accueil (retirée en décembre 2026), si l’appareil les garde encore'],
 ];

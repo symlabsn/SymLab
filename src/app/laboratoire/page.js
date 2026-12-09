@@ -3,6 +3,7 @@ import { Atom, Box, ChevronRight, CircleCheck, FlaskConical, Leaf, NotebookPen, 
 import Footer from '@/components/Footer';
 import { SUBJECTS, publishedInvestigations } from '@/modules/lab';
 import { TP_COLLEGE } from '@/app/bibliotheque/classes';
+import { DEMOS_SVT } from '@/components/svt/registre-svt';
 
 export const metadata = {
   title: 'Laboratoire · SymLab',
@@ -33,13 +34,14 @@ const MOTEURS = [
     Icon: Leaf,
     teinte: 'svt',
     existe: [
+      'Microscope optique, test de l’amidon, germination (brouillons de la 6e)',
       'Enquêtes : le cœur pendant l’effort, le temps de réaction',
       'Modèles 3D du vivant (cellule, ADN, organes)',
-      'TP guidé : la germination',
     ],
     prevu:
-      'Microscope virtuel, cellules, tissus et organes en 3D, germination, écosystèmes et expériences guidées, en commençant par le collège.',
+      'Cellules, tissus et organes en 3D, dissections virtuelles, écosystèmes et expériences guidées pour les autres classes, une classe après l’autre.',
     liens: [
+      { href: '#svt-materiel', label: 'Matériel de SVT' },
       { href: '/labo', label: 'Labo d’investigation' },
       { href: '/simulations?level=college', label: 'Simulations' },
     ],
@@ -101,6 +103,25 @@ export default function LaboratoirePage() {
                   ))}
                 </div>
               </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="rub-section" id="svt-materiel" aria-labelledby="labo-svt">
+          <h2 id="labo-svt">Matériel et activités de SVT</h2>
+          <p>
+            À manipuler au doigt ou au clavier, avec une fiche à remplir dans chaque leçon de SVT de 6e. Modèles simplifiés et
+            testés ; un enseignant de SVT ne les a pas encore relus.
+          </p>
+          <div className="rub-grille">
+            {Object.entries(DEMOS_SVT).map(([id, d]) => (
+              <Link key={id} href={`/laboratoire/activites/${id}`} className="rub-lien">
+                <span>
+                  {d.titre}
+                  <small>{d.description}</small>
+                </span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </Link>
             ))}
           </div>
         </section>

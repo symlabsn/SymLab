@@ -1,0 +1,55 @@
+/* Activités et matériel virtuel de SVT (lot 3). Couleurs du thème (src/app/theme.css). */
+.svt { display: grid; gap: 12px; }
+.svt-barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.svt-note { font-size: var(--fs-sm); color: var(--muted); margin: 0; }
+.svt-bilan { margin: 0; padding: 10px 12px; border-radius: var(--r-md); font-weight: 700; }
+.svt-bilan[data-ok='oui'] { background: var(--ok-soft); color: var(--ok); }
+.svt-bilan[data-ok='non'] { background: var(--warn-soft); color: var(--ink); }
+
+/* Tri */
+.svt-tri { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.svt-tri li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.svt-tri li[data-etat='juste'] { border-color: var(--ok); background: var(--ok-soft); }
+.svt-tri li[data-etat='faux'] { border-color: var(--bad); background: var(--bad-soft); }
+.svt-tri select { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; background: var(--surface); color: var(--ink); max-width: 12.5rem; }
+.svt-tri small { grid-column: 1 / -1; color: var(--muted); }
+
+/* Mise en ordre */
+.svt-ordre { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: etape; }
+.svt-ordre li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.svt-ordre li::before { counter-increment: etape; content: counter(etape); font-weight: 800; color: var(--lab); min-width: 1.4em; text-align: center; }
+.svt-ordre li[data-etat='juste'] { border-color: var(--ok); background: var(--ok-soft); }
+.svt-ordre li[data-etat='faux'] { border-color: var(--bad); background: var(--bad-soft); }
+.svt-ordre-fleches { display: flex; gap: 4px; }
+.svt-ordre-fleches button { min-width: 40px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-weight: 800; }
+.svt-ordre-fleches button:disabled { opacity: .35; }
+.svt-ordre-lien { text-align: center; color: var(--muted); font-size: var(--fs-sm); margin: -2px 0; }
+
+/* Clé de détermination */
+.svt-carte { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); }
+.svt-carte b { display: block; margin-bottom: 4px; }
+.svt-chemin { margin: 0; padding-left: 1.2em; font-size: var(--fs-sm); color: var(--muted); }
+
+/* Microscope */
+.svt-micro { display: grid; gap: 12px; }
+@media (min-width: 760px) { .svt-micro { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; } }
+.svt-oculaire { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; overflow: hidden; background: #f7f3e8; box-shadow: 0 0 0 10px #1d2433, 0 6px 20px rgba(0, 0, 0, .25); touch-action: none; cursor: grab; }
+.svt-oculaire:focus-visible { outline: 3px solid var(--lab); outline-offset: 14px; }
+.svt-oculaire svg { width: 100%; height: 100%; display: block; }
+.svt-reglages { display: grid; gap: 10px; }
+.svt-reglages label { display: grid; gap: 4px; font-size: var(--fs-sm); font-weight: 700; }
+.svt input[type='range'].svt-curseur { width: 100%; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; min-height: 36px; accent-color: var(--lab); }
+.svt-legende { font: 700 13px/1 var(--mono, monospace); fill: #0b2a6b; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+
+/* Expériences */
+.svt-paillasse { display: grid; gap: 12px; }
+@media (min-width: 760px) { .svt-paillasse { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.svt-schema { width: 100%; height: auto; display: block; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+.svt-etapes { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: var(--fs-sm); }
+.svt-etapes li[data-fait='oui'] { color: var(--ok); font-weight: 700; }
+.svt-pots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.svt-pot { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.svt-pot svg { width: 100%; height: auto; }
+.svt-pot fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.svt-pot .chip { min-height: 32px; padding: 2px 8px; font-size: .78rem; }
+.svt-txt { font: 600 12px/1.1 var(--sans, sans-serif); fill: var(--ink); }

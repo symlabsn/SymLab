@@ -13,7 +13,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
-| 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons |
+| 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 5e | 15 : 15 à venir | non enseignée | 12 : 12 à venir |
 | 4e | 14 : 14 à venir | 12 : 12 à venir | 13 : 13 à venir |
 | 3e | 13 : 13 à venir | 11 : 11 à venir | 15 : 15 à venir |
@@ -23,7 +23,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 307 à venir, 12 brouillons, 19 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 307 à venir, 31 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -62,18 +62,18 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| L1 | Les composantes de l’environnement | Brouillon | non | oui | - | - |
-| L2 | Classification et répartition des êtres vivants | Brouillon | non | oui | - | - |
-| L3 | Les relations dans l’environnement | Brouillon | non | oui | - | - |
-| L4 | La production d’aliments par les végétaux chlorophylliens | Brouillon | non | oui | - | - |
-| L5 | Amélioration de la production d’aliments par les animaux et les végétaux chlorophylliens | Brouillon | non | oui | - | - |
-| L6 | Déplacement chez les animaux | Brouillon | non | oui | - | - |
-| L7 | Introduction aux notions de cellule et de division cellulaire | Brouillon | non | oui | - | - |
-| L8 | Comment obtenir une nouvelle plante ? | Brouillon | non | oui | - | - |
-| L9 | Le paludisme | Brouillon | non | oui | - | - |
-| L10 | L’ascaridiase | Brouillon | non | oui | - | - |
-| L11 | Le choléra | Brouillon | non | oui | 1 | - |
-| L12 | Les éléments du paysage et la diversité des paysages | Brouillon | non | oui | - | - |
+| L1 | Les composantes de l’environnement | Brouillon interactif | oui | oui | - | - |
+| L2 | Classification et répartition des êtres vivants | Brouillon interactif | oui | oui | - | - |
+| L3 | Les relations dans l’environnement | Brouillon interactif | oui | oui | - | - |
+| L4 | La production d’aliments par les végétaux chlorophylliens | Brouillon interactif | oui | oui | - | - |
+| L5 | Amélioration de la production d’aliments par les animaux et les végétaux chlorophylliens | Brouillon interactif | oui | oui | - | - |
+| L6 | Déplacement chez les animaux | Brouillon interactif | oui | oui | - | - |
+| L7 | Introduction aux notions de cellule et de division cellulaire | Brouillon interactif | oui | oui | - | - |
+| L8 | Comment obtenir une nouvelle plante ? | Brouillon interactif | oui | oui | - | - |
+| L9 | Le paludisme | Brouillon interactif | oui | oui | - | - |
+| L10 | L’ascaridiase | Brouillon interactif | oui | oui | - | - |
+| L11 | Le choléra | Brouillon interactif | oui | oui | 1 | - |
+| L12 | Les éléments du paysage et la diversité des paysages | Brouillon interactif | oui | oui | - | - |
 
 ### Mathématiques, 5e (`maths-5e`)
 

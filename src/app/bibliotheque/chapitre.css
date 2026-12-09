@@ -115,3 +115,11 @@ a.chx-ligne:hover, a.chx-ligne:focus-visible { border-color: var(--lab); }
 .chx-sims { margin: 4px 0 0; padding: 0 14px; font-size: .8rem; color: var(--muted); }
 .chx-sims a { color: var(--lab); font-weight: 700; }
 .chx-sims span { white-space: nowrap; }
+
+/* Résumé de la fiche d'activité dans la page du chapitre (lot 3, SVT) */
+.fiche-resume { display: grid; gap: 8px; border-left: 4px solid var(--lab); }
+.fiche-resume h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
+.fiche-resume-tete { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; color: var(--lab-strong); font-size: var(--fs-sm); }
+.fiche-resume-tete span { color: var(--muted); }
+.fiche-resume-pied { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 0; }
+.fiche-resume-pied small { color: var(--muted); }
