@@ -663,7 +663,7 @@ body {
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--accent-primary) rgba(0, 0, 0, 0.2);
+  scrollbar-color: color-mix(in srgb, var(--lab) 55%, transparent) transparent;
 }
 
 .scrollbar-hide {
@@ -1233,8 +1233,9 @@ details.correction-box[open] {
    🔧 FOCUS STATES (A11y)
    ======================================== */
 
+/* Anneau de focus bleu du thème : contraste d'au moins 3:1 sur fond clair (WCAG 1.4.11). */
 *:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--lab);
   outline-offset: 3px;
 }
 
@@ -1650,29 +1651,36 @@ textarea {
 
 @media (max-width: 768px) {
 
+  /* Champs des anciennes pages (les champs du design system, .input-sym, ont leurs
+     propres règles). Couleurs prises dans les jetons du thème : clair par défaut,
+     sombre sous [data-theme="dark"]. */
   .input-premium,
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="number"],
+  input[type="text"]:not(.input-sym),
+  input[type="email"]:not(.input-sym),
+  input[type="password"]:not(.input-sym),
+  input[type="number"]:not(.input-sym),
   input[type="range"],
-  textarea,
-  select {
+  textarea:not(.input-sym),
+  select:not(.input-sym) {
     font-size: 16px !important;
     /* Prevents iOS zoom */
     padding: 16px !important;
     border-radius: 16px !important;
-    background: rgba(30, 41, 59, 0.8) !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.1) !important;
+    background: var(--surface) !important;
+    color: var(--ink);
+    border: 1.5px solid var(--line) !important;
     transition: border-color 0.2s, box-shadow 0.2s !important;
   }
+
+  /* Taille de police de 16 px au moins : sinon iOS zoome sur le champ. */
+  .input-sym { font-size: 16px; }
 
   .input-premium:focus,
   input:focus,
   textarea:focus,
   select:focus {
-    border-color: var(--accent-primary) !important;
-    box-shadow: 0 0 0 4px rgba(6, 214, 160, 0.15) !important;
+    border-color: var(--lab) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--lab) 18%, transparent) !important;
   }
 
   /* Custom range slider for mobile */
@@ -1680,7 +1688,7 @@ textarea {
     -webkit-appearance: none;
     appearance: none;
     height: 8px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--line);
     border-radius: 8px;
     padding: 0 !important;
   }
@@ -1691,9 +1699,9 @@ textarea {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #06d6a0, #4ade80);
+    background: var(--lab);
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(6, 214, 160, 0.4);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--lab) 35%, transparent);
     transition: transform 0.15s;
   }
 
