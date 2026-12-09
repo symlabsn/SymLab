@@ -139,3 +139,34 @@ Les heures sont celles de Dakar (UTC).
   avec la mention « version précédente, non relue ». La matrice de couverture compte ces
   simulations.
 
+### Lot 3 : collège 6e, SVT
+
+- **Moteur de laboratoire** (`docs/lab/lab-engine-architecture.md`) : modèles sans affichage
+  dans `src/lib/svt` (microscope, expériences, activités), testés par
+  `tests/unit/svt-activites.test.js` ; composants dans `src/components/svt` ; registre
+  `registre-svt.js` fusionné dans le registre des visualisations ; démonstrations sur
+  `/laboratoire/activites/[id]` et section « Matériel et activités de SVT » du Laboratoire.
+- **Matériel** (`docs/lab/equipment-catalog.md`, seuils marqués indicatifs) : microscope
+  optique (objectifs ×4, ×10, ×40, mise au point avec profondeur de champ, déplacement de la
+  lame au doigt et au clavier, bleu de méthylène, barre d'échelle ; lames d'oignon,
+  d'infusoires, de levures), test de l'amidon (obscurité préalable, cache, feuille panachée,
+  durée d'éclairage, eau iodée), germination (cinq pots, quatre facteurs, jours 0 à 8, alerte
+  quand plus d'un facteur change). Activités : tri, mise en ordre (cycles), clé de
+  détermination.
+- **Fiche d'activité** (`docs/lab/tp-template.md`) : obligatoire en SVT et PC
+  (`problemesFiche`) ; résumé dans la partie « Activité » du chapitre ; page `/fiche` à
+  remplir (réponses gardées sur l'appareil, réponse attendue seulement après un essai,
+  indices un par un, auto-évaluation), imprimable en A4 ou enregistrable en PDF (ligne
+  « Nom, classe, date » à remplir à la main, jamais enregistrée).
+- **Leçons L1 à L12** : contenus originaux, au statut `interactive_draft`, chacun avec une
+  fiche (TP pour L4, L7, L8 ; investigation pour L5, L11 ; observation ou analyse ailleurs).
+  Santé (L9 à L11) : informations générales, renvoi vers un agent de santé.
+- **Confidentialité** : réponses des fiches déclarées sur `/confidentialite` et dans
+  `docs/security/privacy-data-map.md`.
+- **Tests** : `npx vitest run` : 538 sur 538 ; lint propre ; bout en bout Android 273 sur
+  273 (12 pages SVT et 6 démonstrations dans le test de fumée ; microscope, test de l'amidon
+  et fiche testés en interaction), mêmes tests verts sur ordinateur.
+- **Aperçu** : à la demande du porteur du projet (9 décembre, 11 h 15), la branche
+  `claude/symlab-v2-apercu-17968149847003` a été poussée pour un aperçu Vercel ; la
+  production n'a pas changé.
+

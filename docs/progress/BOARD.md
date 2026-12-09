@@ -15,8 +15,8 @@ et pédagogique par une personne habilitée reste à faire (voir
 | 0 | Reprise de l'état, lancement local, tableau de suivi | ✅ | voir `STARTING-STATE.md` et `LOCAL-DEV.md` |
 | 1 | Cadre global : design system, navigation, accueil, responsive, espaces, permissions, états | ✅ | reste sombre : `/programming` (refait au lot 12) et les panneaux de `/simulations/[id]` (moteur de labo) |
 | 2 | Bibliothèque et modèle de contenu, recherche, pages de chapitre, registre des sources, matrice de couverture | ✅ | gabarit en 14 parties ; premier chapitre (6e Maths A1) en brouillon interactif ; matrice générée par test |
-| 3 | Collège 6e | 🔄 | Maths : 19 chapitres sur 19 en brouillon interactif, 11 visualisations ; physique-chimie et SVT à faire |
-| 4 | Collège 5e | ⏳ | |
+| 3 | Collège 6e | ✅ | Maths : 19 chapitres, 11 visualisations ; PC : pas de programme, 6 simulations rattachées ailleurs ; SVT : 12 leçons, matériel virtuel (microscope, amidon, germination), fiches à remplir et imprimer |
+| 4 | Collège 5e | 🔄 | Maths, puis PC (pas de programme, à confirmer), puis SVT |
 | 5 | Collège 4e | ⏳ | |
 | 6 | Collège 3e | ⏳ | |
 | 7 | Lycée Seconde S | ⏳ | |
@@ -32,7 +32,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
-| 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer (6 simulations rattachées ailleurs) | ⏳ |
+| 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer (6 simulations rattachées ailleurs) | ✅ 12/12 avec fiches (brouillons non relus) |
 | 5e | ⏳ | ➖ à confirmer | ⏳ |
 | 4e | ⏳ | ⏳ | ⏳ |
 | 3e | ⏳ | ⏳ | ⏳ |
@@ -50,3 +50,5 @@ et pédagogique par une personne habilitée reste à faire (voir
 | Licence des fascicules ADEM | Confirmer la licence (CC BY 4.0 annoncée en 2026, absente des PDF fournis) ; en attendant, contenus originaux seulement (`docs/curriculum/source-register.md`) | porteur du projet |
 | Programmes officiels de Seconde et de Première | Les textes officiels (voir `docs/PROGRAMMES_SENEGAL.md`, section 2) | porteur du projet |
 | Protection de la branche `main` sur GitHub | Réglage du dépôt | porteur du projet |
+| Aperçu en ligne du travail local | Exception accordée le 9 décembre 2026 à 11 h 15 : branche `claude/symlab-v2-apercu-17968149847003` poussée pour un aperçu Vercel (production inchangée). Toute autre mise en ligne attend la question finale | porteur du projet |
+| Labos 3D de 6e retirés en décembre 2026 (commit `2c5d4e7`) | Non restaurés : le matériel virtuel testé du lot 3 couvre ces leçons ; à reconsidérer après relecture scientifique | équipe pédagogique |
