@@ -45,6 +45,15 @@ de texte, d'exercice ou de figure.
 | Mathématiques 5e, page d'exercices ADEM | https://senprof.education.sn/ADEM/Math%C3%A9matiques%205e/ | 9 décembre 2026 | Licence CC BY-SA 4.0 affichée, à confirmer | Notions au programme ; lien seulement |
 | SVT 5e, fascicule ADEM en ligne | https://senprof.education.sn/ADEM/SVT%205e/activities/SVT_5.xhtml (leçons 1 à 8) et `SVT_5_1.xhtml` (leçons 9 à 12) | 9 décembre 2026 | Licence CC BY 4.0 affichée, à confirmer | Objectifs des 12 leçons ; lien seulement |
 
+## Pages en ligne consultées pour la 4e (lot 5)
+
+Aucun fascicule de 4e n'a été fourni. Même usage que pour la 5e : lien seulement, sans
+reprise de texte, d'exercice ou de figure.
+
+| Document | Adresse | Consultation | Mention affichée | Usage retenu |
+|---|---|---|---|---|
+| Mathématiques 4e, pages d'exercices ADEM (A1 à A6, G1 à G8) | https://senprof.education.sn/ADEM/Math%C3%A9matiques%204e/ | 9 décembre 2026 | Licence CC BY-SA 4.0 affichée, à confirmer | Notions au programme ; lien seulement |
+
 ## Sources du référentiel des programmes
 
 Les dates de consultation sont celles de la recherche de décembre 2026 (voir
@@ -77,3 +86,4 @@ registre avant toute modification du référentiel.
 | Visualisations « droite graduée » et « tableau de numération » | SymLab | 9 décembre 2026 | Code original SymLab | Testées automatiquement (`tests/unit/maths-nombres.test.js`) ; non relues par un enseignant |
 | Pages V2 de 6e (lot 3) : 19 chapitres de mathématiques, 12 leçons de SVT avec fiches ; matériel virtuel (microscope, amidon, germination) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
 | Pages V2 de 5e (lot 4) : 15 chapitres de mathématiques, 12 leçons de SVT avec fiches ; visualisations (diviseurs, fractions, prisme et cylindre) et matériel virtuel (dioxyde de carbone, sol, roches, aliments) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
+| Pages V2 de mathématiques 4e (lot 5) : 14 chapitres ; visualisations (identités remarquables, balance, inéquations, statistique) et 8 scènes de la planche de géométrie | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab ; séries statistiques fictives | Brouillons interactifs, non relus ; calculs testés automatiquement |
