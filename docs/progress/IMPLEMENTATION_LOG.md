@@ -57,3 +57,39 @@ Les heures sont celles de Dakar (UTC).
   « 6e Physique-Chimie » (états de la matière, circuits électriques simples, séparation
   des mélanges) alors que la physique-chimie commence en 4e selon le référentiel. À
   rattacher aux bons chapitres sans rien supprimer.
+
+### Lot 2 : bibliothèque et modèle de contenu
+
+- **Référentiel** : `maths-6e` compte 19 chapitres comme le fascicule V10.17 (« Angles »,
+  G5, ajouté) ; licence des fascicules ADEM passée à « à vérifier » (aucune licence dans
+  les PDF fournis). Détails : `docs/curriculum/validation-log.md`.
+- **Statuts de chapitre** : `src/modules/content/statuts.js` (les huit statuts, validations
+  exigées par statut : qui, qualité, date). **Gabarit de chapitre** :
+  `src/modules/content/chapitre.js` (14 parties, `problemesContenu`).
+- **Catalogue** : `src/modules/courses/chapitres.js` (classes et matières de la
+  bibliothèque, chapitres par partie, adresse lisible, précédent et suivant, couverture),
+  fiches de suivi dans `src/modules/courses/fiches/` (maths 6e, SVT 6e).
+- **Pages** : `/bibliotheque/[classe]/[matiere]` (chapitres du programme, avancement,
+  ancien cours ; état vide expliqué quand la matière n'est pas enseignée) et
+  `/bibliotheque/[classe]/[matiere]/[chapitre]` (14 parties numérotées, sommaire, statut
+  et avertissement « brouillon », exercices à trois niveaux avec indice et corrigé après un
+  essai, quiz, progression sur l'appareil). Les cartes de la Bibliothèque mènent à la liste
+  des chapitres.
+- **Premier contenu** : `src/contenus/maths-6e/A1.js` (6e, « Nombres décimaux
+  arithmétiques ») : contenu original, brouillon interactif, à relire par un enseignant.
+- **Visualisations** : `src/lib/maths/nombres.js` (calculs) et `src/components/maths/`
+  (droite graduée avec zoom ×10, tableau de numération, fraction) ; la droite graduée
+  prend la largeur réelle de son cadre pour rester lisible sur téléphone.
+- **Recherche** : chapitres dans l'index, filtres par classe, matière, type et statut,
+  adresse partageable ; un chapitre sans page V2 ouvre la liste à sa ligne.
+- **Documents** : `docs/curriculum/source-register.md`, `coverage-matrix.md` (générée par
+  `tests/unit/couverture.test.js`), `validation-log.md` ; nouvelle clé
+  `symlab-bibliotheque-v1` déclarée dans `/confidentialite` et
+  `docs/security/privacy-data-map.md`.
+- **Tests** : `tests/unit/chapitres.test.js` (19 tests), `couverture.test.js` (2) ;
+  `npx vitest run` : 419 sur 419 verts ; lint CI propre. Version de production
+  (`next build`) : bout en bout Android 235 tests (234 verts au premier passage ; le test
+  de la droite graduée tapait avant l'hydratation : les composants exposent maintenant
+  `data-pret`, le test l'attend) ; `tests/e2e/chapitre.spec.js` : 8 sur 8 (Android et
+  ordinateur). Captures en 3 vues : 5 pages en 200, aucun débordement ; seule erreur de
+  console : le script de mesure d'audience de Vercel, absent hors de Vercel.

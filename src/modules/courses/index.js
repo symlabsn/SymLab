@@ -45,3 +45,5 @@ export const programmesOfCourse = (courseId) => COURSE_PROGRAMMES[courseId]?.pro
 /** Cours qui couvrent un programme. */
 export const coursesOfProgramme = (programmeId) =>
   Object.keys(COURSE_PROGRAMMES).filter((id) => COURSE_PROGRAMMES[id].programmes.includes(programmeId));
+
+export * from './chapitres.js';

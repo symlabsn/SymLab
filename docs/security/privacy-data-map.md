@@ -12,6 +12,7 @@ CDP, à faire avant l'ouverture des comptes).
 | `symlab-labo-v1` | `src/components/labo/useLabStore.js` | prénom et classe si l'élève les écrit ; enquêtes, mesures, comptes rendus ; travaux des années précédentes | oui (prénom, travaux) |
 | `symlab-college-v1` | `src/components/college/CollegeModule.jsx` | points, badges, chapitres terminés, simulations ouvertes | travaux de l'élève |
 | `symlab_gamification` | `src/components/Gamification.jsx` | points et badges des défis | travaux de l'élève |
+| `symlab-bibliotheque-v1` | `src/components/chapitre/useProgressionChapitre.js` | pour chaque chapitre V2 : date d'ouverture, exercices réussis, meilleur score au quiz, chapitre terminé | travaux de l'élève |
 | `notes_<simulation>` | `src/app/simulations/[id]/page.js` | notes libres de l'élève | oui si l'élève y écrit des informations personnelles |
 | `symlab_user_data` | ancienne fenêtre d'accueil (retirée en décembre 2026) ; lue par `useLabStore` | prénom, nom, classe | oui ; n'est plus écrite |
 

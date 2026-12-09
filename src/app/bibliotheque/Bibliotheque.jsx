@@ -25,7 +25,7 @@ function url(params) {
   return `/bibliotheque?${q.toString()}`;
 }
 
-export default function Bibliotheque({ cycle, classe, matiere, vue, tp }) {
+export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume = {} }) {
   const router = useRouter();
   const c = trouverClasse(cycle, classe);
 
@@ -96,9 +96,9 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp }) {
           <div className="bib-matieres">
             {ORDRE_MATIERES.map((m) =>
               cycle === 'college' ? (
-                <CarteCollege key={m} classe={c} m={m} enAvant={m === matiere} />
+                <CarteCollege key={m} classe={c} m={m} enAvant={m === matiere} chapitres={resume[c.id]?.[m]} />
               ) : (
-                <CarteLycee key={m} classe={c} m={m} enAvant={m === matiere} />
+                <CarteLycee key={m} classe={c} m={m} enAvant={m === matiere} chapitres={resume[c.id]?.[m]} />
               ),
             )}
           </div>
@@ -158,7 +158,20 @@ function Lien({ href, titre, detail }) {
   );
 }
 
-function CarteCollege({ classe, m, enAvant }) {
+// Lien vers la liste des chapitres du programme (pages V2), avec leur avancement.
+function LienChapitres({ classe, chapitres }) {
+  if (!chapitres?.total) return null;
+  const { total, pages, matiere } = chapitres;
+  return (
+    <Lien
+      href={`/bibliotheque/${classe.id}/${matiere}`}
+      titre="Chapitres du programme"
+      detail={`${total} chapitres · ${pages ? `${pages} nouvelle${pages > 1 ? 's' : ''} page${pages > 1 ? 's' : ''} interactive${pages > 1 ? 's' : ''} (brouillon)` : 'nouvelles pages en préparation'}`}
+    />
+  );
+}
+
+function CarteCollege({ classe, m, enAvant, chapitres }) {
   const enseignee = classe.matieres.includes(m);
   const tps = TP_COLLEGE.filter((t) => t.classe === classe.id && t.matiere === m);
   return (
@@ -169,6 +182,7 @@ function CarteCollege({ classe, m, enAvant }) {
           <p className="bib-absente">La physique-chimie commence en 4e.</p>
         ) : (
           <>
+            <LienChapitres classe={classe} chapitres={chapitres} />
             <Lien
               href={url({ cycle: 'college', classe: classe.id, matiere: m, vue: 'cours' })}
               titre="Cours et exercices"
@@ -203,12 +217,13 @@ function CarteCollege({ classe, m, enAvant }) {
   );
 }
 
-function CarteLycee({ classe, m, enAvant }) {
+function CarteLycee({ classe, m, enAvant, chapitres }) {
   const ids = classe.cours[m] || [];
   return (
     <article className={`bib-carte bib-${m} ${enAvant ? 'bib-carte-en-avant' : ''}`}>
       <TeteMatiere m={m} />
       <div className="bib-carte-corps">
+        <LienChapitres classe={classe} chapitres={chapitres} />
         {ids.map((id) => (
           <Lien
             key={id}

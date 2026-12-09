@@ -1,3 +1,4 @@
+import { CLASSES_BIBLIO, MATIERES_V2, couvertureDe } from '@/modules/courses';
 import Bibliotheque from './Bibliotheque';
 
 export const metadata = {
@@ -8,6 +9,20 @@ export const metadata = {
 
 const texte = (v) => (typeof v === 'string' ? v : undefined);
 
+// Pour chaque classe et chaque matière : nombre de chapitres du programme et de pages V2.
+const INTERACTIFS = ['interactive_draft', 'scientific_review', 'pedagogical_review', 'ready_for_testing', 'tested', 'published'];
+const RESUME = Object.fromEntries(
+  CLASSES_BIBLIO.map((c) => [
+    c.id,
+    Object.fromEntries(
+      MATIERES_V2.map((m) => {
+        const { total, parStatut } = couvertureDe(c.id, m.id);
+        return [m.teinte, { matiere: m.id, total, pages: INTERACTIFS.reduce((n, s) => n + parStatut[s], 0) }];
+      }),
+    ),
+  ]),
+);
+
 export default async function BibliothequePage({ searchParams }) {
   const sp = (await searchParams) || {};
   return (
@@ -17,6 +32,7 @@ export default async function BibliothequePage({ searchParams }) {
       matiere={texte(sp.matiere)}
       vue={texte(sp.vue)}
       tp={texte(sp.tp)}
+      resume={RESUME}
     />
   );
 }
