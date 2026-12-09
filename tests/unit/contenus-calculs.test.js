@@ -1,0 +1,119 @@
+// Les égalités numériques écrites dans les chapitres (cours, exemples, exercices, corrigés,
+// quiz) sont-elles justes ? Chaque suite « calcul = calcul = … » trouvée dans un texte est
+// recalculée exactement (src/lib/maths/expression.js). Ne remplace pas une relecture : seules
+// les égalités purement numériques sont vérifiées.
+import { describe, expect, it } from 'vitest';
+import { CONTENUS } from '@/contenus';
+import { valeurExpression } from '@/lib/maths/expression';
+
+// Textes d'un contenu ; d'une question à choix, seule la bonne réponse est gardée (les autres
+// options peuvent être fausses exprès).
+function textes(x, acc = []) {
+  if (typeof x === 'string') acc.push(x);
+  else if (Array.isArray(x)) x.forEach((y) => textes(y, acc));
+  else if (x && typeof x === 'object') {
+    for (const [k, y] of Object.entries(x)) {
+      if (k === 'options' && Number.isInteger(x.correct)) textes(y[x.correct], acc);
+      else textes(y, acc);
+    }
+  }
+  return acc;
+}
+
+const normaliser = (t) =>
+  t
+    .replace(/^\s*[-*]\s+/gm, '')
+    .replace(/\{,\}/g, ',')
+    .replace(/\\times/g, '×')
+    .replace(/\\div/g, ':')
+    .replace(/\\[,;!]/g, ' ')
+    .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' ($1 : $2) ')
+    .replace(/\\text\{[^}]*\}/g, ' ')
+    .replace(/(\d|\s|\()-(?=\s|\d|\()/g, '$1−')
+    .replace(/\*\*/g, '')
+    // Les degrés se calculent comme des nombres : « 130° : 2 = 65° ».
+    .replace(/(\d) ?°/g, '$1')
+    .replace(/\$/g, ' ')
+    .replace(/[  ]/g, ' ');
+
+// Suite de nombres, opérations, parenthèses et signes « = < > ≤ ≥ », commençant et finissant
+// par un nombre.
+// Une virgule décimale est toujours suivie d'un chiffre (« 3, 2 » est une énumération).
+const MOTIF = /[0-9(−](?:\d|,(?=\d)|[ ()+−×:=<>≤≥])*[=<>≤≥](?:\d|,(?=\d)|[ ()+−×:=<>≤≥])*[0-9)]/g;
+const RELATIONS = {
+  '=': (a, b) => Math.abs(a - b) <= 1e-9,
+  '<': (a, b) => a < b - 1e-9,
+  '>': (a, b) => a > b + 1e-9,
+  '≤': (a, b) => a <= b + 1e-9,
+  '≥': (a, b) => a >= b - 1e-9,
+};
+
+// Un nombre suivi de ces mots ne vaut pas lui-même (« 206 centièmes »).
+const UNITES_DE_COMPTE = /^\s*(dixièmes?|centièmes?|millièmes?|dizaines?|centaines?|milliers?|unités?|fois|%)/;
+const OPERATEURS = /[+−×:…?=<>≤≥]/;
+// Avant un calcul, « : » est une ponctuation (« Le plus grand est 6,7 : 6,7 > 6,68 »).
+const OPERATEURS_AVANT = /[+−×…?=<>≤≥]/;
+
+function analyser(texte) {
+  const fautes = [];
+  let verifiees = 0;
+  const t = normaliser(texte);
+  for (const m of t.matchAll(MOTIF)) {
+    const avant = t.slice(0, m.index).trimEnd().slice(-1);
+    const apres = t.slice(m.index + m[0].length);
+    if (OPERATEURS_AVANT.test(avant) || OPERATEURS.test(apres.trimStart().charAt(0)) || UNITES_DE_COMPTE.test(apres)) continue;
+    const r = verifier(m[0]);
+    if (!r) continue;
+    verifiees += 1;
+    if (r.juste) continue;
+    // « : » peut aussi être une ponctuation au début du calcul : on réessaie après chacun.
+    const i = m[0].search(/[=<>≤≥]/);
+    let juste = false;
+    for (let deux = m[0].indexOf(' : '); deux >= 0 && deux < i && !juste; deux = m[0].indexOf(' : ', deux + 1)) {
+      juste = Boolean(verifier(m[0].slice(deux + 3))?.juste);
+    }
+    if (!juste) fautes.push(m[0].trim());
+  }
+  return { fautes, verifiees };
+}
+
+// Vérifie une suite « calcul relation calcul … » ; null si elle n'est pas purement numérique.
+function verifier(chaine) {
+  const parties = chaine.split(/([=<>≤≥])/);
+  const morceaux = parties.filter((_, i) => i % 2 === 0).map((x) => x.trim().replace(/,$/, ''));
+  const liens = parties.filter((_, i) => i % 2 === 1);
+  if (morceaux.length < 2 || morceaux.some((x) => !/\d/.test(x))) return null;
+  const valeurs = morceaux.map((x) => valeurExpression(x));
+  if (valeurs.some((v) => !v.ok)) return null;
+  return { juste: valeurs.every((v, i) => i === 0 || RELATIONS[liens[i - 1]](valeurs[i - 1].nombre, v.nombre)) };
+}
+
+const egalitesFausses = (texte) => analyser(texte).fautes;
+
+describe('Égalités numériques des chapitres', () => {
+  it('le détecteur repère une égalité fausse et accepte les justes', () => {
+    expect(egalitesFausses('On trouve 2,75 + 1,4 = 4,15 et (2 + 3) × 4 = 20.')).toEqual([]);
+    expect(egalitesFausses('Donc 58,6 + 7,48 = 66,8.')).toEqual(['58,6 + 7,48 = 66,8']);
+    expect(egalitesFausses('$3{,}7 \\times 2 = 7{,}4$')).toEqual([]);
+    expect(egalitesFausses('$12{,}7 - 4{,}9 = 12{,}8 - 5 = 7{,}8$')).toEqual([]);
+    expect(egalitesFausses('$12{,}7 - 4{,}9 = 7{,}7$')).toEqual(['12,7 − 4,9 = 7,7']);
+    expect(egalitesFausses('$0{,}045 = \\frac{45}{1000}$ et 2,06 = 206 centièmes')).toEqual([]);
+    expect(egalitesFausses('Complète : … + 7,85 = 20 et 3,45 + 6,9 = 6,9 + …')).toEqual([]);
+    expect(egalitesFausses('On range : 3,05 < 3,5 < 3,52 et 7,1 > 7,09.')).toEqual([]);
+    expect(egalitesFausses('Faux : 3,5 < 3,05.')).toEqual(['3,5 < 3,05']);
+    expect(egalitesFausses('On multiplie par 3 : 1 × 3 = 3, 2 × 3 = 6, 4 × 3 = 12.')).toEqual([]);
+  });
+
+  let total = 0;
+  for (const [ref, contenu] of Object.entries(CONTENUS)) {
+    it(`${ref} : toutes les égalités et comparaisons numériques sont justes`, () => {
+      const r = textes(contenu).map(analyser);
+      total += r.reduce((n, x) => n + x.verifiees, 0);
+      expect(r.flatMap((x) => x.fautes)).toEqual([]);
+    });
+  }
+
+  it('garde-fou : le détecteur a bien trouvé des calculs à vérifier', () => {
+    expect(total).toBeGreaterThan(20 * Math.min(1, Object.keys(CONTENUS).length));
+  });
+});

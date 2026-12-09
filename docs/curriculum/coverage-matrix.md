@@ -13,7 +13,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
-| 6e | 19 : 18 brouillons, 1 brouillon interactif | non enseignée | 12 : 12 brouillons |
+| 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons |
 | 5e | 15 : 15 à venir | non enseignée | 12 : 12 à venir |
 | 4e | 14 : 14 à venir | 12 : 12 à venir | 13 : 13 à venir |
 | 3e | 13 : 13 à venir | 11 : 11 à venir | 15 : 15 à venir |
@@ -23,7 +23,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 307 à venir, 30 brouillons, 1 brouillon interactif.
+Programmes distincts : 21. Chapitres : 338, dont 307 à venir, 12 brouillons, 19 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -37,24 +37,24 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
 | A1 | Nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
-| A2 | Addition de deux nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
-| A3 | Soustraction de deux nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
-| A4 | Rangement des nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
-| A5 | Multiplication de nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
-| A6 | Division des nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
-| A7 | Organisation d’un calcul | Brouillon | non | oui | - | - |
-| A8 | Proportionnalité | Brouillon | non | oui | - | - |
-| A9 | Nombres décimaux relatifs | Brouillon | non | oui | - | - |
-| A10 | Repérage sur la droite et le plan | Brouillon | non | oui | - | - |
-| G1 | Introduction à la géométrie | Brouillon | non | oui | - | - |
-| G2 | Le cercle | Brouillon | non | oui | - | - |
-| G3 | Droites perpendiculaires et droites parallèles | Brouillon | non | oui | - | - |
-| G4 | Symétrie orthogonale par rapport à une droite donnée | Brouillon | non | oui | - | - |
-| G5 | Angles | Brouillon | non | oui | - | - |
-| G6 | Polygones | Brouillon | non | oui | - | - |
-| G7 | Aires | Brouillon | non | oui | - | - |
-| G8 | Géométrie dans l’espace | Brouillon | non | oui | - | - |
-| G9 | Repérage sur la sphère | Brouillon | non | oui | - | - |
+| A2 | Addition de deux nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
+| A3 | Soustraction de deux nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
+| A4 | Rangement des nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
+| A5 | Multiplication de nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
+| A6 | Division des nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
+| A7 | Organisation d’un calcul | Brouillon interactif | oui | oui | - | - |
+| A8 | Proportionnalité | Brouillon interactif | oui | oui | - | - |
+| A9 | Nombres décimaux relatifs | Brouillon interactif | oui | oui | - | - |
+| A10 | Repérage sur la droite et le plan | Brouillon interactif | oui | oui | - | - |
+| G1 | Introduction à la géométrie | Brouillon interactif | oui | oui | - | - |
+| G2 | Le cercle | Brouillon interactif | oui | oui | - | - |
+| G3 | Droites perpendiculaires et droites parallèles | Brouillon interactif | oui | oui | - | - |
+| G4 | Symétrie orthogonale par rapport à une droite donnée | Brouillon interactif | oui | oui | - | - |
+| G5 | Angles | Brouillon interactif | oui | oui | - | - |
+| G6 | Polygones | Brouillon interactif | oui | oui | - | - |
+| G7 | Aires | Brouillon interactif | oui | oui | - | - |
+| G8 | Géométrie dans l’espace | Brouillon interactif | oui | oui | - | - |
+| G9 | Repérage sur la sphère | Brouillon interactif | oui | oui | - | - |
 
 ### SVT, 6e (`svt-6e`)
 

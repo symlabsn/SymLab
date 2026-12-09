@@ -13,7 +13,7 @@ import {
   trouverChapitre,
 } from '@/modules/courses';
 import { CONTENUS, contenuDe } from '@/contenus';
-import { WIDGET_IDS } from '@/components/maths/registre';
+import { DEMOS, WIDGETS, WIDGET_IDS } from '@/components/maths/registre';
 import { lireNombre, normaliser, verifier } from '@/components/chapitre/reponses';
 import { ecrireFr } from '@/lib/maths/nombres';
 
@@ -152,6 +152,18 @@ describe('Contenus V2 en 14 parties', () => {
     for (const [ref, c] of Object.entries(CONTENUS)) {
       const niveaux = c.exercices.map((e) => e.niveau);
       expect(niveaux, ref).toEqual([...niveaux].sort((a, b) => a - b));
+    }
+  });
+});
+
+describe('Visualisations de mathématiques', () => {
+  it('chaque visualisation du contrat a un composant et une démonstration', () => {
+    expect(Object.keys(WIDGETS).sort()).toEqual([...WIDGET_IDS].sort());
+    expect(Object.keys(DEMOS).sort()).toEqual([...WIDGET_IDS].sort());
+    for (const [id, d] of Object.entries(DEMOS)) {
+      expect(d.titre, id).toBeTruthy();
+      expect(d.description, id).toBeTruthy();
+      expect(typeof d.props, id).toBe('object');
     }
   });
 });

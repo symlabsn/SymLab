@@ -80,8 +80,24 @@ test('la droite graduée se règle au clavier et zoome sur les centièmes', asyn
 test('la recherche filtre les chapitres par classe, matière et statut', async ({ page }) => {
   await page.goto('/recherche?classe=6e&matiere=mathematiques&type=Chapitre');
   await expect(page.getByText('19 résultats')).toBeVisible();
+  // Les 19 chapitres de 6e ont une page V2 en brouillon interactif ; aucun n'est seulement rédigé.
+  await page.locator('.rech-filtres select').nth(2).selectOption('content_draft');
+  await expect(page.getByText(/Aucun résultat/)).toBeVisible();
   await page.locator('.rech-filtres select').nth(2).selectOption('interactive_draft');
-  await expect(page.getByText('1 résultat', { exact: true })).toBeVisible();
+  await expect(page.getByText('19 résultats', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: /A1 · Nombres décimaux arithmétiques/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CHAPITRE}$`));
+});
+
+test('la planche de géométrie se manipule au clavier : M rejoint la médiatrice', async ({ page }) => {
+  await page.goto('/bibliotheque/6e/mathematiques/g3-droites-perpendiculaires-et-droites-paralleles');
+  await expect(page.locator('#visualisations figure [data-pret]')).toHaveCount(3);
+  const planche = page.locator('#visualisations figure').nth(2);
+  await expect(planche).toContainText('MA ≠ MB');
+  // M(5 ; 6,5) avance de 0,5 cm vers la droite : il arrive sur la médiatrice de [AB].
+  const M = planche.getByRole('button', { name: /^Point M/ });
+  await M.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(M).toHaveAttribute('aria-label', /M\(5,5 ; 6,5\)/);
+  await expect(planche).toContainText('MA = MB : M est à égale distance de A et de B');
 });

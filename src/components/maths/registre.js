@@ -1,9 +1,44 @@
 // Visualisations de mathématiques que les pages de chapitre savent afficher. Chaque
 // entrée est chargée à la demande (le code d'une visualisation n'est téléchargé que si
 // le chapitre l'utilise). Les calculs sont dans src/lib/maths, séparés du rendu.
+// Contrat de chaque visualisation (props, comportement) : docs/math/math-visualization-plan.md.
+import { DEMOS_GEOMETRIE, WIDGETS_GEOMETRIE } from './registre-geometrie';
+import { DEMOS_NOMBRES, WIDGETS_NOMBRES } from './registre-nombres';
+
 export const WIDGETS = {
   'droite-graduee': () => import('./DroiteGraduee'),
   'tableau-numeration': () => import('./TableauNumeration'),
+  ...WIDGETS_NOMBRES,
+  ...WIDGETS_GEOMETRIE,
 };
 
-export const WIDGET_IDS = Object.keys(WIDGETS);
+/** Identifiants que les contenus peuvent utiliser : le contrat du plan des visualisations. */
+export const WIDGET_IDS = [
+  'droite-graduee',
+  'tableau-numeration',
+  'operation-posee',
+  'division-posee',
+  'aire-multiplication',
+  'arbre-calcul',
+  'proportionnalite',
+  'repere-plan',
+  'planche-geometrie',
+  'solides',
+  'sphere-reperage',
+];
+
+/** Démonstration de chaque visualisation (page /maths/visualisations/[id]). */
+export const DEMOS = {
+  'droite-graduee': {
+    titre: 'Droite graduée avec zoom',
+    description: 'Placer un nombre décimal, puis zoomer ×10 pour voir les dixièmes, les centièmes et les millièmes.',
+    props: { min: 0, max: 5, pas: 1, valeur: 2, zoomMax: 3 },
+  },
+  'tableau-numeration': {
+    titre: 'Tableau de numération',
+    description: 'Le chiffre de chaque rang, la fraction décimale et la décomposition d’un nombre décimal.',
+    props: { nombre: '305,27' },
+  },
+  ...DEMOS_NOMBRES,
+  ...DEMOS_GEOMETRIE,
+};

@@ -57,6 +57,7 @@ export default function Navbar() {
     <nav className="site-nav" aria-label="Navigation principale">
       <div className="site-nav-in">
         <Link
+          prefetch={false}
           href="/"
           className="site-logo"
           onClick={() => window.dispatchEvent(new CustomEvent('symlab-go-home'))}
@@ -75,7 +76,7 @@ export default function Navbar() {
             const actif = estActif(item, pathname);
             return (
               <li key={item.href}>
-                <Link href={item.href} className="site-lien" aria-current={actif ? 'page' : undefined}>
+                <Link prefetch={false} href={item.href} className="site-lien" aria-current={actif ? 'page' : undefined}>
                   <Icon size={20} strokeWidth={2} aria-hidden="true" />
                   <span>{item.label}</span>
                 </Link>
@@ -91,10 +92,11 @@ export default function Navbar() {
               <Search size={18} aria-hidden="true" />
             </button>
           </form>
-          <Link href="/recherche" className="site-outil site-outil-recherche" aria-label="Rechercher">
+          <Link prefetch={false} href="/recherche" className="site-outil site-outil-recherche" aria-label="Rechercher">
             <Search size={20} aria-hidden="true" />
           </Link>
           <Link
+            prefetch={false}
             href="/espace"
             className="site-lien site-espace"
             aria-current={espaceActif ? 'page' : undefined}
@@ -124,7 +126,7 @@ export default function Navbar() {
               const actif = estActif(item, pathname);
               return (
                 <li key={item.href}>
-                  <Link href={item.href} className="site-menu-lien" aria-current={actif ? 'page' : undefined}>
+                  <Link prefetch={false} href={item.href} className="site-menu-lien" aria-current={actif ? 'page' : undefined}>
                     <Icon size={22} aria-hidden="true" />
                     <span>{item.label}</span>
                   </Link>
@@ -132,7 +134,7 @@ export default function Navbar() {
               );
             })}
             <li>
-              <Link href="/espace" className="site-menu-lien" aria-current={espaceActif ? 'page' : undefined}>
+              <Link prefetch={false} href="/espace" className="site-menu-lien" aria-current={espaceActif ? 'page' : undefined}>
                 <CircleUserRound size={22} aria-hidden="true" />
                 <span>Mon espace</span>
               </Link>
