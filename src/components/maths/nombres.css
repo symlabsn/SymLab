@@ -1,0 +1,520 @@
+/* Visualisations « nombres et calculs » (préfixe nb-) : opérations posées, division,
+   aire d'un produit, arbre de calcul, proportionnalité, repère du plan.
+   Couleurs : variables du thème uniquement (src/app/theme.css). */
+
+.nb {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.nb-champs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+}
+
+.nb-champs label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.nb-champs .input-sym {
+  width: 8.5rem;
+  max-width: 100%;
+}
+
+.nb-champs select.input-sym {
+  width: auto;
+}
+
+.nb-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.nb-compteur {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nb-phrase {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  min-height: 3.2rem;
+  line-height: 1.5;
+}
+
+.nb-phrase b {
+  color: var(--lab-strong);
+}
+
+.nb-erreur {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.nb-conclusion {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: var(--ok-soft);
+  color: var(--ink);
+  border: 1px solid var(--ok);
+  font-weight: 600;
+}
+
+/* --- Opération posée --------------------------------------------------------- */
+
+.nb-cadre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem;
+}
+
+.nb-pose {
+  border-collapse: collapse;
+  font: 700 1.3rem/1 var(--mono);
+  color: var(--ink);
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .nb-pose {
+    font-size: 1.1rem;
+  }
+}
+
+.nb-pose td {
+  position: relative;
+  width: 1.55em;
+  height: 1.6em;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.nb-pose td.nb-signe {
+  width: 1.3em;
+  color: var(--lab-strong);
+}
+
+.nb-pose tr.nb-ligne-retenues td {
+  height: 1.1em;
+  font-size: 0.6em;
+  color: var(--bad);
+  vertical-align: bottom;
+}
+
+.nb-pose tr.nb-ligne-trait td {
+  height: 0.35em;
+  border-top: 2px solid var(--ink);
+}
+
+.nb-pose tr.nb-ligne-resultat td:not(.nb-signe) {
+  color: var(--lab-strong);
+}
+
+.nb-pose td.nb-gris,
+.nb-pose .nb-virgule.nb-gris {
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+.nb-pose td.nb-actif {
+  background: var(--sun-soft);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--sun);
+}
+
+.nb-pose td.nb-nouveau:not(.nb-gris) {
+  color: var(--bad);
+}
+
+.nb-virgule {
+  position: absolute;
+  right: -0.22em;
+  bottom: 0.05em;
+  font-size: 0.95em;
+  line-height: 1;
+  color: var(--bad);
+}
+
+.nb-dix {
+  font-size: 0.55em;
+  color: var(--bad);
+  vertical-align: 0.6em;
+  margin-right: 0.02em;
+}
+
+.nb-pose td.nb-souligne {
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Potence de la division */
+.nb-potence {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.nb-potence > .nb-pose {
+  margin: 0;
+}
+
+.nb-potence-droite {
+  border-left: 2px solid var(--ink);
+  padding-left: 0.2em;
+  min-width: 4.5em;
+}
+
+.nb-potence-droite .nb-pose {
+  margin: 0;
+}
+
+.nb-potence-droite .nb-ligne-diviseur td {
+  border-bottom: 2px solid var(--ink);
+}
+
+.nb-initiale {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.nb-initiale b {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
+/* --- Aire d'un produit ------------------------------------------------------- */
+
+.nb-aire-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.nb-aire-fond {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+
+.nb-aire-fin {
+  stroke: var(--line);
+  stroke-width: 0.6;
+}
+
+.nb-aire-unite {
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.nb-aire-u {
+  fill: var(--lab-soft);
+}
+
+.nb-aire-bv {
+  fill: var(--ok-soft);
+}
+
+.nb-aire-bh {
+  fill: var(--sun-soft);
+}
+
+.nb-aire-pc {
+  fill: var(--bad-soft);
+}
+
+.nb-aire-bord {
+  fill: none;
+  stroke: var(--lab-strong);
+  stroke-width: 2.5;
+}
+
+.nb-aire-txt {
+  font: 600 15px var(--mono);
+  fill: var(--ink);
+}
+
+.nb-curseurs {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.nb-curseur {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.nb-curseur span {
+  font-weight: 700;
+}
+
+.nb-curseur input[type='range'] {
+  width: 100%;
+  accent-color: var(--lab);
+  /* Les anciennes règles des champs sur téléphone (globals.css) encadrent aussi les curseurs. */
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  min-height: 36px;
+}
+
+.nb-legende {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.nb-legende li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.nb-pastille {
+  flex: 0 0 auto;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  border: 1px solid var(--muted);
+  transform: translateY(0.12rem);
+}
+
+/* --- Arbre de calcul --------------------------------------------------------- */
+
+.nb-calcul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 1.05rem/1.5 var(--mono);
+}
+
+.nb-calcul li {
+  overflow-wrap: anywhere;
+}
+
+.nb-calcul mark {
+  background: var(--sun-soft);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 0 0.15em;
+  box-shadow: inset 0 0 0 1.5px var(--sun);
+}
+
+.nb-calcul .nb-passe {
+  color: var(--muted);
+}
+
+.nb-arbre {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nb-arbre-lien {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.nb-arbre-noeud {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.nb-arbre-noeud.nb-fait {
+  fill: var(--lab-soft);
+  stroke: var(--lab);
+}
+
+.nb-arbre-noeud.nb-actif {
+  fill: var(--sun-soft);
+  stroke: var(--sun);
+}
+
+.nb-arbre-txt {
+  font: 700 14px var(--mono);
+  fill: var(--ink);
+}
+
+/* --- Proportionnalité ---------------------------------------------------------- */
+
+.nb-tableau {
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.nb-tableau th,
+.nb-tableau td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.45rem;
+  text-align: center;
+  min-width: 3.2rem;
+}
+
+.nb-tableau th[scope='row'] {
+  text-align: left;
+  background: var(--surface-2);
+  font-weight: 700;
+  min-width: 7rem;
+}
+
+.nb-tableau input {
+  width: 4.2rem;
+  padding: 0.3rem 0.35rem;
+  text-align: center;
+  font: 600 0.95rem var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.nb-tableau tr.nb-quotients td {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.nb-tableau td.nb-different {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .nb-tableau {
+    font-size: 0.88rem;
+  }
+
+  .nb-tableau th,
+  .nb-tableau td {
+    padding: 0.25rem 0.2rem;
+    min-width: 0;
+  }
+
+  .nb-tableau th[scope='row'] {
+    min-width: 5.2rem;
+  }
+
+  .nb-tableau input {
+    width: 3.4rem;
+    padding: 0.2rem;
+    font-size: 16px;
+  }
+}
+
+.nb-graphe {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
+}
+
+/* --- Repère (plan et proportionnalité) ------------------------------------------ */
+
+.nb-repere {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  user-select: none;
+}
+
+.nb-repere-fond {
+  fill: var(--surface);
+}
+
+.nb-repere-grille {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.nb-repere-axe {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.nb-repere-txt {
+  font: 500 12px var(--mono);
+  fill: var(--muted);
+}
+
+.nb-repere-nom {
+  font: 700 14px var(--mono);
+  fill: var(--ink);
+}
+
+.nb-repere-point {
+  fill: var(--lab);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.nb-repere-cible {
+  fill: none;
+  stroke: var(--bad);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.nb-repere-droite {
+  stroke: var(--lab);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.nb-repere-guide {
+  stroke: var(--lab);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.nb-repere-poignee {
+  cursor: grab;
+  outline: none;
+}
+
+.nb-repere-poignee:focus-visible .nb-repere-halo,
+.nb-repere-poignee:hover .nb-repere-halo {
+  fill: var(--lab-soft);
+  stroke: var(--lab);
+  stroke-width: 2;
+}
+
+.nb-repere-halo {
+  fill: transparent;
+}
+
+.nb-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 1rem var(--mono);
+}

@@ -86,6 +86,21 @@ export function trouverChapitre(classeId, matiereId, slug) {
   return null;
 }
 
+/** Première classe et matière où se trouve un chapitre (« maths-6e:A1 »), ou null. */
+export function chapitreParRef(ref) {
+  const [programmeId, code] = String(ref).split(':');
+  for (const c of CLASSES_BIBLIO) {
+    for (const m of MATIERES_V2) {
+      if (programmeDe(c.id, m.id)?.id !== programmeId) continue;
+      for (const part of chapitresDe(c.id, m.id)) {
+        const chapitre = part.chapitres.find((x) => x.code === code);
+        if (chapitre) return { classe: c, matiere: m, chapitre };
+      }
+    }
+  }
+  return null;
+}
+
 /** Nombre de chapitres par statut pour une classe et une matière (vide si non enseignée). */
 export function couvertureDe(classeId, matiereId) {
   const compte = Object.fromEntries(STATUT_IDS.map((s) => [s, 0]));

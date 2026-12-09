@@ -35,6 +35,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
           <div className="col-span-2 md:col-span-1">
             <Link
+              prefetch={false}
               href="/"
               className="text-2xl font-black"
               style={{ fontFamily: 'var(--display)', color: 'var(--lab)' }}
@@ -54,7 +55,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 {col.liens.map((lien) => (
                   <li key={lien.href}>
-                    <Link href={lien.href} className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
+                    <Link prefetch={false} href={lien.href} className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
                       {lien.label}
                     </Link>
                   </li>
@@ -69,12 +70,12 @@ export default function Footer() {
             </h2>
             <ul className="space-y-2">
               <li>
-                <Link href="/about" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
+                <Link prefetch={false} href="/about" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
                   À propos
                 </Link>
               </li>
               <li>
-                <Link href="/confidentialite" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
+                <Link prefetch={false} href="/confidentialite" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
                   Confidentialité
                 </Link>
               </li>

@@ -26,6 +26,7 @@ Aucune à ce jour (9 décembre 2026). Tous les chapitres sont au plus au statut
 | 2026-12-09 | Programme `maths-6e` | Ajout du chapitre « Angles » (G5), absent du référentiel ; les chapitres suivants deviennent G6 à G9. Total : 19 chapitres | Sommaire du fascicule Mathématiques 6e V10.17 (page 58) | Comparaison du sommaire par SymLab (pas une relecture humaine) |
 | 2026-12-09 | Licence des fascicules ADEM | « CC BY 4.0 » remplacé par « à vérifier » : les PDF V10.17 ne portent aucune licence (« gratuit », « interdit à la vente ») et le portail SENPROF n'a pas pu être relu | PDF fournis le 9 décembre 2026 | À confirmer auprès de l'éditeur |
 | 2026-12-09 | Programme `svt-6e` | Sommaire comparé : 12 leçons conformes, aucun changement | Sommaire du fascicule SVT 6e V10.17 | Comparaison par SymLab |
+| 2026-12-09 | Pages V2 de mathématiques 6e (A1 à G9) | Périmètre de chaque chapitre comparé aux notions et exercices du fascicule ; contenus écrits par SymLab, sans reprise de texte ni d'exercice | Fascicule Mathématiques 6e V10.17 | Comparaison par SymLab (pas une relecture humaine) |
 | 2026-12-09 | Physique-chimie en 6e et 5e | Pas de programme dans le référentiel : les sciences physiques commencent en 4e (programme d'août 2008). Trois simulations du catalogue sont classées « 6e physique-chimie » ; elles seront rattachées à un chapitre existant au lot 3 | Programme de sciences physiques d'août 2008 (cité dans `docs/PROGRAMMES_SENEGAL.md`) | À confirmer par un enseignant |
 
 ## Vérifications automatiques en place
@@ -35,6 +36,12 @@ Aucune à ce jour (9 décembre 2026). Tous les chapitres sont au plus au statut
 - `tests/unit/couverture.test.js` : la matrice `docs/curriculum/coverage-matrix.md`
   reflète le catalogue.
 - `tests/unit/maths-nombres.test.js` : calculs des visualisations de nombres décimaux.
+- `tests/unit/maths-operations.test.js`, `maths-calculs.test.js`, `maths-geometrie.test.js`,
+  `maths-solides.test.js`, `maths-sphere.test.js` : calculs des visualisations de 6e
+  (opérations posées, priorités, proportionnalité, repère, figures, solides, coordonnées
+  géographiques).
+- `tests/unit/contenus-calculs.test.js` : chaque égalité ou comparaison numérique écrite
+  dans un chapitre est recalculée exactement.
 - `tests/unit/referentiel.test.js` : cohérence du référentiel des programmes.
 
 Ces tests vérifient la forme et la cohérence ; ils ne remplacent pas la relecture d'un

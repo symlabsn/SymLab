@@ -93,3 +93,36 @@ Les heures sont celles de Dakar (UTC).
   `data-pret`, le test l'attend) ; `tests/e2e/chapitre.spec.js` : 8 sur 8 (Android et
   ordinateur). Captures en 3 vues : 5 pages en 200, aucun débordement ; seule erreur de
   console : le script de mesure d'audience de Vercel, absent hors de Vercel.
+
+### Lot 3 : collège 6e, mathématiques
+
+- **Pages de chapitre** : les 19 chapitres du programme `maths-6e` ont leur page V2
+  (`src/contenus/maths-6e/A1.js` à `A10.js`, `G1.js` à `G9.js`, enregistrés par
+  `numeriques.js` et `geometriques.js`) : contenu original (aucun texte ni exercice du
+  fascicule repris), 14 parties, 6 exercices sur trois niveaux, 4 questions de quiz,
+  activité guidée sur une visualisation. Statut `interactive_draft` : brouillons à relire
+  par un enseignant. Le fascicule n'a servi qu'à vérifier le périmètre de chaque chapitre.
+- **Visualisations** (plan : `docs/math/math-visualization-plan.md`) : opérations posées
+  pas à pas (addition, soustraction, multiplication), division posée (potence, quotient
+  décimal), aire de la multiplication, arbre de calcul et priorités, proportionnalité
+  (tableau et graphique), repère du plan, planche de géométrie (droites, cercle,
+  perpendiculaires et parallèles, médiatrice, symétrie, angles, triangles, quadrilatères,
+  aires), cube et pavé droit (rotation, patron, volume), repérage sur la sphère (globe et
+  planisphère). Calculs purs et testés dans `src/lib/maths/` (expression.js : calcul
+  exact en fractions ; operations.js, proportionnalite.js, repere.js, geometrie.js,
+  solides.js, sphere.js). Démonstration de chacune sur `/maths/visualisations/[id]`, liste
+  sur `/maths`. Toutes se manipulent au doigt et au clavier, gardent un texte lisible sur
+  téléphone et exposent `data-pret` une fois actives.
+- **Chargement** : une visualisation de chapitre ne s'affiche qu'après hydratation (évite
+  les écarts d'arrondi entre serveur et navigateur) ; le menu, la barre du bas et le pied de
+  page ne préchargent plus le code de toutes les rubriques (`prefetch={false}`) : plus de
+  100 Ko de JavaScript en moins par page sur téléphone, mesuré par
+  `tests/e2e/performance.spec.js`.
+- **Contrôle des calculs écrits** : `tests/unit/contenus-calculs.test.js` recalcule
+  exactement chaque égalité ou comparaison numérique des chapitres (cours, exemples,
+  corrigés, bonne réponse des quiz), degrés compris.
+- **Tests** : `npx vitest run` : 515 sur 515 ; lint CI propre ; version de production :
+  bout en bout Android 251 sur 251 (dont les 11 démonstrations et 4 chapitres dans le test
+  de fumée, et un test clavier de la planche de géométrie) ; `chapitre.spec.js` sur
+  ordinateur : 5 sur 5. Les 19 pages vérifiées à 390 px et 1440 px : visualisations
+  actives, aucun débordement, aucune erreur de console.

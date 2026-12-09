@@ -1,10 +1,19 @@
 // Pages de chapitre de la bibliothèque V2, par référence « programme:code ».
 // Chaque contenu est un brouillon original SymLab tant qu'il n'a pas été relu
 // (statut dans src/modules/courses/fiches, relectures dans docs/curriculum/validation-log.md).
-import maths6eA1 from './maths-6e/A1.js';
+import maths6eGeometriques from './maths-6e/geometriques.js';
+import maths6eNumeriques from './maths-6e/numeriques.js';
 
 export const CONTENUS = {
-  'maths-6e:A1': maths6eA1,
+  ...maths6eNumeriques,
+  ...maths6eGeometriques,
 };
 
 export const contenuDe = (ref) => CONTENUS[ref] || null;
+
+/** Chapitres qui utilisent une visualisation (dans la partie 6 ou dans l'activité). */
+export function chapitresAvecVisualisation(widget) {
+  return Object.values(CONTENUS)
+    .filter((c) => [...(c.visualisations || []), c.activite?.visualisation].some((v) => v?.widget === widget))
+    .map((c) => c.ref);
+}

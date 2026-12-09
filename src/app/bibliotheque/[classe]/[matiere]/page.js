@@ -113,7 +113,7 @@ export default async function ChapitresPage({ params }) {
               <h2 id="chx-avancement">Avancement</h2>
               <p className="chx-resume">
                 <span>
-                  {avecPage} chapitre{avecPage > 1 ? 's' : ''} sur {couverture.total} {avecPage > 1 ? 'ont' : 'a'} sa nouvelle page.
+                  {avecPage} chapitre{avecPage > 1 ? 's' : ''} sur {couverture.total} {avecPage > 1 ? 'ont leur' : 'a sa'} nouvelle page.
                 </span>
                 {STATUTS_CHAPITRE.filter((s) => couverture.parStatut[s.id]).map((s) => (
                   <span key={s.id}>

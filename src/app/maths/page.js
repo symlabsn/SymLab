@@ -3,6 +3,7 @@ import { ChevronRight, CircleCheck } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { simulationsCurriculum } from '@/app/simulations/curriculum';
 import { SANS_FICHE } from '@/app/simulations/sansFiche';
+import { DEMOS, WIDGETS } from '@/components/maths/registre';
 
 export const metadata = {
   title: 'Maths 2D/3D · SymLab',
@@ -45,6 +46,27 @@ export default function MathsPage() {
             accompagnement du cours.
           </p>
         </header>
+
+        <section className="rub-section" aria-labelledby="maths-visus">
+          <h2 id="maths-visus">Visualisations interactives</h2>
+          <p>
+            Des figures à manipuler au doigt ou au clavier, reliées aux chapitres de la Bibliothèque. Leurs calculs sont
+            testés automatiquement ; un enseignant ne les a pas encore relues.
+          </p>
+          <div className="rub-grille">
+            {Object.keys(WIDGETS)
+              .filter((id) => DEMOS[id])
+              .map((id) => (
+                <Link key={id} href={`/maths/visualisations/${id}`} className="rub-lien">
+                  <span>
+                    {DEMOS[id].titre}
+                    <small>{DEMOS[id].description}</small>
+                  </span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </Link>
+              ))}
+          </div>
+        </section>
 
         <section className="rub-section" aria-labelledby="maths-college">
           <h2 id="maths-college">Collège : disponibles aujourd’hui</h2>
