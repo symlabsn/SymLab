@@ -3,11 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { NAV_TELEPHONE, estActif } from './navigation';
+import { navTelephonePour, estActif } from './navigation';
+import { useLabStore } from './labo/useLabStore';
 
-// Barre du bas sur téléphone : les cinq premières rubriques du plan du site.
+// Barre du bas sur téléphone : quatre rubriques du plan du site, puis Python (lycée) ou Mon espace (collège).
 export default function MobileBottomNav() {
   const pathname = usePathname();
+  const [{ profile }] = useLabStore();
+  const liens = navTelephonePour(profile);
   const [visible, setVisible] = useState(true);
   const dernierY = useRef(0);
 
@@ -27,7 +30,7 @@ export default function MobileBottomNav() {
 
   return (
     <nav className={`mobile-bottom-nav barre-bas ${visible ? '' : 'barre-bas-cachee'}`} aria-label="Navigation mobile">
-      {NAV_TELEPHONE.map((item) => {
+      {liens.map((item) => {
         const Icon = item.icon;
         const actif = estActif(item, pathname);
         return (

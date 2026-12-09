@@ -2,6 +2,8 @@
 // téléphone et code à usage unique, ou e-mail pour les adultes) viendra avec les
 // services en ligne ; ces règles sont celles qu'elle appliquera.
 
+export * from './acces.js';
+
 export const ROLES = {
   eleve: 'Élève',
   parent: 'Parent ou tuteur légal',

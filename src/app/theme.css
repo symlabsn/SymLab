@@ -297,6 +297,20 @@ body {
 .btn-sym-onink { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 45%, transparent); }
 .btn-sym-onink:hover { border-color: var(--bg); }
 .btn-sym-danger { background: var(--bad); color: var(--surface); }
+/* Champ de saisie et liste déroulante (design system, lot 1) */
+.input-sym {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.input-sym:focus { border-color: var(--lab); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--lab) 22%, transparent); }
+.input-sym:disabled { opacity: .6; }
+
 
 /* Segmented Control */
 .seg {

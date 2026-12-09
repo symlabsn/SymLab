@@ -35,9 +35,10 @@ Le développement se fait dans un conteneur infonuagique éphémère :
   deux séances ;
 - les captures d'écran de chaque lot (ordinateur, tablette, téléphone) sont déposées
   dans les fichiers du projet : `symlab-v2/captures/<lot>/` ;
-- une copie du travail local (paquet git, sans push) est déposée dans
-  `symlab-v2/sauvegarde/`. Pour la récupérer :
-  `git clone symlab-v2.bundle SymLab-v2 && cd SymLab-v2 && git checkout claude/project-thread-au10cc`.
+- une copie du travail local (paquet git des commits ajoutés depuis `main`, sans push)
+  est déposée dans `symlab-v2/sauvegarde/symlab-v2.bundle`. Pour la récupérer dans un
+  clone à jour du dépôt :
+  `git fetch /chemin/vers/symlab-v2.bundle claude/project-thread-au10cc:symlab-v2 && git checkout symlab-v2`.
 
 ## Vérifications
 

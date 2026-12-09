@@ -22,6 +22,8 @@ const COLONNES = [
       { href: '/espace', label: 'Mon espace' },
       { href: '/enseignant', label: 'Espace enseignant' },
       { href: '/etablissements', label: 'Établissements' },
+      { href: '/parents', label: 'Parents et tuteurs' },
+      { href: '/admin', label: 'Back-office SymLab' },
     ],
   },
 ];
@@ -69,6 +71,11 @@ export default function Footer() {
               <li>
                 <Link href="/about" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
                   À propos
+                </Link>
+              </li>
+              <li>
+                <Link href="/confidentialite" className="text-sm hover:underline" style={{ color: 'var(--muted)' }}>
+                  Confidentialité
                 </Link>
               </li>
               <li>
