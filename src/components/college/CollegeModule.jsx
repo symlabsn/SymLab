@@ -45,7 +45,7 @@ import {
 
 const STORAGE_KEY = 'symlab-college-v1';
 
-export default function CollegeModule({ initialClass = '6e', initialTab = 'home', initialChap = null, onClassChange, onBack }) {
+export default function CollegeModule({ initialClass = '6e', initialTab = 'home', initialChap = null, initialSubj = null, initialTP = null, backLabel = 'Accueil', onClassChange, onBack }) {
   // Masquer la navigation mobile globale quand la navigation collège est active
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -57,15 +57,19 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
   }, []);
 
   const normalizedInitialTab = initialTab === 'parcours' || initialTab === 'labo' ? 'cours' : initialTab;
-  const [activeClass, setActiveClass] = useState(initialClass);
-  const [activeTab, setActiveTab] = useState(normalizedInitialTab);
+  // TP guidé demandé à l'ouverture (Bibliothèque, Laboratoire) : on ouvre son chapitre à la partie TP.
+  const tpInitial = initialTP ? TP_CHAPTER_MAP[initialTP] || null : null;
+  const [activeClass, setActiveClass] = useState(tpInitial ? tpInitial.classe : initialClass);
+  const [activeTab, setActiveTab] = useState(tpInitial ? 'cours' : normalizedInitialTab);
   const [activeChap, setActiveChap] = useState(initialChap);
-  const [activeCourseChap, setActiveCourseChap] = useState(null); // { subj, chapterId }
-  const [courseInitialSection, setCourseInitialSection] = useState(null); // null | 'tp-guide' | 'sim-3d'
+  const [activeCourseChap, setActiveCourseChap] = useState(
+    tpInitial ? { subj: tpInitial.subj, chapterId: tpInitial.chapterId } : null
+  ); // { subj, chapterId }
+  const [courseInitialSection, setCourseInitialSection] = useState(tpInitial ? 'tp-guide' : null); // null | 'tp-guide' | 'sim-3d'
   const [activeSim, setActiveSim] = useState(null); // { slug, title }
   const [chapStep, setChapStep] = useState('cours'); // 'cours' | 'tp' | 'quiz'
   const [fromTab, setFromTab] = useState('home');
-  const [selectedSubj, setSelectedSubj] = useState('ma');
+  const [selectedSubj, setSelectedSubj] = useState(tpInitial ? tpInitial.subj : initialSubj || 'ma');
 
   // État élève
   const [userData, setUserData] = useState(() => {
@@ -336,7 +340,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
               className="flex items-center gap-1 text-sm font-bold hover:underline"
               style={{ color: 'var(--lab)' }}
             >
-              ← Accueil
+              ← {backLabel}
             </button>
             <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Collège</span>
           </div>

@@ -230,7 +230,7 @@ export default function ExamsPage() {
   );
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main data-theme="dark" className="min-h-screen bg-black text-white">
       <section className="pt-32 pb-12 px-4 max-w-5xl mx-auto text-center">
         <p className="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 mb-6">Sujets d’entraînement corrigés</p>
         <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight !text-white">Préparer le BFEM et le BAC</h1>
