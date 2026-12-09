@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ARETES, FACES, NOMS_SOMMETS, VUE_DEPART, aireTotale, aretesACoter, aretesVues, denombrer, dimensionsSolide, facesVues,
-  normale, patron3D, patronPave, projeter, sommetsPave, tourner, volumePave,
+  cylindre, normale, patron3D, patronPave, prismeTriangle, projeter, sommetsPave, tourner, volumePave,
 } from '@/lib/maths/solides';
 
 const pave = { longueur: 4, largeur: 3, hauteur: 2 };
@@ -172,5 +172,29 @@ describe('Patron en croix', () => {
         expect([a, b].map((x) => Math.round(x * 1e9) / 1e9).sort()).toEqual(dims.sort());
       }
     }
+  });
+});
+
+describe('Prisme droit et cylindre (5e)', () => {
+  it('prisme à base triangle rectangle 3-4-5', () => {
+    const p = prismeTriangle({ a: 3, b: 4, h: 5 });
+    expect(p.c).toBe(5);
+    expect(p.perimetreBase).toBe(12);
+    expect(p.aireBase).toBe(6);
+    expect(p.aireLaterale).toBe(60);
+    expect(p.aireTotale).toBe(72);
+    expect(p.volume).toBe(30);
+    // Relation d'Euler pour un polyèdre : F + S − A = 2.
+    expect(p.faces + p.sommets - p.aretes).toBe(2);
+  });
+
+  it('cylindre avec π ≈ 3,14', () => {
+    const c = cylindre({ r: 2, h: 5 });
+    expect(c.perimetreBase).toBe(12.56);
+    expect(c.aireBase).toBe(12.56);
+    expect(c.aireLaterale).toBe(62.8);
+    expect(c.volume).toBe(62.8);
+    expect(c.aireTotale).toBe(87.92);
+    expect(cylindre({ r: 1, h: 1 }, Math.PI).volume).toBeCloseTo(Math.PI, 5);
   });
 });

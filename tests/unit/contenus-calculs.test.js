@@ -4,7 +4,7 @@
 // les égalités purement numériques sont vérifiées.
 import { describe, expect, it } from 'vitest';
 import { CONTENUS } from '@/contenus';
-import { valeurExpression } from '@/lib/maths/expression';
+import { enExposant, valeurExpression } from '@/lib/maths/expression';
 
 // Textes d'un contenu ; d'une question à choix, seule la bonne réponse est gardée (les autres
 // options peuvent être fausses exprès).
@@ -25,6 +25,8 @@ const normaliser = (t) =>
     .replace(/^\s*[-*]\s+/gm, '')
     .replace(/\{,\}/g, ',')
     .replace(/\\times/g, '×')
+    // Puissances écrites en LaTeX : « 2^{10} », « 3^2 ».
+    .replace(/\^\{(\d+)\}|\^(\d)/g, (_, a, b) => enExposant(a ?? b))
     .replace(/\\div/g, ':')
     .replace(/\\[,;!]/g, ' ')
     .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' ($1 : $2) ')
@@ -36,10 +38,10 @@ const normaliser = (t) =>
     .replace(/\$/g, ' ')
     .replace(/[  ]/g, ' ');
 
-// Suite de nombres, opérations, parenthèses et signes « = < > ≤ ≥ », commençant et finissant
-// par un nombre.
+// Suite de nombres, exposants, opérations, parenthèses et signes « = < > ≤ ≥ », commençant
+// et finissant par un nombre.
 // Une virgule décimale est toujours suivie d'un chiffre (« 3, 2 » est une énumération).
-const MOTIF = /[0-9(−](?:\d|,(?=\d)|[ ()+−×:=<>≤≥])*[=<>≤≥](?:\d|,(?=\d)|[ ()+−×:=<>≤≥])*[0-9)]/g;
+const MOTIF = /[0-9(−](?:\d|,(?=\d)|[ ()+−×:=<>≤≥⁰¹²³⁴⁵⁶⁷⁸⁹])*[=<>≤≥](?:\d|,(?=\d)|[ ()+−×:=<>≤≥⁰¹²³⁴⁵⁶⁷⁸⁹])*[0-9)⁰¹²³⁴⁵⁶⁷⁸⁹]/g;
 const RELATIONS = {
   '=': (a, b) => Math.abs(a - b) <= 1e-9,
   '<': (a, b) => a < b - 1e-9,
@@ -102,6 +104,9 @@ describe('Égalités numériques des chapitres', () => {
     expect(egalitesFausses('On range : 3,05 < 3,5 < 3,52 et 7,1 > 7,09.')).toEqual([]);
     expect(egalitesFausses('Faux : 3,5 < 3,05.')).toEqual(['3,5 < 3,05']);
     expect(egalitesFausses('On multiplie par 3 : 1 × 3 = 3, 2 × 3 = 6, 4 × 3 = 12.')).toEqual([]);
+    expect(egalitesFausses('On a 2⁵ = 32, $3^2 + 4^{2} = 5^2$ et 10³ = 1 000.')).toEqual([]);
+    expect(egalitesFausses('Faux : 2³ = 6.')).toEqual(['2³ = 6']);
+    expect(egalitesFausses('Un carré de 3 cm de côté : A = 3² = 9 cm².')).toEqual([]);
   });
 
   let total = 0;

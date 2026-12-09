@@ -1,6 +1,6 @@
 'use client';
-// Arbre de calcul : l'élève écrit un calcul (+ − × : et parenthèses) et le suit pas à pas,
-// dans l'ordre des priorités, avec l'opération effectuée surlignée et l'arbre du calcul.
+// Arbre de calcul : l'élève écrit un calcul (+ − × :, puissances et parenthèses) et le suit
+// pas à pas, dans l'ordre des priorités, avec l'opération effectuée surlignée et l'arbre du calcul.
 // Calculs : src/lib/maths/expression.js (valeurs exactes).
 import { useMemo, useRef, useState } from 'react';
 import { analyserExpression, disposerArbre, etapesDeCalcul, texteSegments, ecrireExpression } from '@/lib/maths/expression';
@@ -56,6 +56,19 @@ export default function ArbreCalcul({ expression = '3 + 4 × (5 − 2)', modifia
   const cadre = useRef(null);
   const largeur = useLargeur(cadre);
   const [saisie, setSaisie] = useState(expression);
+  const champ = useRef(null);
+  // Les exposants se tapent mal au téléphone : boutons qui les insèrent à l'emplacement du curseur.
+  const inserer = (t) => {
+    const el = champ.current;
+    const debut = el?.selectionStart ?? saisie.length;
+    const fin = el?.selectionEnd ?? saisie.length;
+    setSaisie(saisie.slice(0, debut) + t + saisie.slice(fin));
+    setK(0);
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(debut + t.length, debut + t.length);
+    });
+  };
   const [k, setK] = useState(0);
   const lu = useMemo(() => analyserExpression(saisie), [saisie]);
   const calcul = useMemo(() => (lu.ok ? etapesDeCalcul(lu.arbre) : null), [lu]);
@@ -69,8 +82,9 @@ export default function ArbreCalcul({ expression = '3 + 4 × (5 − 2)', modifia
       {modifiable ? (
         <div className="nb-champs">
           <label style={{ flex: '1 1 16rem' }}>
-            Calcul (+ − × : et parenthèses)
+            Calcul (+ − × :, puissances et parenthèses)
             <input
+              ref={champ}
               className="input-sym"
               style={{ width: '100%', fontFamily: 'var(--mono)' }}
               value={saisie}
@@ -81,6 +95,13 @@ export default function ArbreCalcul({ expression = '3 + 4 × (5 − 2)', modifia
               }}
             />
           </label>
+          <div className="nb-boutons" role="group" aria-label="Insérer un exposant">
+            {['²', '³', '⁴'].map((t) => (
+              <button key={t} type="button" className="btn-sym btn-sym-ghost btn-sym-sm" onClick={() => inserer(t)} aria-label={`Insérer l’exposant ${t}`}>
+                x{t}
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
       {erreur ? (

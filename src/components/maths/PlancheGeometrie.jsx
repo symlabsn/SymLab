@@ -13,22 +13,25 @@ import './geometrie.css';
 
 const MARGE = 16;
 
-function departOptions(scene) {
-  return Object.fromEntries((scene.options || []).map((o) => [o.id, o.defaut]));
+// Options de départ : celles de la scène, remplacées par celles que le chapitre fixe (prop `options`).
+function departOptions(scene, imposees = null) {
+  const o = Object.fromEntries((scene.options || []).map((x) => [x.id, x.defaut]));
+  for (const [k, v] of Object.entries(imposees || {})) if (k in o) o[k] = v;
+  return o;
 }
 
-export default function PlancheGeometrie({ scene: nomScene = 'droites', points = null, grille = true, mesures = true }) {
+export default function PlancheGeometrie({ scene: nomScene = 'droites', points = null, options = null, grille = true, mesures = true }) {
   const scene = SCENES[nomScene] || SCENES.droites;
   const monte = useMonte();
   const cadre = useRef(null);
   const svg = useRef(null);
   const clip = useId().replace(/:/g, '');
   const largeur = useLargeur(cadre);
-  const [opts, setOpts] = useState(() => departOptions(scene));
+  const [opts, setOpts] = useState(() => departOptions(scene, options));
   const [pts, setPts] = useState(() => {
     const p = { ...scene.points };
     for (const [k, val] of Object.entries(points || {})) if (k in p) p[k] = accrocherPoint(val);
-    return scene.contraindre ? scene.contraindre(p, departOptions(scene)) : p;
+    return scene.contraindre ? scene.contraindre(p, departOptions(scene, options)) : p;
   });
   const [actif, setActif] = useState(null);
 

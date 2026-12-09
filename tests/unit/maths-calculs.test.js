@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyserExpression, disposerArbre, etapesDeCalcul, valeurExpression } from '@/lib/maths/expression';
+import { analyserExpression, disposerArbre, ecrireExpression, enExposant, etapesDeCalcul, texteSegments, valeurExpression } from '@/lib/maths/expression';
 import { appliquerPourcentage, augmenterDe, coefficient, estProportionnel, quatriemeProportionnelle, quotients } from '@/lib/maths/proportionnalite';
 import { accrocher, aideCible, ecrireCoordonnees, position } from '@/lib/maths/repere';
 
@@ -43,11 +43,57 @@ describe('Expressions et priorités', () => {
     expect(valeurExpression('5 : (2 − 2)').ok).toBe(false);
   });
 
+  it('calcule les puissances avant × et :, après les parenthèses', () => {
+    expect(valeurExpression('3²').texte).toBe('9');
+    expect(valeurExpression('2^5').texte).toBe('32');
+    expect(valeurExpression('10⁶').nombre).toBe(1e6);
+    expect(valeurExpression('2 × 3²').texte).toBe('18');
+    expect(valeurExpression('(2 × 3)²').texte).toBe('36');
+    expect(valeurExpression('5 + 2³ × 4').texte).toBe('37');
+    expect(valeurExpression('0,5³').texte).toBe('0,125');
+    expect(valeurExpression('1,2²').texte).toBe('1,44');
+    expect(valeurExpression('7¹').texte).toBe('7');
+    expect(valeurExpression('7⁰').texte).toBe('1');
+    expect(valeurExpression('(−2)³').texte).toBe('−8');
+    expect(valeurExpression('(−3)²').texte).toBe('9');
+    expect(valeurExpression('(2 − 5)²').texte).toBe('9');
+    expect(valeurExpression('10¹² : 10⁹').nombre).toBe(1000);
+    expect(calculs('5 + 2³ × 4')).toEqual(['2³ = 2 × 2 × 2 = 8', '8 × 4 = 32', '5 + 32 = 37']);
+    expect(calculs('(1 + 2)² − 4')).toEqual(['1 + 2 = 3', '3² = 3 × 3 = 9', '9 − 4 = 5']);
+    expect(calculs('(−2)⁴')).toEqual(['(−2)⁴ = (−2) × (−2) × (−2) × (−2) = 16']);
+  });
+
+  it('explique la règle appliquée à chaque étape', () => {
+    const raisons = (t) => etapesDeCalcul(analyserExpression(t).arbre).etapes.map((e) => e.raison);
+    expect(raisons('5 + 2³ × 4')[0]).toBe('On calcule d’abord les puissances.');
+    expect(raisons('(1 + 3²) × 2')[0]).toBe('Dans les parenthèses, on calcule d’abord les puissances.');
+    expect(raisons('(1 + 2)² − 4')[0]).toBe('On calcule d’abord ce qui est entre parenthèses.');
+  });
+
+  it('écrit les exposants et refuse les puissances mal écrites', () => {
+    expect(enExposant(12)).toBe('¹²');
+    expect(texteSegments(ecrireExpression(analyserExpression('(−2)^3 + 4^2').arbre))).toBe('(−2)³ + 4²');
+    const negatif = analyserExpression('−2²');
+    expect(negatif.ok).toBe(false);
+    expect(negatif.erreur).toContain('(−2)²');
+    for (const t of ['2^', '²', '2²³', '(2²)^13', '3 + ^2', '2^2^3']) {
+      const r = analyserExpression(t);
+      expect(r.ok, t).toBe(false);
+      expect(r.erreur.length, t).toBeGreaterThan(10);
+    }
+    expect(valeurExpression('0⁰').ok).toBe(false);
+    expect(valeurExpression('99999^9').ok).toBe(false);
+  });
+
   it('dispose l’arbre : une colonne par nombre', () => {
     const d = disposerArbre(analyserExpression('3 + 4 × (5 − 2)').arbre);
     expect(d.colonnes).toBe(4);
     expect(d.rangs).toBe(4);
     expect(d.liens).toHaveLength(6);
+    // L'exposant n'occupe pas de colonne : la puissance est sous sa base.
+    const p = disposerArbre(analyserExpression('5 + 2³').arbre);
+    expect(p.colonnes).toBe(2);
+    expect(p.noeuds.find((n) => n.op === '^').texte).toBe('³');
   });
 });
 

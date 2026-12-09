@@ -151,9 +151,10 @@ millimètre, angles au degré, avec « environ » quand l'arrondi change la vale
 
 ### `planche-geometrie`
 
-`{ scene, points, grille = true, mesures = true }`
+`{ scene, points, options, grille = true, mesures = true }`
 
 - `points` (facultatif) : positions initiales, `{ A: [2, 2], B: [8, 3] }` ;
+- `options` (facultatif) : choix de départ des boutons de la scène, `{ forme: 'losange' }` ;
 - `scene` :
   - `'droites'` : points A, B, C ; boutons pour tracer la droite (AB), le segment [AB] ou la
     demi-droite [AB) ; dit si C appartient à l'objet tracé et si A, B, C sont alignés ;
@@ -179,7 +180,16 @@ millimètre, angles au degré, avec « environ » quand l'arrondi change la vale
     trapèze, parallélogramme, rectangle, losange, carré) ;
   - `'aire'` : rectangle, carré, triangle rectangle ou disque sur le quadrillage en cm, coin
     (ou point du cercle) déplaçable ; aire en cm² (formule avec les valeurs, π ≈ 3,14 pour
-    le disque) et périmètre en cm.
+    le disque) et périmètre en cm ;
+  - 5e (`src/components/maths/planche/scenes-5e.jsx`) :
+    - `'symetrie-centrale'` : centre O et triangle ABC déplaçables ; image A′B′C′, segments
+      [AA′] codés (O milieu), longueurs et angles comparés, (AB) // (A′B′) ;
+    - `'angles-paralleles'` : droites (d₁) = (AB), (d₂) = (CD) et sécante (Δ) = (EF) ; choix
+      de la paire (alternes-internes, correspondants, alternes-externes), les deux angles
+      marqués et mesurés en I et J ; dit s'ils sont égaux (droites parallèles) ou non ;
+    - `'parallelogramme'` : A, B, C déplaçables, D = A + C − B ; option `forme`
+      (parallélogramme, rectangle, losange, carré) qui contraint C ; diagonales et centre I
+      codés ; propriétés de la forme choisie et mesures (côtés, demi-diagonales, angles).
 
 Calculs : `src/lib/maths/geometrie.js` (distances, milieu, angle en degrés, alignement,
 projeté orthogonal, symétrique par rapport à une droite, parallélisme et perpendicularité,
@@ -240,10 +250,29 @@ Calculs : `src/lib/maths/sphere.js` (`projeterOrthographique`, `ecrireLatLon`,
 | G8 Géométrie dans l'espace | `solides` |
 | G9 Repérage sur la sphère | `sphere-reperage` |
 
-## 6. Plus tard (5e à Terminale)
+## 5 bis. Ajouts de la 5e
+
+- `diviseurs` : `{ mode = 'diviseurs' | 'crible', nombre = 36 }`. Diviseurs d'un entier de 1
+  à 1 000 par paires (jetons rangés en rectangle), nombre premier ou non, critères de
+  divisibilité par 2, 3, 4, 5, 9 et 10 avec leur raison ; crible d'Ératosthène jusqu'à 100,
+  multiples de 2, 3, 5 puis 7 barrés dans l'ordre. Calculs : `src/lib/maths/arithmetique.js`.
+- `fractions` : `{ mode, a = [n, d], b = [n, d], modes }` avec `mode` parmi `simplifier`,
+  `comparer`, `additionner`, `soustraire`, `multiplier`. Barres partagées en parts égales
+  (jusqu'à 3 unités), carré unité pour le produit, calcul écrit pas à pas. Calculs :
+  `src/lib/maths/arithmetique.js`.
+- `arbre-calcul` accepte les puissances (exposant entier naturel de 0 à 12, écrit « 3² »
+  ou « 3^2 ») : priorité après les parenthèses, avant × et :. Une base négative doit être
+  entre parenthèses ((−2)², et non −2²).
+- `prisme-cylindre` : `{ solide = 'prisme' | 'cylindre', dimensions, patron = true }`.
+  Prisme droit à base triangle rectangle (a, b, h) ou cylindre (r, h) en perspective
+  cavalière, patron, aire de la base, aire latérale et volume avec les valeurs (π ≈ 3,14).
+  Calculs : `src/lib/maths/solides.js` (`prismeTriangle`, `cylindre`). Le cylindre n'est
+  pas au programme de 5e (page ADEM « Géométrie dans l'espace ») : il servira plus tard.
+
+## 6. Plus tard (4e à Terminale)
 
 Même moteur, nouvelles familles ajoutées au contrat quand le programme vérifié les
-demande : fractions, transformations, vecteurs, tableaux de valeurs et courbes de
+demande : transformations, vecteurs, tableaux de valeurs et courbes de
 fonctions (curseurs de paramètres, tangentes), statistiques, probabilités, suites,
 trigonométrie, nombres complexes. Chaque ajout suit les règles de la section 2 et ajoute
 ses calculs testés dans `src/lib/maths`.

@@ -27,6 +27,10 @@ export const WIDGET_IDS = [
   'planche-geometrie',
   'solides',
   'sphere-reperage',
+  // 5e : multiples et diviseurs, fractions, prisme droit et cylindre.
+  'diviseurs',
+  'fractions',
+  'prisme-cylindre',
   // Activités et matériel de SVT (démonstrations dans src/components/svt/registre-svt.js).
   ...WIDGET_IDS_SVT,
 ];

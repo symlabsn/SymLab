@@ -38,7 +38,7 @@
 .svt-oculaire svg { width: 100%; height: 100%; display: block; }
 .svt-reglages { display: grid; gap: 10px; }
 .svt-reglages label { display: grid; gap: 4px; font-size: var(--fs-sm); font-weight: 700; }
-.svt input[type='range'].svt-curseur { width: 100%; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; min-height: 36px; accent-color: var(--lab); }
+/* Curseurs (.svt-curseur) : règle commune du design system dans src/app/theme.css. */
 .svt-legende { font: 700 13px/1 var(--mono, monospace); fill: #0b2a6b; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 
 /* Expériences */

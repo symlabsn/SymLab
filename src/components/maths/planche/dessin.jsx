@@ -186,7 +186,21 @@ export function Rapporteur({ v, O, A, sens, rayon }) {
   );
 }
 
-/** Longueur écrite au milieu de [AB], du côté opposé à `centre`. */
+/** Largeur approchée d'un caractère de .geo-mesure (police à chasse fixe, 12,5 px). */
+const LARGEUR_CARACTERE = 7.6;
+
+/** Décalage horizontal qui garde dans la planche le texte posé en (x + nx·d) avec l'ancre d'Etiquette. */
+function recentrage(v, x, n, d, texte) {
+  const l = String(texte).length * LARGEUR_CARACTERE;
+  const x0 = x + n[0] * d;
+  const [g, dr] = Math.abs(n[0]) < 0.4 ? [x0 - l / 2, x0 + l / 2] : n[0] > 0 ? [x0, x0 + l] : [x0 - l, x0];
+  const [gmin, dmax] = [v.X(PLANCHE.xmin) + 2, v.X(PLANCHE.xmax) - 2];
+  if (g < gmin) return gmin - g;
+  if (dr > dmax) return dmax - dr;
+  return 0;
+}
+
+/** Longueur écrite au milieu de [AB], du côté opposé à `centre`, ramenée dans la planche si besoin. */
 export function Cote({ v, a, b, centre, texte, d = 12 }) {
   const [ax, ay] = v.P(a);
   const [bx, by] = v.P(b);
@@ -197,7 +211,7 @@ export function Cote({ v, a, b, centre, texte, d = 12 }) {
   const my = (ay + by) / 2;
   if ((cx - mx) * n[0] + (cy - my) * n[1] > 0) n = [uy, -ux];
   return (
-    <Etiquette x={mx} y={my} n={n} d={d} className="geo-txt geo-mesure">
+    <Etiquette x={mx + recentrage(v, mx, n, d, texte)} y={my} n={n} d={d} className="geo-txt geo-mesure">
       {texte}
     </Etiquette>
   );

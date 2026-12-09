@@ -1,13 +1,22 @@
-// Expressions numériques du collège : + − × : et parenthèses, nombres décimaux écrits à la
+// Expressions numériques du collège : + − × :, puissances (exposant entier naturel, écrit
+// en exposant « 3² » ou après « ^ » : 3^2) et parenthèses, nombres décimaux écrits à la
 // française. Valeurs exactes (fractions de BigInt), étapes de calcul selon les priorités :
-// d'abord les parenthèses les plus intérieures, puis × et : de gauche à droite, puis + et −
-// de gauche à droite. Fonctions pures, sans React (src/components/maths/ArbreCalcul.jsx).
+// d'abord les parenthèses les plus intérieures, puis les puissances, puis × et : de gauche à
+// droite, puis + et − de gauche à droite. Fonctions pures, sans React
+// (src/components/maths/ArbreCalcul.jsx).
 import { ecrireEchelle } from './operations';
 
 const SYMBOLES = { '+': '+', '−': '−', '×': '×', ':': ':' };
-const PRIORITE = { '+': 1, '−': 1, '×': 2, ':': 2 };
+const PRIORITE = { '+': 1, '−': 1, '×': 2, ':': 2, '^': 3 };
 const MAX_LONGUEUR = 80;
 const MAX_OPERATIONS = 12;
+export const MAX_EXPOSANT = 12;
+const MAX_CHIFFRES = 15;
+
+const EXPOSANTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Écriture en exposant d'un entier naturel : 12 → « ¹² ». */
+export const enExposant = (k) => String(k).replace(/\d/g, (c) => EXPOSANTS[Number(c)]);
+const lireExposant = (t) => Number(t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => EXPOSANTS.indexOf(c)));
 
 // --- Fractions exactes --------------------------------------------------------------
 
@@ -34,6 +43,8 @@ const OPERER = {
   '−': (a, b) => fraction(a.n * b.d - b.n * a.d, a.d * b.d),
   '×': (a, b) => fraction(a.n * b.n, a.d * b.d),
   ':': (a, b) => fraction(a.n * b.d, a.d * b.n),
+  // b est l'exposant : un entier naturel.
+  '^': (a, b) => fraction(a.n ** b.n, a.d ** b.n),
 };
 
 /** Écriture d'une fraction : décimale exacte si elle tombe juste (au plus 6 décimales), sinon arrondie au millième. */
@@ -83,6 +94,11 @@ function decouper(texte) {
       if (ent.replace(/^0+/, '').length > 7) return { erreur: `Le nombre ${m[0]} est trop grand.` };
       jetons.push({ type: 'nombre', f: fraction(BigInt(ent + dec), 10n ** BigInt(dec.length)), texte: dec ? `${Number(ent)},${dec}` : String(Number(ent)) });
       i += m[0].length;
+    } else if (EXPOSANTS.includes(c) || c === '^') {
+      const e = c === '^' ? /^\^(\d+)/.exec(s.slice(i)) : /^[⁰¹²³⁴⁵⁶⁷⁸⁹]+/.exec(s.slice(i));
+      if (!e) return { erreur: 'Après « ^ », écris l’exposant : un nombre entier, comme dans 2^3.' };
+      jetons.push({ type: 'exposant', k: c === '^' ? Number(e[1]) : lireExposant(e[0]) });
+      i += e[0].length;
     } else if (SYMBOLES[c]) {
       jetons.push({ type: 'op', op: c });
       i += 1;
@@ -92,7 +108,7 @@ function decouper(texte) {
     } else if (c === ',' || c === '.') {
       return { erreur: 'Une virgule doit être entre deux chiffres, comme dans 2,5.' };
     } else {
-      return { erreur: `Le caractère « ${c} » n’est pas compris. Utilise des nombres, + − × : et des parenthèses.` };
+      return { erreur: `Le caractère « ${c} » n’est pas compris. Utilise des nombres, + − × :, des exposants (² ³ ou ^) et des parenthèses.` };
     }
   }
   return { jetons };
@@ -100,7 +116,8 @@ function decouper(texte) {
 
 /**
  * Arbre d'une expression. Nœuds : { id, type: 'nombre', f, texte } ou
- * { id, type: 'op', op, gauche, droite, par } (par : écrit entre parenthèses).
+ * { id, type: 'op', op, gauche, droite, par } (par : écrit entre parenthèses). Pour une
+ * puissance, op vaut '^' et droite est l'exposant (un nombre entier naturel).
  */
 export function analyserExpression(texte) {
   const lu = decouper(texte);
@@ -138,7 +155,27 @@ export function analyserExpression(texte) {
       return e;
     }
     if (j.type === ')') erreur('Une parenthèse « ) » est fermée sans avoir été ouverte, ou elle est vide.');
+    if (j.type === 'exposant') erreur('Un exposant doit suivre un nombre ou une parenthèse fermée, comme dans 5² ou (2 + 3)².');
     return erreur(`Il manque un nombre avant « ${j.op} ».`);
+  }
+
+  // Une base (nombre ou parenthèse) suivie éventuellement d'un exposant.
+  function puissance() {
+    const debut = voir();
+    const base = facteur();
+    const e = voir();
+    if (e?.type !== 'exposant') return base;
+    if (base.type === 'nombre' && debut?.type === 'op' && debut.op === '−') {
+      const sans = base.texte.slice(1);
+      erreur(`Écris (${base.texte})${enExposant(e.k)} pour élever ${base.texte} à la puissance ${e.k}. Sans parenthèses, ${base.texte}${enExposant(e.k)} désigne l’opposé de ${sans}${enExposant(e.k)}.`);
+    }
+    pos += 1;
+    if (voir()?.type === 'exposant') erreur('Deux exposants à la suite : mets des parenthèses, par exemple (2²)³.');
+    if (e.k > MAX_EXPOSANT) erreur(`L’exposant ${e.k} est trop grand : ${MAX_EXPOSANT} au plus.`);
+    operations += 1;
+    if (operations > MAX_OPERATIONS) erreur(`Ce calcul a trop d’opérations : ${MAX_OPERATIONS} au plus.`);
+    const k = { id: id++, type: 'nombre', f: fraction(BigInt(e.k)), texte: String(e.k), exposant: true };
+    return { id: id++, type: 'op', op: '^', gauche: base, droite: k, par: false };
   }
 
   function binaire(suivant, ops) {
@@ -154,7 +191,7 @@ export function analyserExpression(texte) {
     return g;
   }
 
-  const produit = () => binaire(facteur, ['×', ':']);
+  const produit = () => binaire(puissance, ['×', ':']);
   const somme = () => binaire(produit, ['+', '−']);
 
   try {
@@ -205,7 +242,9 @@ function operationsRestantes(n, acc = []) {
 function raison({ n, p }, arbre) {
   const ops = operationsRestantes(arbre);
   if (ops.length === 1) return 'Il ne reste qu’une opération.';
-  if (p > 0) return 'On calcule d’abord ce qui est entre parenthèses.';
+  // Une puissance sans parenthèses à elle, mais dans les parenthèses d'un calcul plus grand.
+  if (p > 0) return PRIORITE[n.op] === 3 && !n.par ? 'Dans les parenthèses, on calcule d’abord les puissances.' : 'On calcule d’abord ce qui est entre parenthèses.';
+  if (PRIORITE[n.op] === 3) return 'On calcule d’abord les puissances.';
   if (PRIORITE[n.op] === 2) {
     return ops.some((o) => PRIORITE[o] === 1)
       ? 'La multiplication et la division passent avant l’addition et la soustraction.'
@@ -224,14 +263,21 @@ function remplacer(n, cible, feuille) {
 export function ecrireExpression(arbre, actif = null) {
   const segs = [];
   const premiere = { vue: false };
-  const ecrire = (n, marque) => {
+  const ecrire = (n, marque, base = false) => {
     if (n.type === 'nombre') {
-      const t = /^[−+]/.test(n.texte) && premiere.vue ? `(${n.texte})` : n.texte;
+      const t = /^[−+]/.test(n.texte) && (premiere.vue || base) ? `(${n.texte})` : n.texte;
       premiere.vue = true;
       segs.push({ t, actif: marque });
       return;
     }
     const m = marque || n === actif;
+    if (n.op === '^') {
+      if (n.par) segs.push({ t: '(', actif: marque });
+      ecrire(n.gauche, m, true);
+      segs.push({ t: enExposant(n.droite.texte), actif: m });
+      if (n.par) segs.push({ t: ')', actif: marque });
+      return;
+    }
     if (n.par) segs.push({ t: '(', actif: marque });
     ecrire(n.gauche, m);
     segs.push({ t: ` ${n.op} `, actif: m });
@@ -263,7 +309,11 @@ export function etapesDeCalcul(arbre) {
     const { n } = choix;
     const { gauche: g, droite: d, op } = n;
     if (op === ':' && g && d.f.n === 0n) return { ok: false, erreur: `Division par 0 (${g.texte} : 0) : ce calcul n’a pas de sens.`, etapes };
+    if (op === '^' && g.f.n === 0n && d.f.n === 0n) return { ok: false, erreur: 'L’écriture 0⁰ n’est pas utilisée au collège : choisis un autre exposant.', etapes };
     const f = OPERER[op](g.f, d.f);
+    if (String(absB(f.n)).length > MAX_CHIFFRES || String(f.d).length > MAX_CHIFFRES) {
+      return { ok: false, erreur: 'Ce calcul donne un nombre trop grand pour être écrit en entier ici.', etapes };
+    }
     const v = ecrireValeur(f);
     const gt = /^[−+]/.test(g.texte) ? `(${g.texte})` : g.texte;
     const dt = /^[−+]/.test(d.texte) ? `(${d.texte})` : d.texte;
@@ -272,9 +322,12 @@ export function etapesDeCalcul(arbre) {
     const avant = ecrireExpression(courant, n);
     const pourquoi = raison(choix, courant);
     courant = remplacer(courant, n, feuille);
+    // Une puissance s'écrit aussi comme un produit de facteurs égaux : 2⁴ = 2 × 2 × 2 × 2 = 16.
+    const k = op === '^' ? Number(d.f.n) : 0;
+    const produitDeveloppe = k >= 2 && k <= 6 ? ` = ${Array(k).fill(gt).join(' × ')}` : '';
     etapes.push({
       avant,
-      calcul: `${gt} ${op} ${dt} ${v.exact ? '=' : '≈'} ${v.texte}`,
+      calcul: op === '^' ? `${gt}${enExposant(k)}${produitDeveloppe} ${v.exact ? '=' : '≈'} ${v.texte}` : `${gt} ${op} ${dt} ${v.exact ? '=' : '≈'} ${v.texte}`,
       apres: texteSegments(ecrireExpression(courant)),
       id: n.id,
       valeur: v.texte,
@@ -312,6 +365,13 @@ export function disposerArbre(arbre) {
       return p;
     }
     const g = placer(n.gauche);
+    if (n.op === '^') {
+      // L'exposant n'est pas une colonne : la puissance se place sous sa base.
+      const p = { id: n.id, x: g.x, h: g.h + 1, feuille: false, texte: enExposant(n.droite.texte), op: n.op };
+      noeuds.push(p);
+      liens.push([n.id, n.gauche.id]);
+      return p;
+    }
     const d = placer(n.droite);
     const p = { id: n.id, x: (g.x + d.x) / 2, h: Math.max(g.h, d.h) + 1, feuille: false, texte: n.op, op: n.op };
     noeuds.push(p);

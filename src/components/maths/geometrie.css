@@ -314,12 +314,4 @@
   fill: none;
 }
 
-/* Curseurs : les anciennes règles des champs sur téléphone (globals.css) les encadrent. */
-.geo input[type='range'].geo-curseur {
-  accent-color: var(--lab);
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  min-height: 36px;
-}
+/* Curseurs (.geo-curseur) : règle commune du design system dans src/app/theme.css. */
