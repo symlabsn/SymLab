@@ -119,7 +119,7 @@ export default function Accueil() {
       <section className="acc-hero" aria-labelledby="acc-titre">
         <div className="acc-hero-in">
           <div className="acc-hero-texte">
-            <h1 id="acc-titre">Comprendre les sciences en les expérimentant</h1>
+            <h1 id="acc-titre">Ton laboratoire de sciences entre les mains</h1>
             <p className="acc-hero-sous">Simulations • Expériences • Apprentissage interactif</p>
             <Link href="/bibliotheque" className="acc-cta">
               Commencer maintenant <ArrowRight size={18} aria-hidden="true" />
