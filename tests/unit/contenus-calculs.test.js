@@ -33,7 +33,9 @@ const normaliser = (t) =>
     .replace(/\\[,;!]/g, ' ')
     .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' ($1 : $2) ')
     .replace(/\\text\{[^}]*\}/g, ' ')
-    .replace(/(\d|\s|\()-(?=\s|\d|\()/g, '$1−')
+    // Fractions écrites en ligne (4e) : « 3/4 » vaut 3 : 4.
+    .replace(/(\d+)\/(\d+)/g, ' ($1 : $2) ')
+    .replace(/(\d|\s|\(|\$|\{|=)-(?=\s|\d|\()/g, '$1−')
     .replace(/\*\*/g, '')
     // Les degrés se calculent comme des nombres : « 130° : 2 = 65° ».
     .replace(/(\d) ?°/g, '$1')
@@ -56,7 +58,8 @@ const RELATIONS = {
 const UNITES_DE_COMPTE = /^\s*(dixièmes?|centièmes?|millièmes?|dizaines?|centaines?|milliers?|unités?|fois|%)/;
 const OPERATEURS = /[+−×:…?=<>≤≥]/;
 // Avant un calcul, « : » est une ponctuation (« Le plus grand est 6,7 : 6,7 > 6,68 »).
-const OPERATEURS_AVANT = /[+−×…?=<>≤≥]/;
+// « / » : le nombre qui suit est le dénominateur d'une fraction littérale (« 3x/4 »).
+const OPERATEURS_AVANT = /[+−×…?=<>≤≥/]/;
 
 function analyser(texte) {
   const fautes = [];
@@ -66,17 +69,26 @@ function analyser(texte) {
     const avant = t.slice(0, m.index).trimEnd().slice(-1);
     const apres = t.slice(m.index + m[0].length);
     if (OPERATEURS_AVANT.test(avant) || OPERATEURS.test(apres.trimStart().charAt(0)) || UNITES_DE_COMPTE.test(apres)) continue;
-    const r = verifier(m[0]);
+    let chaine = m[0];
+    // « f(3) = 2 × 3 » : f(3) est une valeur de fonction, pas un calcul ; « 4x − 4 = 7 × 4 − 12 » :
+    // le premier membre est une expression littérale. Dans les deux cas, on ne vérifie que la suite.
+    const fonction = chaine.startsWith('(') && /\p{L}/u.test(t.charAt(m.index - 1));
+    const litteral = chaine.startsWith('−') && /[\p{L})²³⁰¹⁴⁵⁶⁷⁸⁹]/u.test(avant);
+    if (fonction || litteral) {
+      chaine = chaine.slice(chaine.search(/[=<>≤≥]/) + 1);
+      if (!/[=<>≤≥]/.test(chaine)) continue;
+    }
+    const r = verifier(chaine);
     if (!r) continue;
     verifiees += 1;
     if (r.juste) continue;
     // « : » peut aussi être une ponctuation au début du calcul : on réessaie après chacun.
-    const i = m[0].search(/[=<>≤≥]/);
+    const i = chaine.search(/[=<>≤≥]/);
     let juste = false;
-    for (let deux = m[0].indexOf(' : '); deux >= 0 && deux < i && !juste; deux = m[0].indexOf(' : ', deux + 1)) {
-      juste = Boolean(verifier(m[0].slice(deux + 3))?.juste);
+    for (let deux = chaine.indexOf(' : '); deux >= 0 && deux < i && !juste; deux = chaine.indexOf(' : ', deux + 1)) {
+      juste = Boolean(verifier(chaine.slice(deux + 3))?.juste);
     }
-    if (!juste) fautes.push(m[0].trim());
+    if (!juste) fautes.push(chaine.trim());
   }
   return { fautes, verifiees };
 }
@@ -109,6 +121,13 @@ describe('Égalités numériques des chapitres', () => {
     expect(egalitesFausses('On a 2⁵ = 32, $3^2 + 4^{2} = 5^2$ et 10³ = 1 000.')).toEqual([]);
     expect(egalitesFausses('Faux : 2³ = 6.')).toEqual(['2³ = 6']);
     expect(egalitesFausses('Un carré de 3 cm de côté : A = 3² = 9 cm².')).toEqual([]);
+    // Valeurs de fonctions (4e) : « h(5) » n'est pas le nombre 5.
+    expect(egalitesFausses('On a h(5) = 20 et f(4) = 2,5 × 4 = 10.')).toEqual([]);
+    expect(egalitesFausses('g(35) = 0,4 × 35 = 15')).toEqual(['0,4 × 35 = 15']);
+    expect(egalitesFausses('On a 3/4 = 9/12 = 0,75, $-3 = \\frac{-6}{2}$ et −2/3 < −1/2.')).toEqual([]);
+    expect(egalitesFausses('Faux : 1/8 = 0,8.')).toHaveLength(1);
+    expect(egalitesFausses('$7x^2 + 4x - 4 = 7 \\times 4 - 8 - 4 = 16$ et 3x/4 = 15')).toEqual([]);
+    expect(egalitesFausses('$4x - 4 = 7 \\times 4 - 1 = 26$')).toEqual(['7 × 4 − 1 = 26']);
   });
 
   let total = 0;

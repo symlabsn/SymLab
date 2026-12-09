@@ -34,7 +34,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 |---|---|---|---|
 | 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer (6 simulations rattachées ailleurs) | ✅ 12/12 avec fiches (brouillons non relus) |
 | 5e | ✅ 15/15 (brouillons non relus) | ➖ à confirmer | ✅ 12/12 avec fiches (brouillons non relus) |
-| 4e | ⏳ | ⏳ | ⏳ |
+| 4e | ✅ 14/14 (brouillons non relus) | 🔄 | ⏳ |
 | 3e | ⏳ | ⏳ | ⏳ |
 | Seconde S | ⏳ | ⏳ | ⏳ |
 | Première S1 | ⏳ | ⏳ | ⏳ |

@@ -23,5 +23,6 @@ Pour chaque chapitre : fiche à `interactive_draft` et `contenu: true`
 d'activité (`fiche`) est obligatoire (`problemesFiche`).
 
 Dernier lot terminé : lot 4 (collège 5e).
-Dernière classe et matière terminées : 5e, SVT (12 leçons sur 12, brouillons non relus).
-Prochain travail : 4e, mathématiques, premier chapitre du référentiel `maths-4e`.
+Dernière classe et matière terminées : 4e, mathématiques (14 chapitres sur 14, brouillons
+non relus).
+Prochain travail : 4e, physique-chimie, premier chapitre du référentiel `pc-4e`.

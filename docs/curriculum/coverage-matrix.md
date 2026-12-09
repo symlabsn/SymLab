@@ -15,7 +15,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 |---|---|---|---|
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
-| 4e | 14 : 14 à venir | 12 : 12 à venir | 13 : 13 à venir |
+| 4e | 14 : 14 brouillons interactifs | 12 : 12 à venir | 13 : 13 à venir |
 | 3e | 13 : 13 à venir | 11 : 11 à venir | 15 : 15 à venir |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
 | 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
@@ -23,7 +23,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 280 à venir, 58 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 266 à venir, 72 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -122,20 +122,20 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| A1 | Nombres rationnels | À venir | non | non | - | - |
-| A2 | Calcul algébrique | À venir | non | non | - | - |
-| A3 | Équations à une inconnue | À venir | non | non | - | - |
-| A4 | Inéquations et systèmes de deux inéquations à une inconnue | À venir | non | non | - | - |
-| A5 | Applications linéaires | À venir | non | non | - | - |
-| A6 | Statistique | À venir | non | non | - | - |
-| G1 | Distance | À venir | non | non | - | - |
-| G2 | Droites des milieux | À venir | non | non | - | - |
-| G3 | Droites remarquables dans un triangle | À venir | non | non | - | - |
-| G4 | Triangle rectangle | À venir | non | non | - | - |
-| G5 | Translations et vecteurs | À venir | non | non | - | - |
-| G6 | Projection orthogonale dans le plan | À venir | non | non | - | - |
-| G7 | Rotations, polygones réguliers | À venir | non | non | - | - |
-| G8 | Géométrie dans l’espace | À venir | non | non | - | - |
+| A1 | Nombres rationnels | Brouillon interactif | oui | oui | - | - |
+| A2 | Calcul algébrique | Brouillon interactif | oui | oui | - | - |
+| A3 | Équations à une inconnue | Brouillon interactif | oui | oui | - | - |
+| A4 | Inéquations et systèmes de deux inéquations à une inconnue | Brouillon interactif | oui | oui | - | - |
+| A5 | Applications linéaires | Brouillon interactif | oui | oui | - | - |
+| A6 | Statistique | Brouillon interactif | oui | oui | - | - |
+| G1 | Distance | Brouillon interactif | oui | oui | - | - |
+| G2 | Droites des milieux | Brouillon interactif | oui | oui | - | - |
+| G3 | Droites remarquables dans un triangle | Brouillon interactif | oui | oui | - | - |
+| G4 | Triangle rectangle | Brouillon interactif | oui | oui | - | - |
+| G5 | Translations et vecteurs | Brouillon interactif | oui | oui | - | - |
+| G6 | Projection orthogonale dans le plan | Brouillon interactif | oui | oui | - | - |
+| G7 | Rotations, polygones réguliers | Brouillon interactif | oui | oui | - | - |
+| G8 | Géométrie dans l’espace | Brouillon interactif | oui | oui | - | - |
 
 ### Physique-Chimie, 4e (`pc-4e`)
 

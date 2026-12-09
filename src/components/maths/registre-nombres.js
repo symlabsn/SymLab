@@ -1,6 +1,7 @@
 // Visualisations « nombres et calculs » (collège) : opérations posées, division, aire
 // d'un produit, arbre de calcul, proportionnalité, repère du plan ; en 5e, multiples et
-// diviseurs, fractions.
+// diviseurs, fractions ; en 4e, identités remarquables, balance (équations), inéquations,
+// statistique.
 // Contrat : docs/math/math-visualization-plan.md (section « Nombres et calculs »).
 export const WIDGETS_NOMBRES = {
   'operation-posee': () => import('./OperationPosee'),
@@ -11,6 +12,10 @@ export const WIDGETS_NOMBRES = {
   'repere-plan': () => import('./ReperePlan'),
   diviseurs: () => import('./Diviseurs'),
   fractions: () => import('./Fractions'),
+  identites: () => import('./Identites'),
+  balance: () => import('./Balance'),
+  intervalles: () => import('./Intervalles'),
+  statistique: () => import('./Statistique'),
 };
 
 export const DEMOS_NOMBRES = {
@@ -53,5 +58,25 @@ export const DEMOS_NOMBRES = {
     titre: 'Fractions : simplifier, comparer, calculer',
     description: 'Des barres partagées en parts égales pour simplifier, comparer, additionner et soustraire deux fractions, et le carré unité pour les multiplier.',
     props: { mode: 'additionner', a: [1, 6], b: [3, 4] },
+  },
+  identites: {
+    titre: 'Identités remarquables et double distributivité',
+    description: 'Un carré ou un rectangle découpé en morceaux : (a + b)², (a − b)², (a + b)(a − b) et (a + b)(c + d) lus comme des aires, avec le calcul pour les valeurs choisies.',
+    props: { identite: 'carre-somme', a: 5, b: 2 },
+  },
+  balance: {
+    titre: 'Balance et équations',
+    description: 'Une balance en équilibre avec des boîtes de masse x et des masses de 1 : la même opération sur les deux plateaux jusqu’à trouver x, et l’essai d’une valeur.',
+    props: { equations: [[3, 4, 1, 10], [2, 5, 0, 11], [5, 2, 2, 14]] },
+  },
+  intervalles: {
+    titre: 'Inéquations et systèmes',
+    description: 'Les étapes de la résolution de ax + b < cx + d (le sens change quand on divise par un nombre négatif) et les solutions coloriées sur une droite graduée.',
+    props: { mode: 'resoudre', a: -3, b: 5, signe: '>=', c: 4, d: -1 },
+  },
+  statistique: {
+    titre: 'Statistique : tableaux et diagrammes',
+    description: 'Effectifs, fréquences, effectifs cumulés, mode et moyenne d’une série fictive, en diagramme en bâtons ou en diagramme circulaire.',
+    props: { serie: 'notes', graphique: 'batons' },
   },
 };

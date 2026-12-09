@@ -222,3 +222,32 @@ test('SVT 5e, aliments : le test du papier révèle les lipides, la valeur éner
   await expect(energie.getByRole('group', { name: 'Fruit' })).toContainText('= 527 kJ');
   await expect(energie.locator('.svt-bilan')).toContainText(/Total du repas : 2\s967 kJ/);
 });
+
+// Lot 5 : maths 4e (calculs testés dans tests/unit/maths-4e.test.js).
+const MATHS4 = '/bibliotheque/4e/mathematiques/';
+
+test('Maths 4e, balance : chaque opération est faite sur les deux plateaux, jusqu’à x = 3', async ({ page }) => {
+  await page.goto(`${MATHS4}a3-equations-a-une-inconnue`);
+  const fig = await visualisation(page, 0);
+  await fig.getByRole('button', { name: 'Enlever une boîte x de chaque plateau' }).click();
+  await fig.getByRole('button', { name: 'Enlever 4 de chaque plateau' }).click();
+  await fig.getByRole('button', { name: 'Partager chaque plateau en 2 parts égales' }).click();
+  await expect(fig.locator('.nb-conclusion')).toContainText('La solution est 3.');
+});
+
+test('Maths 4e, inéquation : diviser par un nombre négatif change le sens de l’inégalité', async ({ page }) => {
+  await page.goto(`${MATHS4}a4-inequations-et-systemes-de-deux-inequations-a-une-inconnue`);
+  const fig = await visualisation(page, 0);
+  await expect(fig).toContainText('le sens de l’inégalité change');
+  await expect(fig.locator('.nb-conclusion').first()).toContainText('x ≤ 6/7');
+});
+
+test('Maths 4e, statistique : changer un effectif recalcule l’effectif total, le mode et la moyenne', async ({ page }) => {
+  await page.goto(`${MATHS4}a6-statistique`);
+  const fig = await visualisation(page, 0);
+  await expect(fig).toContainText('effectif total N = 25');
+  await fig.getByLabel('Effectif de 16').fill('7');
+  await expect(fig).toContainText('effectif total N = 30');
+  await expect(fig).toContainText('Mode : 10 et 16');
+  await expect(fig.locator('.nb-legende')).toContainText('11,8');
+});

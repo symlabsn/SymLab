@@ -31,6 +31,11 @@ export const WIDGET_IDS = [
   'diviseurs',
   'fractions',
   'prisme-cylindre',
+  // 4e : identités remarquables, balance, inéquations, statistique.
+  'identites',
+  'balance',
+  'intervalles',
+  'statistique',
   // Activités et matériel de SVT (démonstrations dans src/components/svt/registre-svt.js).
   ...WIDGET_IDS_SVT,
 ];

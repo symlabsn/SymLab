@@ -315,3 +315,35 @@
 }
 
 /* Curseurs (.geo-curseur) : règle commune du design system dans src/app/theme.css. */
+
+/* 4e : pointes des vecteurs, second cercle (circonscrit, inscrit), arc d'une rotation. */
+.geo-pointe {
+  stroke-linejoin: round;
+  stroke-dasharray: none;
+}
+
+.geo-trait.geo-pointe {
+  fill: var(--lab-strong);
+}
+
+.geo-trait-2.geo-pointe {
+  fill: var(--ok);
+}
+
+.geo-trait-3.geo-pointe {
+  fill: var(--bad);
+}
+
+.geo-tirets.geo-pointe {
+  fill: var(--muted);
+}
+
+.geo-cercle.geo-cercle-2 {
+  fill: none;
+  stroke: var(--ok);
+  stroke-dasharray: 6 4;
+}
+
+.geo-arc.geo-arc-rotation {
+  stroke-dasharray: 4 3;
+}

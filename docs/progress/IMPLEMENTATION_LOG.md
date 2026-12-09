@@ -215,3 +215,33 @@ Les heures sont celles de Dakar (UTC).
   sédimentation, perméabilité, roches et sables, aliments testés en interaction). Pages
   vérifiées à 390 px et 1440 px, aucune erreur de console.
 
+
+### Lot 5 : collège 4e, mathématiques
+
+- **Calculs** (`src/lib/maths/`) : `algebre.js` (identités remarquables et double
+  distributivité, modèle des aires), `equations.js` (balance, résolution de ax + b = cx + d),
+  `inequations.js` (sens de l'inégalité, intervalles, systèmes), `statistique.js`
+  (dépouillement, fréquences, effectifs cumulés, moyenne, mode, secteurs),
+  `geometrie-4e.js` (droite et cercle, centres du triangle, Pythagore, translation,
+  rotation, polygones réguliers, arcs, section d'une sphère). Testés par
+  `tests/unit/maths-4e.test.js` (19 tests).
+- **Visualisations** : `Identites.jsx` (carrés et rectangles des identités, bande déplacée
+  pour (a + b)(a − b)), `Balance.jsx` (opérations faites sur les deux plateaux, essai d'une
+  valeur), `Intervalles.jsx` (étapes de résolution, changement de sens en rouge, droite des
+  solutions, systèmes), `Statistique.jsx` (tableau modifiable, bâtons, diagramme
+  circulaire, moyenne et mode ; séries fictives). Démonstrations dans `/maths/visualisations`.
+- **Planche de géométrie** : 8 scènes 4e (`src/components/maths/planche/scenes-4e.jsx`) :
+  droite et cercle, droites des milieux, droites remarquables, Pythagore et sa réciproque,
+  translation, projection orthogonale, rotation, polygones réguliers.
+- **Chapitres A1 à A6 et G1 à G8** (`src/contenus/maths-4e/`) : contenus originaux au
+  statut `interactive_draft`, notions vérifiées sur les pages ADEM 4e en ligne (lien
+  seulement), sans reprise de texte ni d'exercice. Fiches dans
+  `src/modules/courses/fiches/maths-4e.js` (ancien cours `math-4e` relié).
+- **Contrôle des calculs écrits** : fractions écrites en ligne (« 3/4 »), valeurs de
+  fonctions (« f(3) ») et premiers membres littéraux reconnus.
+- **Retouches après relecture des captures** : plus de « = ≈ » dans les phrases des
+  scènes ; noms des centres du triangle (O, H, G, I) placés dans l'angle libre ; points de
+  départ déplacés pour que les noms ne se chevauchent pas (distance, droites
+  remarquables, projection, rotation) ; tableau statistique sans défilement à 390 px.
+- **Tests** : `npx vitest run` : 632 sur 632 ; lint propre ; 3 tests de bout en bout
+  ajoutés (balance, inéquation, statistique) et 19 pages 4e dans le test de fumée.
