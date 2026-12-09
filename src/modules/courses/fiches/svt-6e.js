@@ -14,7 +14,8 @@ const FICHES = {
   L8: { statut: 'content_draft', ancienCours: ancien('bio-t4-l8') },
   L9: { statut: 'content_draft', ancienCours: ancien('bio-t5-l9') },
   L10: { statut: 'content_draft', ancienCours: ancien('bio-t5-l10') },
-  L11: { statut: 'content_draft', ancienCours: ancien('bio-t5-l11') },
+  // Eau potable et prévention du choléra : simulation autrefois rangée en « 6e physique-chimie ».
+  L11: { statut: 'content_draft', ancienCours: ancien('bio-t5-l11'), simulations: ['water-purification'] },
   L12: { statut: 'content_draft', ancienCours: ancien('geo-t6-l12') },
 };
 

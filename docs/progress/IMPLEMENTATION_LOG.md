@@ -126,3 +126,16 @@ Les heures sont celles de Dakar (UTC).
   de fumée, et un test clavier de la planche de géométrie) ; `chapitre.spec.js` sur
   ordinateur : 5 sur 5. Les 19 pages vérifiées à 390 px et 1440 px : visualisations
   actives, aucun débordement, aucune erreur de console.
+
+### Lot 3 : collège 6e, physique-chimie
+
+- Pas de physique-chimie en 6e (programme d'août 2008, à confirmer) : la page
+  `/bibliotheque/6e/physique-chimie` l'explique et dit où sont passées les simulations.
+- Les six simulations rangées en « 6e physique-chimie » sont reclassées dans le catalogue
+  (`src/app/simulations/curriculum.js`) et rattachées à un chapitre par sa fiche
+  (`simulations: [...]` dans `src/modules/courses/fiches/svt-6e.js`, `pc-4e.js`,
+  `pc-2nde-s.js`) : tableau dans `docs/curriculum/validation-log.md`. Rien n'est supprimé.
+- La liste des chapitres d'une matière affiche les simulations liées à chaque chapitre,
+  avec la mention « version précédente, non relue ». La matrice de couverture compte ces
+  simulations.
+

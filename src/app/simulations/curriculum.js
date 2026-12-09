@@ -63,48 +63,8 @@ export const simulationsCurriculum = {
                                 icon: "🐢",
                                 image: "/simulations/vertebrate-classification.png",
                                 tags: ["animaux", "classification", "zoologie"]
-                            }
-                        ]
-                    },
-                    physique: {
-                        title: "Physique-Chimie",
-                        simulations: [
-                            {
-                                id: "states-of-matter",
-                                title: "États de la Matière",
-                                description: "Observez les transitions solide-liquide-gaz au niveau moléculaire",
-                                difficulty: "facile",
-                                duration: "15 min",
-                                icon: "💧",
-                                tags: ["matière", "température", "molécules"]
                             },
-                            {
-                                id: "simple-circuits",
-                                title: "Circuits Électriques Simples",
-                                description: "Construisez et testez des circuits avec piles et ampoules",
-                                difficulty: "facile",
-                                duration: "20 min",
-                                icon: "💡",
-                                tags: ["électricité", "circuit", "courant"]
-                            },
-                            {
-                                id: "mixture-separation",
-                                title: "Séparation des Mélanges",
-                                description: "Expérimentez la filtration, décantation et évaporation",
-                                difficulty: "facile",
-                                duration: "20 min",
-                                icon: "🧪",
-                                tags: ["chimie", "mélanges", "expérience"]
-                            },
-                            {
-                                id: "volume-mass",
-                                title: "Masse et Volume",
-                                description: "Apprenez à mesurer et différencier masse et volume",
-                                difficulty: "facile",
-                                duration: "15 min",
-                                icon: "⚖️",
-                                tags: ["mesures", "physique", "balance"]
-                            },
+                            // Rattachée à la leçon L11 « Le choléra » (eau potable) ; classée en 6e physique-chimie jusqu'en décembre 2026.
                             {
                                 id: "water-purification",
                                 title: "Purification de l'Eau",
@@ -113,15 +73,6 @@ export const simulationsCurriculum = {
                                 duration: "25 min",
                                 icon: "💧",
                                 tags: ["eau", "environnement", "santé"]
-                            },
-                            {
-                                id: "simple-machines",
-                                title: "Machines Simples",
-                                description: "Leviers et poulies",
-                                difficulty: "facile",
-                                duration: "20 min",
-                                icon: "🏗️",
-                                tags: ["physique", "force", "levier"]
                             }
                         ]
                     },
@@ -398,6 +349,43 @@ export const simulationsCurriculum = {
                                 icon: "☀️",
                                 image: "/simulations/pc4e/light-propagation-pc4.png",
                                 tags: ["optique", "ombre", "lumière"]
+                            },
+                            // Rattachées aux chapitres C1, C2, P2 et P5 de 4e ; classées en 6e physique-chimie jusqu'en décembre 2026 (pas de physique-chimie en 6e).
+                            {
+                                id: "mixture-separation",
+                                title: "Séparation des Mélanges",
+                                description: "Expérimentez la filtration, décantation et évaporation",
+                                difficulty: "facile",
+                                duration: "20 min",
+                                icon: "🧪",
+                                tags: ["chimie", "mélanges", "expérience"]
+                            },
+                            {
+                                id: "states-of-matter",
+                                title: "États de la Matière",
+                                description: "Observez les transitions solide-liquide-gaz au niveau moléculaire",
+                                difficulty: "facile",
+                                duration: "15 min",
+                                icon: "💧",
+                                tags: ["matière", "température", "molécules"]
+                            },
+                            {
+                                id: "volume-mass",
+                                title: "Masse et Volume",
+                                description: "Apprenez à mesurer et différencier masse et volume",
+                                difficulty: "facile",
+                                duration: "15 min",
+                                icon: "⚖️",
+                                tags: ["mesures", "physique", "balance"]
+                            },
+                            {
+                                id: "simple-circuits",
+                                title: "Circuits Électriques Simples",
+                                description: "Construisez et testez des circuits avec piles et ampoules",
+                                difficulty: "facile",
+                                duration: "20 min",
+                                icon: "💡",
+                                tags: ["électricité", "circuit", "courant"]
                             }
                         ]
                     },
@@ -821,7 +809,17 @@ export const simulationsCurriculum = {
                             // P13 à P15 - Optique
                             { id: "propagation-lumiere-2nde", title: "💡 Propagation de la Lumière", description: "Rayons lumineux et ombres", duration: "25 min", icon: "💡", image: "/simulations/physique-2nde/propagation-lumiere.png", tags: ["optique", "lumière"] },
                             { id: "reflexion-refraction-2nde", title: "🌈 Réflexion et Réfraction", description: "Lois de Snell-Descartes", duration: "30 min", icon: "🌈", image: "/simulations/physique-2nde/reflexion-refraction.png", tags: ["optique", "réfraction"] },
-                            { id: "lentilles-2nde", title: "🔍 Lentilles Minces", description: "Images et formule de conjugaison", duration: "35 min", icon: "🔍", image: "/simulations/physique-2nde/lentilles.png", tags: ["optique", "lentilles"] }
+                            { id: "lentilles-2nde", title: "🔍 Lentilles Minces", description: "Images et formule de conjugaison", duration: "35 min", icon: "🔍", image: "/simulations/physique-2nde/lentilles.png", tags: ["optique", "lentilles"] },
+                            // Rattachée au chapitre P12 de Seconde S (équilibre d'un solide mobile autour d'un axe : loi des moments) ; classée en 6e jusqu'en décembre 2026.
+                            {
+                                id: "simple-machines",
+                                title: "Machines Simples",
+                                description: "Leviers et poulies",
+                                difficulty: "facile",
+                                duration: "20 min",
+                                icon: "🏗️",
+                                tags: ["physique", "force", "levier"]
+                            }
                         ]
                     },
                     chimie: {
