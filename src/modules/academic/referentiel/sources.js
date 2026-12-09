@@ -17,8 +17,13 @@ export const SOURCES = {
     issuer: "Projet ADEM Dakar (Inspection d'académie de Dakar, financement AFD), publié sur SENPROF, portail du ministère de l'Éducation nationale",
     date: '2014-2018 (version 10.17)',
     url: 'https://senprof.education.sn/ADEM/',
-    licence: 'Creative Commons Attribution (CC BY 4.0) : adaptation autorisée en citant la source',
-    note: "Couvre « tout le programme en vigueur » de chaque classe du moyen. Les numéros A1, G1, P1, C1 et les leçons sont ceux des fascicules.",
+    // Licence à vérifier : la recherche de décembre 2026 avait noté « CC BY 4.0 » sur
+    // SENPROF, mais les PDF v10.17 fournis ne portent aucune licence (« Fascicule GRATUIT
+    // offert par le projet ADEM Dakar, financé par l'AFD », « INTERDIT A LA VENTE ») et le
+    // portail n'a pas pu être relu. SymLab ne recopie pas les fascicules.
+    licence: 'À vérifier : diffusion gratuite, vente interdite ; aucune licence dans les PDF v10.17',
+    licenceVerifiee: false,
+    note: "Couvre « tout le programme en vigueur » de chaque classe du moyen. Les codes A1, G1, P1, C1 et L1 sont des repères SymLab qui suivent l'ordre des sommaires des fascicules.",
   },
   irempt: {
     title: 'Manuel de physique et de chimie, classe de 3e',

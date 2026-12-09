@@ -1,0 +1,87 @@
+// Parcours d'un élève dans une page de chapitre V2 (lot 2) : trouver le chapitre,
+// s'exercer, répondre au quiz, manipuler la droite graduée, retrouver sa progression.
+import { expect, test } from './fixtures';
+
+const CHAPITRE = '/bibliotheque/6e/mathematiques/a1-nombres-decimaux-arithmetiques';
+const CLE = 'symlab-bibliotheque-v1';
+
+/** Attend que les exercices, le quiz et les visualisations soient actifs (hydratés). */
+async function attendreChapitre(page) {
+  await expect(page.locator('#exercices [data-pret]')).toHaveCount(1);
+  await expect(page.locator('#quiz [data-pret]')).toHaveCount(1);
+  await expect(page.locator('#visualisations figure [data-pret]')).toHaveCount(2);
+}
+
+test('de la Bibliothèque au chapitre, par la liste des chapitres', async ({ page }) => {
+  await page.goto('/bibliotheque');
+  await page.getByRole('link', { name: /Chapitres du programme/ }).first().click();
+  await expect(page).toHaveURL(/\/bibliotheque\/6e\/mathematiques$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Mathématiques');
+  await page.getByRole('link', { name: /Nombres décimaux arithmétiques/ }).click();
+  await expect(page).toHaveURL(new RegExp(`${CHAPITRE}$`));
+  await expect(page.getByRole('heading', { level: 1, name: 'Nombres décimaux arithmétiques' })).toBeVisible();
+  // Le statut honnête est affiché : brouillon, non relu.
+  await expect(page.getByText('Brouillon avec activités interactives, non relu').first()).toBeVisible();
+  // Les 14 parties sont présentes.
+  await expect(page.locator('.chap-bloc')).toHaveCount(14);
+});
+
+test('s’exercer : retour immédiat, indice, corrigé après un essai et progression gardée', async ({ page }) => {
+  await page.goto(CHAPITRE);
+  await attendreChapitre(page);
+  const exercices = page.locator('#exercices article');
+  const e1 = exercices.nth(0);
+  await expect(e1.getByRole('button', { name: /Voir le corrigé/ })).toHaveCount(0);
+  await e1.getByRole('textbox').fill('3');
+  await e1.getByRole('button', { name: 'Vérifier' }).click();
+  await expect(e1.getByRole('status')).toContainText('Pas encore');
+  await e1.getByRole('button', { name: /Voir le corrigé/ }).click();
+  await expect(e1.locator('.chap-corrige')).toContainText('Le chiffre des centièmes est');
+  await e1.getByRole('textbox').fill('8');
+  await e1.getByRole('button', { name: 'Vérifier' }).click();
+  await expect(e1.getByRole('status')).toHaveText('Juste !');
+
+  // Réponse écrite à la française, avec une virgule.
+  const e2 = exercices.nth(1);
+  await e2.getByRole('button', { name: /Un indice/ }).click();
+  await expect(e2.locator('.chap-encadre')).toContainText('Indice');
+  await e2.getByRole('textbox').fill('7,03');
+  await e2.getByRole('button', { name: 'Vérifier' }).click();
+  await expect(e2.getByRole('status')).toHaveText('Juste !');
+
+  // Quiz : une réponse par question, avec son explication.
+  const q1 = page.locator('#quiz fieldset').first();
+  await q1.getByRole('button', { name: 'centièmes', exact: true }).click();
+  await expect(q1).toContainText('7 dixièmes, 6 centièmes, 4 millièmes');
+
+  const progression = await page.evaluate((cle) => JSON.parse(localStorage.getItem(cle) || '{}'), CLE);
+  expect(progression['maths-6e:A1'].exercices).toMatchObject({ 1: true, 2: true });
+  await page.reload();
+  await attendreChapitre(page);
+  await expect(page.locator('#progression')).toContainText('Exercices réussis : 2 sur 8');
+});
+
+test('la droite graduée se règle au clavier et zoome sur les centièmes', async ({ page }) => {
+  await page.goto(CHAPITRE);
+  await attendreChapitre(page);
+  const visu = page.locator('#visualisations');
+  const point = visu.getByRole('slider').first();
+  await expect(point).toHaveAttribute('aria-valuetext', '2,4');
+  await point.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(point).toHaveAttribute('aria-valuetext', '2,3');
+  await visu.getByRole('button', { name: /Zoomer/ }).first().click();
+  await expect(visu.getByText(/un trait tous les 0,01/).first()).toBeVisible();
+  // Tableau de numération : 4,705 se lit chiffre par chiffre.
+  await visu.getByRole('textbox').first().fill('4,705');
+  await expect(visu.locator('.tn td')).toHaveText(['0', '0', '0', '4', '7', '0', '5']);
+});
+
+test('la recherche filtre les chapitres par classe, matière et statut', async ({ page }) => {
+  await page.goto('/recherche?classe=6e&matiere=mathematiques&type=Chapitre');
+  await expect(page.getByText('19 résultats')).toBeVisible();
+  await page.locator('.rech-filtres select').nth(2).selectOption('interactive_draft');
+  await expect(page.getByText('1 résultat', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: /A1 · Nombres décimaux arithmétiques/ }).click();
+  await expect(page).toHaveURL(new RegExp(`${CHAPITRE}$`));
+});

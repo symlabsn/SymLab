@@ -80,7 +80,7 @@ L (leçon de SVT), M (chapitre de maths du lycée). Une référence stable a la 
 
 | Programme | Chapitres | Horaires connus | Source |
 |---|---|---|---|
-| maths-6e, -5e, -4e, -3e | 18, 15, 14, 13 | non | ADEM |
+| maths-6e, -5e, -4e, -3e | 19, 15, 14, 13 | non | ADEM (6e : chapitre « Angles » ajouté le 9 décembre 2026) |
 | svt-6e, -5e, -4e, -3e | 12, 12, 13, 15 | non | ADEM |
 | pc-4e | 8 P + 4 C | P1, P5 et P7 seulement | ADEM, programme 2008 |
 | pc-3e | 7 P + 4 C | 24 h de physique + 18 h de chimie | IREMPT |
@@ -167,8 +167,13 @@ programme stable.
 
 ## 7. Droits d'auteur
 
-- **Fascicules ADEM** (licence CC BY 4.0) : adaptation autorisée en citant la source,
-  par exemple « D'après le fascicule ADEM Dakar de SVT 4e, CC BY 4.0, SENPROF ».
+- **Fascicules ADEM** : licence **à vérifier**. La recherche de décembre 2026 avait noté
+  une licence CC BY 4.0 sur SENPROF, mais les PDF v10.17 fournis le 9 décembre 2026 ne
+  portent aucune licence (« Fascicule GRATUIT offert par le projet ADEM Dakar, financé
+  par l'AFD », « INTERDIT A LA VENTE ») et le portail n'a pas pu être relu. En attendant :
+  SymLab ne recopie ni n'adapte leurs textes, exercices ou figures ; il s'en sert comme
+  référence du programme et écrit des contenus originaux (voir
+  `docs/curriculum/source-register.md`).
 - **Sujets et corrigés de l'Office du Bac, manuel IREMPT, programmes officiels** :
   citation courte et lien uniquement. SymLab ne recopie pas les sujets.
 - **Exercices SymLab** : écrits par SymLab au format du BFEM ou du BAC, rattachés aux

@@ -14,8 +14,8 @@ et pédagogique par une personne habilitée reste à faire (voir
 |---|---|---|---|
 | 0 | Reprise de l'état, lancement local, tableau de suivi | ✅ | voir `STARTING-STATE.md` et `LOCAL-DEV.md` |
 | 1 | Cadre global : design system, navigation, accueil, responsive, espaces, permissions, états | ✅ | reste sombre : `/programming` (refait au lot 12) et les panneaux de `/simulations/[id]` (moteur de labo) |
-| 2 | Bibliothèque et modèle de contenu, recherche, pages de chapitre, registre des sources, matrice de couverture | 🔄 | |
-| 3 | Collège 6e | ⏳ | |
+| 2 | Bibliothèque et modèle de contenu, recherche, pages de chapitre, registre des sources, matrice de couverture | ✅ | gabarit en 14 parties ; premier chapitre (6e Maths A1) en brouillon interactif ; matrice générée par test |
+| 3 | Collège 6e | 🔄 | Maths : 1 chapitre sur 19 (A1) |
 | 4 | Collège 5e | ⏳ | |
 | 5 | Collège 4e | ⏳ | |
 | 6 | Collège 3e | ⏳ | |
@@ -32,7 +32,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
-| 6e | ⏳ | ➖ à confirmer | ⏳ |
+| 6e | 🔄 1/19 | ➖ à confirmer | ⏳ |
 | 5e | ⏳ | ➖ à confirmer | ⏳ |
 | 4e | ⏳ | ⏳ | ⏳ |
 | 3e | ⏳ | ⏳ | ⏳ |
@@ -47,6 +47,6 @@ et pédagogique par une personne habilitée reste à faire (voir
 | Sujet | Ce qu'il faut | Qui |
 |---|---|---|
 | Relecture scientifique et pédagogique des contenus | Une relecture par un enseignant ou un inspecteur de la matière | équipe pédagogique |
-| Licence des fascicules ADEM | Confirmer la licence (CC BY 4.0 annoncée en 2026, absente des PDF fournis) | porteur du projet |
+| Licence des fascicules ADEM | Confirmer la licence (CC BY 4.0 annoncée en 2026, absente des PDF fournis) ; en attendant, contenus originaux seulement (`docs/curriculum/source-register.md`) | porteur du projet |
 | Programmes officiels de Seconde et de Première | Les textes officiels (voir `docs/PROGRAMMES_SENEGAL.md`, section 2) | porteur du projet |
 | Protection de la branche `main` sur GitHub | Réglage du dépôt | porteur du projet |

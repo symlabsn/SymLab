@@ -1,0 +1,41 @@
+# Journal de validation
+
+Ce journal enregistre chaque relecture humaine d'un chapitre ou d'un programme, et
+chaque correction du référentiel. Un chapitre ne peut prendre le statut
+`scientific_review`, `pedagogical_review`, `ready_for_testing`, `tested` ou `published`
+que si sa fiche (`src/modules/courses/fiches/`) contient la validation correspondante :
+qui (nom), en quelle qualité (par exemple « professeur de SVT, lycée … »), et quand
+(date au format AAAA-MM-JJ). Le test `tests/unit/chapitres.test.js` refuse un statut
+sans cette trace.
+
+Une relecture faite par une IA, un script ou un test automatique n'est pas une
+validation : elle peut être notée ici comme vérification, jamais comme relecture.
+
+## Relectures humaines
+
+Aucune à ce jour (9 décembre 2026). Tous les chapitres sont au plus au statut
+« brouillon interactif ».
+
+| Date | Chapitre ou programme | Relecteur, qualité | Type (scientifique, pédagogique, test, publication) | Résultat | Fiche mise à jour |
+|---|---|---|---|---|---|
+
+## Corrections du référentiel et vérifications
+
+| Date | Objet | Changement | Source | Vérifié par |
+|---|---|---|---|---|
+| 2026-12-09 | Programme `maths-6e` | Ajout du chapitre « Angles » (G5), absent du référentiel ; les chapitres suivants deviennent G6 à G9. Total : 19 chapitres | Sommaire du fascicule Mathématiques 6e V10.17 (page 58) | Comparaison du sommaire par SymLab (pas une relecture humaine) |
+| 2026-12-09 | Licence des fascicules ADEM | « CC BY 4.0 » remplacé par « à vérifier » : les PDF V10.17 ne portent aucune licence (« gratuit », « interdit à la vente ») et le portail SENPROF n'a pas pu être relu | PDF fournis le 9 décembre 2026 | À confirmer auprès de l'éditeur |
+| 2026-12-09 | Programme `svt-6e` | Sommaire comparé : 12 leçons conformes, aucun changement | Sommaire du fascicule SVT 6e V10.17 | Comparaison par SymLab |
+| 2026-12-09 | Physique-chimie en 6e et 5e | Pas de programme dans le référentiel : les sciences physiques commencent en 4e (programme d'août 2008). Trois simulations du catalogue sont classées « 6e physique-chimie » ; elles seront rattachées à un chapitre existant au lot 3 | Programme de sciences physiques d'août 2008 (cité dans `docs/PROGRAMMES_SENEGAL.md`) | À confirmer par un enseignant |
+
+## Vérifications automatiques en place
+
+- `tests/unit/chapitres.test.js` : statuts justifiés, contenus complets en 14 parties,
+  réponses des exercices et des quiz cohérentes, pages V2 déclarées dans les fiches.
+- `tests/unit/couverture.test.js` : la matrice `docs/curriculum/coverage-matrix.md`
+  reflète le catalogue.
+- `tests/unit/maths-nombres.test.js` : calculs des visualisations de nombres décimaux.
+- `tests/unit/referentiel.test.js` : cohérence du référentiel des programmes.
+
+Ces tests vérifient la forme et la cohérence ; ils ne remplacent pas la relecture d'un
+enseignant.

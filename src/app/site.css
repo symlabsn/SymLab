@@ -529,3 +529,12 @@
 .apr-chiffres { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .apr-chiffres li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; color: var(--muted); box-shadow: var(--shadow); }
 .apr-chiffres b { display: block; font-size: 1.8rem; font-weight: 900; color: var(--lab); line-height: 1.1; }
+
+/* Recherche : filtres */
+.rech-filtres { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 14px; }
+.rech-filtres label { display: grid; gap: 4px; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
+.rech-types { margin-top: 12px; }
+.rech-aide { margin: 10px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.rech-effacer { border: 0; background: none; padding: 0; color: var(--lab); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.rech-statut { display: inline-block; margin-left: 8px; font-size: .68rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); vertical-align: 1px; }
+.rech-statut-actif { background: var(--warn-soft); color: var(--warn); }

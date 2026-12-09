@@ -1,0 +1,516 @@
+# Matrice de couverture du programme
+
+Fichier généré par `tests/unit/couverture.test.js` à partir du catalogue des chapitres
+(`src/modules/courses/chapitres.js`, fiches dans `src/modules/courses/fiches/`, contenus
+dans `src/contenus/`). Ne pas le modifier à la main : changer les fiches, puis lancer
+`UPDATE_COVERAGE=1 npx vitest run tests/unit/couverture.test.js`.
+
+Statuts : `not_started` (pas encore commencé), `content_draft` (brouillon de cours, non relu), `interactive_draft` (brouillon avec activités interactives, non relu), `scientific_review` (relu par un scientifique de la matière), `pedagogical_review` (relu par un enseignant de la classe), `ready_for_testing` (prêt à être testé en classe), `tested` (testé avec des élèves), `published` (publié après validation).
+Aucun chapitre ne peut dépasser « brouillon interactif » sans relecture humaine
+enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
+
+## Vue d’ensemble
+
+| Classe | Mathématiques | Physique-Chimie | SVT |
+|---|---|---|---|
+| 6e | 19 : 18 brouillons, 1 brouillon interactif | non enseignée | 12 : 12 brouillons |
+| 5e | 15 : 15 à venir | non enseignée | 12 : 12 à venir |
+| 4e | 14 : 14 à venir | 12 : 12 à venir | 13 : 13 à venir |
+| 3e | 13 : 13 à venir | 11 : 11 à venir | 15 : 15 à venir |
+| 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
+| 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
+| 1re S2 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
+| Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
+| Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
+
+Programmes distincts : 21. Chapitres : 338, dont 307 à venir, 30 brouillons, 1 brouillon interactif.
+Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
+« Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
+de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
+
+## Détail par programme
+
+### Mathématiques, 6e (`maths-6e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| A1 | Nombres décimaux arithmétiques | Brouillon interactif | oui | oui | - | - |
+| A2 | Addition de deux nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
+| A3 | Soustraction de deux nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
+| A4 | Rangement des nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
+| A5 | Multiplication de nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
+| A6 | Division des nombres décimaux arithmétiques | Brouillon | non | oui | - | - |
+| A7 | Organisation d’un calcul | Brouillon | non | oui | - | - |
+| A8 | Proportionnalité | Brouillon | non | oui | - | - |
+| A9 | Nombres décimaux relatifs | Brouillon | non | oui | - | - |
+| A10 | Repérage sur la droite et le plan | Brouillon | non | oui | - | - |
+| G1 | Introduction à la géométrie | Brouillon | non | oui | - | - |
+| G2 | Le cercle | Brouillon | non | oui | - | - |
+| G3 | Droites perpendiculaires et droites parallèles | Brouillon | non | oui | - | - |
+| G4 | Symétrie orthogonale par rapport à une droite donnée | Brouillon | non | oui | - | - |
+| G5 | Angles | Brouillon | non | oui | - | - |
+| G6 | Polygones | Brouillon | non | oui | - | - |
+| G7 | Aires | Brouillon | non | oui | - | - |
+| G8 | Géométrie dans l’espace | Brouillon | non | oui | - | - |
+| G9 | Repérage sur la sphère | Brouillon | non | oui | - | - |
+
+### SVT, 6e (`svt-6e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Les composantes de l’environnement | Brouillon | non | oui | - | - |
+| L2 | Classification et répartition des êtres vivants | Brouillon | non | oui | - | - |
+| L3 | Les relations dans l’environnement | Brouillon | non | oui | - | - |
+| L4 | La production d’aliments par les végétaux chlorophylliens | Brouillon | non | oui | - | - |
+| L5 | Amélioration de la production d’aliments par les animaux et les végétaux chlorophylliens | Brouillon | non | oui | - | - |
+| L6 | Déplacement chez les animaux | Brouillon | non | oui | - | - |
+| L7 | Introduction aux notions de cellule et de division cellulaire | Brouillon | non | oui | - | - |
+| L8 | Comment obtenir une nouvelle plante ? | Brouillon | non | oui | - | - |
+| L9 | Le paludisme | Brouillon | non | oui | - | - |
+| L10 | L’ascaridiase | Brouillon | non | oui | - | - |
+| L11 | Le choléra | Brouillon | non | oui | - | - |
+| L12 | Les éléments du paysage et la diversité des paysages | Brouillon | non | oui | - | - |
+
+### Mathématiques, 5e (`maths-5e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| A1 | Puissances dans D | À venir | non | non | - | - |
+| A2 | Multiples et diviseurs | À venir | non | non | - | - |
+| A3 | Fractions | À venir | non | non | - | - |
+| A4 | Proportionnalité | À venir | non | non | - | - |
+| A5 | Nombres décimaux relatifs | À venir | non | non | - | - |
+| A6 | Représentation graphique d’un tableau de correspondance | À venir | non | non | - | - |
+| G1 | Symétrie centrale | À venir | non | non | - | - |
+| G2 | Angles | À venir | non | non | - | - |
+| G3 | Parallélogramme | À venir | non | non | - | - |
+| G4 | Triangles | À venir | non | non | - | - |
+| G5 | Trapèze | À venir | non | non | - | - |
+| G6 | Rectangle | À venir | non | non | - | - |
+| G7 | Losange | À venir | non | non | - | - |
+| G8 | Carré | À venir | non | non | - | - |
+| G9 | Géométrie dans l’espace | À venir | non | non | - | - |
+
+### SVT, 5e (`svt-5e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Le cadre de vie | À venir | non | non | - | - |
+| L2 | Les pollutions et leurs conséquences | À venir | non | non | - | - |
+| L3 | L’alimentation chez les animaux : adaptation aux différents régimes | À venir | non | non | - | - |
+| L4 | Les besoins de l’organisme et les conséquences d’une mauvaise alimentation | À venir | non | non | - | - |
+| L5 | La respiration chez les animaux : adaptation aux différents milieux | À venir | non | non | - | - |
+| L6 | La reproduction chez les animaux : poule, vache, criquet | À venir | non | non | - | - |
+| L7 | La reproduction chez les plantes à fleurs | À venir | non | non | - | - |
+| L8 | La reproduction chez les plantes sans fleurs | À venir | non | non | - | - |
+| L9 | Les sols, diversité et importance | À venir | non | non | - | - |
+| L10 | La genèse et l’évolution des sols | À venir | non | non | - | - |
+| L11 | Origine des roches sédimentaires | À venir | non | non | - | - |
+| L12 | Importance et gestion des roches sédimentaires | À venir | non | non | - | - |
+
+### Mathématiques, 4e (`maths-4e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| A1 | Nombres rationnels | À venir | non | non | - | - |
+| A2 | Calcul algébrique | À venir | non | non | - | - |
+| A3 | Équations à une inconnue | À venir | non | non | - | - |
+| A4 | Inéquations et systèmes de deux inéquations à une inconnue | À venir | non | non | - | - |
+| A5 | Applications linéaires | À venir | non | non | - | - |
+| A6 | Statistique | À venir | non | non | - | - |
+| G1 | Distance | À venir | non | non | - | - |
+| G2 | Droites des milieux | À venir | non | non | - | - |
+| G3 | Droites remarquables dans un triangle | À venir | non | non | - | - |
+| G4 | Triangle rectangle | À venir | non | non | - | - |
+| G5 | Translations et vecteurs | À venir | non | non | - | - |
+| G6 | Projection orthogonale dans le plan | À venir | non | non | - | - |
+| G7 | Rotations, polygones réguliers | À venir | non | non | - | - |
+| G8 | Géométrie dans l’espace | À venir | non | non | - | - |
+
+### Physique-Chimie, 4e (`pc-4e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| P1 | Introduction aux sciences physiques | À venir | non | non | - | - |
+| P2 | Grandeurs physiques et mesures | À venir | non | non | - | - |
+| P3 | Masse, masse volumique et densité | À venir | non | non | - | - |
+| P4 | Poids, relation entre poids et masse | À venir | non | non | - | - |
+| P5 | Introduction à l’électricité : courant, intensité et tension | À venir | non | non | - | - |
+| P6 | Sources et récepteurs de lumière | À venir | non | non | - | - |
+| P7 | Propagation rectiligne de la lumière | À venir | non | non | - | - |
+| P8 | Réflexion et réfraction de la lumière | À venir | non | non | - | - |
+| C1 | Mélanges et corps purs | À venir | non | non | - | - |
+| C2 | Structure de la matière | À venir | non | non | - | - |
+| C3 | Mole et grandeurs molaires | À venir | non | non | - | - |
+| C4 | Réaction chimique | À venir | non | non | - | - |
+
+### SVT, 4e (`svt-4e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Les ressources naturelles et leur gestion durable | À venir | non | non | - | - |
+| L2 | Digestion et absorption intestinale chez l’espèce humaine | À venir | non | non | - | - |
+| L3 | Le sang : composition et maladies | À venir | non | non | - | - |
+| L4 | La circulation et le rôle du sang | À venir | non | non | - | - |
+| L5 | Pression artérielle et maladies cardiovasculaires | À venir | non | non | - | - |
+| L6 | La puberté et le rôle des organes génitaux | À venir | non | non | - | - |
+| L7 | De la fécondation à la naissance | À venir | non | non | - | - |
+| L8 | Comment éviter la grossesse ? | À venir | non | non | - | - |
+| L9 | La transmission des caractères héréditaires | À venir | non | non | - | - |
+| L10 | La contamination par les micro-organismes | À venir | non | non | - | - |
+| L11 | Le volcanisme | À venir | non | non | - | - |
+| L12 | La formation des roches magmatiques | À venir | non | non | - | - |
+| L13 | Les séismes et la structure du globe terrestre | À venir | non | non | - | - |
+
+### Mathématiques, 3e (`maths-3e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| A1 | Racine carrée | À venir | non | non | - | - |
+| A2 | Équations et inéquations à une inconnue | À venir | non | non | - | - |
+| A3 | Équations et systèmes d’équations à deux inconnues | À venir | non | non | - | - |
+| A4 | Inéquations et systèmes d’inéquations à deux inconnues | À venir | non | non | - | - |
+| A5 | Statistique | À venir | non | non | - | - |
+| A6 | Applications affines et applications affines par intervalles | À venir | non | non | - | - |
+| G1 | Théorème de Thalès | À venir | non | non | - | - |
+| G2 | Angles inscrits | À venir | non | non | - | - |
+| G3 | Relations trigonométriques dans un triangle rectangle | À venir | non | non | - | - |
+| G4 | Géométrie dans l’espace | À venir | non | non | - | - |
+| G5 | Vecteurs | À venir | non | non | - | - |
+| G6 | Repérage dans le plan | À venir | non | non | - | - |
+| G7 | Transformations du plan | À venir | non | non | - | - |
+
+### Physique-Chimie, 3e (`pc-3e`)
+
+Source : Manuel de physique et de chimie, classe de 3e. Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| P1 | Lentilles minces | À venir | non | non | - | - |
+| P2 | Dispersion de la lumière blanche | À venir | non | non | - | - |
+| P3 | Forces | À venir | non | non | - | - |
+| P4 | Travail et puissance mécaniques | À venir | non | non | - | - |
+| P5 | Électrisation par frottement, le courant électrique | À venir | non | non | - | - |
+| P6 | Résistance électrique | À venir | non | non | - | - |
+| P7 | Énergie et rendement (transformations d’énergie) | À venir | non | non | - | - |
+| C1 | Solutions aqueuses | À venir | non | non | - | - |
+| C2 | Acides et bases | À venir | non | non | - | - |
+| C3 | Propriétés chimiques des métaux usuels | À venir | non | non | - | - |
+| C4 | Les hydrocarbures | À venir | non | non | - | - |
+
+### SVT, 3e (`svt-3e`)
+
+Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Le fonctionnement du système nerveux | À venir | non | non | - | - |
+| L2 | Étude de la vision | À venir | non | non | - | - |
+| L3 | La respiration chez l’espèce humaine | À venir | non | non | - | - |
+| L4 | Phénomènes énergétiques accompagnant la respiration | À venir | non | non | - | - |
+| L5 | La fermentation, un autre moyen de se procurer de l’énergie | À venir | non | non | - | - |
+| L6 | Le rôle du rein dans l’excrétion urinaire et la régulation du milieu intérieur | À venir | non | non | - | - |
+| L7 | L’immunité et la réponse immunitaire | À venir | non | non | - | - |
+| L8 | Le système immunitaire | À venir | non | non | - | - |
+| L9 | Un autre exemple de spécificité immunologique : les groupes sanguins | À venir | non | non | - | - |
+| L10 | Aide à l’immunité | À venir | non | non | - | - |
+| L11 | Dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida | À venir | non | non | - | - |
+| L12 | La tectonique des plaques | À venir | non | non | - | - |
+| L13 | La formation des roches métamorphiques | À venir | non | non | - | - |
+| L14 | Le cycle des roches | À venir | non | non | - | - |
+| L15 | La chronologie en géologie | À venir | non | non | - | - |
+
+### Mathématiques, 2nde S (`maths-2nde-s`)
+
+Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| M1 | Calcul dans ℝ | À venir | non | non | - | - |
+| M2 | Intervalles et calcul approché | À venir | non | non | - | - |
+| M3 | Systèmes d’équations et d’inéquations | À venir | non | non | - | - |
+| M4 | Second degré | À venir | non | non | - | - |
+| M5 | Polynômes et fractions rationnelles | À venir | non | non | - | - |
+| M6 | Fonctions | À venir | non | non | - | - |
+| M7 | Calcul vectoriel | À venir | non | non | - | - |
+| M8 | Barycentre | À venir | non | non | - | - |
+| M9 | Repérage | À venir | non | non | - | - |
+| M10 | Angles et trigonométrie | À venir | non | non | - | - |
+| M11 | Produit scalaire | À venir | non | non | - | - |
+| M12 | Transformations | À venir | non | non | - | - |
+| M13 | Géométrie dans l’espace | À venir | non | non | - | - |
+
+### Physique-Chimie, 2nde S (`pc-2nde-s`)
+
+Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| P1 | Phénomènes d’électrisation | À venir | non | non | - | - |
+| P2 | Généralités sur le courant électrique | À venir | non | non | - | - |
+| P3 | Intensité du courant électrique | À venir | non | non | - | - |
+| P4 | Tension électrique | À venir | non | non | - | - |
+| P5 | Dipôles passifs | À venir | non | non | - | - |
+| P6 | Dipôles actifs | À venir | non | non | - | - |
+| P7 | Amplificateur opérationnel | À venir | non | non | - | - |
+| P8 | Généralités sur le mouvement | À venir | non | non | - | - |
+| P9 | Généralités sur les forces | À venir | non | non | - | - |
+| P10 | Poids et masse | À venir | non | non | - | - |
+| P11 | Équilibre d’un solide soumis à trois forces non parallèles | À venir | non | non | - | - |
+| P12 | Équilibre d’un solide mobile autour d’un axe fixe | À venir | non | non | - | - |
+| P13 | Propagation rectiligne de la lumière | À venir | non | non | - | - |
+| P14 | Réflexion de la lumière | À venir | non | non | - | - |
+| P15 | Réfraction et dispersion de la lumière | À venir | non | non | - | - |
+| C1 | Mélanges et corps purs | À venir | non | non | - | - |
+| C2 | Éléments, atomes et classification périodique | À venir | non | non | - | - |
+| C3 | Liaisons chimiques | À venir | non | non | - | - |
+| C4 | Mole et grandeurs molaires | À venir | non | non | - | - |
+| C5 | Réactions chimiques, équation-bilan | À venir | non | non | - | - |
+| C6 | Généralités sur les solutions aqueuses | À venir | non | non | - | - |
+| C7 | Solution aqueuse acide | À venir | non | non | - | - |
+| C8 | Solution aqueuse basique | À venir | non | non | - | - |
+| C9 | Notion de pH, indicateurs colorés | À venir | non | non | - | - |
+| C10 | Caractérisation de quelques ions | À venir | non | non | - | - |
+
+### SVT, 2nde S (`svt-2nde-s`)
+
+Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | L’espace rural | À venir | non | non | - | - |
+| L2 | L’énergie | À venir | non | non | - | - |
+| L3 | L’espace urbain | À venir | non | non | - | - |
+| L4 | Évolution d’un écosystème | À venir | non | non | - | - |
+| L5 | Les facteurs écologiques | À venir | non | non | - | - |
+| L6 | Influence des facteurs climatiques | À venir | non | non | - | - |
+| L7 | Les facteurs biotiques | À venir | non | non | - | - |
+| L8 | Espèce et variation | À venir | non | non | - | - |
+| L9 | Pyramides et réseaux trophiques | À venir | non | non | - | - |
+| L10 | Influence des facteurs biotiques | À venir | non | non | - | - |
+| L11 | Les facteurs édaphiques : le sol | À venir | non | non | - | - |
+| L12 | Biomasse et productivité | À venir | non | non | - | - |
+| L13 | L’évolution des êtres vivants | À venir | non | non | - | - |
+| L14 | La géologie du Sénégal | À venir | non | non | - | - |
+
+### Mathématiques, 1re S1 et 1re S2 (`maths-1ere-s`)
+
+Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| M1 | Équations, inéquations, systèmes | À venir | non | non | - | - |
+| M2 | Généralités sur les applications | À venir | non | non | - | - |
+| M3 | Dénombrement | À venir | non | non | - | - |
+| M4 | Limites et continuité | À venir | non | non | - | - |
+| M5 | Dérivation | À venir | non | non | - | - |
+| M6 | Étude de fonctions | À venir | non | non | - | - |
+| M7 | Suites numériques | À venir | non | non | - | - |
+| M8 | Statistiques | À venir | non | non | - | - |
+| M9 | Barycentre | À venir | non | non | - | - |
+| M10 | Angles orientés | À venir | non | non | - | - |
+| M11 | Trigonométrie | À venir | non | non | - | - |
+| M12 | Produit scalaire | À venir | non | non | - | - |
+| M13 | Transformations du plan | À venir | non | non | - | - |
+| M14 | Droites et plans de l’espace | À venir | non | non | - | - |
+| M15 | Vecteurs de l’espace | À venir | non | non | - | - |
+
+### Physique-Chimie, 1re S1 et 1re S2 (`pc-1ere-s`)
+
+Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| P1 | Travail et puissance | À venir | non | non | - | - |
+| P2 | Énergie cinétique | À venir | non | non | - | - |
+| P3 | Énergie potentielle, énergie mécanique | À venir | non | non | - | - |
+| P4 | Calorimétrie | À venir | non | non | - | - |
+| P5 | Force et champ électrostatiques | À venir | non | non | - | - |
+| P6 | Travail et énergie électrostatiques | À venir | non | non | - | - |
+| P7 | Énergie dans un circuit électrique | À venir | non | non | - | - |
+| P8 | Condensateurs | À venir | non | non | - | - |
+| P9 | Amplificateur opérationnel | À venir | non | non | - | - |
+| P10 | Signaux et ondes | À venir | non | non | - | - |
+| P11 | Lentilles minces | À venir | non | non | - | - |
+| C1 | Généralités sur la chimie organique | À venir | non | non | - | - |
+| C2 | Les alcanes | À venir | non | non | - | - |
+| C3 | Alcènes et alcynes | À venir | non | non | - | - |
+| C4 | Le benzène | À venir | non | non | - | - |
+| C5 | Les composés oxygénés | À venir | non | non | - | - |
+| C6 | Notion de couple oxydant-réducteur | À venir | non | non | - | - |
+| C7-C8 | Classification des couples ion métallique / métal | À venir | non | non | - | - |
+| C9 | Généralisation de l’oxydoréduction en solution aqueuse | À venir | non | non | - | - |
+| C10 | Électrolyse | À venir | non | non | - | - |
+| C11 | Oxydoréduction par voie sèche | À venir | non | non | - | - |
+
+### SVT, 1re S1 et 1re S2 (`svt-1ere-s`)
+
+Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Techniques d’étude de la cellule | À venir | non | non | - | - |
+| L2 | Organisation d’une cellule | À venir | non | non | - | - |
+| L3 | Bactéries et virus | À venir | non | non | - | - |
+| L4 | Les échanges cellulaires | À venir | non | non | - | - |
+| L5 | La synthèse des protéines | À venir | non | non | - | - |
+| L6 | Les chromosomes | À venir | non | non | - | - |
+| L7 | La mitose | À venir | non | non | - | - |
+| L8 | Les mouvements cellulaires | À venir | non | non | - | - |
+| L9 | Respiration et énergie | À venir | non | non | - | - |
+| L10 | Les aliments | À venir | non | non | - | - |
+| L11 | La digestion | À venir | non | non | - | - |
+| L12 | La ration alimentaire | À venir | non | non | - | - |
+| L13 | Introduction à la physiologie : l’homéostasie | À venir | non | non | - | - |
+| L14 | Introduction à la géologie | À venir | non | non | - | - |
+| L15 | Structure interne du globe | À venir | non | non | - | - |
+| L16 | Tectonique des plaques | À venir | non | non | - | - |
+| L17 | Roches magmatiques | À venir | non | non | - | - |
+| L18 | Roches sédimentaires | À venir | non | non | - | - |
+| L19 | Roches métamorphiques | À venir | non | non | - | - |
+| L20 | Ensembles géologiques du Sénégal | À venir | non | non | - | - |
+| L21 | Ressources géologiques du Sénégal | À venir | non | non | - | - |
+| L22 | Ressources naturelles | À venir | non | non | - | - |
+| L23 | Paléogéographie | À venir | non | non | - | - |
+
+### Mathématiques, Tle S1 (`maths-tle-s1`)
+
+Source : Programmes de mathématiques, Terminales S1-S3, S2-S4 et L (2006). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| NC | Nombres complexes | À venir | non | non | - | - |
+| SYS | Systèmes d’équations linéaires | À venir | non | non | - | - |
+| ARI | Arithmétique : entiers, congruences, systèmes de numération | À venir | non | non | - | - |
+| SUI | Suites numériques | À venir | non | non | - | - |
+| FON | Fonctions numériques | À venir | non | non | - | - |
+| INT | Calcul intégral | À venir | non | non | - | - |
+| EQD | Équations différentielles | À venir | non | non | - | - |
+| GP | Géométrie plane | À venir | non | non | - | - |
+| GE | Géométrie dans l’espace (produit mixte) | À venir | non | non | - | - |
+| CP | Courbes planes, courbes paramétrées | À venir | non | non | - | - |
+| PRO | Probabilités | À venir | non | non | - | - |
+
+### Physique-Chimie, Tle S1 et Tle S2 (`pc-tle-s`)
+
+Source : Programme de sciences physiques, Terminales S1-S2 et L2. Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| P1 | Cinématique du point | À venir | non | non | - | - |
+| P2 | Bases de la dynamique | À venir | non | non | - | - |
+| P3 | Applications des bases de la dynamique | À venir | non | non | - | - |
+| P4 | Gravitation universelle | À venir | non | non | - | - |
+| P5 | Généralités sur les champs magnétiques, champs magnétiques des courants | À venir | non | non | - | - |
+| P6 | Mouvement d’une particule chargée dans un champ magnétique uniforme | À venir | non | non | - | - |
+| P7 | Loi de Laplace | À venir | non | non | - | - |
+| P8 | Induction magnétique, étude d’un dipôle (R, L) | À venir | non | non | - | - |
+| P9 | Étude du dipôle (R, C) | À venir | non | non | - | - |
+| P10 | Oscillations électriques libres et oscillations électriques forcées | À venir | non | non | - | - |
+| P11 | Oscillations mécaniques libres | À venir | non | non | - | - |
+| P12 | Interférences lumineuses | À venir | non | non | - | - |
+| P13 | Effet photoélectrique : mise en évidence et interprétation | À venir | non | non | - | - |
+| P14 | Niveaux d’énergie de l’atome | À venir | non | non | - | - |
+| P15 | Réactions nucléaires | À venir | non | non | - | - |
+| C1 | Alcools | À venir | non | non | - | - |
+| C2 | Amines | À venir | non | non | - | - |
+| C3 | Acides carboxyliques et dérivés | À venir | non | non | - | - |
+| C4 | Cinétique chimique | À venir | non | non | - | - |
+| C5 | Autoprotolyse de l’eau, pH d’une solution aqueuse, indicateurs colorés | À venir | non | non | - | - |
+| C6 | Acide fort, base forte, réaction entre acide fort et base forte, dosage | À venir | non | non | - | - |
+| C7 | Acides et bases faibles, couples acide-base, constante d’acidité, classification | À venir | non | non | - | - |
+| C8 | Réaction acide faible / base forte (et inversement), effet tampon, dosage | À venir | non | non | - | - |
+| C9 | Acides α-aminés (éléments de stéréochimie) | À venir | non | non | - | - |
+
+### SVT, Tle S1 (`svt-tle-s1`)
+
+Source : Programmes de SVT, Terminales L2, S1 et S2. Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Organisation de l’encéphale | À venir | non | non | - | - |
+| L2 | Organisation de la moelle épinière | À venir | non | non | - | - |
+| L3 | Structure du tissu nerveux vu au microscope | À venir | non | non | - | - |
+| L4 | Propriétés du tissu nerveux | À venir | non | non | - | - |
+| L5 | Phénomènes électriques en rapport avec l’influx nerveux | À venir | non | non | - | - |
+| L6 | Conduction de l’influx nerveux | À venir | non | non | - | - |
+| L7 | Transmission de l’influx nerveux | À venir | non | non | - | - |
+| L8 | Structure du muscle strié squelettique | À venir | non | non | - | - |
+| L9 | Différents aspects du fonctionnement du muscle squelettique | À venir | non | non | - | - |
+| L10 | Régulation de la pression artérielle | À venir | non | non | - | - |
+| L11 | Régulation de la glycémie | À venir | non | non | - | - |
+| L12 | Système immunitaire | À venir | non | non | - | - |
+| L13 | Réponse immunitaire | À venir | non | non | - | - |
+| L14 | Exemple de dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida | À venir | non | non | - | - |
+| L15 | Gamétogenèse | À venir | non | non | - | - |
+| L16 | Fécondation | À venir | non | non | - | - |
+| L17 | Régulation du fonctionnement des appareils reproducteurs | À venir | non | non | - | - |
+| L18 | Lois statistiques de la transmission des caractères héréditaires | À venir | non | non | - | - |
+| L19 | Hérédité chez l’espèce humaine | À venir | non | non | - | - |
+
+### Mathématiques, Tle S2 (`maths-tle-s2`)
+
+Source : Programmes de mathématiques, Terminales S1-S3, S2-S4 et L (2006). Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| FON | Fonctions : rappels et compléments, dérivées et primitives, fonctions usuelles | À venir | non | non | - | - |
+| SUI | Suites numériques | À venir | non | non | - | - |
+| INT | Calcul intégral | À venir | non | non | - | - |
+| EQD | Équations différentielles linéaires | À venir | non | non | - | - |
+| STA | Statistiques | À venir | non | non | - | - |
+| PRO | Probabilités | À venir | non | non | - | - |
+| NC | Nombres complexes | À venir | non | non | - | - |
+
+### SVT, Tle S2 (`svt-tle-s2`)
+
+Source : Programmes de SVT, Terminales L2, S1 et S2. Confiance : officiel.
+
+| Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
+|---|---|---|---|---|---|---|
+| L1 | Organisation de l’encéphale | À venir | non | non | - | - |
+| L2 | Organisation de la moelle épinière | À venir | non | non | - | - |
+| L3 | Structure du tissu nerveux vu au microscope | À venir | non | non | - | - |
+| L4 | Propriétés du tissu nerveux | À venir | non | non | - | - |
+| L5 | Phénomènes électriques en rapport avec l’influx nerveux | À venir | non | non | - | - |
+| L6 | Conduction de l’influx nerveux | À venir | non | non | - | - |
+| L7 | Notion de synapse | À venir | non | non | - | - |
+| L8 | Mouvements involontaires ou réflexes | À venir | non | non | - | - |
+| L9 | Mouvements volontaires ou spontanés | À venir | non | non | - | - |
+| L10 | Structure du muscle strié squelettique | À venir | non | non | - | - |
+| L11 | Différents aspects du fonctionnement du muscle squelettique | À venir | non | non | - | - |
+| L12 | Automatisme cardiaque | À venir | non | non | - | - |
+| L13 | Activité cardiaque et pression artérielle | À venir | non | non | - | - |
+| L14 | Composition et rôles du milieu intérieur | À venir | non | non | - | - |
+| L15 | Régulation de la constance du milieu intérieur ou homéostasie | À venir | non | non | - | - |
+| L16 | Régulation de la glycémie | À venir | non | non | - | - |
+| L17 | Système immunitaire | À venir | non | non | - | - |
+| L18 | Réponse immunitaire | À venir | non | non | - | - |
+| L19 | Exemple de dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida | À venir | non | non | - | - |
+| L20 | Aides à la réponse immunitaire | À venir | non | non | - | - |
+| L21 | Organes reproducteurs, gamètes et gamétogenèse | À venir | non | non | - | - |
+| L22 | Fécondation et problèmes liés à la fécondation | À venir | non | non | - | - |
+| L23 | Régulation du fonctionnement des appareils reproducteurs | À venir | non | non | - | - |
+| L24 | Gestation et accouchement | À venir | non | non | - | - |
+| L25 | Lactation | À venir | non | non | - | - |
+| L26 | Quelques méthodes contraceptives | À venir | non | non | - | - |
+| L27 | Reproduction des spermaphytes | À venir | non | non | - | - |
+| L28 | Lois statistiques de la transmission des caractères héréditaires | À venir | non | non | - | - |
+| L29 | Hérédité chez l’espèce humaine | À venir | non | non | - | - |
+| L30 | Biotechnologies | À venir | non | non | - | - |
