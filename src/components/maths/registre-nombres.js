@@ -1,5 +1,6 @@
 // Visualisations « nombres et calculs » (collège) : opérations posées, division, aire
-// d'un produit, arbre de calcul, proportionnalité, repère du plan.
+// d'un produit, arbre de calcul, proportionnalité, repère du plan ; en 5e, multiples et
+// diviseurs, fractions.
 // Contrat : docs/math/math-visualization-plan.md (section « Nombres et calculs »).
 export const WIDGETS_NOMBRES = {
   'operation-posee': () => import('./OperationPosee'),
@@ -8,6 +9,8 @@ export const WIDGETS_NOMBRES = {
   'arbre-calcul': () => import('./ArbreCalcul'),
   proportionnalite: () => import('./Proportionnalite'),
   'repere-plan': () => import('./ReperePlan'),
+  diviseurs: () => import('./Diviseurs'),
+  fractions: () => import('./Fractions'),
 };
 
 export const DEMOS_NOMBRES = {
@@ -40,5 +43,15 @@ export const DEMOS_NOMBRES = {
     titre: 'Repère du plan',
     description: 'Placer des points et lire leurs coordonnées : abscisse sur l’axe horizontal, ordonnée sur l’axe vertical.',
     props: { xmin: -5, xmax: 5, ymin: -4, ymax: 4, points: [{ nom: 'A', x: 2, y: 3 }, { nom: 'B', x: -3, y: 1 }] },
+  },
+  diviseurs: {
+    titre: 'Multiples et diviseurs',
+    description: 'Les diviseurs d’un nombre rangés par paires (des jetons en rectangle), les nombres premiers et les critères de divisibilité expliqués.',
+    props: { mode: 'diviseurs', nombre: 36 },
+  },
+  fractions: {
+    titre: 'Fractions : simplifier, comparer, calculer',
+    description: 'Des barres partagées en parts égales pour simplifier, comparer, additionner et soustraire deux fractions, et le carré unité pour les multiplier.',
+    props: { mode: 'additionner', a: [1, 6], b: [3, 4] },
   },
 };

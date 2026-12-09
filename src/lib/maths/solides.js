@@ -1,5 +1,6 @@
 // Calculs des solides de 6e (cube et pavé droit) : sommets, arêtes, faces, rotation,
-// projection sur l'écran, arêtes cachées, patron en croix et son dépliage.
+// projection sur l'écran, arêtes cachées, patron en croix et son dépliage. En fin de
+// fichier, la 5e : prisme droit à base triangulaire et cylindre (aires et volumes).
 // Fonctions pures, sans rendu : testées dans tests/unit/maths-solides.test.js.
 // Repère de l'espace (cm) : x vers la droite (longueur), y vers le haut (hauteur),
 // z vers l'observateur (largeur, c'est-à-dire la profondeur). Le solide est centré en O.
@@ -169,4 +170,44 @@ export function patron3D({ longueur: l, largeur: w, hauteur: h }, t) {
   };
   // Sommets dans le même sens que FACES : la normale montre toujours le côté extérieur.
   return FACES.map((f) => ({ id: f.id, points: faces[f.id] }));
+}
+
+// --- 5e : prisme droit à base triangulaire et cylindre -------------------------------------
+
+/** Valeur de π utilisée au collège pour les calculs à la main. */
+export const PI_COLLEGE = 3.14;
+
+/**
+ * Prisme droit dont la base est un triangle rectangle de côtés de l'angle droit a et b ;
+ * h est la hauteur du prisme (cm). L'hypoténuse c est mesurée (arrondie au millimètre sur le dessin).
+ */
+export function prismeTriangle({ a, b, h }) {
+  const c = Math.hypot(a, b);
+  const perimetreBase = a + b + c;
+  const aireBase = (a * b) / 2;
+  const aireLaterale = perimetreBase * h;
+  return {
+    c: arrondi(c, 6),
+    perimetreBase: arrondi(perimetreBase, 6),
+    aireBase: arrondi(aireBase, 6),
+    aireLaterale: arrondi(aireLaterale, 6),
+    aireTotale: arrondi(aireLaterale + 2 * aireBase, 6),
+    volume: arrondi(aireBase * h, 6),
+    faces: 5,
+    aretes: 9,
+    sommets: 6,
+  };
+}
+
+/** Cylindre de révolution de rayon r et de hauteur h (cm), avec π ≈ 3,14 par défaut. */
+export function cylindre({ r, h }, pi = PI_COLLEGE) {
+  const perimetreBase = 2 * pi * r;
+  const aireBase = pi * r * r;
+  return {
+    perimetreBase: arrondi(perimetreBase, 6),
+    aireBase: arrondi(aireBase, 6),
+    aireLaterale: arrondi(perimetreBase * h, 6),
+    aireTotale: arrondi(perimetreBase * h + 2 * aireBase, 6),
+    volume: arrondi(aireBase * h, 6),
+  };
 }

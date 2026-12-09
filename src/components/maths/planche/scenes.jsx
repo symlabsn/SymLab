@@ -1,6 +1,6 @@
-// Scènes de la planche de géométrie (6e). Chaque scène donne ses points de départ (en cm,
-// planche de 12 × 8), ses options (boutons), son dessin SVG et ses phrases de constat.
-// Tous les calculs viennent de src/lib/maths/geometrie.js.
+// Scènes de la planche de géométrie (6e ; celles de la 5e sont dans ./scenes-5e.jsx). Chaque
+// scène donne ses points de départ (en cm, planche de 12 × 8), ses options (boutons), son
+// dessin SVG et ses phrases de constat. Tous les calculs viennent de src/lib/maths/geometrie.js.
 import {
   alignes,
   angleDroites,
@@ -42,6 +42,7 @@ import {
   Rapporteur,
   Seg,
 } from './dessin';
+import { SCENES_5E } from './scenes-5e';
 
 const plus = (P, u, t = 1) => [P[0] + u[0] * t, P[1] + u[1] * t];
 const moins = (A, B) => [A[0] - B[0], A[1] - B[1]];
@@ -441,6 +442,14 @@ const quadrilatere = {
     const P = [A, B, C, D];
     const droits = P.filter((S, i) => natureAngle(angleSommet(P[(i + 3) % 4], S, P[(i + 1) % 4])) === 'droit').length;
     if (droits && !['rectangle', 'carre'].includes(nat.type)) phrases.push(`Il a ${droits === 1 ? 'un angle droit' : `${droits} angles droits`}.`);
+    if (nat.type === 'trapeze') {
+      // Côtés non parallèles : ceux qui ne figurent pas dans la paire de bases.
+      const [ab, bc, cd, da] = [0, 1, 2, 3].map((i) => distance(P[i], P[(i + 1) % 4]));
+      const basesABDC = positionDroites(A, B, D, C).relation === 'paralleles';
+      const [l1, l2] = basesABDC ? [bc, da] : [ab, cd];
+      if (droits) phrases.push('C’est un trapèze rectangle : un de ses côtés non parallèles est perpendiculaire aux bases.');
+      else if (Math.abs(l1 - l2) <= 0.05) phrases.push('Ses côtés non parallèles ont la même longueur : c’est un trapèze isocèle.');
+    }
     return {
       phrases,
       mesures: [
@@ -530,5 +539,5 @@ const aire = {
   },
 };
 
-export const SCENES = { droites, cercle, perpendiculaires, mediatrice, paralleles, symetrie, angle, triangle, quadrilatere, aire };
+export const SCENES = { droites, cercle, perpendiculaires, mediatrice, paralleles, symetrie, angle, triangle, quadrilatere, aire, ...SCENES_5E };
 export const NOMS_SCENES = Object.keys(SCENES);

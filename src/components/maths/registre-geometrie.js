@@ -1,15 +1,17 @@
-// Visualisations de géométrie (collège) : planche de géométrie, solides, repérage sur la sphère.
+// Visualisations de géométrie (collège) : planche de géométrie, solides, repérage sur la
+// sphère ; en 5e, prisme droit et cylindre.
 // Contrat : docs/math/math-visualization-plan.md (section « Géométrie »).
 export const WIDGETS_GEOMETRIE = {
   'planche-geometrie': () => import('./PlancheGeometrie'),
   solides: () => import('./Solides'),
   'sphere-reperage': () => import('./SphereReperage'),
+  'prisme-cylindre': () => import('./PrismeCylindre'),
 };
 
 export const DEMOS_GEOMETRIE = {
   'planche-geometrie': {
     titre: 'Planche de géométrie',
-    description: 'Une planche quadrillée en centimètres avec des points à déplacer : droites, cercle, perpendiculaires et parallèles, symétrie, angles, triangles, quadrilatères, aires.',
+    description: 'Une planche quadrillée en centimètres avec des points à déplacer : droites, cercle, perpendiculaires et parallèles, symétries, angles, triangles, quadrilatères et parallélogrammes, aires.',
     props: { scene: 'triangle' },
   },
   solides: {
@@ -21,5 +23,10 @@ export const DEMOS_GEOMETRIE = {
     titre: 'Repérage sur la sphère',
     description: 'Un globe quadrillé par les parallèles et les méridiens, et le planisphère : lire et placer un point par sa latitude et sa longitude.',
     props: { points: [{ nom: 'P', lat: 15, lon: -17 }], vue: 'globe' },
+  },
+  'prisme-cylindre': {
+    titre: 'Prisme droit et cylindre',
+    description: 'Un prisme droit à base triangulaire ou un cylindre en perspective, son patron, et les calculs de l’aire latérale et du volume avec les valeurs choisies.',
+    props: { solide: 'cylindre', dimensions: { r: 2, h: 5 } },
   },
 };

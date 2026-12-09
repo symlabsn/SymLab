@@ -268,16 +268,7 @@
   font-weight: 700;
 }
 
-.nb-curseur input[type='range'] {
-  width: 100%;
-  accent-color: var(--lab);
-  /* Les anciennes règles des champs sur téléphone (globals.css) encadrent aussi les curseurs. */
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  min-height: 36px;
-}
+/* Curseurs (.nb-curseur input) : règle commune du design system dans src/app/theme.css. */
 
 .nb-legende {
   display: grid;
@@ -517,4 +508,123 @@
   padding: 0;
   list-style: none;
   font: 600 1rem var(--mono);
+}
+
+/* --- Multiples et diviseurs (5e) ---------------------------------------------- */
+
+.nb-jeton {
+  fill: var(--lab);
+  stroke: var(--lab-strong);
+  stroke-width: 1;
+}
+
+.nb-criteres td.nb-oui {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.nb-criteres td.nb-non {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.nb-criteres td:last-child {
+  text-align: left;
+}
+
+.nb-crible {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-crible td {
+  width: 2.3rem;
+  height: 2rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.nb-crible td.nb-barre {
+  color: var(--muted);
+  background: var(--surface-2);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.nb-crible td.nb-garde {
+  background: var(--ok-soft);
+  outline: 2px solid var(--ok);
+  outline-offset: -2px;
+}
+
+/* --- Fractions (5e) ------------------------------------------------------------ */
+
+.nb-fraction-champ {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.65rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.nb-fraction-champ legend {
+  padding: 0 0.3rem;
+  font-weight: 700;
+}
+
+.nb-fraction-champ label {
+  font-weight: 600;
+}
+
+.nb-fraction-champ .input-sym {
+  width: 5.5rem;
+}
+
+.nb-barre-fig {
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.nb-barre-fig figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nb-part {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.nb-part-a {
+  fill: color-mix(in srgb, var(--lab) 55%, transparent);
+  stroke: var(--lab-strong);
+  stroke-width: 1;
+}
+
+.nb-part-b {
+  fill: color-mix(in srgb, var(--ok) 45%, transparent);
+  stroke: var(--ok);
+  stroke-width: 1;
+}
+
+.nb-part-ab {
+  fill: var(--lab-strong);
+  stroke: var(--lab-strong);
+  stroke-width: 1;
+}
+
+.nb-unite {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.nb-calcul .fraction {
+  vertical-align: middle;
 }

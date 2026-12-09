@@ -297,6 +297,10 @@ body {
 .btn-sym-onink { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 45%, transparent); }
 .btn-sym-onink:hover { border-color: var(--bg); }
 .btn-sym-danger { background: var(--bad); color: var(--surface); }
+/* Bouton inactif : il doit se voir (étapes terminées, crible déjà barré…) */
+.btn-sym:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-sym-primary:disabled:hover { background: var(--lab); }
+.btn-sym-ghost:disabled:hover { border-color: var(--line); color: var(--ink); }
 /* Champ de saisie et liste déroulante (design system, lot 1) */
 .input-sym {
   width: 100%;
@@ -310,6 +314,40 @@ body {
 }
 .input-sym:focus { border-color: var(--lab); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--lab) 22%, transparent); }
 .input-sym:disabled { opacity: .6; }
+/* Curseur (design system) : piste et poignée dessinées de la même façon partout. Les
+   !important neutralisent les anciennes règles des champs sur téléphone (globals.css), qui
+   peignaient la piste de la couleur du fond : on ne voyait plus que la poignée. */
+.curseur-sym,
+.nb-curseur input[type='range'],
+.geo input[type='range'].geo-curseur,
+.svt input[type='range'].svt-curseur {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 36px; min-height: 36px; margin: 0;
+  background: transparent !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; cursor: pointer;
+}
+.curseur-sym:focus-visible,
+.nb-curseur input[type='range']:focus-visible,
+.geo input[type='range'].geo-curseur:focus-visible,
+.svt input[type='range'].svt-curseur:focus-visible { outline: 2px solid var(--lab); outline-offset: 2px; }
+.curseur-sym::-webkit-slider-runnable-track,
+.nb-curseur input[type='range']::-webkit-slider-runnable-track,
+.geo input[type='range'].geo-curseur::-webkit-slider-runnable-track,
+.svt input[type='range'].svt-curseur::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.curseur-sym::-webkit-slider-thumb,
+.nb-curseur input[type='range']::-webkit-slider-thumb,
+.geo input[type='range'].geo-curseur::-webkit-slider-thumb,
+.svt input[type='range'].svt-curseur::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%;
+  background: var(--lab); border: 3px solid var(--surface); box-shadow: 0 0 0 1.5px var(--lab); transform: none;
+}
+.curseur-sym::-moz-range-track,
+.nb-curseur input[type='range']::-moz-range-track,
+.geo input[type='range'].geo-curseur::-moz-range-track,
+.svt input[type='range'].svt-curseur::-moz-range-track { height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.curseur-sym::-moz-range-thumb,
+.nb-curseur input[type='range']::-moz-range-thumb,
+.geo input[type='range'].geo-curseur::-moz-range-thumb,
+.svt input[type='range'].svt-curseur::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--lab); border: 3px solid var(--surface); box-shadow: 0 0 0 1.5px var(--lab); }
 
 
 /* Segmented Control */

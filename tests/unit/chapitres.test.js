@@ -15,6 +15,7 @@ import {
 import { CONTENUS, contenuDe } from '@/contenus';
 import { DEMOS, WIDGETS, WIDGET_IDS } from '@/components/maths/registre';
 import { DEMOS_SVT } from '@/components/svt/registre-svt';
+import { SCENES } from '@/components/maths/planche/scenes';
 import { lireNombre, normaliser, verifier } from '@/components/chapitre/reponses';
 import { ecrireFr } from '@/lib/maths/nombres';
 import { simulationsCurriculum } from '@/app/simulations/curriculum';
@@ -206,6 +207,23 @@ describe('Visualisations de mathématiques et activités de SVT', () => {
       expect(d.titre, id).toBeTruthy();
       expect(d.description, id).toBeTruthy();
       expect(typeof d.props, id).toBe('object');
+    }
+  });
+
+  it('chaque planche de géométrie d’un chapitre utilise une scène et des options qui existent', () => {
+    const planches = Object.values(CONTENUS).flatMap((c) =>
+      [...(c.visualisations || []), c.activite?.visualisation].filter((v) => v?.widget === 'planche-geometrie').map((v) => [c.ref, v.props || {}]),
+    );
+    expect(planches.length).toBeGreaterThan(10);
+    for (const [ref, props] of planches) {
+      const scene = SCENES[props.scene];
+      expect(scene, `${ref} : scène ${props.scene}`).toBeTruthy();
+      for (const nom of Object.keys(props.points || {})) expect(Object.keys(scene.points), `${ref} : point ${nom}`).toContain(nom);
+      for (const [id, val] of Object.entries(props.options || {})) {
+        const o = (scene.options || []).find((x) => x.id === id);
+        expect(o, `${ref} : option ${id}`).toBeTruthy();
+        if (o.type === 'choix') expect(o.choix.map(([v]) => v), `${ref} : ${id} = ${val}`).toContain(val);
+      }
     }
   });
 });

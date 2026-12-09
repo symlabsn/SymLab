@@ -14,7 +14,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Classe | Mathématiques | Physique-Chimie | SVT |
 |---|---|---|---|
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
-| 5e | 15 : 15 à venir | non enseignée | 12 : 12 à venir |
+| 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 à venir |
 | 4e | 14 : 14 à venir | 12 : 12 à venir | 13 : 13 à venir |
 | 3e | 13 : 13 à venir | 11 : 11 à venir | 15 : 15 à venir |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
@@ -23,7 +23,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 307 à venir, 31 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 292 à venir, 46 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -81,21 +81,21 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| A1 | Puissances dans D | À venir | non | non | - | - |
-| A2 | Multiples et diviseurs | À venir | non | non | - | - |
-| A3 | Fractions | À venir | non | non | - | - |
-| A4 | Proportionnalité | À venir | non | non | - | - |
-| A5 | Nombres décimaux relatifs | À venir | non | non | - | - |
-| A6 | Représentation graphique d’un tableau de correspondance | À venir | non | non | - | - |
-| G1 | Symétrie centrale | À venir | non | non | - | - |
-| G2 | Angles | À venir | non | non | - | - |
-| G3 | Parallélogramme | À venir | non | non | - | - |
-| G4 | Triangles | À venir | non | non | - | - |
-| G5 | Trapèze | À venir | non | non | - | - |
-| G6 | Rectangle | À venir | non | non | - | - |
-| G7 | Losange | À venir | non | non | - | - |
-| G8 | Carré | À venir | non | non | - | - |
-| G9 | Géométrie dans l’espace | À venir | non | non | - | - |
+| A1 | Puissances dans D | Brouillon interactif | oui | oui | - | - |
+| A2 | Multiples et diviseurs | Brouillon interactif | oui | oui | - | - |
+| A3 | Fractions | Brouillon interactif | oui | oui | - | - |
+| A4 | Proportionnalité | Brouillon interactif | oui | oui | - | - |
+| A5 | Nombres décimaux relatifs | Brouillon interactif | oui | oui | - | - |
+| A6 | Représentation graphique d’un tableau de correspondance | Brouillon interactif | oui | oui | - | - |
+| G1 | Symétrie centrale | Brouillon interactif | oui | oui | - | - |
+| G2 | Angles | Brouillon interactif | oui | oui | - | - |
+| G3 | Parallélogramme | Brouillon interactif | oui | oui | - | - |
+| G4 | Triangles | Brouillon interactif | oui | oui | - | - |
+| G5 | Trapèze | Brouillon interactif | oui | oui | - | - |
+| G6 | Rectangle | Brouillon interactif | oui | oui | - | - |
+| G7 | Losange | Brouillon interactif | oui | oui | - | - |
+| G8 | Carré | Brouillon interactif | oui | oui | - | - |
+| G9 | Géométrie dans l’espace | Brouillon interactif | oui | oui | - | - |
 
 ### SVT, 5e (`svt-5e`)
 

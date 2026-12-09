@@ -121,6 +121,18 @@ export function symetrique(M, A, B) {
   return [2 * H[0] - M[0], 2 * H[1] - M[1]];
 }
 
+/** Symétrique de M par rapport au point O (symétrie centrale) : O est le milieu de [MM′]. */
+export const symetriqueCentral = (M, O) => [2 * O[0] - M[0], 2 * O[1] - M[1]];
+
+/** Angle (0 à 180°) entre deux vecteurs non nuls. */
+export function angleVecteurs(u, w) {
+  const nu = Math.hypot(u[0], u[1]);
+  const nw = Math.hypot(w[0], w[1]);
+  if (nu < 1e-12 || nw < 1e-12) return NaN;
+  const c = Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / (nu * nw)));
+  return (Math.acos(c) * 180) / Math.PI;
+}
+
 /** Angle entre les droites (AB) et (CD), en degrés, de 0 à 90. */
 export function angleDroites(A, B, C, D) {
   const u = vecteur(A, B);
