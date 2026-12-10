@@ -525,6 +525,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : germination (6e, L8)
+  ...(
+    [
+      ['boites-petri', 'Boîtes de Petri et coton', 'Boîtes', 'Boîtes rondes transparentes garnies de coton.', 'Faire germer des graines dans des conditions contrôlées.', 'Coton sec, humide, ou graines noyées.', ['Une étiquette par boîte : nom et conditions.']],
+      ['graines-niebe', 'Graines de niébé', 'Graines', 'Graines de niébé, vivantes ou bouillies (tuées).', 'Observer la germination.', 'Dix graines par boîte.', ['Répartis les graines sans qu’elles se touchent.']],
+      ['refrigerateur', 'Réfrigérateur', 'Frigo', 'Enceinte froide, environ 5 °C.', 'Tester l’effet d’une température basse.', 'Il est sombre quand la porte est fermée : pense-y en interprétant.', ['Place la boîte et note la date.']],
+      ['scalpel', 'Scalpel', 'Scalpel', 'Petit couteau à lame très fine.', 'Ouvrir une graine gonflée en deux.', 'Manipulé par l’adulte en 6e.', ['Coupe sur une planche, lame vers le bas.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · germination',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['régler', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « germination » (src/lab-engine/models/germination).',
+    utilisation,
+    securite: id === 'scalpel' ? ['Lame coupante.'] : [],
+    visuel: { vue3d: 'src/lab-engine/web/germination/Scene3D.jsx', vue2d: 'src/lab-engine/web/germination/Vue2D.jsx' },
+    modele: 'germination',
+  })),
   // ------------------------------------------------------------------ SVT : colorant (6e, L7)
   {
     id: 'bleu-methylene',
