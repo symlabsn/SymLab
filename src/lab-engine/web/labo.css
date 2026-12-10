@@ -641,3 +641,14 @@
 .gm-icone--graines-niebe { background: radial-gradient(ellipse 40% 28% at 50% 50%, #e9d6b0 0 90%, transparent 100%); }
 .gm-icone--refrigerateur { background: linear-gradient(0deg, transparent 10%, #cfe9ff 10% 90%, transparent 90%), linear-gradient(90deg, transparent 22%, #cfe9ff 22% 78%, transparent 78%); }
 .gm-icone--scalpel { background: linear-gradient(135deg, transparent 40%, #9aa4b8 40% 52%, transparent 52%), linear-gradient(135deg, transparent 52%, #22293a 52% 60%, transparent 60%); }
+
+/* ---- Quartier et santé (SVT 6e, L9 à L11) ---- */
+.qs-mesure { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: 0.92rem; }
+.qs-mesure input { width: 20px; height: 20px; }
+.qs-icone--quartier { background: linear-gradient(0deg, #e9d3ad 0 45%, transparent 45%), linear-gradient(135deg, transparent 50%, #b5653a 50%); }
+.qs-icone--moustiquaire { background: radial-gradient(ellipse 50% 60% at 50% 100%, #eef4ff 0 80%, #8aa3c0 82% 88%, transparent 90%); }
+.qs-icone--gite-larvaire { background: radial-gradient(ellipse 45% 25% at 50% 60%, #4f8fc0 0 90%, transparent 100%); }
+.qs-icone--latrine { background: linear-gradient(90deg, transparent 25%, #8a7a63 25% 75%, transparent 75%); }
+.qs-icone--savon { background: radial-gradient(ellipse 42% 28% at 50% 55%, #f3d2e3 0 85%, transparent 90%); }
+.qs-icone--puits { background: radial-gradient(circle at 50% 55%, #5aa7d8 0 30%, #9c9c9c 32% 45%, transparent 47%); }
+.qs-icone--microscope { background: linear-gradient(0deg, #22293a 0 18%, transparent 18%), linear-gradient(90deg, transparent 30%, #9aa4b8 30% 45%, transparent 45%); }
