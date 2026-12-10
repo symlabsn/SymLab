@@ -37,6 +37,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `cercle-6e` | 6e | Maths G2 Le cercle | constructions-geometriques 1.1.0 | brouillon |
 | `symetrie-6e` | 6e | Maths G4 Symétrie orthogonale | constructions-geometriques 1.1.0 | brouillon |
 | `angles-6e` | 6e | Maths G5 Angles | constructions-geometriques 1.1.0 | brouillon |
+| `polygones-6e` | 6e | Maths G6 Polygones | constructions-geometriques 1.1.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
