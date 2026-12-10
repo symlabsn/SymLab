@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Atom, Box, ChevronRight, CircleCheck, FlaskConical, Leaf, NotebookPen, Shapes, TestTubes } from 'lucide-react';
+import { Atom, ChevronRight, CircleCheck, FlaskConical, Leaf, NotebookPen, Shapes, TestTubes } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { SUBJECTS, publishedInvestigations } from '@/modules/lab';
 import { TP_COLLEGE } from '@/app/bibliotheque/classes';
@@ -11,8 +11,10 @@ import { MODES, STATUTS_EXPERIENCE } from '@/lab-engine/core/types';
 export const metadata = {
   title: 'Laboratoire · SymLab',
   description:
-    'Le laboratoire virtuel de SymLab : enquêtes à mener, TP guidés du collège, simulations 3D de physique-chimie et de SVT, visualisations de maths.',
+    'Le laboratoire virtuel de SymLab : enquêtes à mener, TP guidés du collège, expériences en 3D reliées aux chapitres, visualisations de maths.',
 };
+
+const TEINTE = { pc: 'pc', svt: 'svt', maths: 'ma' };
 
 // Les trois moteurs pédagogiques du plan du site : ce qui existe aujourd'hui, puis ce qui est prévu.
 const MOTEURS = [
@@ -22,7 +24,6 @@ const MOTEURS = [
     teinte: 'pc',
     existe: [
       'Enquêtes : loi d’Ohm, pendule, ressort, bissap',
-      'Simulations 3D du collège et du lycée',
       'TP guidés : masse volumique, lentille, pH',
       'Matériel de la 4e (brouillons) : balance et éprouvette, dynamomètre, circuits, optique, mélanges, chimie',
     ],
@@ -31,7 +32,6 @@ const MOTEURS = [
     liens: [
       { href: '#pc-materiel', label: 'Matériel de physique-chimie' },
       { href: '/labo', label: 'Labo d’investigation' },
-      { href: '/simulations?level=college', label: 'Simulations' },
     ],
   },
   {
@@ -48,7 +48,6 @@ const MOTEURS = [
     liens: [
       { href: '#svt-materiel', label: 'Matériel de SVT' },
       { href: '/labo', label: 'Labo d’investigation' },
-      { href: '/simulations?level=college', label: 'Simulations' },
     ],
   },
   {
@@ -79,16 +78,16 @@ export default function LaboratoirePage() {
         <section className="rub-section" aria-labelledby="labo-experiences">
           <h2 id="labo-experiences">Expériences complètes du laboratoire virtuel</h2>
           <p>
-            Paillasse en 3D (ou en 2D sur les téléphones modestes) où chaque geste change le circuit calculé : brancher, régler,
-            mesurer, tracer, conclure. Modes guidé, libre et défi ; fiche de TP remplie au fil de l’expérience. Chaque expérience
+            Paillasse en 3D (ou en 2D sur les téléphones modestes) où chaque geste change le résultat calculé par le modèle : manipuler, régler,
+            mesurer, observer, conclure. Modes guidé, libre et défi ; fiche de TP remplie au fil de l’expérience. Chaque expérience
             est reliée à un chapitre du programme.
           </p>
           <div className="rub-grille">
             {Object.values(EXPERIENCES).map((e) => (
               <article key={e.id} className="rub-carte">
                 <div className="rub-carte-tete">
-                  <span className="rub-ico pc" style={{ background: 'var(--pc-soft)', color: 'var(--pc)' }}>
-                    <Atom size={22} aria-hidden="true" />
+                  <span className={`rub-ico ${TEINTE[e.discipline]}`} style={{ background: `var(--${TEINTE[e.discipline]}-soft)`, color: `var(--${TEINTE[e.discipline]})` }}>
+                    {e.discipline === 'maths' ? <Shapes size={22} aria-hidden="true" /> : e.discipline === 'svt' ? <Leaf size={22} aria-hidden="true" /> : <Atom size={22} aria-hidden="true" />}
                   </span>
                   <span className="pill warn">Brouillon · {STATUTS_EXPERIENCE.find((x) => x.id === e.statut)?.label.toLowerCase()}</span>
                 </div>
@@ -252,27 +251,6 @@ export default function LaboratoirePage() {
           </div>
         </section>
 
-        <section className="rub-section" aria-labelledby="labo-sims">
-          <h2 id="labo-sims">Simulations 3D</h2>
-          <div className="rub-grille">
-            <Link href="/simulations?level=college" className="rub-lien">
-              <span>
-                <Box size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
-                Collège
-                <small>6e – 3e : maths, physique-chimie, SVT</small>
-              </span>
-              <ChevronRight size={18} aria-hidden="true" />
-            </Link>
-            <Link href="/simulations?level=lycee" className="rub-lien">
-              <span>
-                <Box size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
-                Lycée
-                <small>2nde S – Tle S : physique, chimie, SVT</small>
-              </span>
-              <ChevronRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        </section>
 
         <section className="rub-section" aria-labelledby="labo-regle">
           <h2 id="labo-regle">Ce que doit permettre chaque simulation</h2>

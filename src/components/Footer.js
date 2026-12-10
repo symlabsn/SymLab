@@ -11,7 +11,7 @@ const COLONNES = [
     liens: [
       { href: '/bibliotheque?cycle=college', label: 'Collège (6e – 3e)' },
       { href: '/bibliotheque?cycle=lycee', label: 'Lycée (2nde S – Tle S)' },
-      { href: '/simulations', label: 'Simulations 3D' },
+      { href: '/laboratoire', label: 'Laboratoire virtuel' },
       { href: '/labo', label: 'Labo d’investigation' },
       { href: '/exams', label: 'Sujets blancs BFEM et BAC' },
     ],

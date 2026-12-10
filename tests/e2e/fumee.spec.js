@@ -1,4 +1,4 @@
-// Test de fumée : chaque page du site et chaque simulation du catalogue s'ouvre sans planter,
+// Test de fumée : chaque page du site s'ouvre sans planter,
 // même quand tout ce qui vient d'un autre site (CDN, polices, images d'éclairage 3D) est
 // inaccessible, comme hors connexion ou sur un réseau filtré. C'est le filet de sécurité
 // avant de déplacer du code (monorepo, TypeScript, React 19) : une page cassée échoue ici.
@@ -6,7 +6,6 @@
 // Il tourne sur le téléphone Android seulement (l'appareil le plus courant des élèves) :
 // les autres projets n'apporteraient que du temps de CI.
 import { simulationsCurriculum } from '../../src/app/simulations/curriculum.js';
-import { SANS_FICHE } from '../../src/app/simulations/sansFiche.js';
 import { LAB_PAGES, expect, test } from './fixtures.js';
 
 const ROUTES = [
@@ -223,22 +222,15 @@ test.describe('chaque page s’ouvre sans erreur', () => {
   }
 });
 
-test.describe('chaque simulation du catalogue s’ouvre sans erreur', () => {
-  test('le catalogue liste des simulations', () => {
-    // 92 simulations rattachées à un chapitre ; les autres sont masquées (sansChapitre.js).
-    expect(SIMULATION_IDS.length).toBeGreaterThan(80);
-  });
-
-  for (const id of SIMULATION_IDS) {
-    test(`simulation ${id}`, async ({ page }) => {
-      const errors = await open(page, `/simulations/${id}`);
-      expect(errors, `erreurs JavaScript sur /simulations/${id}`).toEqual([]);
-      const missing = await page.getByText('Simulation non trouvée').count();
-      if (SANS_FICHE.has(id)) {
-        expect(missing, `${id} a maintenant une fiche : retirez-la de SANS_FICHE`).toBeGreaterThan(0);
-      } else {
-        expect(missing, `la carte ${id} du catalogue mène à « Simulation non trouvée »`).toBe(0);
-      }
-    });
+// L'ancien moteur de simulation est retiré (décision du 2026-12-10) : son catalogue et ses pages
+// renvoient au laboratoire virtuel, et aucune page ne doit plus y mener.
+test('l’ancien catalogue de simulations renvoie au laboratoire', async ({ page }) => {
+  for (const id of SIMULATION_IDS.slice(0, 3)) {
+    await page.goto(`/simulations/${id}`);
+    await expect(page).toHaveURL(/\/laboratoire$/);
+  }
+  for (const url of ['/', '/laboratoire', '/bibliotheque', '/maths', '/bibliotheque/6e/svt', '/bibliotheque/4e/physique-chimie']) {
+    await page.goto(url);
+    await expect(page.locator('a[href^="/simulations"]'), `lien vers l’ancien moteur sur ${url}`).toHaveCount(0);
   }
 });

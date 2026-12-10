@@ -190,13 +190,7 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
             />
             {m === 'ma' && <Lien href="/maths" titre="Visualisations" detail="Maths 2D/3D" />}
             {m === 'pc' && <Lien href="/laboratoire" titre="Expériences" detail="Laboratoire et simulations" />}
-            {m === 'svt' && (
-              <Lien
-                href="/simulations?level=college"
-                titre="Modèles et simulations 3D"
-                detail="Le vivant et la Terre"
-              />
-            )}
+            {m === 'svt' && <Lien href="/laboratoire" titre="Expériences" detail="Laboratoire virtuel" />}
             {tps.map((t) => (
               <Link
                 key={t.id}
@@ -233,7 +227,6 @@ function CarteLycee({ classe, m, enAvant, chapitres }) {
           />
         ))}
         {m === 'pc' && <Lien href="/labo" titre="Labo d’investigation" detail="Mesurer, tracer, conclure" />}
-        {m !== 'ma' && <Lien href="/simulations?level=lycee" titre="Simulations 3D" detail="Lycée" />}
       </div>
     </article>
   );

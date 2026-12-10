@@ -1089,33 +1089,6 @@ function CoursesContent() {
                                                     </div>
                                                 )}
 
-                                                {/* Lien vers la Simulation */}
-                                                {activeChapter?.simulation && (
-                                                    <div className="mt-12 p-4 sm:p-6 rounded-2xl bg-[var(--lab-soft)] border border-[var(--lab)] relative overflow-hidden group hover:scale-[1.01] transition-all cursor-pointer">
-                                                        <Link href={`/simulations/${activeChapter.simulation.id}?returnTo=courses&chapter=${activeChapter.id}`}>
-                                                            <div className="flex items-center gap-3 sm:gap-6">
-                                                                <div className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-[var(--surface)] flex items-center justify-center text-3xl sm:text-5xl border border-[var(--line)] group-hover:scale-110 transition-transform shadow-sm">
-                                                                    🎮
-                                                                </div>
-                                                                <div className="flex-1 min-w-0">
-                                                                    <div className="text-xs font-bold text-[var(--lab-strong)] uppercase tracking-wider mb-1">
-                                                                        🚀 Simulation Interactive
-                                                                    </div>
-                                                                    <h4 className="text-lg sm:text-xl font-bold text-[var(--ink)] mb-1 group-hover:text-[var(--lab)] transition-colors break-words">
-                                                                        {activeChapter.simulation.title}
-                                                                    </h4>
-                                                                    <p className="text-sm text-[var(--muted)]">
-                                                                        Expérimente ce concept en 3D pour mieux le comprendre !
-                                                                    </p>
-                                                                </div>
-                                                                <div className="text-2xl sm:text-3xl shrink-0 group-hover:translate-x-2 transition-transform">
-                                                                    →
-                                                                </div>
-                                                            </div>
-                                                        </Link>
-                                                    </div>
-                                                )}
-
                                                 {/* Image Interactive du Chapitre */}
                                                 {activeChapter?.image && (
                                                     <div className="mt-12 group">

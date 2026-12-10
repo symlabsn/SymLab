@@ -252,18 +252,11 @@ export default async function ChapitrePage({ params }) {
                   <ChevronRight size={18} aria-hidden="true" />
                 </Link>
               ))}
-              {contenu.simulation ? (
-                <Link href={`/simulations/${contenu.simulation.id}`} className="rub-lien">
-                  <span>
-                    <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
-                    {contenu.simulation.titre}
-                    <small>Simulation 3D du catalogue (pas encore relue)</small>
-                  </span>
-                  <ChevronRight size={18} aria-hidden="true" />
-                </Link>
-              ) : (
-                <Texte>{contenu.sansSimulation}</Texte>
-              )}
+              {experiencesDuChapitre(ch.ref).length === 0 ? (
+                <p className="chap-en-preparation">
+                  <span className="pill warn">En préparation</span> Le TP de ce chapitre sur le laboratoire virtuel (paillasse 3D, modes guidé, libre et défi) est en cours de construction.
+                </p>
+              ) : null}
             </Bloc>
 
             <Bloc id="quiz">
