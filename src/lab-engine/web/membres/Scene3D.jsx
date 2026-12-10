@@ -101,8 +101,8 @@ function Contenu({ store, api }) {
           <sphereGeometry args={[g.r * k * 0.6, 20, 16]} />
           <meshStandardMaterial color="#8fa3c8" />
         </mesh>
-        <Membre pts={g.ant} z={zAnt} k={k} r={r} appui={g.a.appui} couleur="#1d4fa8" />
-        <Membre pts={g.ant} z={-zAnt} k={k} r={r} appui={g.a.appui} couleur="#1d4fa8" />
+        <Membre pts={g.ant} z={zAnt} k={k} r={r} appui={g.a.bipede ? null : g.a.appui} couleur="#1d4fa8" />
+        <Membre pts={g.ant} z={-zAnt} k={k} r={r} appui={g.a.bipede ? null : g.a.appui} couleur="#1d4fa8" />
         <Membre pts={g.postLevee} z={zPost} k={k} r={r} appui={s.patteLevee ? null : g.a.appui} couleur="#0a2257" />
         <Membre pts={g.post} z={-zPost} k={k} r={r} appui={g.a.appui} couleur="#0a2257" />
         {rel.anterieur && (
