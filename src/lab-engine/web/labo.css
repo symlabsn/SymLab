@@ -575,3 +575,20 @@
 .rq-nom { font-weight: 800; color: #0a2257; background: rgba(255, 255, 255, 0.85); border-radius: 4px; padding: 0 4px; pointer-events: none; }
 .rq-icone--repere-plan { background: linear-gradient(#0a2257, #0a2257) 50% 0 / 2px 100% no-repeat, linear-gradient(#0a2257, #0a2257) 0 50% / 100% 2px no-repeat, repeating-linear-gradient(0deg, #dbe8fb 0 4px, #fff 4px 8px); }
 .rq-icone--epingles { background: radial-gradient(circle at 50% 35%, #e08a00 0 28%, transparent 30%), linear-gradient(#0a2257, #0a2257) 50% 60% / 2px 40% no-repeat; }
+/* Inventaire d'un milieu (SVT 6e, L1) */
+.mi-icone--quadrat { border: 3px solid #1553c1; background: #e8d3a6; }
+.mi-icone--thermometre-air { background: linear-gradient(90deg, transparent 40%, #c0392b 40% 60%, transparent 60%); }
+.mi-icone--hygrometre { background: radial-gradient(circle at 50% 60%, #4f8fc0 0 40%, transparent 42%); }
+.mi-icone--luxmetre { background: radial-gradient(circle, #f6c75a 0 35%, #fff0 37%), repeating-conic-gradient(#f6c75a 0 10deg, transparent 10deg 30deg); }
+.mi-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mi-ligne { display: grid; gap: 4px; padding: 6px 8px; border-radius: 8px; background: #f5f8fd; }
+.mi-ligne.is-choisi { outline: 2px solid #1553c1; }
+.mi-nom { font-weight: 700; color: #0a2257; }
+.mi-choix { display: flex; flex-wrap: wrap; gap: 4px; }
+.mi-bouton { border: 1px solid #9fb6d6; background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; cursor: pointer; min-height: 32px; }
+.mi-bouton.is-on { background: #1553c1; color: #fff; border-color: #1553c1; }
+.mi-bouton--ramasser { background: #fde8e6; border-color: #c0392b; }
+.mi-tag { font-weight: 800; border-radius: 999px; padding: 0 6px; pointer-events: none; color: #fff; }
+.mi-tag--juste { background: #2fa84f; }
+.mi-tag--faux { background: #c0392b; }
+.mi-tag--vide, .mi-tag.is-choisi { background: #1553c1; }
