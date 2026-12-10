@@ -9,8 +9,9 @@ import pc4e from './pc-4e/index.js';
 import pc3e from './pc-3e/index.js';
 import svt6e from './svt-6e/index.js';
 import svt5e from './svt-5e/index.js';
+import { COMPLEMENTS, completer } from './complements/index.js';
 
-export const CONTENUS = {
+const BRUTS = {
   ...maths6eNumeriques,
   ...maths6eGeometriques,
   ...svt6e,
@@ -20,6 +21,10 @@ export const CONTENUS = {
   ...pc4e,
   ...pc3e,
 };
+
+export const CONTENUS = Object.fromEntries(
+  Object.entries(BRUTS).map(([ref, c]) => [ref, completer(c, COMPLEMENTS[ref])]),
+);
 
 export const contenuDe = (ref) => CONTENUS[ref] || null;
 

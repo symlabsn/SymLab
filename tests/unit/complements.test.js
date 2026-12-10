@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { CONTENUS } from '../../src/contenus/index.js';
+import { COMPLEMENTS, completer } from '../../src/contenus/complements/index.js';
+
+describe('compléments de cours détaillés', () => {
+  it('chaque complément vise un chapitre qui existe', () => {
+    for (const ref of Object.keys(COMPLEMENTS)) expect(CONTENUS[ref], ref).toBeTruthy();
+  });
+
+  it('tous les chapitres de Maths 6e et de SVT 6e sont détaillés', () => {
+    const refs = Object.keys(CONTENUS).filter((r) => r.startsWith('maths-6e:') || r.startsWith('svt-6e:'));
+    expect(refs.length).toBe(31);
+    for (const ref of refs) expect(COMPLEMENTS[ref], ref).toBeTruthy();
+  });
+
+  it('les exercices ajoutés restent rangés par niveau', () => {
+    const c = completer(
+      { exercices: [{ niveau: 1, n: 'a' }, { niveau: 3, n: 'b' }] },
+      { exercices: [{ niveau: 2, n: 'c' }, { niveau: 1, n: 'd' }] },
+    );
+    expect(c.exercices.map((e) => e.n)).toEqual(['a', 'd', 'c', 'b']);
+  });
+
+  it('un chapitre détaillé a au moins 8 exercices et une section méthode', () => {
+    for (const ref of Object.keys(COMPLEMENTS)) {
+      const c = CONTENUS[ref];
+      expect(c.exercices.length, ref).toBeGreaterThanOrEqual(8);
+      expect(c.cours.some((s) => /Méthode et erreurs fréquentes/.test(s.titre)), ref).toBe(true);
+    }
+  });
+});
