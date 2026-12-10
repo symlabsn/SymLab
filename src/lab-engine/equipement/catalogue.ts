@@ -506,6 +506,25 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
     modele: 'pave-droit',
   })),
+  {
+    id: 'assiettes-partage',
+    nom: 'Assiettes de partage',
+    nomCourt: 'Assiettes',
+    domaine: 'maths' as const,
+    categorie: 'Nombres · division',
+    description: 'Une assiette par part (de 2 à 10) ; elles reçoivent toutes les mêmes blocs.',
+    fonction: 'Partager un nombre en parts égales, rang par rang.',
+    proprietes: [],
+    unites: [],
+    limites: 'De 2 à 10 parts ; partage jusqu’aux centièmes.',
+    interactions: ['distribuer', 'casser'],
+    etats: [],
+    comportement: 'Calculé par le modèle « partage décimal » (src/lab-engine/models/partage).',
+    utilisation: ['Choisis une colonne du tas puis « Distribuer » : chaque assiette reçoit autant de blocs. S’il n’y en a pas assez, « Casser en 10 ».'],
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
+    modele: 'partage-decimal',
+  },
   // ------------------------------------------------------------------ Maths : rectangle produit (6e)
   ...(
     [

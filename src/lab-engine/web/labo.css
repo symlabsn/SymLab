@@ -551,3 +551,6 @@
 .pr-icone--cadre-multiplication { background: repeating-linear-gradient(0deg, #fbfdff 0 4px, #9fb2cc 4px 5px), #fbfdff; }
 .pr-icone--pieces-multiplication { background: linear-gradient(90deg, #1553c1 0 60%, #1a8f4a 60% 85%, #e08a00 85%); }
 .pr-pastille { width: 18px; height: 18px; border-radius: 4px; }
+/* Partage décimal (maths 6e, A6) */
+.pa-icone--blocs-base-dix { background: linear-gradient(90deg, #1553c1 0 55%, #1a8f4a 55% 75%, #e08a00 75%); }
+.pa-icone--assiettes-partage { background: radial-gradient(circle, #f6f1e7 0 45%, #c9b48d 46% 60%, transparent 61%); }
