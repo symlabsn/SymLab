@@ -161,6 +161,8 @@ const ROUTES = [
   '/laboratoire/experiences/boite-choix-6e/fiche',
   '/laboratoire/experiences/reseau-alimentaire-6e',
   '/laboratoire/experiences/reseau-alimentaire-6e/fiche',
+  '/laboratoire/experiences/bacs-culture-6e',
+  '/laboratoire/experiences/bacs-culture-6e/fiche',
   '/laboratoire/experiences/cercle-6e',
   '/laboratoire/experiences/cercle-6e/fiche',
   '/laboratoire/experiences/symetrie-6e',

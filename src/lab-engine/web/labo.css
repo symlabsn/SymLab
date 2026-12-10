@@ -609,3 +609,9 @@
 .rs-nom { font-weight: 800; color: #0a2257; background: rgba(255, 255, 255, 0.9); border-radius: 6px; padding: 1px 6px; pointer-events: none; white-space: nowrap; }
 .rs-nom.is-retire { opacity: 0.45; text-decoration: line-through; }
 .rs-nom.is-prive { color: #fff; background: #c0392b; }
+/* Bacs de culture (SVT 6e, L5) */
+.cu-icone--bacs-culture { background: linear-gradient(0deg, #8f6b48 0 35%, transparent 35%), linear-gradient(90deg, transparent 45%, #3f8f3a 45% 55%, transparent 55%); }
+.cu-icone--arrosoir { background: radial-gradient(circle at 50% 60%, #4f8fc0 0 38%, transparent 40%); }
+.cu-icone--compost { background: #4a3626; }
+.cu-icone--regle-plants { background: repeating-linear-gradient(0deg, #f6c75a 0 3px, #0a2257 3px 4px); }
+.cu-etiquette { white-space: nowrap; }

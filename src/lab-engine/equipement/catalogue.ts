@@ -525,6 +525,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : bacs de culture (6e, L5)
+  ...(
+    [
+      ['bacs-culture', 'Bacs de culture', 'Bacs', 'Quatre bacs de terre, cinq plants de mil chacun.', 'Comparer des conditions de culture côte à côte.', 'Croissance simulée sur 8 semaines.', ['Règle chaque bac avant de semer ; ensuite les réglages sont verrouillés.']],
+      ['arrosoir', 'Arrosoir', 'Arrosoir', 'Arrosoir à pomme fine.', 'Apporter l’eau aux plants.', 'Quatre niveaux : aucun, peu, suffisant, trop.', ['Arrose au pied des plants, le matin ou le soir.']],
+      ['compost', 'Compost', 'Compost', 'Restes végétaux et fumier décomposés, mélangés au sable.', 'Enrichir le sol (engrais organique).', 'Avec ou sans compost.', ['Mélange-le au sable avant de semer.']],
+      ['regle-plants', 'Règle graduée', 'Règle', 'Règle de 1 m graduée en centimètres.', 'Mesurer la hauteur des plants.', 'Hauteur au demi-centimètre.', ['Pose la règle sur le sol, à côté de la tige, et lis la hauteur du sommet.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · production végétale',
+    description,
+    fonction,
+    proprietes: [],
+    unites: id === 'regle-plants' ? ['cm'] : [],
+    limites,
+    interactions: ['régler', 'mesurer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « bacs de culture » (src/lab-engine/models/culture).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/culture/Scene3D.jsx', vue2d: 'src/lab-engine/web/culture/Vue2D.jsx' },
+    modele: 'bacs-culture',
+  })),
   // ------------------------------------------------------------------ SVT : réseau alimentaire (6e, L3)
   ...(
     [
