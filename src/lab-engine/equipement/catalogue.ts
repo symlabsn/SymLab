@@ -1022,6 +1022,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/trajet/Scene3D.jsx', vue2d: 'src/lab-engine/web/trajet/Vue2D.jsx' },
     modele: 'trajet-echelle',
   })),
+  // ------------------------------------------------------------------ Maths : sauts sur la droite des relatifs (5e, A5)
+  ...(
+    [
+      ['droite-sauts', 'Droite des relatifs', 'Droite', 'Règle graduée de −20 à 20, zéro marqué en rouge.', 'Repérer la position du pion et lire le résultat d’un calcul.', 'De −20 à 20 ; positions au dixième.', ['Le point bleu est le départ, le cône rouge la position du pion ; les arcs montrent chaque saut.']],
+      ['pion-sauteur', 'Pion sauteur', 'Pion', 'Pion qui saute le long de la droite : ajouter b le déplace de b, soustraire b le déplace de l’opposé de b.', 'Calculer une somme algébrique, une différence, un produit par un entier.', 'Au plus 6 sauts ; saut répété au plus 5 fois.', ['Dans les réglages, choisis le geste et le nombre, puis « Sauter ».']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · relatifs',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['sauter'],
+    etats: [],
+    comportement: 'Calculé par le modèle « sauts sur la droite des relatifs » (src/lab-engine/models/sauts).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/sauts/Scene3D.jsx', vue2d: 'src/lab-engine/web/sauts/Vue2D.jsx' },
+    modele: 'sauts-relatifs',
+  })),
   // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
   ...(
     [
