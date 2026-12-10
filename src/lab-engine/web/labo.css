@@ -1281,3 +1281,6 @@
 .sr-icone--droite-sauts { background: linear-gradient(90deg, transparent 48%, #c0392b 48% 52%, transparent 52%), repeating-linear-gradient(90deg, #f6e7c1 0 5px, #0a2257 5px 6px); }
 .sr-icone--pion-sauteur { background: radial-gradient(circle at 50% 40%, #c0392b 0 7px, transparent 8px), #eef3fb; }
 .sr-saut { flex-wrap: wrap; }
+/* Du tableau au graphique (maths 5e, A6) */
+.gq-icone--plaque-carree { background: linear-gradient(#f6c75a, #f6c75a) left bottom / 60% 60% no-repeat, repeating-linear-gradient(0deg, #fbfdff 0 5px, #c7d3e3 5px 6px); }
+.gq-icone--repere-gradue { background: linear-gradient(#0a2257, #0a2257) left / 2px 100% no-repeat, linear-gradient(#0a2257, #0a2257) bottom / 100% 2px no-repeat, radial-gradient(circle at 40% 60%, #1553c1 0 3px, transparent 4px), radial-gradient(circle at 70% 25%, #1553c1 0 3px, transparent 4px), #f7f9fc; }

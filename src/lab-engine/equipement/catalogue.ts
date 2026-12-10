@@ -1047,6 +1047,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/sauts/Scene3D.jsx', vue2d: 'src/lab-engine/web/sauts/Vue2D.jsx' },
     modele: 'sauts-relatifs',
   })),
+  // ------------------------------------------------------------------ Maths : du tableau au graphique (5e, A6)
+  ...(
+    [
+      ['plaque-carree', 'Plaque carrée réglable', 'Plaque', 'Plaque carrée posée sur un quadrillage en cm ; son côté se règle de 0,5 en 0,5 cm.', 'Mesurer le côté, le périmètre et l’aire pour remplir un tableau.', 'Côté de 0,5 à 6 cm.', ['Change le côté avec les boutons, puis enregistre la mesure : elle s’ajoute au tableau.']],
+      ['repere-gradue', 'Tableau à graphique', 'Repère', 'Repère orthogonal dressé sur la table : 1 unité par trait en abscisse, unité des ordonnées au choix.', 'Placer les points du tableau et voir comment la grandeur évolue.', 'Abscisses de 0 à 6 ; 10 carreaux en ordonnée.', ['Choisis la valeur d’un carreau vertical, puis place chaque point par ses coordonnées. Un point qui ne correspond pas au tableau devient rouge.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · représentation graphique',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['regler', 'placer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « du tableau au graphique » (src/lab-engine/models/graphique).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/graphique/Scene3D.jsx', vue2d: 'src/lab-engine/web/graphique/Vue2D.jsx' },
+    modele: 'tableau-graphique',
+  })),
   // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
   ...(
     [
