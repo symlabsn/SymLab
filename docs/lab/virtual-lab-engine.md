@@ -69,10 +69,11 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `rangement-decimaux-6e` | 6e | Maths A4 Rangement des décimaux | droite-graduee 1.0.0 | brouillon |
 | `multiplication-decimaux-6e` | 6e | Maths A5 Multiplication | rectangle-produit 1.0.0 | brouillon |
 | `division-decimaux-6e` | 6e | Maths A6 Division | partage-decimal 1.0.0 | brouillon |
-| `organisation-calcul-6e` | 6e | Maths A7 Organisation d’un calcul | arbre-calcul 1.0.0 | brouillon |
+| `organisation-calcul-6e` | 6e | Maths A7 Organisation d’un calcul | arbre-calcul 1.1.0 | brouillon |
 | `proportionnalite-6e` | 6e | Maths A8 Proportionnalité | remplissage-bidon 1.0.0 | brouillon |
 | `relatifs-6e` | 6e | Maths A9 Nombres décimaux relatifs | droite-graduee 1.0.0 | brouillon |
 | `repere-plan-6e` | 6e | Maths A10 Repérage sur la droite et le plan | repere-plan 1.0.0 | brouillon |
+| `puissances-5e` | 5e | Maths A1 Puissances dans D | arbre-calcul 1.1.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

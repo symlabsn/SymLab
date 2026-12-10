@@ -625,6 +625,7 @@
 .ac-jeton--op { min-width: 36px; min-height: 36px; border-radius: 8px; border: 2px solid #1553c1; background: #e8f0fd; color: #0a2257; font: inherit; cursor: pointer; }
 .ac-jeton--op:hover { background: #1553c1; color: #fff; }
 .ac-jeton--op.is-refus { border-color: #c0392b; background: #fde8e6; }
+.ac-jeton--exposant { font-size: 0.72em; align-self: flex-start; padding-left: 0; }
 .ac-valeur { font-weight: 800; font-size: 1rem; color: #0a2257; pointer-events: none; }
 .ac-op { font-weight: 800; font-size: 0.95rem; color: #fff; background: #0a2257; border-radius: 999px; padding: 0 7px; pointer-events: none; }
 /* Repère du plan (maths 6e, A10) */

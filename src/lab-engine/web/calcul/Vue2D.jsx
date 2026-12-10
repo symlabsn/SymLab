@@ -26,7 +26,7 @@ export default function Vue2D({ store }) {
             })}
             {n.op && (
               <text x={x + 26} y={y - 14} className="pv-titre" textAnchor="middle">
-                {n.op}
+                {n.op === '^' ? 'xⁿ' : n.op}
               </text>
             )}
             <rect x={x - 26} y={y - 12} width="52" height="24" rx="5" fill={n.op ? '#f6c75a' : '#dbe8fb'} stroke="#0a2257" />
