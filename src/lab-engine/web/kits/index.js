@@ -3,5 +3,6 @@ import kitCircuit from './circuit';
 import kitGeometrie from './geometrie';
 import kitAmidon from './amidon';
 import kitPave from './pave';
+import kitGlobe from './globe';
 
-export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave };
+export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe };

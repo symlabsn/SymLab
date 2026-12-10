@@ -389,7 +389,7 @@ export default function LaboExperience({ id }) {
 
         <aside className="lb-droite" aria-label="Mesures, réglages et graphique">
           <Panneau id="mesures" titre="Mesures en temps réel" Icon={Gauge} onglet="mesures" actif={onglet} className="lb-panneau--bleu">
-            <kit.MesuresDirectes store={store} />
+            <kit.MesuresDirectes store={store} actions={actions} />
             <BoutonEnregistrer store={store} apresEnregistrement={enregistrer} />
           </Panneau>
           <Panneau id="reglages" titre="Réglages" Icon={Settings2} onglet="reglages" actif={onglet}>
