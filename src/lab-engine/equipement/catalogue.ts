@@ -525,6 +525,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : inventaire d'un milieu (6e, L1)
+  ...(
+    [
+      ['quadrat', 'Cadre d’inventaire (quadrat)', 'Cadre', 'Cadre carré posé au sol pour délimiter la zone étudiée.', 'Délimiter une station pour faire l’inventaire de ce qu’elle contient.', 'Trois stations dans ce coin d’école fictif.', ['Choisis une station : le cadre s’y place.'], []],
+      ['thermometre-air', 'Thermomètre', 'Thermomètre', 'Thermomètre à alcool gradué en degrés Celsius (°C).', 'Mesurer la température de l’air.', 'Lecture simulée, au degré près ; on le tient à l’ombre de son corps, sans toucher le réservoir.', ['Pose-le à la station, attends, lis.'], ['Thermomètre en verre : ne pas le faire tomber.']],
+      ['hygrometre', 'Hygromètre', 'Hygromètre', 'Instrument qui indique l’humidité de l’air en pourcentage (%).', 'Mesurer l’humidité de l’air.', 'Lecture simulée, au pour cent près.', ['Pose-le à la station et lis le pourcentage.'], []],
+      ['luxmetre', 'Luxmètre', 'Luxmètre', 'Capteur de lumière qui affiche l’éclairement en lux.', 'Comparer la quantité de lumière d’un endroit à l’autre.', 'Lecture simulée, ordre de grandeur.', ['Tiens le capteur à plat, vers le ciel.'], ['Ne jamais regarder le Soleil en face.']],
+    ] as [string, string, string, string, string, string, string[], string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation, securite]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · étude d’un milieu',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['poser', 'lire'],
+    etats: [],
+    comportement: 'Calculé par le modèle « inventaire d’un milieu » (src/lab-engine/models/milieu).',
+    utilisation,
+    securite,
+    visuel: { vue3d: 'src/lab-engine/web/milieu/Scene3D.jsx', vue2d: 'src/lab-engine/web/milieu/Vue2D.jsx' },
+    modele: 'inventaire-milieu',
+  })),
   // ------------------------------------------------------------------ Maths : repère du plan (6e, A10)
   ...(
     [
