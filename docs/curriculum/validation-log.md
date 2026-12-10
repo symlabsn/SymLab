@@ -88,3 +88,11 @@ Relevé : 63 simulations sur 155 ne sont citées par aucun chapitre (fiches `src
 contenus `src/contenus`, anciens cours). Choix de Momar (10 décembre, 02:26 UTC) : les **masquer**
 du catalogue et de la recherche (`src/app/simulations/sansChapitre.js`), puis, classe par classe,
 rattacher celles qui correspondent à un chapitre et supprimer les autres. Aucune n'a été relue.
+
+## 2026-12-10 — Maths 4e confrontée au vrai fascicule ADEM 4e (v10.17)
+Sommaire comparé : rationnels, calcul algébrique, équations, inéquations et systèmes, applications
+linéaires, statistique ; distance, droites des milieux, droites remarquables, triangle rectangle,
+translations et vecteurs, projection orthogonale, rotations et polygones réguliers, géométrie dans
+l'espace. Correspondance 14 sur 14 avec A1–A6 et G1–G8, même ordre. Contrôle détaillé fait sur la
+géométrie dans l'espace (prisme droit, pavé droit, orthogonalité, plans parallèles, section de sphère) :
+conforme. Les autres chapitres restent à relire notion par notion par un enseignant.
