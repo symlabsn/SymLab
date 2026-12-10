@@ -28,6 +28,7 @@ const CHARGEURS = {
   'figures-mobiles': () => import('./figures'),
   'jetons-diviseurs': () => import('./diviseurs'),
   'bandes-fractions': () => import('./fractions'),
+  'trajet-echelle': () => import('./trajet'),
   'angles-droites': () => import('./angles'),
   'prisme-droit': () => import('./prisme'),
 };

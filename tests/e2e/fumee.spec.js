@@ -219,6 +219,8 @@ const ROUTES = [
   '/laboratoire/experiences/diviseurs-5e/fiche',
   '/laboratoire/experiences/fractions-5e',
   '/laboratoire/experiences/fractions-5e/fiche',
+  '/laboratoire/experiences/trajet-echelle-5e',
+  '/laboratoire/experiences/trajet-echelle-5e/fiche',
   '/laboratoire/experiences/repere-plan-6e',
   '/laboratoire/experiences/repere-plan-6e/fiche',
   '/laboratoire/activites/caracteristique-dipole',

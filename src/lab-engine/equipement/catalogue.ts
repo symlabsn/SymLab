@@ -995,6 +995,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/fractions/Scene3D.jsx', vue2d: 'src/lab-engine/web/fractions/Vue2D.jsx' },
     modele: 'bandes-fractions',
   })),
+  // ------------------------------------------------------------------ Maths : plan à l'échelle et moto (5e, A4)
+  ...(
+    [
+      ['plan-quartier', 'Plan du quartier', 'Plan', 'Plan d’un quartier imaginaire (école, marché, dispensaire, puits), dessiné à une échelle réglable.', 'Passer des longueurs du plan aux distances réelles.', 'Quartier fictif : ses distances ne sont pas celles d’un lieu réel. Échelles 1/5 000, 1/10 000, 1/20 000.', ['Choisis le départ, l’arrivée et l’échelle dans les réglages.']],
+      ['regle-plan', 'Règle graduée', 'Règle', 'Règle posée sur le plan, le long du trajet choisi.', 'Mesurer la longueur du trajet sur le plan.', 'Lecture au millimètre.', ['« Poser la règle » affiche la longueur mesurée sur le plan, en cm.']],
+      ['moto-compteur', 'Moto et son compteur', 'Moto', 'Moto qui roule à vitesse constante sur le trajet ; son compteur indique la distance parcourue.', 'Relier distance, vitesse et temps.', 'Vitesse de 10 à 60 km/h, par pas de 5 ; arrêts, virages et freinages négligés.', ['Règle la vitesse, puis fais rouler la moto minute par minute.']],
+      ['chrono-trajet', 'Chronomètre', 'Chrono', 'Compte les minutes depuis le départ de la moto.', 'Mesurer la durée du trajet.', 'Par pas d’une minute, jusqu’à 120 min.', ['« Rouler 1 min » et « Rouler 5 min » font avancer le temps ; « Repartir » le remet à zéro.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · proportionnalité',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['regler', 'mesurer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « plan à l’échelle et moto » (src/lab-engine/models/trajet).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/trajet/Scene3D.jsx', vue2d: 'src/lab-engine/web/trajet/Vue2D.jsx' },
+    modele: 'trajet-echelle',
+  })),
   // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
   ...(
     [
