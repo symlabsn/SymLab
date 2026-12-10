@@ -16,5 +16,6 @@ import kitMilieu from './milieu';
 import kitChoix from './choix';
 import kitReseau from './reseau';
 import kitCulture from './culture';
+import kitMembres from './membres';
 
-export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage, [kitRemplissage.moteur.id]: kitRemplissage, [kitCalcul.moteur.id]: kitCalcul, [kitRepere.moteur.id]: kitRepere, [kitMilieu.moteur.id]: kitMilieu, [kitChoix.moteur.id]: kitChoix, [kitReseau.moteur.id]: kitReseau, [kitCulture.moteur.id]: kitCulture };
+export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage, [kitRemplissage.moteur.id]: kitRemplissage, [kitCalcul.moteur.id]: kitCalcul, [kitRepere.moteur.id]: kitRepere, [kitMilieu.moteur.id]: kitMilieu, [kitChoix.moteur.id]: kitChoix, [kitReseau.moteur.id]: kitReseau, [kitCulture.moteur.id]: kitCulture, [kitMembres.moteur.id]: kitMembres };

@@ -17,5 +17,6 @@ import { moteurMilieu } from '@/lab-engine/models/milieu/moteur';
 import { moteurChoix } from '@/lab-engine/models/choix/moteur';
 import { moteurReseau } from '@/lab-engine/models/reseau/moteur';
 import { moteurCulture } from '@/lab-engine/models/culture/moteur';
+import { moteurMembres } from '@/lab-engine/models/membres/moteur';
 
-export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite, [moteurProduit.id]: moteurProduit, [moteurPartage.id]: moteurPartage, [moteurRemplissage.id]: moteurRemplissage, [moteurCalcul.id]: moteurCalcul, [moteurRepere.id]: moteurRepere, [moteurMilieu.id]: moteurMilieu, [moteurChoix.id]: moteurChoix, [moteurReseau.id]: moteurReseau, [moteurCulture.id]: moteurCulture };
+export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite, [moteurProduit.id]: moteurProduit, [moteurPartage.id]: moteurPartage, [moteurRemplissage.id]: moteurRemplissage, [moteurCalcul.id]: moteurCalcul, [moteurRepere.id]: moteurRepere, [moteurMilieu.id]: moteurMilieu, [moteurChoix.id]: moteurChoix, [moteurReseau.id]: moteurReseau, [moteurCulture.id]: moteurCulture, [moteurMembres.id]: moteurMembres };

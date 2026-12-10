@@ -525,6 +525,32 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : membres et déplacement (6e, L6)
+  ...(
+    [
+      ['modeles-animaux', 'Modèles articulés d’animaux', 'Modèles', 'Modèles schématiques d’un cheval, d’un chien, d’un Homme et d’une grenouille, membres articulés.', 'Comparer la forme des membres.', 'Longueurs de modèles schématiques (ordres de grandeur).', ['Choisis un animal ; lève une patte pour voir les articulations.']],
+      ['metre-ruban', 'Mètre ruban', 'Mètre', 'Ruban souple gradué en centimètres.', 'Mesurer chaque segment d’un membre.', 'Lecture au millimètre près.', ['Suis le membre segment par segment et additionne les longueurs.']],
+      ['loupe', 'Loupe', 'Loupe', 'Lentille grossissante à manche.', 'Observer de près la partie du membre au contact du sol.', 'Grossissement d’environ 3 fois.', ['Approche la loupe de l’objet, puis ton œil de la loupe, jusqu’à voir net.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · déplacement des animaux',
+    description,
+    fonction,
+    proprietes: [],
+    unites: id === 'metre-ruban' ? ['cm'] : [],
+    limites,
+    interactions: ['observer', 'mesurer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « membres et déplacement » (src/lab-engine/models/membres).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/membres/Scene3D.jsx', vue2d: 'src/lab-engine/web/membres/Vue2D.jsx' },
+    modele: 'membres-animaux',
+  })),
   // ------------------------------------------------------------------ SVT : bacs de culture (6e, L5)
   ...(
     [
