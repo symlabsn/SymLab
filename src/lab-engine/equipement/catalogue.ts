@@ -525,6 +525,26 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : colorant (6e, L7)
+  {
+    id: 'bleu-methylene',
+    nom: 'Bleu de méthylène',
+    nomCourt: 'Colorant',
+    domaine: 'svt',
+    categorie: 'SVT · microscopie',
+    description: 'Colorant bleu en flacon compte-gouttes.',
+    fonction: 'Colorer les noyaux des cellules pour les rendre visibles au microscope.',
+    proprietes: [],
+    unites: [],
+    limites: 'Une goutte entre lame et lamelle suffit.',
+    interactions: ['colorer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « microscope optique » (src/lab-engine/models/cellules).',
+    utilisation: ['Dépose une goutte au bord de la lamelle, aspire de l’autre côté avec un papier absorbant.'],
+    securite: ['Tache la peau et les vêtements : blouse.'],
+    visuel: { vue3d: 'src/lab-engine/web/cellules/Scene3D.jsx', vue2d: 'src/lab-engine/web/cellules/Vue2D.jsx' },
+    modele: 'microscope-optique',
+  },
   // ------------------------------------------------------------------ SVT : membres et déplacement (6e, L6)
   ...(
     [

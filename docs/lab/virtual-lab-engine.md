@@ -38,6 +38,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `reseau-alimentaire-6e` | 6e | SVT L3 Les relations dans l’environnement | reseau-alimentaire 1.0.0 | brouillon |
 | `bacs-culture-6e` | 6e | SVT L5 Amélioration de la production d’aliments | bacs-culture 1.0.0 | brouillon |
 | `membres-deplacement-6e` | 6e | SVT L6 Déplacement chez les animaux | membres-animaux 1.0.0 | brouillon |
+| `cellules-microscope-6e` | 6e | SVT L7 Cellule et division cellulaire | microscope-optique 1.0.0 | brouillon |
 | `amidon-feuille-6e` | 6e | SVT L4 Production d’aliments par les végétaux chlorophylliens | amidon-feuille 1.0.0 | brouillon |
 | `cercle-6e` | 6e | Maths G2 Le cercle | constructions-geometriques 1.1.0 | brouillon |
 | `symetrie-6e` | 6e | Maths G4 Symétrie orthogonale | constructions-geometriques 1.1.0 | brouillon |
