@@ -7,5 +7,6 @@ import kitGlobe from './globe';
 import kitAires from './aires';
 import kitBlocs from './blocs';
 import kitDroite from './droite';
+import kitProduit from './produit';
 
-export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite };
+export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit };

@@ -506,6 +506,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
     modele: 'pave-droit',
   })),
+  // ------------------------------------------------------------------ Maths : rectangle produit (6e)
+  ...(
+    [
+      ['cadre-multiplication', 'Cadre de multiplication', 'Plateau de 4 unités sur 3, quadrillé au dixième (traits épais à chaque unité).', 'Tracer un rectangle dont les côtés sont les deux facteurs.', ['Règle la longueur et la largeur au dixième près.']],
+      ['pieces-multiplication', 'Pièces de pavage', 'Plaques de 1 × 1, barres de 1 × 0,1 et petits carrés de 0,1 × 0,1.', 'Paver le rectangle pour en compter l’aire, c’est-à-dire le produit.', ['« Découper en pièces » pave le rectangle ; compte les pièces de chaque sorte.']],
+    ] as [string, string, string, string, string[]][]
+  ).map(([id, nom, description, fonction, utilisation]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'maths' as const,
+    categorie: 'Nombres · multiplication',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites: 'Côtés au dixième, jusqu’à 4 × 3.',
+    interactions: ['régler', 'découper'],
+    etats: [],
+    comportement: 'Calculé par le modèle « rectangle produit » (src/lab-engine/models/produit).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/produit/Scene3D.jsx', vue2d: 'src/lab-engine/web/produit/Vue2D.jsx' },
+    modele: 'rectangle-produit',
+  })),
   // ------------------------------------------------------------------ Maths : droite graduée (6e)
   ...(
     [
