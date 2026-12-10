@@ -29,6 +29,7 @@ const CHARGEURS = {
   'jetons-diviseurs': () => import('./diviseurs'),
   'bandes-fractions': () => import('./fractions'),
   'trajet-echelle': () => import('./trajet'),
+  'sauts-relatifs': () => import('./sauts'),
   'angles-droites': () => import('./angles'),
   'prisme-droit': () => import('./prisme'),
 };
