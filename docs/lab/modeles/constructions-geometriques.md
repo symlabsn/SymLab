@@ -32,4 +32,4 @@ Pas d'épaisseur de trait ni d'erreur de tracé de l'élève : la précision vie
 - Droites de l'énoncé : `demi` (demi-droite) et `jusqua` (segment), pour les côtés d'angles et de polygones.
 - Cercles de l'énoncé non effaçables (`fixe`).
 - Compas réglé (`compasMesure`) : cercle de centre donné et de rayon réglé au millimètre.
-- Expériences : `perpendiculaires-6e` (G3), `cercle-6e` (G2), `symetrie-6e` (G4), `angles-6e` (G5), `polygones-6e` (G6). Schéma de référence décrit en données (`figureAttendue`).
+- Expériences : `perpendiculaires-6e` (G3), `cercle-6e` (G2), `symetrie-6e` (G4), `angles-6e` (G5), `polygones-6e` (G6), `alignement-6e` (G1). Schéma de référence décrit en données (`figureAttendue`).
