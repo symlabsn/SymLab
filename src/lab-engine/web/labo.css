@@ -560,3 +560,13 @@
 .rp-icone--chronometre { background: radial-gradient(circle, #fff 0 50%, #0a2257 52% 62%, transparent 64%); }
 .rp-chrono { font-weight: 700; }
 .rp-grad { font-size: 0.72rem; padding: 1px 4px; }
+/* Arbre de calcul (maths 6e, A7) */
+.ac-icone--tableau-calcul { background: linear-gradient(135deg, #0a2257 0 60%, #f6c75a 60%); }
+.ac-icone--arbre-calcul { background: radial-gradient(circle at 30% 30%, #dbe8fb 0 22%, transparent 24%), radial-gradient(circle at 70% 30%, #dbe8fb 0 22%, transparent 24%), radial-gradient(circle at 50% 75%, #2fa84f 0 22%, transparent 24%); }
+.ac-ligne { display: inline-flex; flex-wrap: nowrap; flex-shrink: 0; white-space: nowrap; align-items: center; gap: 4px; padding: 4px 8px; background: #fff; border-radius: 10px; font-size: 1.15rem; font-weight: 700; color: #0a2257; }
+.ac-jeton { padding: 2px 3px; }
+.ac-jeton--op { min-width: 36px; min-height: 36px; border-radius: 8px; border: 2px solid #1553c1; background: #e8f0fd; color: #0a2257; font: inherit; cursor: pointer; }
+.ac-jeton--op:hover { background: #1553c1; color: #fff; }
+.ac-jeton--op.is-refus { border-color: #c0392b; background: #fde8e6; }
+.ac-valeur { font-weight: 800; font-size: 1rem; color: #0a2257; pointer-events: none; }
+.ac-op { font-weight: 800; font-size: 0.95rem; color: #fff; background: #0a2257; border-radius: 999px; padding: 0 7px; pointer-events: none; }
