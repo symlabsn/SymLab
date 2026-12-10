@@ -597,3 +597,15 @@
 .bc-icone--cloportes { background: radial-gradient(ellipse 40% 26% at 50% 50%, #6d6f73 0 95%, transparent 100%); }
 .bc-icone--papier-humide { background: #9fb3c4; }
 .bc-icone--cache-carton { background: #3a3a3a; }
+/* Réseau alimentaire (SVT 6e, L3) */
+.rs-icone--cartes-savane { background: linear-gradient(135deg, #3f9a4a 0 33%, #e0a400 33% 66%, #c0392b 66%); }
+.rs-icone--fleches { background: linear-gradient(#0a2257, #0a2257) 0 50% / 80% 3px no-repeat, conic-gradient(from 45deg at 85% 50%, #0a2257 0 90deg, transparent 90deg); }
+.rs-pastille { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.rs-pastille--producteur { background: #3f9a4a; }
+.rs-pastille--herbivore { background: #e0a400; }
+.rs-pastille--omnivore { background: #d9772b; }
+.rs-pastille--carnivore { background: #c0392b; }
+.rs-legende { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 0.85rem; }
+.rs-nom { font-weight: 800; color: #0a2257; background: rgba(255, 255, 255, 0.9); border-radius: 6px; padding: 1px 6px; pointer-events: none; white-space: nowrap; }
+.rs-nom.is-retire { opacity: 0.45; text-decoration: line-through; }
+.rs-nom.is-prive { color: #fff; background: #c0392b; }

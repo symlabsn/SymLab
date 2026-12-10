@@ -525,6 +525,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : réseau alimentaire (6e, L3)
+  ...(
+    [
+      ['cartes-savane', 'Cartes des êtres vivants de la savane', 'Cartes', 'Huit êtres vivants : herbe, mil, criquet, souris, poule, margouillat, serpent, épervier.', 'Représenter les maillons des chaînes alimentaires.', 'Savane simplifiée, régimes réduits à l’essentiel.', ['Vert : producteur ; jaune : herbivore ; orange : omnivore ; rouge : carnivore.']],
+      ['fleches', 'Flèches « est mangé par »', 'Flèches', 'Flèches à poser du mangé vers le mangeur.', 'Écrire les relations alimentaires.', 'Seules les relations réelles de cette savane sont acceptées.', ['Touche d’abord le mangé, puis le mangeur.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · relations alimentaires',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['relier', 'perturber'],
+    etats: [],
+    comportement: 'Calculé par le modèle « réseau alimentaire » (src/lab-engine/models/reseau).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/reseau/Scene3D.jsx', vue2d: 'src/lab-engine/web/reseau/Vue2D.jsx' },
+    modele: 'reseau-alimentaire',
+  })),
   // ------------------------------------------------------------------ SVT : boîte à choix (6e, L2)
   ...(
     [
