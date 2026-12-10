@@ -525,6 +525,35 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : quartier et santé (6e, L9 à L11)
+  ...(
+    [
+      ['quartier', 'Quartier fictif', 'Quartier', 'Douze maisons et soixante habitants imaginaires.', 'Suivre l’évolution d’une maladie selon les mesures de prévention.', 'Nombres illustratifs, pas des données de santé.', ['Choisis les mesures, puis fais passer le temps.']],
+      ['moustiquaire', 'Moustiquaire imprégnée', 'Moustiquaire', 'Filet traité avec un insecticide, tendu au-dessus du lit.', 'Empêcher les piqûres d’anophèle pendant la nuit.', 'Efficace si on dort dessous chaque nuit et qu’elle n’est pas trouée.', ['Bien la border sous le matelas.']],
+      ['gite-larvaire', 'Gîte larvaire', 'Gîte', 'Eau stagnante : pneu, boîte, jarre ouverte, flaque.', 'Lieu de ponte des moustiques (œufs, larves, nymphes).', 'Un récipient d’eau oublié suffit.', ['Vide, couvre ou supprime les récipients d’eau.']],
+      ['latrine', 'Latrines', 'Latrines', 'Fosse fermée pour les selles.', 'Empêcher les selles de souiller le sol et l’eau.', 'À entretenir et à garder propres.', ['Se laver les mains au savon en sortant.']],
+      ['savon', 'Savon', 'Savon', 'Savon et eau propre.', 'Enlever des mains les œufs de vers et les microbes.', 'Frotter au moins 20 secondes.', ['Après les toilettes et avant de manger ou de cuisiner.']],
+      ['puits', 'Puits', 'Puits', 'Puits du quartier.', 'Fournir l’eau de boisson.', 'Peut être souillé par des selles s’il est mal protégé ou proche de latrines.', ['Traiter l’eau (la faire bouillir, ou la javelliser selon les consignes) avant de la boire.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · santé',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['choisir', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « quartier et santé » (src/lab-engine/models/quartier).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/quartier/Scene3D.jsx', vue2d: 'src/lab-engine/web/quartier/Vue2D.jsx' },
+    modele: 'quartier-sante',
+  })),
   // ------------------------------------------------------------------ SVT : germination (6e, L8)
   ...(
     [
