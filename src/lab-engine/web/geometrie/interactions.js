@@ -12,11 +12,13 @@ export const OUTILS_GEO = {
   compas: { nom: 'Compas', attend: ['point', 'point'], equipement: 'compas', aide: 'Touche le centre, puis le point qui donne l’ouverture : le cercle est tracé. Touche deux fois un centre pour garder l’ouverture précédente.' },
   longueur: { nom: 'Mesurer', attend: ['point', 'point'], equipement: 'regle', aide: 'Règle graduée : touche deux points pour lire leur distance au millimètre.' },
   rapporteur: { nom: 'Rapporteur', attend: ['droite', 'droite'], equipement: 'rapporteur', aide: 'Touche deux droites sécantes pour lire leur angle au degré.' },
+  angle3: { nom: 'Mesurer un angle', attend: ['point', 'point', 'point'], equipement: 'rapporteur', aide: 'Rapporteur : touche un point du premier côté, puis le sommet, puis un point du second côté.' },
+  construireAngle: { nom: 'Construire un angle', attend: ['point', 'point'], equipement: 'rapporteur', aide: 'Rapporteur : touche le sommet, puis un point du premier côté. Le second côté est tracé à la mesure choisie dans Réglages.' },
   distance: { nom: 'Distance', attend: ['point', 'droite'], equipement: 'equerre', aide: 'Équerre et règle : touche un point puis une droite pour lire la distance du point à la droite.' },
   gomme: { nom: 'Gomme', attend: ['objet'], equipement: null, aide: 'Touche un point, une droite ou un cercle tracé par toi pour l’effacer.' },
 };
 
-const VUS = { regle: ['regle'], equerre: ['equerre'], parallele: ['regle', 'equerre'], compas: ['compas'], longueur: ['regle'], rapporteur: ['rapporteur'], distance: ['equerre', 'regle'] };
+const VUS = { regle: ['regle'], equerre: ['equerre'], parallele: ['regle', 'equerre'], compas: ['compas'], longueur: ['regle'], rapporteur: ['rapporteur'], angle3: ['rapporteur'], construireAngle: ['rapporteur'], distance: ['equerre', 'regle'] };
 
 export function creerInteractions(store) {
   const get = () => store.getState();
@@ -73,6 +75,8 @@ export function creerInteractions(store) {
     }
     else if (o === 'longueur') s.modifier((f) => G.poserInstrument(f, { type: 'longueur', a: pts[0], b: pts[1] }));
     else if (o === 'rapporteur') s.modifier((f) => G.poserInstrument(f, { type: 'angle', d1: drs[0], d2: drs[1] }));
+    else if (o === 'angle3') s.modifier((f) => G.poserInstrument(f, { type: 'angle3', a: pts[0], o: pts[1], b: pts[2] }));
+    else if (o === 'construireAngle') s.modifier((f) => G.tracerAngle(f, pts[0], pts[1], Number(extra().angleCible ?? 40)).figure);
     else if (o === 'distance') s.modifier((f) => G.poserInstrument(f, { type: 'distance', p: pts[0], d: drs[0] }));
   }
 

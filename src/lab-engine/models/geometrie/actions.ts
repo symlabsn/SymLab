@@ -146,6 +146,30 @@ export function tracerCercleRayon(f: Figure, centre: string, r: number): { figur
   return { figure: { ...f, cercles: [...f.cercles, c], outilsUtilises: utiliser(f, 'compas'), compteur: f.compteur + 1 }, id };
 }
 
+/**
+ * Rapporteur : depuis le sommet O et un point A du premier côté, trace le second côté [OB) qui fait
+ * l'angle donné (en degrés, de 0 à 180) avec [OA), en tournant dans le sens inverse des aiguilles
+ * d'une montre sur la feuille. B est placé à la même distance de O que A.
+ */
+export function tracerAngle(f: Figure, o: string, a: string, degres: number): { figure: Figure; id: string | null } {
+  const O = point(f, o);
+  const A = point(f, a);
+  if (!O || !A || o === a || !(degres > 0 && degres <= 180)) return { figure: f, id: null };
+  const t = (degres * Math.PI) / 180;
+  const vx = A.x - O.x;
+  const vy = A.y - O.y;
+  // Repère de la feuille : y vers le bas, donc la rotation « directe » à l'écran est d'angle −t.
+  const bx = O.x + vx * Math.cos(t) + vy * Math.sin(t);
+  const by = O.y - vx * Math.sin(t) + vy * Math.cos(t);
+  // Point posé exactement (sans aimant) : c'est le rapporteur qui le place.
+  const id = `p${f.compteur + 1}`;
+  const B: Point = { id, nom: prochainNomPoint(f), x: bx, y: by };
+  const r = { figure: { ...f, points: [...f.points, B], compteur: f.compteur + 1 }, id };
+  const [dx, dy] = unitaire(B.x - O.x, B.y - O.y);
+  const d = ajouterDroite(r.figure, { x: O.x, y: O.y, dx, dy, outil: 'rapporteur', appuis: [o, r.id], demi: true }, 'rapporteur');
+  return { figure: d.figure, id: r.id };
+}
+
 export function poserInstrument(f: Figure, instrument: Instrument): Figure {
   return { ...f, instrument };
 }

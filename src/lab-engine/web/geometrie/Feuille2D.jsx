@@ -23,7 +23,11 @@ function bornes(d) {
     .map((t) => ({ x: d.x + t * d.dx, y: d.y + t * d.dy, t }))
     .filter((p) => p.x >= xmin - 1e-6 && p.x <= xmax + 1e-6 && p.y >= ymin - 1e-6 && p.y <= ymax + 1e-6)
     .sort((a, b) => a.t - b.t);
-  return pts.length >= 2 ? [pts[0], pts[pts.length - 1]] : null;
+  if (pts.length < 2) return null;
+  // Demi-droite : elle part de son origine (x ; y) dans le sens de (dx ; dy).
+  if (d.jusqua) return [{ x: d.x, y: d.y, t: 0 }, { ...d.jusqua, t: 1 }];
+  if (d.demi) return [{ x: d.x, y: d.y, t: 0 }, pts[pts.length - 1]];
+  return [pts[0], pts[pts.length - 1]];
 }
 
 /** Codage de l'angle droit entre une droite tracée à l'équerre et sa droite d'appui. */
@@ -35,6 +39,14 @@ function AngleDroit({ d, base }) {
   const b = { x: s.x + k * d.dx, y: s.y + k * d.dy };
   const c = { x: a.x + k * d.dx, y: a.y + k * d.dy };
   return <path d={`M${a.x} ${a.y} L${c.x} ${c.y} L${b.x} ${b.y}`} className="gf-angle-droit" />;
+}
+
+/** Direction unitaire du sommet vers un point (côté d'un angle défini par trois points). */
+function direction(f, o, a) {
+  const O = f.points.find((p) => p.id === o);
+  const A = f.points.find((p) => p.id === a);
+  const l = O && A ? Math.hypot(A.x - O.x, A.y - O.y) : 0;
+  return l ? { dx: (A.x - O.x) / l, dy: (A.y - O.y) / l } : { dx: 1, dy: 0 };
 }
 
 function Rapporteur({ lecture, d1, d2 }) {
@@ -216,6 +228,7 @@ function Feuille2D({ store, actions, api }) {
       })}
       </g>
       {lecture?.type === 'angle' && lecture.repere && D(f.instrument?.d1) && D(f.instrument?.d2) && <Rapporteur lecture={lecture} d1={D(f.instrument.d1)} d2={D(f.instrument.d2)} />}
+      {lecture?.type === 'angle' && lecture.repere && f.instrument?.type === 'angle3' && <Rapporteur lecture={lecture} d1={direction(f, f.instrument.o, f.instrument.a)} d2={direction(f, f.instrument.o, f.instrument.b)} />}
       {lecture?.type === 'longueur' && <Regle lecture={lecture} />}
       {lecture?.type === 'distance' && (
         <>

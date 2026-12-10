@@ -94,3 +94,20 @@ describe('constructions géométriques', () => {
     expect(gommer(a.figure, 'A').points).toHaveLength(2);
   });
 });
+
+describe('angles définis par trois points (6e, G5)', () => {
+  it('lit l’angle AOB de 0 à 180° et construit un angle donné au rapporteur', async () => {
+    const { tracerAngle, poserInstrument } = await import('../../src/lab-engine/models/geometrie/actions');
+    const { lireInstrument } = await import('../../src/lab-engine/models/geometrie/moteur');
+    const f0 = { points: [{ id: 'O', nom: 'O', x: 3, y: 8, fixe: true }, { id: 'A', nom: 'A', x: 7, y: 8, fixe: true }], droites: [], cercles: [], instrument: null, outilsUtilises: [], compteur: 0 };
+    const r = tracerAngle(f0, 'O', 'A', 125);
+    const B = r.figure.points.find((p) => p.id === r.id)!;
+    expect(B.y).toBeLessThan(8); // au-dessus de [OA) : sens direct à l'écran
+    expect(Math.hypot(B.x - 3, B.y - 8)).toBeCloseTo(4, 9);
+    expect(r.figure.droites[0].outil).toBe('rapporteur');
+    const l = lireInstrument(poserInstrument(r.figure, { type: 'angle3', a: 'A', o: 'O', b: r.id! }));
+    expect(l?.valeur).toBe(125);
+    expect(l?.objets).toBe(`angle AO${B.nom}`);
+    expect(tracerAngle(f0, 'O', 'A', 0).id).toBeNull();
+  });
+});

@@ -159,6 +159,8 @@ const ROUTES = [
   '/laboratoire/experiences/cercle-6e/fiche',
   '/laboratoire/experiences/symetrie-6e',
   '/laboratoire/experiences/symetrie-6e/fiche',
+  '/laboratoire/experiences/angles-6e',
+  '/laboratoire/experiences/angles-6e/fiche',
   '/laboratoire/activites/caracteristique-dipole',
   '/bibliotheque/3e/physique-chimie',
   '/bibliotheque/3e/physique-chimie/p6-resistance-electrique',

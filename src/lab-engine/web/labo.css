@@ -512,3 +512,5 @@
 .am-schema { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
 .am-schema-legende line { stroke: #3d4b60; stroke-width: 0.8; }
 .am-schema-legende text { font: 600 9px/1 system-ui, sans-serif; fill: #0a2257; }
+.gf-angle-cible { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; }
+.gf-angle-cible input { width: 80px; padding: 6px 8px; border: 1px solid #c8d4e6; border-radius: 8px; font: inherit; }

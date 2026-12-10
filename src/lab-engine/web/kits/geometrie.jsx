@@ -11,7 +11,7 @@ import { nombreFr } from '@/lab-engine/core/unites';
 
 /** Sélection vide partagée : un nouveau tableau à chaque lecture ferait boucler React. */
 const AUCUNE = [];
-const ICONES = { point: '×', regle: '📏', equerre: '📐', parallele: '∥', compas: '⌒', longueur: '↔', rapporteur: '◠', distance: '⊥', gomme: '⌫' };
+const ICONES = { point: '×', regle: '📏', equerre: '📐', parallele: '∥', compas: '⌒', longueur: '↔', rapporteur: '◠', distance: '⊥', angle3: '∠', construireAngle: '∡', gomme: '⌫' };
 
 function Trousse({ exp, store, actions }) {
   const mode = useStore(store, (s) => s.mode);
@@ -120,6 +120,7 @@ function MesuresDirectes({ store }) {
 
 function Reglages({ store }) {
   const outil = useStore(store, (s) => s.extra.outilGeo ?? 'point');
+  const angleCible = useStore(store, (s) => s.extra.angleCible ?? 40);
   const def = OUTILS_GEO[outil];
   return (
     <div className="rg">
@@ -127,6 +128,13 @@ function Reglages({ store }) {
         <p className="rg-label">
           {def.nom} · {def.aide}
         </p>
+        {outil === 'construireAngle' && (
+          <label className="gf-angle-cible">
+            <span>Mesure de l’angle à construire</span>
+            <input type="number" min="1" max="180" step="1" inputMode="numeric" value={angleCible} data-reglage="angle-cible" onChange={(e) => store.getState().ui({ extra: { ...store.getState().extra, angleCible: e.target.value } })} />
+            <span>°</span>
+          </label>
+        )}
       </div>
       {def.equipement ? <Presentation type={def.equipement} /> : <p className="gd-note">Choisis un instrument dans la trousse pour lire son mode d’emploi.</p>}
     </div>
