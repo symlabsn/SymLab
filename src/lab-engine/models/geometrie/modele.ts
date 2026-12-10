@@ -51,6 +51,8 @@ export interface Cercle {
   cy: number;
   r: number;
   centre: string;
+  /** Donné par l'énoncé : ne s'efface pas. */
+  fixe?: boolean;
 }
 
 /** Ce que l'élève est en train de mesurer avec un instrument posé sur la figure. */

@@ -413,7 +413,7 @@ export default function LaboExperience({ id }) {
             <Guide exp={exp} store={store} prog={prog} />
           </Panneau>
           <Panneau id="schema" titre={kit.schemaTitre ?? 'Schéma de référence'} Icon={ScanLine} onglet="schema" actif={onglet}>
-            <kit.Schema etat={etat} />
+            <kit.Schema etat={etat} exp={exp} />
           </Panneau>
           <Panneau id="analyse" titre="Analyse et conclusion" Icon={Lightbulb} onglet="analyse" actif={onglet}>
             <Analyse exp={exp} store={store} />
