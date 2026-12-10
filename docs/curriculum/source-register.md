@@ -87,3 +87,10 @@ registre avant toute modification du référentiel.
 | Pages V2 de 6e (lot 3) : 19 chapitres de mathématiques, 12 leçons de SVT avec fiches ; matériel virtuel (microscope, amidon, germination) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
 | Pages V2 de 5e (lot 4) : 15 chapitres de mathématiques, 12 leçons de SVT avec fiches ; visualisations (diviseurs, fractions, prisme et cylindre) et matériel virtuel (dioxyde de carbone, sol, roches, aliments) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
 | Pages V2 de mathématiques 4e (lot 5) : 14 chapitres ; visualisations (identités remarquables, balance, inéquations, statistique) et 8 scènes de la planche de géométrie | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab ; séries statistiques fictives | Brouillons interactifs, non relus ; calculs testés automatiquement |
+
+## Fascicules reçus le 9 et le 10 décembre 2026 (référence seulement, contenu original SymLab)
+- Collège, reçus le 9 décembre : `Maths5.pdf`, `PC4.pdf`, `PC3.pdf` (= `PC3e.pdf`, mêmes octets, 42 pages), `SVT3.pdf` à `SVT6.pdf`.
+  Les fichiers `Maths4.pdf` et `Maths3.pdf` envoyés ce jour-là sont des copies de `Maths6.pdf` (même empreinte).
+- 10 décembre : vrais fascicules ADEM Maths 4e v10.17 (63 pages) et Maths 3e (66 pages).
+  Maths 4e : les 14 chapitres du site (A1 à A6, G1 à G8) suivent les 14 chapitres du fascicule, dans le même ordre.
+  Maths 3e : 13 chapitres au sommaire (racine carrée … transformations du plan), à suivre au lot 6.
