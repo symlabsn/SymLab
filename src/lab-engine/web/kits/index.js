@@ -30,6 +30,7 @@ const CHARGEURS = {
   'bandes-fractions': () => import('./fractions'),
   'trajet-echelle': () => import('./trajet'),
   'sauts-relatifs': () => import('./sauts'),
+  'tableau-graphique': () => import('./graphique'),
   'angles-droites': () => import('./angles'),
   'prisme-droit': () => import('./prisme'),
 };
