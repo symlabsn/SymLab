@@ -539,3 +539,11 @@
 .bl-etiquette button { all: unset; cursor: pointer; }
 .bl-etiquette.is-choisie { outline: 2px solid #f2b51d; }
 .bl-compte { font: 800 15px/1 system-ui, sans-serif; }
+/* Droite graduée (maths 6e, A4 et A9) */
+.dr-icone--droite-graduee { background: repeating-linear-gradient(90deg, #f6e7c1 0 5px, #0a2257 5px 6px); }
+.dr-icone--cartes-nombres { background: linear-gradient(135deg, #1553c1 0 50%, #ffffff 50%); border: 1px solid #1553c1; }
+.dr-carte button { all: unset; cursor: pointer; font-weight: 700; padding: 0 6px; }
+.dr-curseur { color: #b11e1a; font-weight: 700; }
+.dr-graduation { font-size: 0.75rem; padding: 1px 4px; }
+.dr-carte-btn { flex-direction: column; gap: 0; min-width: 52px; line-height: 1.1; }
+.dr-carte-btn.is-posee { opacity: 0.7; border-style: dashed; }
