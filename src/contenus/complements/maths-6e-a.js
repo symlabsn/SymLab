@@ -1,6 +1,6 @@
 // Compléments des chapitres A1 à A5 de Maths 6e (demande du 10 décembre 2026 : cours et exercices
 // plus détaillés). Contenu original SymLab ; s'ajoute au contenu du chapitre (src/contenus/index.js).
-export default {
+const COMPLEMENTS_MATHS_6E_A = {
   'maths-6e:A1': {
     cours: [
       {
@@ -338,3 +338,5 @@ Exemple : 2,5 × 1,3 → 25 × 13 = 325 ; il y a 1 + 1 = 2 chiffres après les v
     ],
   },
 };
+
+export default COMPLEMENTS_MATHS_6E_A;

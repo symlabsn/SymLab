@@ -1,6 +1,6 @@
 // Compléments des chapitres A6 à A10 de Maths 6e (cours et exercices plus détaillés).
 // Contenu original SymLab ; s'ajoute au contenu du chapitre (voir complements/index.js).
-export default {
+const COMPLEMENTS_MATHS_6E_B = {
   'maths-6e:A6': {
     cours: [
       {
@@ -27,7 +27,7 @@ export default {
         etapes: [
           'Division euclidienne : 17 = 4 × 4 + 1. Le quotient entier est 4, il reste 1.',
           'On écrit 17 sous la forme 17,00 et on place la virgule au quotient : 4,…',
-          '1 unité = 10 dixièmes : 10 : 4 = 2, reste 2. 2 dixièmes = 20 centièmes : 20 : 4 = 5, reste 0.',
+          'Il reste 1 unité, soit 10 dixièmes. En 10 dixièmes, il y a 2 fois 4 dixièmes (4 × 2 = 8) : on écrit 2 et il reste 2 dixièmes, soit 20 centièmes. 20 : 4 = 5, il ne reste rien.',
           'Quotient : 4,25. Vérification : 4,25 × 4 = 17.',
         ],
         conclusion: '17 : 4 = 4,25.',
@@ -52,7 +52,7 @@ export default {
         enonce: 'Un car de 60 places transporte les 347 élèves d’un collège en excursion. Combien de voyages faut-il au minimum ?',
         reponse: { type: 'nombre', valeur: 6 },
         indice: 'Fais la division euclidienne de 347 par 60, puis réfléchis au reste.',
-        corrige: ['347 = 60 × 5 + 47 : 5 voyages transportent 300 élèves.', 'Il reste 47 élèves : il faut un voyage de plus.', 'Il faut **6 voyages** au minimum.'],
+        corrige: ['347 = 60 × 5 + 47. Donc 5 voyages transportent 300 élèves.', 'Il reste 47 élèves : il faut un voyage de plus.', 'Il faut **6 voyages** au minimum.'],
       },
       {
         niveau: 3,
@@ -171,7 +171,7 @@ On recopie l'expression à chaque étape en remplaçant seulement ce qu'on vient
         niveau: 1,
         enonce: 'Calcule 25 % de 800.',
         reponse: { type: 'nombre', valeur: 200 },
-        corrige: ['25 % de 800 = 800 × 25 : 100.', '800 : 100 = 8 et 8 × 25 = **200**.', 'Remarque : 25 %, c’est le quart.'],
+        corrige: ['25 % de 800, c’est 800 × 25 : 100.', '800 : 100 = 8 et 8 × 25 = **200**.', 'Remarque : 25 %, c’est le quart.'],
       },
       {
         niveau: 2,
@@ -334,3 +334,5 @@ On recopie l'expression à chaque étape en remplaçant seulement ce qu'on vient
     ],
   },
 };
+
+export default COMPLEMENTS_MATHS_6E_B;

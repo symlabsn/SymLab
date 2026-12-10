@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Atom, ChevronRight, CircleCheck, FlaskConical, Leaf, NotebookPen, Shapes, TestTubes } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { SUBJECTS, publishedInvestigations } from '@/modules/lab';
-import { TP_COLLEGE } from '@/app/bibliotheque/classes';
+import { TP_COLLEGE, lienTP } from '@/app/bibliotheque/classes';
 import { DEMOS_SVT } from '@/components/svt/registre-svt';
 import { DEMOS_PC } from '@/components/pc/registre-pc';
 import { EXPERIENCES } from '@/lab-engine/experiences';
@@ -225,12 +225,12 @@ export default function LaboratoirePage() {
 
         <section className="rub-section" id="tp" aria-labelledby="labo-tp">
           <h2 id="labo-tp">TP guidés du collège</h2>
-          <p>Chaque TP se fait dans son chapitre de cours : consignes, manipulation, mesures et conclusion.</p>
+          <p>Chaque TP appartient à un chapitre de cours : consignes, manipulation, mesures et conclusion.</p>
           <div className="rub-grille">
             {TP_COLLEGE.map((t) => (
               <Link
                 key={t.id}
-                href={`/bibliotheque?cycle=college&classe=${t.classe}&matiere=${t.matiere}&tp=${t.id}`}
+                href={lienTP(t)}
                 className="rub-lien"
               >
                 <span>
@@ -241,7 +241,8 @@ export default function LaboratoirePage() {
                   />
                   {t.titre}
                   <small>
-                    {t.classe} · {t.matiere === 'ma' ? 'Mathématiques' : t.matiere === 'pc' ? 'Physique-Chimie' : 'SVT'}
+                    {t.classe} · {t.matiere === 'ma' ? 'Mathématiques' : t.matiere === 'pc' ? 'Physique-Chimie' : 'SVT'} · chapitre{' '}
+                    {t.chapitre.code} · {t.chapitre.titre}
                   </small>
                 </span>
                 <ChevronRight size={18} aria-hidden="true" />

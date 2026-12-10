@@ -11,15 +11,44 @@ export const MATIERES_BIBLIO = {
 
 export const ORDRE_MATIERES = ['ma', 'pc', 'svt'];
 
-// TP guidés du collège (dans le chapitre de cours correspondant).
+// TP guidés du collège. Chacun appartient à un chapitre de cours (demande du 10 décembre 2026) :
+// la page du chapitre le propose dans sa partie TP, et le TP rappelle son chapitre.
+// `page` est l'adresse de la page du chapitre (null tant que son contenu n'est pas rédigé) ;
+// tests/unit/tp-college.test.js vérifie que référence, titre et adresse correspondent au programme.
+const chapitre = (ref, code, titre, page = null) => ({ ref, code, titre, page });
+
 export const TP_COLLEGE = [
-  { id: 'germination', classe: '6e', matiere: 'svt', titre: 'Les conditions de la germination' },
-  { id: 'fractions', classe: '5e', matiere: 'ma', titre: 'Des fractions égales' },
-  { id: 'densite', classe: '4e', matiere: 'pc', titre: 'L’objet mystère (masse volumique)' },
-  { id: 'pythagore', classe: '4e', matiere: 'ma', titre: 'Le problème de l’échelle (Pythagore)' },
-  { id: 'lentille', classe: '3e', matiere: 'pc', titre: 'Les images d’une lentille convergente' },
-  { id: 'ph', classe: '3e', matiere: 'pc', titre: 'Solutions acides, neutres ou basiques (pH)' },
+  {
+    id: 'germination', classe: '6e', matiere: 'svt', titre: 'Les conditions de la germination',
+    chapitre: chapitre('svt-6e:L8', 'L8', 'Comment obtenir une nouvelle plante ?', '/bibliotheque/6e/svt/l8-comment-obtenir-une-nouvelle-plante'),
+  },
+  {
+    id: 'fractions', classe: '5e', matiere: 'ma', titre: 'Des fractions égales',
+    chapitre: chapitre('maths-5e:A3', 'A3', 'Fractions', '/bibliotheque/5e/mathematiques/a3-fractions'),
+  },
+  {
+    id: 'densite', classe: '4e', matiere: 'pc', titre: 'L’objet mystère (masse volumique)',
+    chapitre: chapitre('pc-4e:P3', 'P3', 'Masse, masse volumique et densité', '/bibliotheque/4e/physique-chimie/p3-masse-masse-volumique-et-densite'),
+  },
+  {
+    id: 'pythagore', classe: '4e', matiere: 'ma', titre: 'Le problème de l’échelle (Pythagore)',
+    chapitre: chapitre('maths-4e:G4', 'G4', 'Triangle rectangle', '/bibliotheque/4e/mathematiques/g4-triangle-rectangle'),
+  },
+  {
+    id: 'lentille', classe: '3e', matiere: 'pc', titre: 'Les images d’une lentille convergente',
+    chapitre: chapitre('pc-3e:P1', 'P1', 'Lentilles minces'),
+  },
+  {
+    id: 'ph', classe: '3e', matiere: 'pc', titre: 'Solutions acides, neutres ou basiques (pH)',
+    chapitre: chapitre('pc-3e:C2', 'C2', 'Acides et bases'),
+  },
 ];
+
+/** TP guidés d'un chapitre (« svt-6e:L8 »). */
+export const tpDuChapitre = (ref) => TP_COLLEGE.filter((t) => t.chapitre.ref === ref);
+
+/** Adresse d'un TP guidé dans le module du collège. */
+export const lienTP = (t) => `/bibliotheque?cycle=college&classe=${t.classe}&matiere=${t.matiere}&tp=${t.id}`;
 
 export const CLASSES = {
   college: [

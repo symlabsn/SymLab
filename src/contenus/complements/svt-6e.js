@@ -3,7 +3,7 @@
 // Les données chiffrées des exercices sont fictives et présentées comme telles.
 const methode = (numero, texte) => ({ titre: `${numero}. Méthode et erreurs fréquentes`, texte });
 
-export default {
+const COMPLEMENTS_SVT_6E = {
   'svt-6e:L1': {
     cours: [
       methode(5, `**Méthode pour dire si un élément est vivant** : on cherche s'il présente les caractères du vivant : il **naît** (d'un autre être vivant), **se nourrit**, **grandit**, **respire**, **se reproduit** et **meurt**. Un seul caractère ne suffit pas : il faut l'ensemble.
@@ -336,7 +336,7 @@ Un **réseau alimentaire** relie plusieurs chaînes qui ont des êtres vivants e
         enonce: 'Au grossissement ×400, une cellule paraît mesurer 40 mm sur un dessin à l’échelle de l’image. Quelle est sa taille réelle ?',
         etapes: [
           'Taille réelle = taille observée : grossissement.',
-          '40 mm : 400 = 0,1 mm.',
+          '40 : 400 = 0,1 ; la cellule mesure donc 0,1 mm.',
           '0,1 mm = 100 µm (1 mm = 1 000 µm).',
         ],
         conclusion: 'La cellule mesure réellement 0,1 mm, soit 100 µm.',
@@ -635,3 +635,5 @@ Un **réseau alimentaire** relie plusieurs chaînes qui ont des êtres vivants e
     ],
   },
 };
+
+export default COMPLEMENTS_SVT_6E;

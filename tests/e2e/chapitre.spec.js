@@ -58,7 +58,7 @@ test('s’exercer : retour immédiat, indice, corrigé après un essai et progre
   expect(progression['maths-6e:A1'].exercices).toMatchObject({ 1: true, 2: true });
   await page.reload();
   await attendreChapitre(page);
-  await expect(page.locator('#progression')).toContainText('Exercices réussis : 2 sur 8');
+  await expect(page.locator('#progression')).toContainText('Exercices réussis : 2 sur 12');
 });
 
 test('la droite graduée se règle au clavier et zoome sur les centièmes', async ({ page }) => {
@@ -268,4 +268,16 @@ test('PC 4e, équation-bilan : 2 H₂ + O₂ → 2 H₂O, la masse se conserve',
   await fig.getByRole('button', { name: 'Augmenter le coefficient de H2O' }).click();
   await expect(fig.locator('.svt-bilan')).toContainText('Équation équilibrée');
   await expect(fig.locator('.svt-bilan')).toContainText('36 g');
+});
+
+test('le TP guidé de la germination est relié à son chapitre, dans les deux sens', async ({ page }) => {
+  await page.goto('/bibliotheque/6e/svt/l8-comment-obtenir-une-nouvelle-plante');
+  const tp = page.locator('#simulation').getByRole('link', { name: /TP guidé · Les conditions de la germination/ });
+  await expect(tp).toBeVisible();
+  await tp.click();
+  await expect(page).toHaveURL(/tp=germination/);
+  const bandeau = page.locator('.bib-tp-chapitre');
+  await expect(bandeau).toContainText('Ce TP guidé fait partie du chapitre');
+  await bandeau.getByRole('link', { name: /L8 · Comment obtenir une nouvelle plante/ }).click();
+  await expect(page).toHaveURL(/l8-comment-obtenir-une-nouvelle-plante$/);
 });
