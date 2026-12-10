@@ -181,6 +181,8 @@ const ROUTES = [
   '/laboratoire/experiences/rangement-decimaux-6e/fiche',
   '/laboratoire/experiences/relatifs-6e',
   '/laboratoire/experiences/relatifs-6e/fiche',
+  '/laboratoire/experiences/multiplication-decimaux-6e',
+  '/laboratoire/experiences/multiplication-decimaux-6e/fiche',
   '/laboratoire/activites/caracteristique-dipole',
   '/bibliotheque/3e/physique-chimie',
   '/bibliotheque/3e/physique-chimie/p6-resistance-electrique',

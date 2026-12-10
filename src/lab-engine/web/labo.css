@@ -547,3 +547,7 @@
 .dr-graduation { font-size: 0.75rem; padding: 1px 4px; }
 .dr-carte-btn { flex-direction: column; gap: 0; min-width: 52px; line-height: 1.1; }
 .dr-carte-btn.is-posee { opacity: 0.7; border-style: dashed; }
+/* Rectangle produit (maths 6e, A5) */
+.pr-icone--cadre-multiplication { background: repeating-linear-gradient(0deg, #fbfdff 0 4px, #9fb2cc 4px 5px), #fbfdff; }
+.pr-icone--pieces-multiplication { background: linear-gradient(90deg, #1553c1 0 60%, #1a8f4a 60% 85%, #e08a00 85%); }
+.pr-pastille { width: 18px; height: 18px; border-radius: 4px; }
