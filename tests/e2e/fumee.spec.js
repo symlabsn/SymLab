@@ -221,7 +221,8 @@ test.describe('chaque page s’ouvre sans erreur', () => {
 
 test.describe('chaque simulation du catalogue s’ouvre sans erreur', () => {
   test('le catalogue liste des simulations', () => {
-    expect(SIMULATION_IDS.length).toBeGreaterThan(100);
+    // 92 simulations rattachées à un chapitre ; les autres sont masquées (sansChapitre.js).
+    expect(SIMULATION_IDS.length).toBeGreaterThan(80);
   });
 
   for (const id of SIMULATION_IDS) {

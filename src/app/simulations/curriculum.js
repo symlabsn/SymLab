@@ -1,7 +1,9 @@
 // Curriculum des simulations basé sur le système éducatif sénégalais
 // Organisé par niveau : Collège (6ème-3ème), Lycée (2nde-Tle), Université
 
-export const simulationsCurriculum = {
+import { SANS_CHAPITRE } from './sansChapitre.js';
+
+const catalogueComplet = {
     college: {
         title: "Collège (6ème - 3ème)",
         subtitle: "BFEM - Brevet de Fin d'Études Moyennes",
@@ -957,6 +959,22 @@ export const simulationsCurriculum = {
 };
 
 // Métadonnées pour les filtres et recherche
+// Catalogue affiché : seulement les simulations rattachées à un chapitre (voir sansChapitre.js).
+function filtrer(n) {
+    if (Array.isArray(n)) return n.map(filtrer);
+    if (!n || typeof n !== 'object') return n;
+    const o = {};
+    for (const [k, v] of Object.entries(n)) {
+        o[k] = k === 'simulations' && Array.isArray(v) ? v.filter((x) => !SANS_CHAPITRE.has(x?.id)).map(filtrer) : filtrer(v);
+    }
+    // Une matière vidée par le filtre disparaît (pas d'onglet vide).
+    if (o.subjects && typeof o.subjects === 'object') {
+        for (const [k, v] of Object.entries(o.subjects)) if (Array.isArray(v?.simulations) && v.simulations.length === 0) delete o.subjects[k];
+    }
+    return o;
+}
+export const simulationsCurriculum = filtrer(catalogueComplet);
+
 export const simulationMetadata = {
     difficulties: [
         { id: "facile", label: "Facile", color: "#10B981" },
