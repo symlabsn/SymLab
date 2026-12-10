@@ -10,6 +10,8 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 - `equipement/catalogue.ts` : fiches du matériel (rôle, mode d'emploi, précautions, sources).
 - `models/<modèle>/` : modèle scientifique pur (sans React ni Three.js), testé en unitaire.
 - `experiences/<id>.ts` : protocole, défis, questions, matériel autorisé, lien vers le chapitre.
+- `web/kits/` : un kit d'interface par moteur (paillasse, boîte à matériel, réglages, mesures, schéma) ;
+  le cadre commun `web/LaboExperience.jsx` ne connaît que l'interface du kit.
 - `web/` : interface (paillasse 3D React Three Fiber, vue 2D SVG, panneaux mesures, réglages,
   graphique ECharts, guide, analyse), fiche de TP imprimable, « Mes expériences et rapports ».
 
@@ -29,7 +31,8 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 ## Expériences
 | id | Classe | Chapitre | Modèle | Statut |
 |---|---|---|---|---|
-| `loi-ohm-3e` | 3e | P6 Résistance électrique | circuit-electrique 1.0.0 | brouillon |
+| `loi-ohm-3e` | 3e | PC P6 Résistance électrique | circuit-electrique 1.0.0 | brouillon |
+| `perpendiculaires-6e` | 6e | Maths G3 Droites perpendiculaires et parallèles | constructions-geometriques 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

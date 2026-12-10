@@ -247,7 +247,7 @@ export default async function ChapitrePage({ params }) {
                   <span>
                     <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
                     {e.titre}
-                    <small>Laboratoire virtuel en 3D ou en 2D : modes guidé, libre et défi, mesures réelles du modèle, fiche de TP remplie au fil de l’expérience (brouillon à vérifier scientifiquement)</small>
+                    <small>Laboratoire virtuel : modes guidé, libre et défi, mesures calculées par le modèle, fiche de TP remplie au fil de l’expérience (brouillon à vérifier)</small>
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />
                 </Link>

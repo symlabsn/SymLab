@@ -36,7 +36,7 @@ export function BoutonEnregistrer({ store, apresEnregistrement }) {
 export default function TableauMesures({ exp, store }) {
   const mesures = useStore(store, (s) => s.mesures);
   const analyse = useMemo(() => exp.analyse(store.getState()), [exp, store, mesures]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (mesures.length === 0) return <p className="tm-vide">Aucune mesure enregistrée. Règle les appareils, lis les écrans, puis touche « Enregistrer la mesure ».</p>;
+  if (mesures.length === 0) return <p className="tm-vide">Aucune mesure enregistrée. Fais une mesure, lis-la, puis touche « Enregistrer la mesure ».</p>;
   return (
     <div className="tm">
       <div className="tm-defile" tabIndex={0} aria-label="Tableau de mesures">

@@ -261,3 +261,11 @@ Les heures sont celles de Dakar (UTC).
   barre du bas masquée sur la paillasse, fiche sous l'en-tête fixe.
 - **Tests** : `npx vitest run` 687 sur 687 ; `tsc` propre ; `labo-virtuel.spec.js` 8 sur 8
   (téléphone et ordinateur) ; `chapitre.spec.js` vert ; 7 nouvelles pages dans le test de fumée.
+
+## 2026-12-10 — Laboratoire : atelier de constructions, maths 6e (G3)
+- Moteur « constructions géométriques » 1.0.0 (`src/lab-engine/models/geometrie`, 7 tests) : règle,
+  équerre, parallèle, compas (ouverture gardée), règle graduée, rapporteur, distance point-droite.
+- Expérience `perpendiculaires-6e` reliée au chapitre G3 (8 étapes guidées, mode libre, défis
+  « parallèle à l'équerre seule » et « médiatrice au compas »), fiche de TP.
+- Cadre du labo découpé en kits par moteur (`web/kits/`) ; texte du tableau vide rendu générique.
+- Tests : 694 unitaires ; e2e `labo-geometrie` + `labo-virtuel` 14 sur 14 (téléphone et ordinateur).
