@@ -10,6 +10,7 @@ import StatutChapitre from '@/components/chapitre/StatutChapitre';
 import Texte from '@/components/chapitre/Texte';
 import Visualisation from '@/components/chapitre/Visualisation';
 import { contenuDe } from '@/contenus';
+import { experiencesDuChapitre } from '@/lab-engine/experiences';
 import { SOURCES } from '@/modules/academic';
 import { PARTIES_CHAPITRE, statut } from '@/modules/content';
 import { CLASSES_BIBLIO, MATIERES_V2, chapitresDe, classeBiblio, matiereV2, trouverChapitre } from '@/modules/courses';
@@ -241,6 +242,16 @@ export default async function ChapitrePage({ params }) {
             </Bloc>
 
             <Bloc id="simulation">
+              {experiencesDuChapitre(ch.ref).map((e) => (
+                <Link key={e.id} href={`/laboratoire/experiences/${e.id}`} className="rub-lien chap-experience" prefetch={false}>
+                  <span>
+                    <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
+                    {e.titre}
+                    <small>Laboratoire virtuel en 3D ou en 2D : modes guidé, libre et défi, mesures réelles du modèle, fiche de TP remplie au fil de l’expérience (brouillon à vérifier scientifiquement)</small>
+                  </span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </Link>
+              ))}
               {contenu.simulation ? (
                 <Link href={`/simulations/${contenu.simulation.id}`} className="rub-lien">
                   <span>

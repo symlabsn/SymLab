@@ -1,0 +1,21 @@
+/* Matériel virtuel de physique-chimie (lot 5). Couleurs du thème ; mises en page communes
+   reprises des paillasses de SVT (src/components/svt/svt.css). */
+.pc-afficheur { font: 700 1.05rem/1 var(--mono, monospace); fill: #7dfc9a; }
+.pc-txt { font: 600 12px/1.1 var(--body, sans-serif); fill: var(--ink); }
+.pc-txt-petit { font: 600 10px/1.1 var(--body, sans-serif); fill: var(--muted); }
+.pc-mesure { font: 700 12px/1 var(--mono, monospace); fill: #0b2a6b; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.pc-fil { fill: none; stroke: #1d2433; stroke-width: 2.2; stroke-linejoin: round; }
+.pc-fil-coupe { fill: none; stroke: #1d2433; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pc-rayon { fill: none; stroke: #e0a100; stroke-width: 2.4; }
+.pc-rayon-faible { fill: none; stroke: #e0a100; stroke-width: 1.4; opacity: .45; }
+.pc-normale { stroke: #5b6472; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.pc-calcul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font: 600 .95rem/1.35 var(--mono, monospace); }
+.pc-pas { display: inline-flex; align-items: center; gap: 6px; }
+.pc-pas button { min-width: 40px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+.pc-pas button:disabled { opacity: .35; }
+.pc-pas output { min-width: 1.6em; text-align: center; font: 800 1.1rem/1 var(--mono, monospace); }
+.pc-equation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 1.05rem; }
+.pc-equation b { font-weight: 800; }
+.pc-coefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pc-coef { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.pc-coef b { font-size: 1.05rem; }

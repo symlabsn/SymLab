@@ -251,3 +251,24 @@ test('Maths 4e, statistique : changer un effectif recalcule l’effectif total, 
   await expect(fig).toContainText('Mode : 10 et 16');
   await expect(fig.locator('.nb-legende')).toContainText('11,8');
 });
+
+const PC4 = '/bibliotheque/4e/physique-chimie/';
+
+test('PC 4e, circuit en série : dévisser une lampe ouvre tout le circuit', async ({ page }) => {
+  await page.goto(`${PC4}p5-introduction-a-l-electricite-courant-intensite-et-tension`);
+  const fig = await visualisation(page, 1);
+  await expect(fig.locator('.svt-bilan')).toContainText('I = 0,15 A');
+  await fig.getByRole('button', { name: 'Dévisser L1' }).click();
+  await expect(fig.locator('.svt-bilan')).toContainText('Le circuit est ouvert (L1 dévissée)');
+});
+
+test('PC 4e, équation-bilan : 2 H₂ + O₂ → 2 H₂O, la masse se conserve', async ({ page }) => {
+  await page.goto(`${PC4}c4-reaction-chimique`);
+  const fig = await visualisation(page, 0);
+  await fig.getByRole('button', { name: 'Synthèse de l’eau' }).click();
+  await expect(fig.locator('.svt-bilan')).toContainText('Pas encore équilibrée');
+  await fig.getByRole('button', { name: 'Augmenter le coefficient de H2', exact: true }).click();
+  await fig.getByRole('button', { name: 'Augmenter le coefficient de H2O' }).click();
+  await expect(fig.locator('.svt-bilan')).toContainText('Équation équilibrée');
+  await expect(fig.locator('.svt-bilan')).toContainText('36 g');
+});

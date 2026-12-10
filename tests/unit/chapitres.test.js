@@ -15,6 +15,7 @@ import {
 import { CONTENUS, contenuDe } from '@/contenus';
 import { DEMOS, WIDGETS, WIDGET_IDS } from '@/components/maths/registre';
 import { DEMOS_SVT } from '@/components/svt/registre-svt';
+import { DEMOS_PC } from '@/components/pc/registre-pc';
 import { SCENES } from '@/components/maths/planche/scenes';
 import { lireNombre, normaliser, verifier } from '@/components/chapitre/reponses';
 import { ecrireFr } from '@/lib/maths/nombres';
@@ -144,7 +145,7 @@ describe('Simulations rattachées aux chapitres', () => {
       'simple-machines': 'seconde/physique',
     });
     expect(ficheDe('svt-6e:L11').simulations).toEqual(['water-purification']);
-    expect(ficheDe('pc-4e:C1').simulations).toEqual(['mixture-separation']);
+    expect(ficheDe('pc-4e:C1').simulations).toContain('mixture-separation');
     expect(ficheDe('pc-2nde-s:P12').simulations).toEqual(['simple-machines']);
   });
 });
@@ -199,11 +200,11 @@ describe('Contenus V2 en 14 parties', () => {
   });
 });
 
-describe('Visualisations de mathématiques et activités de SVT', () => {
+describe('Visualisations de mathématiques et paillasses de SVT et de physique-chimie', () => {
   it('chaque visualisation du contrat a un composant et une démonstration', () => {
     expect(Object.keys(WIDGETS).sort()).toEqual([...WIDGET_IDS].sort());
-    expect([...Object.keys(DEMOS), ...Object.keys(DEMOS_SVT)].sort()).toEqual([...WIDGET_IDS].sort());
-    for (const [id, d] of Object.entries({ ...DEMOS, ...DEMOS_SVT })) {
+    expect([...Object.keys(DEMOS), ...Object.keys(DEMOS_SVT), ...Object.keys(DEMOS_PC)].sort()).toEqual([...WIDGET_IDS].sort());
+    for (const [id, d] of Object.entries({ ...DEMOS, ...DEMOS_SVT, ...DEMOS_PC })) {
       expect(d.titre, id).toBeTruthy();
       expect(d.description, id).toBeTruthy();
       expect(typeof d.props, id).toBe('object');

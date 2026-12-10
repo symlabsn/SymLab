@@ -9,7 +9,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   test: {
-    include: ['tests/unit/**/*.test.{js,jsx}', 'tests/science/**/*.test.{js,jsx}'],
+    include: ['tests/unit/**/*.test.{js,jsx,ts}', 'tests/science/**/*.test.{js,jsx,ts}'],
     environment: 'node',
     reporters: process.env.CI ? ['default', 'junit'] : ['default'],
     outputFile: { junit: 'test-results/vitest/junit.xml' },

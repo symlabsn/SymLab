@@ -5,6 +5,7 @@
 import { DEMOS_GEOMETRIE, WIDGETS_GEOMETRIE } from './registre-geometrie';
 import { DEMOS_NOMBRES, WIDGETS_NOMBRES } from './registre-nombres';
 import { WIDGETS_SVT, WIDGET_IDS_SVT } from '@/components/svt/registre-svt';
+import { WIDGETS_PC, WIDGET_IDS_PC } from '@/components/pc/registre-pc';
 
 export const WIDGETS = {
   'droite-graduee': () => import('./DroiteGraduee'),
@@ -12,6 +13,7 @@ export const WIDGETS = {
   ...WIDGETS_NOMBRES,
   ...WIDGETS_GEOMETRIE,
   ...WIDGETS_SVT,
+  ...WIDGETS_PC,
 };
 
 /** Identifiants que les contenus peuvent utiliser : le contrat du plan des visualisations. */
@@ -38,6 +40,8 @@ export const WIDGET_IDS = [
   'statistique',
   // Activités et matériel de SVT (démonstrations dans src/components/svt/registre-svt.js).
   ...WIDGET_IDS_SVT,
+  // Matériel de physique-chimie (démonstrations dans src/components/pc/registre-pc.js).
+  ...WIDGET_IDS_PC,
 ];
 
 /** Démonstration de chaque visualisation de maths (page /maths/visualisations/[id]). */
