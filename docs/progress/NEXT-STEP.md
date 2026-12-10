@@ -1,5 +1,17 @@
 # Prochaine étape
 
+**Règle du 10 décembre 2026 (porteur du projet)** : un niveau doit être complet avant de passer
+au suivant, puis il est poussé vers `main`. La 6e est complète (cours et exercices détaillés,
+un atelier du laboratoire virtuel par chapitre, TP guidés reliés à leur chapitre).
+
+Suite : **5e** (mathématiques puis SVT). Reprendre les 6 ateliers de maths déjà faits sur la
+branche locale `maths-5e-ateliers`, puis les chapitres restants, détailler les cours et
+exercices (`src/contenus/complements/`), relier le TP « Des fractions égales » (chapitre A3).
+
+---
+
+# Prochaine étape
+
 **Lot 5, collège 4e** (une classe à la fois : mathématiques, puis physique-chimie, puis SVT) :
 
 1. Mathématiques 4e : chapitres du référentiel `maths-4e`
