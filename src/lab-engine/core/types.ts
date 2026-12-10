@@ -129,4 +129,19 @@ export interface Experience<S> {
   exercicesComplementaires: { titre: string; enonce: string; reponse: string }[];
   /** Tableau de mesures, séries du graphique et interprétation, à partir des mesures de l'élève. */
   analyse: (s: S) => AnalyseMesures;
+  /** Figure ou schéma de référence décrit par l'expérience (repère 220 × 120), si le kit le permet. */
+  figureAttendue?: (mode: ModeExperience, defiId: string | null) => FigureSchema;
+}
+
+/** Schéma de référence décrit en données (aucun JSX dans les expériences). */
+export interface FigureSchema {
+  label: string;
+  note?: string;
+  elements: (
+    | { t: 'cercle'; cx: number; cy: number; r: number; couleur?: string; pointille?: boolean }
+    | { t: 'ligne'; x1: number; y1: number; x2: number; y2: number; couleur?: string; pointille?: boolean }
+    | { t: 'chemin'; d: string; couleur?: string; remplissage?: string }
+    | { t: 'point'; x: number; y: number }
+    | { t: 'texte'; x: number; y: number; s: string; couleur?: string }
+  )[];
 }

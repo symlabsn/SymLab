@@ -133,8 +133,33 @@ function Reglages({ store }) {
   );
 }
 
-function Schema({ etat }) {
+/** Figure attendue décrite par l'expérience (repère 220 × 120) : cercles, lignes, points, textes. */
+function FigureDecrite({ fig }) {
+  return (
+    <>
+      <svg viewBox="0 0 220 120" className="gf-schema" role="img" aria-label={fig.label}>
+        <g fill="none" stroke="#0a2257" strokeWidth="1.6">
+          {fig.elements.map((e, i) => {
+            if (e.t === 'cercle') return <circle key={i} cx={e.cx} cy={e.cy} r={e.r} stroke={e.couleur ?? '#1553c1'} strokeDasharray={e.pointille ? '4 3' : undefined} />;
+            if (e.t === 'ligne') return <line key={i} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke={e.couleur ?? '#0a2257'} strokeDasharray={e.pointille ? '4 3' : undefined} />;
+            if (e.t === 'chemin') return <path key={i} d={e.d} stroke={e.couleur ?? '#0a2257'} fill={e.remplissage ?? 'none'} />;
+            if (e.t === 'point') return <circle key={i} cx={e.x} cy={e.y} r="2.2" fill="#0a2257" stroke="none" />;
+            return (
+              <text key={i} x={e.x} y={e.y} fill={e.couleur ?? '#0a2257'} stroke="none" fontSize="10">
+                {e.s}
+              </text>
+            );
+          })}
+        </g>
+      </svg>
+      {fig.note && <p className="gd-note">{fig.note}</p>}
+    </>
+  );
+}
+
+function Schema({ etat, exp }) {
   const defi = etat.mode === 'defi' ? etat.defiId : null;
+  if (exp?.figureAttendue) return <FigureDecrite fig={exp.figureAttendue(etat.mode, defi)} />;
   return (
     <>
       <svg viewBox="0 0 220 120" className="gf-schema" role="img" aria-label={defi === 'mediatrice' ? 'Figure attendue : deux cercles de même rayon centrés en E et F, et la droite qui passe par leurs points communs' : 'Figure attendue : (d), sa perpendiculaire passant par A avec le codage de l’angle droit, et la parallèle à (d) passant par B'}>

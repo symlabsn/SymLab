@@ -152,7 +152,7 @@ export function poserInstrument(f: Figure, instrument: Instrument): Figure {
 
 /** Gomme : efface un objet non donné par l'énoncé ; l'instrument qui le visait est retiré. */
 export function gommer(f: Figure, id: string): Figure {
-  const estFixe = f.points.find((p) => p.id === id)?.fixe || f.droites.find((d) => d.id === id)?.fixe;
+  const estFixe = f.points.find((p) => p.id === id)?.fixe || f.droites.find((d) => d.id === id)?.fixe || f.cercles.find((c) => c.id === id)?.fixe;
   if (estFixe) return f;
   const i = f.instrument;
   const vise = i && Object.values(i).includes(id);
