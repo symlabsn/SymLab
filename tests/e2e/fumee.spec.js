@@ -175,6 +175,8 @@ const ROUTES = [
   '/laboratoire/experiences/ascaridiase-quartier-6e/fiche',
   '/laboratoire/experiences/cholera-quartier-6e',
   '/laboratoire/experiences/cholera-quartier-6e/fiche',
+  '/laboratoire/experiences/erosion-paysage-6e',
+  '/laboratoire/experiences/erosion-paysage-6e/fiche',
   '/laboratoire/experiences/cercle-6e',
   '/laboratoire/experiences/cercle-6e/fiche',
   '/laboratoire/experiences/symetrie-6e',

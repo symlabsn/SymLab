@@ -43,6 +43,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `paludisme-quartier-6e` | 6e | SVT L9 Le paludisme | quartier-sante 1.0.0 | brouillon |
 | `ascaridiase-quartier-6e` | 6e | SVT L10 L’ascaridiase | quartier-sante 1.0.0 | brouillon |
 | `cholera-quartier-6e` | 6e | SVT L11 Le choléra | quartier-sante 1.0.0 | brouillon |
+| `erosion-paysage-6e` | 6e | SVT L12 Éléments et diversité des paysages | maquette-erosion 1.0.0 | brouillon |
 | `amidon-feuille-6e` | 6e | SVT L4 Production d’aliments par les végétaux chlorophylliens | amidon-feuille 1.0.0 | brouillon |
 | `cercle-6e` | 6e | Maths G2 Le cercle | constructions-geometriques 1.1.0 | brouillon |
 | `symetrie-6e` | 6e | Maths G4 Symétrie orthogonale | constructions-geometriques 1.1.0 | brouillon |

@@ -28,10 +28,11 @@ import { membres6e } from './membres-6e';
 import { cellules6e } from './cellules-6e';
 import { germination6e } from './germination-6e';
 import { ascaridiase6e, cholera6e, paludisme6e } from './sante-6e';
+import { erosion6e } from './erosion-6e';
 
 // Les expériences ont des modèles différents : le catalogue les range sans distinguer leurs types.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e, [cercle6e.id]: cercle6e, [symetrie6e.id]: symetrie6e, [angles6e.id]: angles6e, [polygones6e.id]: polygones6e, [alignement6e.id]: alignement6e, [pave6e.id]: pave6e, [globe6e.id]: globe6e, [aires6e.id]: aires6e, [decimaux6e.id]: decimaux6e, [addition6e.id]: addition6e, [soustraction6e.id]: soustraction6e, [rangement6e.id]: rangement6e, [relatifs6e.id]: relatifs6e, [multiplication6e.id]: multiplication6e, [division6e.id]: division6e, [proportionnalite6e.id]: proportionnalite6e, [calcul6e.id]: calcul6e, [repere6e.id]: repere6e, [milieu6e.id]: milieu6e, [choix6e.id]: choix6e, [reseau6e.id]: reseau6e, [culture6e.id]: culture6e, [membres6e.id]: membres6e, [cellules6e.id]: cellules6e, [germination6e.id]: germination6e, [paludisme6e.id]: paludisme6e, [ascaridiase6e.id]: ascaridiase6e, [cholera6e.id]: cholera6e };
+export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e, [cercle6e.id]: cercle6e, [symetrie6e.id]: symetrie6e, [angles6e.id]: angles6e, [polygones6e.id]: polygones6e, [alignement6e.id]: alignement6e, [pave6e.id]: pave6e, [globe6e.id]: globe6e, [aires6e.id]: aires6e, [decimaux6e.id]: decimaux6e, [addition6e.id]: addition6e, [soustraction6e.id]: soustraction6e, [rangement6e.id]: rangement6e, [relatifs6e.id]: relatifs6e, [multiplication6e.id]: multiplication6e, [division6e.id]: division6e, [proportionnalite6e.id]: proportionnalite6e, [calcul6e.id]: calcul6e, [repere6e.id]: repere6e, [milieu6e.id]: milieu6e, [choix6e.id]: choix6e, [reseau6e.id]: reseau6e, [culture6e.id]: culture6e, [membres6e.id]: membres6e, [cellules6e.id]: cellules6e, [germination6e.id]: germination6e, [paludisme6e.id]: paludisme6e, [ascaridiase6e.id]: ascaridiase6e, [cholera6e.id]: cholera6e, [erosion6e.id]: erosion6e };
 
 export const experienceDe = (id: string) => EXPERIENCES[id] ?? null;
 

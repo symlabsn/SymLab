@@ -652,3 +652,9 @@
 .qs-icone--savon { background: radial-gradient(ellipse 42% 28% at 50% 55%, #f3d2e3 0 85%, transparent 90%); }
 .qs-icone--puits { background: radial-gradient(circle at 50% 55%, #5aa7d8 0 30%, #9c9c9c 32% 45%, transparent 47%); }
 .qs-icone--microscope { background: linear-gradient(0deg, #22293a 0 18%, transparent 18%), linear-gradient(90deg, transparent 30%, #9aa4b8 30% 45%, transparent 45%); }
+
+/* ---- Maquette d'érosion (SVT 6e, L12) ---- */
+.er-icone--bac-erosion { background: linear-gradient(90deg, #4b4f58 0 25%, #b0653f 25% 50%, #e2c98f 50% 100%); clip-path: polygon(0 40%, 100% 20%, 100% 80%, 0 80%); }
+.er-icone--arrosoir { background: radial-gradient(circle at 50% 60%, #4f8fc0 0 38%, transparent 40%); }
+.er-icone--ventilateur { background: conic-gradient(#9aa4b8 0 20%, transparent 20% 33%, #9aa4b8 33% 53%, transparent 53% 66%, #9aa4b8 66% 86%, transparent 86%); border-radius: 50%; }
+.er-icone--regle-plants { background: repeating-linear-gradient(0deg, #f6c75a 0 3px, #0a2257 3px 4px); }
