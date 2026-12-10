@@ -157,6 +157,8 @@ const ROUTES = [
   '/laboratoire/experiences/amidon-feuille-6e/fiche',
   '/laboratoire/experiences/inventaire-milieu-6e',
   '/laboratoire/experiences/inventaire-milieu-6e/fiche',
+  '/laboratoire/experiences/boite-choix-6e',
+  '/laboratoire/experiences/boite-choix-6e/fiche',
   '/laboratoire/experiences/cercle-6e',
   '/laboratoire/experiences/cercle-6e/fiche',
   '/laboratoire/experiences/symetrie-6e',

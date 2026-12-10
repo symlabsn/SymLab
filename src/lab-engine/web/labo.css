@@ -592,3 +592,8 @@
 .mi-tag--juste { background: #2fa84f; }
 .mi-tag--faux { background: #c0392b; }
 .mi-tag--vide, .mi-tag.is-choisi { background: #1553c1; }
+/* Boîte à choix (SVT 6e, L2) */
+.bc-icone--boite-choix { background: linear-gradient(90deg, #b7c8d8 0 50%, #f3ecdc 50%); border: 2px solid #0a2257; }
+.bc-icone--cloportes { background: radial-gradient(ellipse 40% 26% at 50% 50%, #6d6f73 0 95%, transparent 100%); }
+.bc-icone--papier-humide { background: #9fb3c4; }
+.bc-icone--cache-carton { background: #3a3a3a; }
