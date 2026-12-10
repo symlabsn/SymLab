@@ -2,7 +2,7 @@
 // Contenu original SymLab ; s'ajoute au contenu du chapitre (voir complements/index.js).
 const methode = (numero, texte) => ({ titre: `${numero}. Méthode et erreurs fréquentes`, texte });
 
-export default {
+const COMPLEMENTS_MATHS_6E_G = {
   'maths-6e:G1': {
     cours: [
       methode(5, `**Notations à ne pas confondre** :
@@ -552,3 +552,5 @@ Autre méthode au compas seul : on prend deux points A et B de (Δ) ; M′ est l
     ],
   },
 };
+
+export default COMPLEMENTS_MATHS_6E_G;

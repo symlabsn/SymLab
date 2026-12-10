@@ -8,6 +8,8 @@ import Footer from '@/components/Footer';
 import { courses } from '@/app/courses/courseData';
 import { CLASSES, MATIERES_BIBLIO, ORDRE_MATIERES, TP_COLLEGE, trouverClasse } from './classes';
 
+const tpParId = (id) => TP_COLLEGE.find((t) => t.id === id) || null;
+
 // Le module du collège (cours, TP) n'est chargé que lorsqu'on ouvre un cours.
 const CollegeModule = dynamic(() => import('@/components/college/CollegeModule'), {
   ssr: false,
@@ -31,8 +33,24 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
 
   // Collège : le cours (ou le TP guidé) s'ouvre dans le module du collège.
   if (cycle === 'college' && (vue === 'cours' || tp)) {
+    const leTP = tp ? tpParId(tp) : null;
     return (
       <div className="min-h-screen pt-16 sm:pt-18" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+        {leTP ? (
+          <p className="bib-tp-chapitre">
+            <FlaskConical size={16} aria-hidden="true" /> Ce TP guidé fait partie du chapitre{' '}
+            {leTP.chapitre.page ? (
+              <Link href={leTP.chapitre.page}>
+                {leTP.chapitre.code} · {leTP.chapitre.titre}
+              </Link>
+            ) : (
+              <b>
+                {leTP.chapitre.code} · {leTP.chapitre.titre}
+              </b>
+            )}{' '}
+            ({leTP.classe}).
+          </p>
+        ) : null}
         <CollegeModule
           key={`${c.id}-${matiere || ''}-${tp || ''}`}
           initialClass={c.id}
@@ -199,7 +217,9 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
               >
                 <span>
                   <FlaskConical size={16} aria-hidden="true" /> TP guidé
-                  <small>{t.titre}</small>
+                  <small>
+                    {t.titre} · chapitre {t.chapitre.code}
+                  </small>
                 </span>
                 <ChevronRight size={18} aria-hidden="true" />
               </Link>

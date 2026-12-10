@@ -1,6 +1,26 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft, ChevronRight, FlaskConical } from 'lucide-react';
+import {
+  BookOpen,
+  Box,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Download,
+  FlaskConical,
+  GraduationCap,
+  Lightbulb,
+  ListChecks,
+  MessageCircleQuestion,
+  NotebookPen,
+  PencilRuler,
+  Presentation,
+  Shapes,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Trophy,
+} from 'lucide-react';
 import Footer from '@/components/Footer';
 import Exercices from '@/components/chapitre/Exercices';
 import FicheResume from '@/components/chapitre/FicheResume';
@@ -9,6 +29,7 @@ import Quiz from '@/components/chapitre/Quiz';
 import StatutChapitre from '@/components/chapitre/StatutChapitre';
 import Texte from '@/components/chapitre/Texte';
 import Visualisation from '@/components/chapitre/Visualisation';
+import { lienTP, tpDuChapitre } from '@/app/bibliotheque/classes';
 import { contenuDe } from '@/contenus';
 import { experiencesDuChapitre } from '@/lab-engine/experiences';
 import { PARTIES_CHAPITRE } from '@/modules/content';
@@ -41,18 +62,52 @@ export async function generateMetadata({ params }) {
 const ESSENTIEL = { definition: 'Définition', propriete: 'Propriété', regle: 'Règle', methode: 'Méthode', formule: 'Formule', vocabulaire: 'Vocabulaire' };
 const ACTIVITE = { visualisation: 'Activité de visualisation', investigation: 'Investigation', tp: 'Travaux pratiques', observation: 'Observation', analyse: 'Analyse de documents' };
 
+// Habillage des parties (demande du 10 décembre 2026 : sous-parties plus vivantes, comme la fiche
+// labo de référence docs/design/reference/labo-circuit-electrique-3d.png) : un bandeau coloré avec
+// une icône et un numéro par partie.
+const HABILLAGE = {
+  objectifs: { Icon: Target, ton: 'bleu' },
+  prerequis: { Icon: ListChecks, ton: 'ardoise' },
+  cours: { Icon: BookOpen, ton: 'bleu' },
+  essentiel: { Icon: GraduationCap, ton: 'soleil' },
+  visualisations: { Icon: Shapes, ton: 'violet' },
+  exemples: { Icon: Presentation, ton: 'turquoise' },
+  exercices: { Icon: PencilRuler, ton: 'vert' },
+  questions: { Icon: MessageCircleQuestion, ton: 'indigo' },
+  activite: { Icon: ClipboardList, ton: 'orange' },
+  simulation: { Icon: Box, ton: 'labo' },
+  quiz: { Icon: Trophy, ton: 'rose' },
+  references: { Icon: NotebookPen, ton: 'ardoise' },
+  progression: { Icon: TrendingUp, ton: 'vert' },
+};
+
 function Bloc({ id, children }) {
   const i = PARTIES_CHAPITRE.findIndex((p) => p.id === id);
+  const { Icon, ton } = HABILLAGE[id] || { Icon: Sparkles, ton: 'bleu' };
   return (
-    <section id={id} className="chap-bloc" aria-labelledby={`${id}-titre`}>
-      <h2 id={`${id}-titre`}>
+    <section id={id} className={`chap-bloc chap-ton-${ton}`} aria-labelledby={`${id}-titre`}>
+      <h2 id={`${id}-titre`} className="chap-bloc-tete">
         <span className="chap-num" aria-hidden="true">
           {i + 1}
         </span>
+        <Icon size={20} aria-hidden="true" className="chap-bloc-icone" />
         {PARTIES_CHAPITRE[i].label}
       </h2>
-      {children}
+      <div className="chap-bloc-corps">{children}</div>
     </section>
+  );
+}
+
+/** « À retenir » : encadré jaune avec la toque, comme sur la fiche labo de référence. */
+function ARetenir({ children }) {
+  return (
+    <div className="chap-retenir">
+      <GraduationCap size={22} aria-hidden="true" />
+      <div>
+        <b>À retenir : </b>
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -96,11 +151,17 @@ export default async function ChapitrePage({ params }) {
         <div className="chap">
           <nav className="chap-sommaire" aria-label="Parties du chapitre">
             <ol>
-              {PARTIES_CHAPITRE.map((p) => (
-                <li key={p.id}>
-                  <a href={`#${p.id}`}>{p.label}</a>
-                </li>
-              ))}
+              {PARTIES_CHAPITRE.map((p) => {
+                const { Icon, ton } = HABILLAGE[p.id] || { Icon: Sparkles, ton: 'bleu' };
+                return (
+                  <li key={p.id} className={`chap-ton-${ton}`}>
+                    <a href={`#${p.id}`}>
+                      <Icon size={16} aria-hidden="true" />
+                      {p.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ol>
           </nav>
 
@@ -126,12 +187,18 @@ export default async function ChapitrePage({ params }) {
             </Bloc>
 
             <Bloc id="cours">
-              {contenu.cours.map((sec) => (
-                <div key={sec.titre} className="grid gap-2">
-                  <h3>{sec.titre}</h3>
-                  <Texte>{sec.texte}</Texte>
-                </div>
-              ))}
+              {contenu.cours.map((sec) => {
+                const methode = /Méthode/.test(sec.titre);
+                return (
+                  <div key={sec.titre} className={`chap-section${methode ? ' chap-section-methode' : ''}`}>
+                    <h3>
+                      {methode ? <Lightbulb size={18} aria-hidden="true" /> : null}
+                      {sec.titre}
+                    </h3>
+                    <Texte>{sec.texte}</Texte>
+                  </div>
+                );
+              })}
             </Bloc>
 
             <Bloc id="essentiel">
@@ -167,9 +234,9 @@ export default async function ChapitrePage({ params }) {
                     ))}
                   </ol>
                   {ex.conclusion ? (
-                    <div className="chap-corrige">
-                      <Texte>{ex.conclusion}</Texte>
-                    </div>
+                    <ARetenir>
+                      <Texte inline>{ex.conclusion}</Texte>
+                    </ARetenir>
                   ) : null}
                 </div>
               ))}
@@ -216,15 +283,35 @@ export default async function ChapitrePage({ params }) {
             </Bloc>
 
             <Bloc id="simulation">
-              {experiencesDuChapitre(ch.ref).map((e) => (
-                <Link key={e.id} href={`/laboratoire/experiences/${e.id}`} className="rub-lien chap-experience" prefetch={false}>
+              {tpDuChapitre(ch.ref).map((t) => (
+                <Link key={t.id} href={lienTP(t)} className="rub-lien chap-experience" prefetch={false}>
                   <span>
                     <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
-                    {e.titre}
-                    <small>Laboratoire virtuel : modes guidé, libre et défi, mesures calculées par le modèle, fiche de TP remplie au fil de l’expérience</small>
+                    TP guidé · {t.titre}
+                    <small>Consignes, manipulation, mesures et conclusion, pas à pas</small>
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />
                 </Link>
+              ))}
+              {experiencesDuChapitre(ch.ref).map((e) => (
+                <div key={e.id} className="chap-labo">
+                  <Link href={`/laboratoire/experiences/${e.id}`} className="rub-lien chap-experience" prefetch={false}>
+                    <span>
+                      <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
+                      {e.titre}
+                      <small>Laboratoire virtuel : modes guidé, libre et défi, mesures calculées par le modèle, fiche de TP remplie au fil de l’expérience</small>
+                    </span>
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </Link>
+                  <div className="chap-labo-actions">
+                    <Link href={`/laboratoire/experiences/${e.id}/fiche`} className="btn-sym btn-sym-primary btn-sym-sm" prefetch={false}>
+                      <Download size={16} aria-hidden="true" /> Fiche TP
+                    </Link>
+                    <a href="#quiz" className="btn-sym btn-sym-ghost btn-sym-sm">
+                      Continuer vers le quiz <ChevronRight size={16} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               ))}
               {experiencesDuChapitre(ch.ref).length === 0 ? (
                 <p className="chap-en-preparation">

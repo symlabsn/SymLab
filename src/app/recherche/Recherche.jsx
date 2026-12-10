@@ -6,7 +6,7 @@ import { ChevronRight, Search } from 'lucide-react';
 import { NAV_PRINCIPALE } from '@/components/navigation';
 import { courses } from '@/app/courses/courseData';
 import { EXPERIENCES } from '@/lab-engine/experiences';
-import { TP_COLLEGE } from '@/app/bibliotheque/classes';
+import { TP_COLLEGE, lienTP } from '@/app/bibliotheque/classes';
 
 const sansAccents = (t) =>
   String(t || '')
@@ -59,9 +59,9 @@ function construireIndex({ enquetes, chapitres, coursClasses, filtres }) {
   TP_COLLEGE.forEach((t) =>
     index.push({
       type: 'TP guidé',
-      href: `/bibliotheque?cycle=college&classe=${t.classe}&matiere=${t.matiere}&tp=${t.id}`,
+      href: lienTP(t),
       titre: t.titre,
-      detail: `Collège · ${t.classe}`,
+      detail: `Collège · ${t.classe} · chapitre ${t.chapitre.code} · ${t.chapitre.titre}`,
       classes: [t.classe],
       matieres: [matiereDeTeinte[t.matiere]],
     }),
