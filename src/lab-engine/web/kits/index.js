@@ -11,5 +11,6 @@ import kitProduit from './produit';
 import kitPartage from './partage';
 import kitRemplissage from './remplissage';
 import kitCalcul from './calcul';
+import kitRepere from './repere';
 
-export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage, [kitRemplissage.moteur.id]: kitRemplissage, [kitCalcul.moteur.id]: kitCalcul };
+export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage, [kitRemplissage.moteur.id]: kitRemplissage, [kitCalcul.moteur.id]: kitCalcul, [kitRepere.moteur.id]: kitRepere };

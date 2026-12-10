@@ -525,6 +525,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ Maths : repère du plan (6e, A10)
+  ...(
+    [
+      ['repere-plan', 'Repère du plan', 'Repère', 'Deux axes gradués perpendiculaires en O, de −6 à 6, sur un quadrillage.', 'Repérer un point par son abscisse et son ordonnée.', 'Unité : un carreau ; points au demi-carreau près.', ['Touche le quadrillage pour placer le point choisi, ou saisis ses coordonnées dans les réglages.']],
+      ['epingles', 'Épingles nommées', 'Épingles', 'Des épingles A, B, C, D, F, G ; E (violette) est le point mystère.', 'Marquer et nommer les points.', 'Six épingles ; E ne se déplace pas.', ['Choisis le nom du point avant de le placer. « Effacer le point » le retire.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · repérage',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['placer', 'effacer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « repère du plan » (src/lab-engine/models/repere).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/repere/Scene3D.jsx', vue2d: 'src/lab-engine/web/repere/Vue2D.jsx' },
+    modele: 'repere-plan',
+  })),
   // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
   ...(
     [
