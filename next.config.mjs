@@ -41,6 +41,10 @@ const nextConfig = {
             { source: '/challenges', destination: '/', permanent: false },
             { source: '/challenges/:path*', destination: '/', permanent: false },
             { source: '/code', destination: '/programming', permanent: false },
+            // Ancien moteur de simulation retiré (décision de Momar, 2026-12-10) : chaque chapitre
+            // reçoit son expérience sur le nouveau moteur du laboratoire.
+            { source: '/simulations', destination: '/laboratoire', permanent: false },
+            { source: '/simulations/:id([^./]+)', destination: '/laboratoire', permanent: false },
         ];
     },
 };

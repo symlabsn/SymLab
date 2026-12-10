@@ -1,21 +1,13 @@
 import Link from 'next/link';
 import { ChevronRight, CircleCheck } from 'lucide-react';
 import Footer from '@/components/Footer';
-import { simulationsCurriculum } from '@/app/simulations/curriculum';
-import { SANS_FICHE } from '@/app/simulations/sansFiche';
+import { EXPERIENCES } from '@/lab-engine/experiences';
 import { DEMOS, WIDGETS } from '@/components/maths/registre';
 
 export const metadata = {
   title: 'Maths 2D/3D · SymLab',
   description: 'Visualisations de mathématiques en 2D et en 3D pour accompagner les cours du collège et du lycée.',
 };
-
-const CLASSES_COLLEGE = [
-  ['sixieme', '6e'],
-  ['cinquieme', '5e'],
-  ['quatrieme', '4e'],
-  ['troisieme', '3e'],
-];
 
 // Ce que le moteur Maths 2D/3D devra couvrir (plan du site).
 const PREVU = [
@@ -28,12 +20,6 @@ const PREVU = [
 ];
 
 export default function MathsPage() {
-  const niveaux = CLASSES_COLLEGE.map(([cle, label]) => ({
-    label,
-    sims: (simulationsCurriculum.college.levels[cle]?.subjects?.math?.simulations || []).filter(
-      (s) => !SANS_FICHE.has(s.id),
-    ),
-  }));
 
   return (
     <>
@@ -69,24 +55,22 @@ export default function MathsPage() {
         </section>
 
         <section className="rub-section" aria-labelledby="maths-college">
-          <h2 id="maths-college">Collège : disponibles aujourd’hui</h2>
+          <h2 id="maths-college">Ateliers du laboratoire virtuel</h2>
+          <p>Chaque atelier est relié à un chapitre : l’élève construit et mesure lui-même, avec les instruments.</p>
           <div className="rub-grille">
-            {niveaux.map(({ label, sims }) => (
-              <article key={label} className="rub-carte">
-                <h3>{label}</h3>
-                <div className="grid gap-2">
-                  {sims.map((s) => (
-                    <Link key={s.id} href={`/simulations/${s.id}`} className="rub-lien">
-                      <span>
-                        {s.title}
-                        <small>{s.description}</small>
-                      </span>
-                      <ChevronRight size={18} aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            ))}
+            {Object.values(EXPERIENCES)
+              .filter((e) => e.discipline === 'maths')
+              .map((e) => (
+                <Link key={e.id} href={`/laboratoire/experiences/${e.id}`} className="rub-lien" prefetch={false}>
+                  <span>
+                    {e.titre}
+                    <small>
+                      {e.classe} · {e.chapitreTitre} (brouillon à vérifier)
+                    </small>
+                  </span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </Link>
+              ))}
           </div>
         </section>
 

@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { ChevronRight, Search } from 'lucide-react';
 import { NAV_PRINCIPALE } from '@/components/navigation';
 import { courses } from '@/app/courses/courseData';
-import { simulationsCurriculum } from '@/app/simulations/curriculum';
-import { SANS_FICHE } from '@/app/simulations/sansFiche';
+import { EXPERIENCES } from '@/lab-engine/experiences';
 import { TP_COLLEGE } from '@/app/bibliotheque/classes';
 
 const sansAccents = (t) =>
@@ -15,8 +14,8 @@ const sansAccents = (t) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
 
-// Index construit une fois : rubriques, chapitres du programme, cours, simulations du
-// catalogue (celles qui ont une fiche), enquêtes du labo et TP guidés du collège. Les
+// Index construit une fois : rubriques, chapitres du programme, cours, expériences du
+// laboratoire virtuel, enquêtes du labo et TP guidés du collège. Les
 // chapitres, les cours et les TP portent leurs classes et leurs matières (filtres).
 function construireIndex({ enquetes, chapitres, coursClasses, filtres }) {
   const index = [];
@@ -25,7 +24,6 @@ function construireIndex({ enquetes, chapitres, coursClasses, filtres }) {
     { href: '/espace', titre: 'Mon espace', detail: 'Progrès, activités et badges' },
     { href: '/labo', titre: 'Labo d’investigation', detail: 'Enquêtes, mesures et graphiques' },
     { href: '/labo/cahier', titre: 'Mon cahier de labo' },
-    { href: '/simulations', titre: 'Simulations 3D', detail: 'Catalogue du collège et du lycée' },
     { href: '/exams', titre: 'Sujets blancs', detail: 'BFEM et BAC' },
   ];
   pages.forEach((p) => index.push({ type: 'Rubrique', ...p }));
@@ -43,23 +41,15 @@ function construireIndex({ enquetes, chapitres, coursClasses, filtres }) {
     }),
   );
 
-  Object.values(simulationsCurriculum).forEach((cycle) => {
-    if (!cycle?.levels) return;
-    Object.values(cycle.levels).forEach((niveau) =>
-      Object.values(niveau.subjects || {}).forEach((matiere) =>
-        (matiere.simulations || []).forEach((s) => {
-          if (SANS_FICHE.has(s.id)) return;
-          index.push({
-            type: 'Simulation',
-            href: `/simulations/${s.id}`,
-            titre: s.title,
-            detail: `${niveau.title} · ${s.description || ''}`,
-            mots: (s.tags || []).join(' '),
-          });
-        }),
-      ),
-    );
-  });
+  Object.values(EXPERIENCES).forEach((e) =>
+    index.push({
+      type: 'Simulation',
+      href: `/laboratoire/experiences/${e.id}`,
+      titre: e.titre,
+      detail: `${e.disciplineLabel} ${e.classe} · ${e.chapitreTitre}`,
+      mots: e.problematique,
+    }),
+  );
 
   enquetes.forEach((e) =>
     index.push({ type: 'Labo', href: `/labo/${e.id}`, titre: e.title, detail: `Enquête · ${e.levels.join(', ')}` }),
