@@ -53,7 +53,7 @@ function optionsCaracteristique(analyse, modelisation) {
     color: COULEURS,
     grid: { left: 52, right: 18, top: 40, bottom: 46 },
     legend: { top: 0, textStyle: { color: '#1d2430', fontSize: 11 }, type: 'scroll' },
-    tooltip: { trigger: 'item', formatter: (p) => `${p.seriesName}<br/>I = ${nombreFr(p.value[0], 1)} ${analyse.axes.x.unite} ; U = ${nombreFr(p.value[1], 2)} ${analyse.axes.y.unite}` },
+    tooltip: { trigger: 'item', formatter: (p) => `${p.seriesName}<br/>${analyse.axes.x.nom} = ${nombreFr(p.value[0], 1)} ${analyse.axes.x.unite} ; ${analyse.axes.y.nom} = ${nombreFr(p.value[1], 2)} ${analyse.axes.y.unite}` },
     xAxis: { ...AXE, type: 'value', min: 0, name: `${analyse.axes.x.nom} (${analyse.axes.x.unite})`, nameLocation: 'middle', nameGap: 28 },
     yAxis: { ...AXE, type: 'value', min: 0, name: `${analyse.axes.y.nom} (${analyse.axes.y.unite})`, nameLocation: 'end' },
     series,
@@ -86,7 +86,7 @@ function optionsEvolution(historique) {
   };
 }
 
-export default function Graphique({ exp, store }) {
+export default function Graphique({ exp, store, evolution = true }) {
   const [onglet, setOnglet] = useState('caracteristique');
   const mesures = useStore(store, (s) => s.mesures);
   const modelisation = useStore(store, (s) => s.modelisation);
@@ -133,9 +133,11 @@ export default function Graphique({ exp, store }) {
         <button type="button" role="tab" aria-selected={onglet === 'caracteristique'} className={onglet === 'caracteristique' ? 'is-on' : ''} onClick={() => setOnglet('caracteristique')}>
           {analyse.axes.y.nom} = f({analyse.axes.x.nom})
         </button>
-        <button type="button" role="tab" aria-selected={onglet === 'evolution'} className={onglet === 'evolution' ? 'is-on' : ''} onClick={() => setOnglet('evolution')}>
-          Évolution dans le temps
-        </button>
+        {evolution && (
+          <button type="button" role="tab" aria-selected={onglet === 'evolution'} className={onglet === 'evolution' ? 'is-on' : ''} onClick={() => setOnglet('evolution')}>
+            Évolution dans le temps
+          </button>
+        )}
       </div>
       <div
         ref={boite}
