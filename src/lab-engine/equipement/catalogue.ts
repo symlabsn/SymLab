@@ -970,6 +970,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/diviseurs/Scene3D.jsx', vue2d: 'src/lab-engine/web/diviseurs/Vue2D.jsx' },
     modele: 'jetons-diviseurs',
   })),
+  // ------------------------------------------------------------------ Maths : bandes de fractions (5e, A3)
+  ...(
+    [
+      ['bandes-fractions', 'Bandes de fractions', 'Bandes', 'Deux réglettes A et B : l’unité est coupée en parts égales, certaines parts sont coloriées.', 'Représenter, comparer et additionner des fractions.', 'Au plus 60 parts par unité et deux unités par bande.', ['Choisis la bande A ou B, puis coupe ou regroupe ses parts. Mets les bandes bout à bout quand leurs parts ont la même taille.']],
+      ['cutter-fractions', 'Cutter à parts', 'Cutter', 'Coupe chaque part d’une bande en 2, 3, 4 ou 5, ou regroupe les parts par paquets.', 'Obtenir une fraction égale (même longueur coloriée) ou la simplifier.', 'Regrouper par k n’est possible que si k divise le numérateur et le dénominateur.', ['« Couper en k » multiplie numérateur et dénominateur par k ; « Regrouper par k » les divise par k.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · fractions',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['couper', 'regrouper', 'assembler'],
+    etats: [],
+    comportement: 'Calculé par le modèle « bandes de fractions » (src/lab-engine/models/fractions).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/fractions/Scene3D.jsx', vue2d: 'src/lab-engine/web/fractions/Vue2D.jsx' },
+    modele: 'bandes-fractions',
+  })),
   // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
   ...(
     [
