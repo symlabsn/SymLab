@@ -38,3 +38,13 @@ describe('redirections des anciennes activités de SVT 6e', () => {
     }
   });
 });
+
+describe('chaque leçon de SVT 6e a sa simulation 3D visible dans le cours', async () => {
+  const { existsSync } = await import('node:fs');
+  const { experiencesDuChapitre } = await import('../../src/lab-engine/experiences/index.ts');
+  it.each(Array.from({ length: 12 }, (_, i) => `svt-6e:L${i + 1}`))('%s', (ref) => {
+    const exps = experiencesDuChapitre(ref);
+    expect(exps.length).toBeGreaterThan(0);
+    for (const e of exps) expect(existsSync(`public/images/labo/apercus/${e.id}.webp`), e.id).toBe(true);
+  });
+});

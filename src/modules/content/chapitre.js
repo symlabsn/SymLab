@@ -1,7 +1,11 @@
 // Structure d'une page de chapitre de la bibliothèque V2 (prompt maître, section 6.3) et
 // contrôle de son contenu. Le contenu lui-même est dans src/contenus/<programme>/<code>.js.
 
-/** Les 13 parties d'une page de chapitre, dans l'ordre d'affichage. */
+/**
+ * Les 12 parties d'une page de chapitre, dans l'ordre d'affichage. « Titre et référence du programme »
+ * et « Références et ressources » ne sont plus affichées (demandes du porteur du projet, 10 décembre
+ * 2026) ; les références restent dans le contenu pour la traçabilité des sources.
+ */
 export const PARTIES_CHAPITRE = [
   { id: 'objectifs', label: 'Objectifs et compétences' },
   { id: 'prerequis', label: 'Prérequis' },
@@ -12,9 +16,8 @@ export const PARTIES_CHAPITRE = [
   { id: 'exercices', label: 'Exercices corrigés' },
   { id: 'questions', label: 'Questions de compréhension' },
   { id: 'activite', label: 'Activité' },
-  { id: 'simulation', label: 'Simulation' },
+  { id: 'simulation', label: 'Simulation 3D et TP' },
   { id: 'quiz', label: 'Quiz' },
-  { id: 'references', label: 'Références et ressources' },
   { id: 'progression', label: 'Ma progression' },
 ];
 

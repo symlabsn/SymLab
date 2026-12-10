@@ -1,25 +1,37 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ChevronRight, ClipboardCheck, FlaskConical, Info } from 'lucide-react';
-import dynamic from 'next/dynamic';
-import Footer from '@/components/Footer';
-import { courses } from '@/app/courses/courseData';
-import { CLASSES, MATIERES_BIBLIO, NIVEAUX_COMPLETS, ORDRE_MATIERES, TP_COLLEGE, lienChapitres, lienTP, trouverClasse } from './classes';
-import { useEffect } from 'react';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ChevronRight, ClipboardCheck, FlaskConical, Info } from "lucide-react";
+import dynamic from "next/dynamic";
+import Footer from "@/components/Footer";
+import { courses } from "@/app/courses/courseData";
+import {
+  CLASSES,
+  MATIERES_BIBLIO,
+  NIVEAUX_COMPLETS,
+  ORDRE_MATIERES,
+  TP_COLLEGE,
+  lienChapitres,
+  lienTP,
+  trouverClasse,
+} from "./classes";
+import { useEffect } from "react";
 
 const tpParId = (id) => TP_COLLEGE.find((t) => t.id === id) || null;
 
 // Le module du collège (cours, TP) n'est chargé que lorsqu'on ouvre un cours.
-const CollegeModule = dynamic(() => import('@/components/college/CollegeModule'), {
-  ssr: false,
-  loading: () => (
-    <p className="p-6 text-center" style={{ color: 'var(--muted)' }}>
-      Chargement du cours…
-    </p>
-  ),
-});
+const CollegeModule = dynamic(
+  () => import("@/components/college/CollegeModule"),
+  {
+    ssr: false,
+    loading: () => (
+      <p className="p-6 text-center" style={{ color: "var(--muted)" }}>
+        Chargement du cours…
+      </p>
+    ),
+  },
+);
 
 const TITRES_COURS = Object.fromEntries(courses.map((c) => [c.id, c.title]));
 
@@ -28,38 +40,54 @@ function url(params) {
   return `/bibliotheque?${q.toString()}`;
 }
 
-export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume = {} }) {
+export default function Bibliotheque({
+  cycle,
+  classe,
+  matiere,
+  vue,
+  tp,
+  resume = {},
+}) {
   const router = useRouter();
   const c = trouverClasse(cycle, classe);
 
   // Collège : le cours (ou le TP guidé) s'ouvre dans le module du collège.
   // Niveau complet : l'ancien module n'est plus ouvert, on va aux nouvelles pages.
   const versNouveau =
-    cycle === 'college' && NIVEAUX_COMPLETS.includes(c.id) && (vue === 'cours' || tp)
+    cycle === "college" &&
+    NIVEAUX_COMPLETS.includes(c.id) &&
+    (vue === "cours" || tp)
       ? tp
         ? tpParId(tp)?.experience
           ? lienTP(tpParId(tp))
           : null
-        : lienChapitres(c.id, matiere && c.matieres.includes(matiere) ? matiere : c.matieres[0])
+        : lienChapitres(
+            c.id,
+            matiere && c.matieres.includes(matiere) ? matiere : c.matieres[0],
+          )
       : null;
   useEffect(() => {
     if (versNouveau) router.replace(versNouveau);
   }, [versNouveau, router]);
   if (versNouveau) {
     return (
-      <p className="p-6 pt-24 text-center" style={{ color: 'var(--muted)' }}>
+      <p className="p-6 pt-24 text-center" style={{ color: "var(--muted)" }}>
         Ouverture de la nouvelle page… <Link href={versNouveau}>Continuer</Link>
       </p>
     );
   }
 
-  if (cycle === 'college' && (vue === 'cours' || tp)) {
+  if (cycle === "college" && (vue === "cours" || tp)) {
     const leTP = tp ? tpParId(tp) : null;
     return (
-      <div className="min-h-screen pt-16 sm:pt-18" style={{ background: 'var(--bg)', color: 'var(--ink)' }}>
+      <div
+        className="min-h-screen pt-16 sm:pt-18"
+        style={{ background: "var(--bg)", color: "var(--ink)" }}
+      >
         {leTP ? (
           <p className="bib-tp-chapitre">
-            <FlaskConical size={16} aria-hidden="true" /> Ce TP guidé fait partie du chapitre{' '}
+            <FlaskConical size={16} aria-hidden="true" /> Ce TP guidé fait
+            partie du chapitre{" "}
             {leTP.chapitre.page ? (
               <Link href={leTP.chapitre.page}>
                 {leTP.chapitre.code} · {leTP.chapitre.titre}
@@ -68,18 +96,18 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
               <b>
                 {leTP.chapitre.code} · {leTP.chapitre.titre}
               </b>
-            )}{' '}
+            )}{" "}
             ({leTP.classe}).
           </p>
         ) : null}
         <CollegeModule
-          key={`${c.id}-${matiere || ''}-${tp || ''}`}
+          key={`${c.id}-${matiere || ""}-${tp || ""}`}
           initialClass={c.id}
           initialTab="cours"
           initialSubj={matiere && c.matieres.includes(matiere) ? matiere : null}
           initialTP={tp}
           backLabel="Bibliothèque"
-          onBack={() => router.push(url({ cycle: 'college', classe: c.id }))}
+          onBack={() => router.push(url({ cycle: "college", classe: c.id }))}
         />
       </div>
     );
@@ -92,15 +120,22 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
           <p className="eyebrow">Programme officiel</p>
           <h1>Bibliothèque scientifique</h1>
           <p>
-            Cours, exercices, TP et ressources pédagogiques, classe par classe : mathématiques, physique-chimie et SVT.
+            Cours, exercices, TP et ressources pédagogiques, classe par classe :
+            mathématiques, physique-chimie et SVT.
           </p>
         </header>
 
         <nav className="bib-cycles" aria-label="Cycle">
-          <Link href={url({ cycle: 'college', matiere })} aria-current={cycle === 'college' ? 'page' : undefined}>
+          <Link
+            href={url({ cycle: "college", matiere })}
+            aria-current={cycle === "college" ? "page" : undefined}
+          >
             <b>Collège</b> 6e – 3e
           </Link>
-          <Link href={url({ cycle: 'lycee', matiere })} aria-current={cycle === 'lycee' ? 'page' : undefined}>
+          <Link
+            href={url({ cycle: "lycee", matiere })}
+            aria-current={cycle === "lycee" ? "page" : undefined}
+          >
             <b>Lycée</b> 2nde S – Tle S1 et S2
           </Link>
         </nav>
@@ -110,7 +145,7 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
             <Link
               key={k.id}
               href={url({ cycle, classe: k.id, matiere })}
-              aria-current={k.id === c.id ? 'page' : undefined}
+              aria-current={k.id === c.id ? "page" : undefined}
             >
               {k.label}
               {k.examen && <small>{k.examen}</small>}
@@ -122,22 +157,35 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
           <p className="rub-note bib-note">
             <Info size={16} aria-hidden="true" />
             <span>
-              Les cours en ligne ne séparent pas encore les séries S1 et S2 : les deux ouvrent les mêmes cours de{' '}
-              {c.id.startsWith('1re') ? '1re S' : 'Terminale S'}.
+              Les cours en ligne ne séparent pas encore les séries S1 et S2 :
+              les deux ouvrent les mêmes cours de{" "}
+              {c.id.startsWith("1re") ? "1re S" : "Terminale S"}.
             </span>
           </p>
         )}
 
         <section className="rub-section" aria-labelledby="bib-titre-classe">
           <h2 id="bib-titre-classe">
-            {cycle === 'college' ? 'Collège' : 'Lycée'} · {c.label}
+            {cycle === "college" ? "Collège" : "Lycée"} · {c.label}
           </h2>
           <div className="bib-matieres">
             {ORDRE_MATIERES.map((m) =>
-              cycle === 'college' ? (
-                <CarteCollege key={m} classe={c} m={m} enAvant={m === matiere} chapitres={resume[c.id]?.[m]} />
+              cycle === "college" ? (
+                <CarteCollege
+                  key={m}
+                  classe={c}
+                  m={m}
+                  enAvant={m === matiere}
+                  chapitres={resume[c.id]?.[m]}
+                />
               ) : (
-                <CarteLycee key={m} classe={c} m={m} enAvant={m === matiere} chapitres={resume[c.id]?.[m]} />
+                <CarteLycee
+                  key={m}
+                  classe={c}
+                  m={m}
+                  enAvant={m === matiere}
+                  chapitres={resume[c.id]?.[m]}
+                />
               ),
             )}
           </div>
@@ -148,16 +196,23 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
           <div className="rub-grille">
             <div className="rub-carte">
               <h3>Dans chaque chapitre</h3>
-              <p>Des quiz et des exercices corrigés pour vérifier ce que tu as compris.</p>
+              <p>
+                Des quiz et des exercices corrigés pour vérifier ce que tu as
+                compris.
+              </p>
             </div>
             <Link href="/exams" className="rub-lien">
               <span>
                 <ClipboardCheck
                   size={18}
                   aria-hidden="true"
-                  style={{ display: 'inline', marginRight: 8, color: 'var(--lab)' }}
+                  style={{
+                    display: "inline",
+                    marginRight: 8,
+                    color: "var(--lab)",
+                  }}
                 />
-                Sujets blancs {cycle === 'college' ? 'du BFEM' : 'du BAC'}
+                Sujets blancs {cycle === "college" ? "du BFEM" : "du BAC"}
                 <small>Pour s’entraîner dans les conditions de l’examen</small>
               </span>
               <ChevronRight size={18} aria-hidden="true" />
@@ -205,16 +260,20 @@ function LienChapitres({ classe, chapitres }) {
     <Lien
       href={`/bibliotheque/${classe.id}/${matiere}`}
       titre="Chapitres du programme"
-      detail={`${total} chapitres · ${pages ? `${pages} nouvelle${pages > 1 ? 's' : ''} page${pages > 1 ? 's' : ''} interactive${pages > 1 ? 's' : ''}` : 'nouvelles pages en préparation'}`}
+      detail={`${total} chapitres · ${pages ? `${pages} nouvelle${pages > 1 ? "s" : ""} page${pages > 1 ? "s" : ""} interactive${pages > 1 ? "s" : ""}` : "nouvelles pages en préparation"}`}
     />
   );
 }
 
 function CarteCollege({ classe, m, enAvant, chapitres }) {
   const enseignee = classe.matieres.includes(m);
-  const tps = TP_COLLEGE.filter((t) => t.classe === classe.id && t.matiere === m);
+  const tps = TP_COLLEGE.filter(
+    (t) => t.classe === classe.id && t.matiere === m,
+  );
   return (
-    <article className={`bib-carte bib-${m} ${enAvant ? 'bib-carte-en-avant' : ''}`}>
+    <article
+      className={`bib-carte bib-${m} ${enAvant ? "bib-carte-en-avant" : ""}`}
+    >
       <TeteMatiere m={m} />
       <div className="bib-carte-corps">
         {!enseignee ? (
@@ -226,20 +285,32 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
               href={
                 NIVEAUX_COMPLETS.includes(classe.id)
                   ? lienChapitres(classe.id, m)
-                  : url({ cycle: 'college', classe: classe.id, matiere: m, vue: 'cours' })
+                  : url({
+                      cycle: "college",
+                      classe: classe.id,
+                      matiere: m,
+                      vue: "cours",
+                    })
               }
               titre="Cours et exercices"
               detail={`Les chapitres du programme de ${classe.label}`}
             />
-            {m === 'ma' && <Lien href="/maths" titre="Visualisations" detail="Maths 2D/3D" />}
-            {m === 'pc' && <Lien href="/laboratoire" titre="Expériences" detail="Laboratoire et simulations" />}
-            {m === 'svt' && <Lien href="/laboratoire" titre="Expériences" detail="Laboratoire virtuel" />}
+            {m === "ma" && (
+              <Lien
+                href={`/maths?classe=${classe.id}`}
+                titre="Visualisations 2D/3D"
+                detail={`Les figures et ateliers de ${classe.label}`}
+              />
+            )}
+            {m !== "ma" && (
+              <Lien
+                href={`/laboratoire?classe=${classe.id}&matiere=${m}`}
+                titre="Expériences et TP guidés"
+                detail={`Les simulations 3D et TP de ${classe.label}`}
+              />
+            )}
             {tps.map((t) => (
-              <Link
-                key={t.id}
-                href={lienTP(t)}
-                className="rub-lien bib-tp"
-              >
+              <Link key={t.id} href={lienTP(t)} className="rub-lien bib-tp">
                 <span>
                   <FlaskConical size={16} aria-hidden="true" /> TP guidé
                   <small>
@@ -259,7 +330,9 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
 function CarteLycee({ classe, m, enAvant, chapitres }) {
   const ids = classe.cours[m] || [];
   return (
-    <article className={`bib-carte bib-${m} ${enAvant ? 'bib-carte-en-avant' : ''}`}>
+    <article
+      className={`bib-carte bib-${m} ${enAvant ? "bib-carte-en-avant" : ""}`}
+    >
       <TeteMatiere m={m} />
       <div className="bib-carte-corps">
         <LienChapitres classe={classe} chapitres={chapitres} />
@@ -268,10 +341,20 @@ function CarteLycee({ classe, m, enAvant, chapitres }) {
             key={id}
             href={`/courses?course=${id}`}
             titre={TITRES_COURS[id] || id}
-            detail={id.startsWith('entrainement') ? 'Exercices corrigés et problèmes' : 'Cours et exercices'}
+            detail={
+              id.startsWith("entrainement")
+                ? "Exercices corrigés et problèmes"
+                : "Cours et exercices"
+            }
           />
         ))}
-        {m === 'pc' && <Lien href="/labo" titre="Labo d’investigation" detail="Mesurer, tracer, conclure" />}
+        {m === "pc" && (
+          <Lien
+            href="/labo"
+            titre="Labo d’investigation"
+            detail="Mesurer, tracer, conclure"
+          />
+        )}
       </div>
     </article>
   );

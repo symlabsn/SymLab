@@ -158,3 +158,9 @@ a.chx-ligne:hover, a.chx-ligne:focus-visible { border-color: var(--lab); }
 .fiche-resume-tete span { color: var(--muted); }
 .fiche-resume-pied { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 0; }
 .fiche-resume-pied small { color: var(--muted); }
+
+/* Aperçu de la paillasse 3D dans la partie « Simulation 3D et TP » */
+.chap-labo-apercu { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #E9EEF7; }
+.chap-labo-apercu img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center; }
+.chap-labo-lancer { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: 999px; background: var(--lab); color: #FFFFFF; font-weight: 800; box-shadow: 0 6px 18px rgb(14 63 152 / .35); white-space: nowrap; }
+.chap-labo-apercu:hover .chap-labo-lancer, .chap-labo-apercu:focus-visible .chap-labo-lancer { background: var(--lab-strong); }
