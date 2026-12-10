@@ -163,6 +163,8 @@ const ROUTES = [
   '/laboratoire/experiences/reseau-alimentaire-6e/fiche',
   '/laboratoire/experiences/bacs-culture-6e',
   '/laboratoire/experiences/bacs-culture-6e/fiche',
+  '/laboratoire/experiences/membres-deplacement-6e',
+  '/laboratoire/experiences/membres-deplacement-6e/fiche',
   '/laboratoire/experiences/cercle-6e',
   '/laboratoire/experiences/cercle-6e/fiche',
   '/laboratoire/experiences/symetrie-6e',

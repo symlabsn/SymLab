@@ -615,3 +615,8 @@
 .cu-icone--compost { background: #4a3626; }
 .cu-icone--regle-plants { background: repeating-linear-gradient(0deg, #f6c75a 0 3px, #0a2257 3px 4px); }
 .cu-etiquette { white-space: nowrap; }
+
+/* ---- Membres et déplacement (SVT 6e, L6) ---- */
+.mb-icone--modeles-animaux { background: linear-gradient(90deg, transparent 20%, #1d4fa8 20% 30%, transparent 30% 70%, #0a2257 70% 80%, transparent 80%), linear-gradient(0deg, transparent 55%, #8fa3c8 55% 80%, transparent 80%); }
+.mb-icone--metre-ruban { background: radial-gradient(circle at 40% 50%, #f6c75a 0 35%, #0a2257 36% 42%, transparent 43%), linear-gradient(0deg, transparent 44%, #f6c75a 44% 56%, transparent 56%); }
+.mb-icone--loupe { background: radial-gradient(circle at 40% 40%, #dbe8ff 0 28%, #0a2257 29% 36%, transparent 37%), linear-gradient(135deg, transparent 58%, #0a2257 58% 68%, transparent 68%); }
