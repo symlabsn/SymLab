@@ -7,5 +7,6 @@ import { moteurPave } from '@/lab-engine/models/pave/moteur';
 import { moteurGlobe } from '@/lab-engine/models/globe/moteur';
 import { moteurAires } from '@/lab-engine/models/aires/moteur';
 import { moteurBlocs } from '@/lab-engine/models/blocs/moteur';
+import { moteurDroite } from '@/lab-engine/models/droite/moteur';
 
-export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs };
+export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite };

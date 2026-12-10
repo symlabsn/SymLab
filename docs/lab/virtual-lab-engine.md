@@ -45,6 +45,8 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `decimaux-6e` | 6e | Maths A1 Nombres décimaux | blocs-decimaux 1.0.0 | brouillon |
 | `addition-decimaux-6e` | 6e | Maths A2 Addition | blocs-decimaux 1.0.0 | brouillon |
 | `soustraction-decimaux-6e` | 6e | Maths A3 Soustraction | blocs-decimaux 1.0.0 | brouillon |
+| `rangement-decimaux-6e` | 6e | Maths A4 Rangement des décimaux | droite-graduee 1.0.0 | brouillon |
+| `relatifs-6e` | 6e | Maths A9 Nombres décimaux relatifs | droite-graduee 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

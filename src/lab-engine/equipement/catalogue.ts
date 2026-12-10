@@ -506,6 +506,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
     modele: 'pave-droit',
   })),
+  // ------------------------------------------------------------------ Maths : droite graduée (6e)
+  ...(
+    [
+      ['droite-graduee', 'Droite graduée avec loupe', 'Règle graduée en unités et en dixièmes ; la loupe montre les centièmes. Un curseur rouge indique une abscisse.', 'Placer, comparer et ranger des nombres décimaux, positifs ou négatifs.', ['Déplace le curseur (boutons ou toucher sur la règle), active la loupe pour lire au centième.']],
+      ['cartes-nombres', 'Cartes nombres', 'Cartes portant chacune un nombre décimal.', 'Poser chaque nombre à sa place sur la droite.', ['Choisis une carte, amène le curseur à sa place, puis « Poser au curseur ». Touche une carte posée pour la reprendre.']],
+    ] as [string, string, string, string, string[]][]
+  ).map(([id, nom, description, fonction, utilisation]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'maths' as const,
+    categorie: 'Nombres · droite graduée',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites: 'Graduation au centième au plus.',
+    interactions: ['déplacer', 'loupe', 'poser'],
+    etats: [],
+    comportement: 'Calculé par le modèle « droite graduée » (src/lab-engine/models/droite).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/droite/Scene3D.jsx', vue2d: 'src/lab-engine/web/droite/Vue2D.jsx' },
+    modele: 'droite-graduee',
+  })),
   // ------------------------------------------------------------------ Maths : blocs décimaux (6e)
   ...(
     [
