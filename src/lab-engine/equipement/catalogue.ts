@@ -9,7 +9,7 @@
  * Un même instrument est décrit une seule fois et partagé par toutes les expériences.
  */
 
-export type Domaine = 'physique' | 'chimie' | 'svt';
+export type Domaine = 'physique' | 'chimie' | 'svt' | 'maths';
 
 export interface Propriete {
   nom: string;
@@ -43,6 +43,7 @@ const A_CONCEVOIR = { vue3d: null, vue2d: null };
 
 const CIRCUIT_3D = 'src/lab-engine/web/circuit/Scene3D.jsx';
 const CIRCUIT_2D = 'src/lab-engine/web/circuit/Plan2D.jsx';
+const GEO_2D = 'src/lab-engine/web/geometrie/Feuille2D.jsx';
 
 export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ Physique : électricité
@@ -417,10 +418,68 @@ export const EQUIPEMENTS: Equipement[] = [
     interactions: ['poser', 'lire'],
     etats: [],
     comportement: 'Instrument de lecture.',
-    utilisation: ['Place le zéro au début de l’objet ; lis l’œil à la verticale.'],
+    utilisation: ['Place le zéro au début de l’objet ; lis l’œil à la verticale.', 'Pour tracer une droite, appuie la règle sur deux points et suis son bord avec le crayon.'],
     securite: [],
-    visuel: A_CONCEVOIR,
-    modele: null,
+    visuel: { vue3d: null, vue2d: GEO_2D },
+    modele: 'constructions-geometriques',
+  },
+  // ------------------------------------------------------------------ Mathématiques : instruments de géométrie
+  {
+    id: 'equerre',
+    nom: 'Équerre',
+    nomCourt: 'Équerre',
+    domaine: 'maths',
+    categorie: 'Géométrie · tracés',
+    description: 'Triangle rectangle en plastique ; son angle droit sert à tracer et à vérifier les perpendiculaires.',
+    fonction: 'Tracer la perpendiculaire à une droite passant par un point ; vérifier un angle droit.',
+    proprietes: [p('Angle', '90° exactement (angle droit)'), p('Côtés de l’angle droit', 'souvent gradués en cm')],
+    unites: ['°'],
+    limites: 'Ne mesure pas un angle quelconque : elle dit seulement si l’angle est droit.',
+    interactions: ['poser un côté de l’angle droit sur la droite', 'glisser jusqu’au point', 'tracer le long de l’autre côté'],
+    etats: [],
+    comportement: 'Dans le modèle, la droite tracée à l’équerre fait exactement 90° avec la droite de départ.',
+    utilisation: ['Place un côté de l’angle droit le long de la droite (d).', 'Fais glisser l’équerre le long de (d) jusqu’à ce que l’autre côté touche le point.', 'Trace le long de ce côté, puis code l’angle droit.'],
+    securite: [],
+    visuel: { vue3d: null, vue2d: GEO_2D },
+    modele: 'constructions-geometriques',
+  },
+  {
+    id: 'compas',
+    nom: 'Compas',
+    nomCourt: 'Compas',
+    domaine: 'maths',
+    categorie: 'Géométrie · tracés',
+    description: 'Instrument à deux branches, l’une à pointe sèche, l’autre à mine.',
+    fonction: 'Tracer un cercle ou un arc de centre donné ; reporter une longueur.',
+    proprietes: [p('Ouverture', 'distance entre la pointe et la mine = rayon')],
+    unites: ['cm'],
+    limites: 'L’ouverture doit rester fixe pendant le tracé.',
+    interactions: ['piquer la pointe sur le centre', 'ouvrir jusqu’à un point', 'tourner'],
+    etats: ['ouvert', 'fermé'],
+    comportement: 'Dans le modèle, chaque point du cercle tracé est exactement à la distance choisie du centre.',
+    utilisation: ['Pique la pointe sèche sur le centre.', 'Ouvre le compas jusqu’au point qui donne le rayon.', 'Tourne sans changer l’ouverture.'],
+    securite: ['La pointe sèche pique : range le compas fermé.'],
+    visuel: { vue3d: null, vue2d: GEO_2D },
+    modele: 'constructions-geometriques',
+  },
+  {
+    id: 'rapporteur',
+    nom: 'Rapporteur',
+    nomCourt: 'Rapporteur',
+    domaine: 'maths',
+    categorie: 'Géométrie · mesures',
+    description: 'Demi-disque gradué de 0° à 180° dans les deux sens.',
+    fonction: 'Mesurer un angle en degrés.',
+    proprietes: [p('Graduation', '1°'), p('Étendue', '0° à 180°')],
+    unites: ['°'],
+    limites: 'Lecture au degré près.',
+    interactions: ['placer le centre sur le sommet', 'aligner le 0 sur un côté', 'lire sur l’autre côté'],
+    etats: [],
+    comportement: 'Dans le modèle, l’angle calculé est arrondi au degré, comme une lecture sur le rapporteur.',
+    utilisation: ['Place le centre du rapporteur sur le sommet de l’angle.', 'Aligne la graduation 0 sur un côté.', 'Lis la graduation sur l’autre côté, dans la bonne échelle.'],
+    securite: [],
+    visuel: { vue3d: null, vue2d: GEO_2D },
+    modele: 'constructions-geometriques',
   },
   // ------------------------------------------------------------------ Chimie
   ...[

@@ -441,3 +441,37 @@
 .me-carte span { color: var(--muted, #5b6777); font-size: 0.88rem; }
 .me-rapport { border-top: 3px solid var(--lab, #1553c1); background: #fff; border-radius: 14px; }
 @media print { body:has(.me-rapport) .me-bloc { display: none !important; } }
+
+/* ---------- Feuille de géométrie (kit constructions géométriques) ---------- */
+.gf { width: 100%; height: 100%; display: block; user-select: none; touch-action: none; }
+.gf-papier { fill: #fff; stroke: #c9d4e3; stroke-width: 0.04; }
+.gf-papier--grain { stroke: none; }
+.gf-droite { stroke: #0a2257; stroke-width: 0.06; }
+.gf-droite--enonce { stroke: #0a2257; stroke-width: 0.08; }
+.gf-droite--regle { stroke: #6b4fb3; }
+.gf-droite--equerre { stroke: #1553c1; }
+.gf-droite--parallele { stroke: #1f9d4c; }
+.gf-droite.is-choisi { stroke: var(--sun, #f5b000); stroke-width: 0.12; }
+.gf-touche-ligne { stroke: transparent; stroke-width: 0.6; fill: none; cursor: pointer; pointer-events: stroke; }
+.gf-cercle { fill: none; stroke: #c0392b; stroke-width: 0.05; stroke-dasharray: 0.25 0.12; }
+.gf-angle-droit { fill: none; stroke: #1553c1; stroke-width: 0.05; }
+.gf-nom-droite { font-size: 0.42px; fill: #0a2257; font-weight: 700; }
+.gf-point { cursor: pointer; }
+.gf-touche-point { fill: transparent; }
+.gf-point.is-choisi .gf-touche-point { fill: rgba(245, 176, 0, 0.35); }
+.gf-croix { stroke: #0a2257; stroke-width: 0.06; }
+.gf-point.is-fixe .gf-croix { stroke: #c0392b; }
+.gf-nom-point { font-size: 0.48px; font-weight: 800; fill: #0a2257; }
+.gf-echelle { font-size: 0.28px; fill: #7a8798; }
+.gf-rap-fond { fill: rgba(21, 83, 193, 0.12); stroke: #1553c1; stroke-width: 0.04; }
+.gf-rap-trait { stroke: #1553c1; stroke-width: 0.03; }
+.gf-rap-lecture { stroke: #f5b000; stroke-width: 0.05; stroke-dasharray: 0.12 0.08; }
+.gf-lecture { font-size: 0.5px; font-weight: 800; fill: #0a2257; paint-order: stroke; stroke: #fff; stroke-width: 0.12; }
+.gf-regle-fond { fill: rgba(242, 181, 29, 0.25); stroke: #b8860b; stroke-width: 0.03; }
+.gf-regle-trait { stroke: #6b4e00; stroke-width: 0.025; }
+.gf-distance { stroke: #c0392b; stroke-width: 0.06; stroke-dasharray: 0.15 0.1; }
+.gf-outil-icone { width: 26px; height: 26px; border-radius: 7px; flex: none; display: grid; place-items: center; background: #e8eef7; color: #0a2257; font-weight: 800; font-size: 15px; }
+.lb-boite-item.gf-outil.is-on { background: var(--lb-bleu); }
+.gf-relations { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.gf-relations li { background: #e8f0fd; color: #0a2257; border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 0.85rem; }
+.gf-schema { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }

@@ -17,7 +17,7 @@ const NOMS_MODES = [
   { id: 'OHM', label: 'Ohmmètre Ω' },
 ];
 
-function Presentation({ type }) {
+export function Presentation({ type }) {
   const e = equipement(type);
   const [ouvert, setOuvert] = useState(false);
   if (!e) return null;

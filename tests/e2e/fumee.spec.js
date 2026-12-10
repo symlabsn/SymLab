@@ -152,6 +152,8 @@ const ROUTES = [
   '/laboratoire/experiences/loi-ohm-3e',
   '/laboratoire/experiences/loi-ohm-3e/fiche',
   '/laboratoire/mes-experiences',
+  '/laboratoire/experiences/perpendiculaires-6e',
+  '/laboratoire/experiences/perpendiculaires-6e/fiche',
   '/laboratoire/activites/caracteristique-dipole',
   '/bibliotheque/3e/physique-chimie',
   '/bibliotheque/3e/physique-chimie/p6-resistance-electrique',

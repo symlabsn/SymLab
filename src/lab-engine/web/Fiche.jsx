@@ -9,12 +9,11 @@ import { creerSession } from '@/lab-engine/core/session';
 import { cleSession, enregistrerRapport, stockageNavigateur } from '@/lab-engine/core/stockage';
 import { construireRapport } from '@/lab-engine/core/rapport';
 import { experienceDe } from '@/lab-engine/experiences';
-import { moteurCircuit } from '@/lab-engine/models/circuit/moteur';
+import { MOTEURS } from './moteurs';
 import useMonte from '@/components/useMonte';
 import './labo.css';
 import './fiche-tp.css';
 
-const MOTEURS = { 'circuit-electrique': moteurCircuit };
 const ETATS = { juste: 'Juste', fausse: 'À revoir', 'en-attente': 'Mesures insuffisantes', 'sans-reponse': 'Sans réponse' };
 
 function Rubrique({ n, titre, children }) {
