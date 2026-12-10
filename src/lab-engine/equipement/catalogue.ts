@@ -525,6 +525,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : maquette d'érosion (6e, L12)
+  ...(
+    [
+      ['bac-erosion', 'Bac à érosion', 'Bac', 'Bac incliné en plastique, quatre bandes de roche de 10 cm, bassin au pied.', 'Imiter l’usure d’un relief par la pluie et le vent.', 'Maquette : épaisseurs enlevées supposées.', ['Choisis la roche et la végétation de chaque bande avant de commencer.']],
+      ['ventilateur', 'Ventilateur', 'Ventilateur', 'Petit ventilateur électrique.', 'Imiter le vent.', 'Un coup de vent : quelques secondes de souffle.', ['Oriente-le le long du bac ; garde-le loin de l’eau.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · paysages',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['régler', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « maquette d’érosion » (src/lab-engine/models/erosion).',
+    utilisation,
+    securite: id === 'ventilateur' ? ['Appareil électrique : mains sèches, loin de l’eau.'] : [],
+    visuel: { vue3d: 'src/lab-engine/web/erosion/Scene3D.jsx', vue2d: 'src/lab-engine/web/erosion/Vue2D.jsx' },
+    modele: 'maquette-erosion',
+  })),
   // ------------------------------------------------------------------ SVT : quartier et santé (6e, L9 à L11)
   ...(
     [
