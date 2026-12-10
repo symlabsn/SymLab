@@ -632,3 +632,12 @@
 .mc-icone--microscope { background: linear-gradient(0deg, #22293a 0 18%, transparent 18%), linear-gradient(90deg, transparent 30%, #9aa4b8 30% 45%, transparent 45%), linear-gradient(0deg, transparent 45%, #22293a 45% 55%, transparent 55%); }
 .mc-icone--lames { background: linear-gradient(0deg, transparent 38%, #bfe0ee 38% 62%, transparent 62%); }
 .mc-icone--bleu-methylene { background: radial-gradient(circle at 50% 60%, #1d4fa8 0 35%, transparent 37%); }
+
+/* ---- Germination (SVT 6e, L8) ---- */
+.gm-graine { width: 100%; max-width: 360px; display: block; }
+.gm-graine [data-partie]:focus-visible { outline: 2px solid #1d4fa8; }
+.gm-ouverte { display: grid; gap: 4px; margin-bottom: 8px; }
+.gm-icone--boites-petri { background: radial-gradient(circle, #eaf2f8 0 50%, #8aa3c0 52% 58%, transparent 60%); }
+.gm-icone--graines-niebe { background: radial-gradient(ellipse 40% 28% at 50% 50%, #e9d6b0 0 90%, transparent 100%); }
+.gm-icone--refrigerateur { background: linear-gradient(0deg, transparent 10%, #cfe9ff 10% 90%, transparent 90%), linear-gradient(90deg, transparent 22%, #cfe9ff 22% 78%, transparent 78%); }
+.gm-icone--scalpel { background: linear-gradient(135deg, transparent 40%, #9aa4b8 40% 52%, transparent 52%), linear-gradient(135deg, transparent 52%, #22293a 52% 60%, transparent 60%); }

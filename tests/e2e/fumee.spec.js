@@ -167,6 +167,8 @@ const ROUTES = [
   '/laboratoire/experiences/membres-deplacement-6e/fiche',
   '/laboratoire/experiences/cellules-microscope-6e',
   '/laboratoire/experiences/cellules-microscope-6e/fiche',
+  '/laboratoire/experiences/germination-6e',
+  '/laboratoire/experiences/germination-6e/fiche',
   '/laboratoire/experiences/cercle-6e',
   '/laboratoire/experiences/cercle-6e/fiche',
   '/laboratoire/experiences/symetrie-6e',
