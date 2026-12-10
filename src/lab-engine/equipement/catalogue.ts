@@ -525,6 +525,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ SVT : boîte à choix (6e, L2)
+  ...(
+    [
+      ['boite-choix', 'Boîte à choix', 'Boîte', 'Boîte transparente à deux compartiments, A et B, reliés par une ouverture.', 'Offrir aux animaux deux milieux différents et voir lequel ils choisissent.', 'Deux compartiments ; un seul facteur doit changer à la fois.', ['Règle chaque compartiment, pose les cloportes au milieu, attends, compte.'], []],
+      ['cloportes', 'Cloportes', 'Cloportes', 'Petits crustacés terrestres gris, vivant sous les pierres et les feuilles mortes.', 'Animaux dont on étudie la répartition.', '20 cloportes ; déplacements simulés.', ['Ils sont posés au milieu au début de chaque essai.'], ['Manipuler avec douceur et relâcher à la fin.']],
+      ['papier-humide', 'Papier filtre humide', 'Papier humide', 'Papier filtre imbibé d’eau, posé au fond d’un compartiment.', 'Rendre un compartiment humide.', 'Humide ou sec, sans intermédiaire.', ['Un compartiment sans papier reste sec.'], []],
+      ['cache-carton', 'Cache en carton noir', 'Cache', 'Carton noir posé sur un compartiment.', 'Rendre un compartiment sombre.', 'Sombre ou éclairé, sans intermédiaire.', ['La lampe éclaire les compartiments sans cache.'], []],
+    ] as [string, string, string, string, string, string, string[], string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation, securite]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · répartition des êtres vivants',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['régler', 'attendre', 'compter'],
+    etats: [],
+    comportement: 'Calculé par le modèle « boîte à choix » (src/lab-engine/models/choix).',
+    utilisation,
+    securite,
+    visuel: { vue3d: 'src/lab-engine/web/choix/Scene3D.jsx', vue2d: 'src/lab-engine/web/choix/Vue2D.jsx' },
+    modele: 'boite-choix',
+  })),
   // ------------------------------------------------------------------ SVT : inventaire d'un milieu (6e, L1)
   ...(
     [
