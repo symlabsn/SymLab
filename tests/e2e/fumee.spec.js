@@ -183,6 +183,8 @@ const ROUTES = [
   '/laboratoire/experiences/relatifs-6e/fiche',
   '/laboratoire/experiences/multiplication-decimaux-6e',
   '/laboratoire/experiences/multiplication-decimaux-6e/fiche',
+  '/laboratoire/experiences/division-decimaux-6e',
+  '/laboratoire/experiences/division-decimaux-6e/fiche',
   '/laboratoire/activites/caracteristique-dipole',
   '/bibliotheque/3e/physique-chimie',
   '/bibliotheque/3e/physique-chimie/p6-resistance-electrique',
