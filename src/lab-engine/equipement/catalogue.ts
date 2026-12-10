@@ -944,6 +944,32 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/repere/Scene3D.jsx', vue2d: 'src/lab-engine/web/repere/Vue2D.jsx' },
     modele: 'repere-plan',
   })),
+  // ------------------------------------------------------------------ Maths : jetons et carrelage (5e, A2)
+  ...(
+    [
+      ['jetons', 'Jetons', 'Jetons', 'Jetons ronds identiques que l’on range en lignes de même longueur.', 'Faire une division euclidienne et chercher les diviseurs d’un nombre.', 'De 1 à 60 jetons.', ['Choisis le nombre de jetons et le nombre de jetons par ligne. Les jetons qui ne remplissent pas une ligne restent en orange : c’est le reste.']],
+      ['sol-carrelage', 'Sol à carreler', 'Sol', 'Sol rectangulaire dont on règle la longueur et la largeur en centimètres.', 'Chercher des carreaux carrés qui recouvrent le sol sans coupe.', 'Côtés entiers de 6 à 120 cm.', ['Les parties hachurées en rouge sont la chute : il faudrait y couper des carreaux.']],
+      ['carreaux-carres', 'Carreaux carrés', 'Carreaux', 'Carreaux carrés dont on règle le côté, en centimètres entiers.', 'Recouvrir le sol ; ils tombent juste quand leur côté divise la longueur et la largeur.', 'Côté entier de 1 à 120 cm.', ['Augmente ou diminue le côté avec les boutons, ou écris-le dans les réglages.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · multiples et diviseurs',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['regler'],
+    etats: [],
+    comportement: 'Calculé par le modèle « jetons et carrelage » (src/lab-engine/models/diviseurs).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/diviseurs/Scene3D.jsx', vue2d: 'src/lab-engine/web/diviseurs/Vue2D.jsx' },
+    modele: 'jetons-diviseurs',
+  })),
   // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
   ...(
     [
