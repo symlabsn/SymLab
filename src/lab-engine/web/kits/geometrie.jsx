@@ -11,7 +11,7 @@ import { nombreFr } from '@/lab-engine/core/unites';
 
 /** Sélection vide partagée : un nouveau tableau à chaque lecture ferait boucler React. */
 const AUCUNE = [];
-const ICONES = { point: '×', regle: '📏', equerre: '📐', parallele: '∥', compas: '⌒', longueur: '↔', rapporteur: '◠', distance: '⊥', angle3: '∠', construireAngle: '∡', gomme: '⌫' };
+const ICONES = { point: '×', regle: '📏', equerre: '📐', parallele: '∥', compas: '⌒', longueur: '↔', rapporteur: '◠', distance: '⊥', angle3: '∠', compasMesure: '◎', construireAngle: '∡', gomme: '⌫' };
 
 function Trousse({ exp, store, actions }) {
   const mode = useStore(store, (s) => s.mode);
@@ -121,6 +121,7 @@ function MesuresDirectes({ store }) {
 function Reglages({ store }) {
   const outil = useStore(store, (s) => s.extra.outilGeo ?? 'point');
   const angleCible = useStore(store, (s) => s.extra.angleCible ?? 40);
+  const rayonCible = useStore(store, (s) => s.extra.rayonCible ?? 3);
   const def = OUTILS_GEO[outil];
   return (
     <div className="rg">
@@ -128,6 +129,13 @@ function Reglages({ store }) {
         <p className="rg-label">
           {def.nom} · {def.aide}
         </p>
+        {outil === 'compasMesure' && (
+          <label className="gf-angle-cible">
+            <span>Écartement du compas</span>
+            <input type="number" min="0.1" max="12" step="0.1" inputMode="decimal" value={rayonCible} data-reglage="rayon-cible" onChange={(e) => store.getState().ui({ extra: { ...store.getState().extra, rayonCible: e.target.value } })} />
+            <span>cm</span>
+          </label>
+        )}
         {outil === 'construireAngle' && (
           <label className="gf-angle-cible">
             <span>Mesure de l’angle à construire</span>
