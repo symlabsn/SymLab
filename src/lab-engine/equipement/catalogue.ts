@@ -506,6 +506,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
     modele: 'pave-droit',
   })),
+  // ------------------------------------------------------------------ Maths : aires (6e)
+  ...(
+    [
+      ['plaque-quadrillee', 'Plaque quadrillée en centimètres', 'Plaque de 14 cm sur 10 cm couverte de carreaux de 1 cm de côté (1 cm² chacun).', 'Mesurer une aire en comptant les carreaux recouverts.', ['Active « Compter les carreaux » : vert = carreau entièrement recouvert, jaune = carreau coupé.']],
+      ['formes-carton', 'Formes en carton', 'Rectangle, triangle, losange, trapèze rectangle et disque, aux dimensions réglables en centimètres entiers.', 'Poser une forme sur la plaque, la doubler, suivre son contour.', ['Choisis une forme, règle ses dimensions ; double un triangle ou un trapèze pour former un parallélogramme.']],
+    ] as [string, string, string, string, string[]][]
+  ).map(([id, nom, description, fonction, utilisation]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'maths' as const,
+    categorie: 'Grandeurs · aires',
+    description,
+    fonction,
+    proprietes: [],
+    unites: ['cm', 'cm²'],
+    limites: 'Longueurs entières ; le comptage encadre l’aire quand des carreaux sont coupés.',
+    interactions: ['poser', 'régler', 'compter', 'doubler'],
+    etats: [],
+    comportement: 'Calculé par le modèle « aires sur plaque quadrillée » (src/lab-engine/models/aires).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/aires/Scene3D.jsx', vue2d: 'src/lab-engine/web/aires/Vue2D.jsx' },
+    modele: 'aires-quadrillage',
+  })),
   // ------------------------------------------------------------------ Maths : globe terrestre (6e)
   ...(
     [

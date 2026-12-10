@@ -40,6 +40,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `polygones-6e` | 6e | Maths G6 Polygones | constructions-geometriques 1.1.0 | brouillon |
 | `alignement-6e` | 6e | Maths G1 Introduction à la géométrie | constructions-geometriques 1.1.0 | brouillon |
 | `pave-droit-6e` | 6e | Maths G8 Géométrie dans l’espace | pave-droit 1.0.0 | brouillon |
+| `aires-6e` | 6e | Maths G7 Aires | aires-quadrillage 1.0.0 | brouillon |
 | `globe-6e` | 6e | Maths G9 Repérage sur la sphère | globe-terrestre 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
