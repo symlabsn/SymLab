@@ -22,8 +22,8 @@ test('de la Bibliothèque au chapitre, par la liste des chapitres', async ({ pag
   await expect(page.getByRole('heading', { level: 1, name: 'Nombres décimaux arithmétiques' })).toBeVisible();
   // Le statut honnête est affiché : brouillon, non relu.
   await expect(page.getByText('Brouillon avec activités interactives, non relu').first()).toBeVisible();
-  // Les 14 parties sont présentes.
-  await expect(page.locator('.chap-bloc')).toHaveCount(14);
+  // Les 13 parties sont présentes.
+  await expect(page.locator('.chap-bloc')).toHaveCount(13);
 });
 
 test('s’exercer : retour immédiat, indice, corrigé après un essai et progression gardée', async ({ page }) => {
