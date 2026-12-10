@@ -269,3 +269,18 @@ Les heures sont celles de Dakar (UTC).
   « parallèle à l'équerre seule » et « médiatrice au compas »), fiche de TP.
 - Cadre du labo découpé en kits par moteur (`web/kits/`) ; texte du tableau vide rendu générique.
 - Tests : 694 unitaires ; e2e `labo-geometrie` + `labo-virtuel` 14 sur 14 (téléphone et ordinateur).
+
+## 2026-12-10 — 6e complète (demande du porteur du projet, 11 h 58)
+- Bandeaux « Brouillon / non relu » retirés partout (relecture de Momar, porteur du projet, notée
+  dans `docs/curriculum/validation-log.md` ; les statuts internes ne changent pas).
+- Cours et exercices détaillés pour les 31 chapitres de 6e (19 de maths, 12 de SVT) :
+  `src/contenus/complements/` ajoute à chaque chapitre une section « Méthode et erreurs
+  fréquentes », un exemple rédigé pas à pas, 3 ou 4 exercices corrigés en plusieurs étapes (dont
+  un problème en contexte), 2 questions et 2 questions de quiz. Données chiffrées des exercices de
+  SVT fictives et présentées comme telles. Test `tests/unit/complements.test.js`.
+- TP guidés du collège reliés à leur chapitre (`TP_COLLEGE[].chapitre`), dans les deux sens ;
+  test `tests/unit/tp-college.test.js` et e2e dans `chapitre.spec.js`.
+- Pages de chapitre plus vivantes (fiche labo de référence) : bandeaux colorés avec icône et
+  numéro, sommaire illustré, encadré « Méthode », étapes en pastilles, « À retenir », boutons
+  « Fiche TP » et « Continuer vers le quiz ».
+- Ateliers de Maths 5e déjà faits gardés sur la branche locale `maths-5e-ateliers` (non poussée).
