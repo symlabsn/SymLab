@@ -42,6 +42,9 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `pave-droit-6e` | 6e | Maths G8 Géométrie dans l’espace | pave-droit 1.0.0 | brouillon |
 | `aires-6e` | 6e | Maths G7 Aires | aires-quadrillage 1.0.0 | brouillon |
 | `globe-6e` | 6e | Maths G9 Repérage sur la sphère | globe-terrestre 1.0.0 | brouillon |
+| `decimaux-6e` | 6e | Maths A1 Nombres décimaux | blocs-decimaux 1.0.0 | brouillon |
+| `addition-decimaux-6e` | 6e | Maths A2 Addition | blocs-decimaux 1.0.0 | brouillon |
+| `soustraction-decimaux-6e` | 6e | Maths A3 Soustraction | blocs-decimaux 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

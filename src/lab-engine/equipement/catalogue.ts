@@ -506,6 +506,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
     modele: 'pave-droit',
   })),
+  // ------------------------------------------------------------------ Maths : blocs décimaux (6e)
+  ...(
+    [
+      ['tapis-numeration', 'Tapis de numération', 'Tapis à quatre colonnes : dizaines, unités, dixièmes, centièmes.', 'Ranger chaque bloc dans la colonne de son rang.', ['Touche une colonne pour la choisir, puis ajoute, retire, casse ou groupe des blocs.']],
+      ['blocs-base-dix', 'Blocs de numération décimaux', 'Plaque = 1 unité ; dix plaques empilées = 1 dizaine ; barre = 1 dixième de plaque ; petit cube = 1 centième.', 'Représenter un nombre décimal ; échanger un bloc contre dix blocs du rang voisin.', ['« Casser en 10 » remplace un bloc par dix blocs de la colonne de droite ; « Grouper 10 » fait l’inverse.']],
+    ] as [string, string, string, string, string[]][]
+  ).map(([id, nom, description, fonction, utilisation]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'maths' as const,
+    categorie: 'Nombres · numération',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites: 'Au plus 60 blocs par colonne ; pas de millièmes.',
+    interactions: ['ajouter', 'retirer', 'casser', 'grouper'],
+    etats: [],
+    comportement: 'Calculé par le modèle « blocs décimaux » (src/lab-engine/models/blocs).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/blocs/Scene3D.jsx', vue2d: 'src/lab-engine/web/blocs/Vue2D.jsx' },
+    modele: 'blocs-decimaux',
+  })),
   // ------------------------------------------------------------------ Maths : aires (6e)
   ...(
     [

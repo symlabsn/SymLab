@@ -10,10 +10,13 @@ import { alignement6e } from './alignement-6e';
 import { pave6e } from './pave-6e';
 import { globe6e } from './globe-6e';
 import { aires6e } from './aires-6e';
+import { decimaux6e } from './decimaux-6e';
+import { addition6e } from './addition-6e';
+import { soustraction6e } from './soustraction-6e';
 
 // Les expériences ont des modèles différents : le catalogue les range sans distinguer leurs types.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e, [cercle6e.id]: cercle6e, [symetrie6e.id]: symetrie6e, [angles6e.id]: angles6e, [polygones6e.id]: polygones6e, [alignement6e.id]: alignement6e, [pave6e.id]: pave6e, [globe6e.id]: globe6e, [aires6e.id]: aires6e };
+export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e, [cercle6e.id]: cercle6e, [symetrie6e.id]: symetrie6e, [angles6e.id]: angles6e, [polygones6e.id]: polygones6e, [alignement6e.id]: alignement6e, [pave6e.id]: pave6e, [globe6e.id]: globe6e, [aires6e.id]: aires6e, [decimaux6e.id]: decimaux6e, [addition6e.id]: addition6e, [soustraction6e.id]: soustraction6e };
 
 export const experienceDe = (id: string) => EXPERIENCES[id] ?? null;
 
