@@ -13,3 +13,7 @@ node_modules
 /lint_*
 /build_*.txt
 /*_output.*
+
+# TypeScript (moteur de laboratoire) : fichiers générés
+*.tsbuildinfo
+next-env.d.ts

@@ -23,6 +23,17 @@ Pour chaque chapitre : fiche à `interactive_draft` et `contenu: true`
 d'activité (`fiche`) est obligatoire (`problemesFiche`).
 
 Dernier lot terminé : lot 4 (collège 5e).
-Dernière classe et matière terminées : 4e, mathématiques (14 chapitres sur 14, brouillons
-non relus).
-Prochain travail : 4e, physique-chimie, premier chapitre du référentiel `pc-4e`.
+Lot 5 (4e) : mathématiques (14 chapitres) et physique-chimie (12 chapitres, paillasses
+`src/components/pc`) en brouillon non relu. Reste : SVT 4e.
+
+Directive du 2026-12-09 23:41 (« SymLab Virtual Lab Engine ») : moteur générique
+`src/lab-engine` (voir `docs/lab/virtual-lab-engine.md`) et expérience de référence
+`loi-ohm-3e` (circuit électrique, 3e, chapitre P6 « Résistance électrique » écrit en avance),
+testée sur téléphone et ordinateur (`tests/e2e/labo-virtuel.spec.js`).
+
+Prochain travail :
+1. Retirer du catalogue les simulations qui ne sont rattachées à aucun chapitre (demande de Momar
+   du 2026-12-09 23:33), dans un commit à part, liste notée dans `docs/curriculum/validation-log.md`.
+2. Étendre le moteur dans l'ordre de la directive : Maths 6e, SVT 6e, Maths 5e, SVT 5e, Maths 4e,
+   PC 4e, SVT 4e, Maths 3e, PC 3e, SVT 3e, puis lycée.
+3. SVT 4e (fascicule SVT4 reçu le 2026-12-09 ; contenu original seulement).

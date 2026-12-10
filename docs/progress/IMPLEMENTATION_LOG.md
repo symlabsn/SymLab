@@ -245,3 +245,19 @@ Les heures sont celles de Dakar (UTC).
   remarquables, projection, rotation) ; tableau statistique sans défilement à 390 px.
 - **Tests** : `npx vitest run` : 632 sur 632 ; lint propre ; 3 tests de bout en bout
   ajoutés (balance, inéquation, statistique) et 19 pages 4e dans le test de fumée.
+
+
+## 2026-12-10 — Laboratoire virtuel : moteur et expérience de référence (loi d'Ohm, 3e)
+- **Moteur** `src/lab-engine` : cœur (sessions Zustand, modes guidé / libre / défi, protocole,
+  mesures, graphes, évaluation, rapport en 20 rubriques, stockage hors ligne), catalogue du
+  matériel, modèle « circuit électrique » 1.0.0 (analyse nodale, multimètre 2 000 points,
+  diagnostics), interface 3D (React Three Fiber) et 2D (SVG), fiche de TP imprimable,
+  « Mes expériences et rapports ». Docs : `docs/lab/virtual-lab-engine.md`,
+  `docs/lab/modeles/circuit-electrique.md`.
+- **Chapitre** PC 3e P6 « Résistance électrique » (brouillon) avec le widget
+  « caractéristique d'un dipôle », relié à l'expérience dans les deux sens.
+- **Corrections d'interface** : messages de la scène en bas à droite et transparents au toucher,
+  levier de K1 qui bascule sans ouvrir les réglages, aucune largeur qui déborde sur téléphone,
+  barre du bas masquée sur la paillasse, fiche sous l'en-tête fixe.
+- **Tests** : `npx vitest run` 687 sur 687 ; `tsc` propre ; `labo-virtuel.spec.js` 8 sur 8
+  (téléphone et ordinateur) ; `chapitre.spec.js` vert ; 7 nouvelles pages dans le test de fumée.

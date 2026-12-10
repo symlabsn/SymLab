@@ -5,6 +5,8 @@ import maths6eGeometriques from './maths-6e/geometriques.js';
 import maths6eNumeriques from './maths-6e/numeriques.js';
 import maths5e from './maths-5e/index.js';
 import maths4e from './maths-4e/index.js';
+import pc4e from './pc-4e/index.js';
+import pc3e from './pc-3e/index.js';
 import svt6e from './svt-6e/index.js';
 import svt5e from './svt-5e/index.js';
 
@@ -15,6 +17,8 @@ export const CONTENUS = {
   ...maths5e,
   ...svt5e,
   ...maths4e,
+  ...pc4e,
+  ...pc3e,
 };
 
 export const contenuDe = (ref) => CONTENUS[ref] || null;

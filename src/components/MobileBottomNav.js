@@ -27,8 +27,9 @@ export default function MobileBottomNav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Pas sur une simulation ouverte (scène 3D en plein écran).
-  if (pathname.startsWith('/simulations/')) return null;
+  // Pas sur une simulation ouverte (scène 3D en plein écran), ni sur la paillasse d'une
+  // expérience du laboratoire : elle a ses propres onglets et a besoin de toute la hauteur.
+  if (pathname.startsWith('/simulations/') || /^\/laboratoire\/experiences\/[^/]+\/?$/.test(pathname)) return null;
 
   return (
     <nav className={`mobile-bottom-nav barre-bas ${visible ? '' : 'barre-bas-cachee'}`} aria-label="Navigation mobile">

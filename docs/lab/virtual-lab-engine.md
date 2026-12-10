@@ -1,0 +1,35 @@
+# SymLab Virtual Lab Engine
+
+Moteur générique du laboratoire virtuel (directive du 2026-12-09). Une **expérience** = un modèle
+scientifique + un protocole + un matériel + une fiche de TP, toujours **rattachée à un chapitre du cours**.
+
+## Organisation (`src/lab-engine/`)
+- `core/` : types, sessions (état Zustand, modes GUIDÉ / LIBRE / DÉFI), protocole et progression,
+  tableau de mesures, graphes et modélisation, évaluation, rapport de TP en 20 rubriques,
+  stockage hors ligne (localStorage, préfixe `symlab.labo.v1`), versions.
+- `equipement/catalogue.ts` : fiches du matériel (rôle, mode d'emploi, précautions, sources).
+- `models/<modèle>/` : modèle scientifique pur (sans React ni Three.js), testé en unitaire.
+- `experiences/<id>.ts` : protocole, défis, questions, matériel autorisé, lien vers le chapitre.
+- `web/` : interface (paillasse 3D React Three Fiber, vue 2D SVG, panneaux mesures, réglages,
+  graphique ECharts, guide, analyse), fiche de TP imprimable, « Mes expériences et rapports ».
+
+## Pages
+- `/laboratoire/experiences/<id>` : la paillasse ; `/laboratoire/experiences/<id>/fiche` : la fiche de TP ;
+  `/laboratoire/mes-experiences` : sessions et rapports enregistrés sur l'appareil.
+- Le chapitre lié (ex. `/bibliotheque/3e/physique-chimie/p6-resistance-electrique`) mène à l'expérience
+  et l'expérience revient au chapitre.
+
+## Règles
+- Aucune mesure pré-programmée : tout vient du modèle et du montage de l'élève.
+- Statut affiché : « Brouillon · à vérifier scientifiquement » tant qu'aucun enseignant n'a validé.
+- Sans WebGL ou en mode économie de données : vue 2D d'office.
+- Tests : `tests/unit/labo-circuit.test.ts` (modèle), `tests/e2e/labo-virtuel.spec.js` (manipulations
+  sur téléphone et ordinateur).
+
+## Expériences
+| id | Classe | Chapitre | Modèle | Statut |
+|---|---|---|---|---|
+| `loi-ohm-3e` | 3e | P6 Résistance électrique | circuit-electrique 1.0.0 | brouillon |
+
+Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
+`experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

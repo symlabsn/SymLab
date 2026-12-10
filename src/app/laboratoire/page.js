@@ -4,6 +4,9 @@ import Footer from '@/components/Footer';
 import { SUBJECTS, publishedInvestigations } from '@/modules/lab';
 import { TP_COLLEGE } from '@/app/bibliotheque/classes';
 import { DEMOS_SVT } from '@/components/svt/registre-svt';
+import { DEMOS_PC } from '@/components/pc/registre-pc';
+import { EXPERIENCES } from '@/lab-engine/experiences';
+import { MODES, STATUTS_EXPERIENCE } from '@/lab-engine/core/types';
 
 export const metadata = {
   title: 'Laboratoire · SymLab',
@@ -21,10 +24,12 @@ const MOTEURS = [
       'Enquêtes : loi d’Ohm, pendule, ressort, bissap',
       'Simulations 3D du collège et du lycée',
       'TP guidés : masse volumique, lentille, pH',
+      'Matériel de la 4e (brouillons) : balance et éprouvette, dynamomètre, circuits, optique, mélanges, chimie',
     ],
     prevu:
       'Matériel à manipuler (piles, fils, résistances, interrupteurs, multimètres), verrerie, instruments (balance, thermomètre, pH-mètre, chronomètre) et montages interactifs, chapitre par chapitre, en commençant par le collège.',
     liens: [
+      { href: '#pc-materiel', label: 'Matériel de physique-chimie' },
       { href: '/labo', label: 'Labo d’investigation' },
       { href: '/simulations?level=college', label: 'Simulations' },
     ],
@@ -71,6 +76,51 @@ export default function LaboratoirePage() {
           </p>
         </header>
 
+        <section className="rub-section" aria-labelledby="labo-experiences">
+          <h2 id="labo-experiences">Expériences complètes du laboratoire virtuel</h2>
+          <p>
+            Paillasse en 3D (ou en 2D sur les téléphones modestes) où chaque geste change le circuit calculé : brancher, régler,
+            mesurer, tracer, conclure. Modes guidé, libre et défi ; fiche de TP remplie au fil de l’expérience. Chaque expérience
+            est reliée à un chapitre du programme.
+          </p>
+          <div className="rub-grille">
+            {Object.values(EXPERIENCES).map((e) => (
+              <article key={e.id} className="rub-carte">
+                <div className="rub-carte-tete">
+                  <span className="rub-ico pc" style={{ background: 'var(--pc-soft)', color: 'var(--pc)' }}>
+                    <Atom size={22} aria-hidden="true" />
+                  </span>
+                  <span className="pill warn">Brouillon · {STATUTS_EXPERIENCE.find((x) => x.id === e.statut)?.label.toLowerCase()}</span>
+                </div>
+                <h3>{e.titre}</h3>
+                <p>
+                  {e.disciplineLabel} {e.classe} · chapitre{' '}
+                  <Link href={e.chapitreUrl} prefetch={false}>
+                    {e.chapitreTitre}
+                  </Link>{' '}
+                  · {e.dureeMinutes} min · modes {MODES.filter((m) => e.modes.includes(m.id)).map((m) => m.label.toLowerCase()).join(', ')}
+                </p>
+                <p>{e.problematique}</p>
+                <div className="flex flex-wrap gap-2 mt-1">
+                  <Link href={`/laboratoire/experiences/${e.id}`} className="btn-sym btn-sym-primary btn-sym-sm" prefetch={false}>
+                    Ouvrir l’expérience
+                  </Link>
+                  <Link href={`/laboratoire/experiences/${e.id}/fiche`} className="btn-sym btn-sym-sm" prefetch={false}>
+                    Fiche de TP
+                  </Link>
+                </div>
+              </article>
+            ))}
+            <Link href="/laboratoire/mes-experiences" className="rub-lien" prefetch={false}>
+              <span>
+                Mes expériences et mes rapports
+                <small>Le travail commencé sur cet appareil et les fiches de TP enregistrées.</small>
+              </span>
+              <ChevronRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
         <section className="rub-section" aria-labelledby="labo-moteurs">
           <h2 id="labo-moteurs">Trois laboratoires</h2>
           <div className="rub-grille">
@@ -103,6 +153,26 @@ export default function LaboratoirePage() {
                   ))}
                 </div>
               </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="rub-section" id="pc-materiel" aria-labelledby="labo-pc">
+          <h2 id="labo-pc">Matériel de physique-chimie</h2>
+          <p>
+            Balance, éprouvette, dynamomètre, circuits, banc d’optique, verrerie de séparation et modèles moléculaires, utilisés dans
+            les chapitres de physique-chimie de 4e et de 3e. Modèles simplifiés et testés ; un enseignant de physique-chimie ne les a pas
+            encore relus.
+          </p>
+          <div className="rub-grille">
+            {Object.entries(DEMOS_PC).map(([id, d]) => (
+              <Link key={id} href={`/laboratoire/activites/${id}`} className="rub-lien">
+                <span>
+                  {d.titre}
+                  <small>{d.description}</small>
+                </span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </Link>
             ))}
           </div>
         </section>
