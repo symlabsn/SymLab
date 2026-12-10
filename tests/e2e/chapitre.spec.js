@@ -22,8 +22,9 @@ test('de la Bibliothèque au chapitre, par la liste des chapitres', async ({ pag
   await expect(page.getByRole('heading', { level: 1, name: 'Nombres décimaux arithmétiques' })).toBeVisible();
   // Plus de bandeau « brouillon / non relu » (décision du porteur du projet, 2026-12-10).
   await expect(page.getByText(/non relu/)).toHaveCount(0);
-  // Les 13 parties sont présentes.
-  await expect(page.locator('.chap-bloc')).toHaveCount(13);
+  // Les 12 parties sont présentes (plus de « Références et ressources »).
+  await expect(page.locator('.chap-bloc')).toHaveCount(12);
+  await expect(page.getByText('Références et ressources')).toHaveCount(0);
 });
 
 test('s’exercer : retour immédiat, indice, corrigé après un essai et progression gardée', async ({ page }) => {
@@ -283,4 +284,28 @@ test('6e : l’ancien module de cours mène aux nouvelles pages et à la paillas
   await expect(page).toHaveURL(/\/laboratoire\/experiences\/germination-6e$/);
   await page.goto('/laboratoire/activites/tri-categories');
   await expect(page).toHaveURL(/\/laboratoire\/experiences\/inventaire-milieu-6e$/);
+});
+
+test('6e : chaque leçon de SVT montre sa simulation 3D à lancer', async ({ page }) => {
+  await page.goto('/bibliotheque/6e/svt');
+  const liens = await page.locator('a.chx-ligne').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(liens.length).toBe(12);
+  for (const href of liens) {
+    await page.goto(href);
+    const lancer = page.locator('#simulation a.chap-labo-apercu');
+    await expect(lancer, href).toHaveCount(1);
+    await expect(lancer).toHaveAttribute('href', /^\/laboratoire\/experiences\/[a-z-]+-6e$/);
+  }
+});
+
+test('6e : les pages du niveau ne montrent que des éléments de 6e', async ({ page }) => {
+  await page.goto('/laboratoire?classe=6e&matiere=svt');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('SVT 6e');
+  const exps = page.locator('#labo-experiences ~ .rub-grille article');
+  await expect(exps).toHaveCount(12);
+  await expect(page.locator('.rub').getByText(/SVT [345]e|Physique-chimie [345]e|Mathématiques 6e ·/)).toHaveCount(0);
+  await page.goto('/maths?classe=6e');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Mathématiques 6e');
+  await expect(page.locator('.rub').getByText(/(^|\s)[345]e · /)).toHaveCount(0);
+  await expect(page.locator('#maths-lycee')).toHaveCount(0);
 });

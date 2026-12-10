@@ -152,8 +152,8 @@ describe('Simulations rattachées aux chapitres', () => {
 
 describe('Contenus V2 en 14 parties', () => {
   it('le gabarit compte exactement 14 parties', () => {
-    expect(PARTIES_CHAPITRE).toHaveLength(13);
-    expect(new Set(PARTIES_CHAPITRE.map((p) => p.id)).size).toBe(13);
+    expect(PARTIES_CHAPITRE).toHaveLength(12);
+    expect(new Set(PARTIES_CHAPITRE.map((p) => p.id)).size).toBe(12);
   });
 
   it('chaque contenu est complet et n’utilise que des visualisations connues', () => {

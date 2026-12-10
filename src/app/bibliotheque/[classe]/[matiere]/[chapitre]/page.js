@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -12,7 +14,6 @@ import {
   Lightbulb,
   ListChecks,
   MessageCircleQuestion,
-  NotebookPen,
   PencilRuler,
   Presentation,
   Shapes,
@@ -77,7 +78,6 @@ const HABILLAGE = {
   activite: { Icon: ClipboardList, ton: 'orange' },
   simulation: { Icon: Box, ton: 'labo' },
   quiz: { Icon: Trophy, ton: 'rose' },
-  references: { Icon: NotebookPen, ton: 'ardoise' },
   progression: { Icon: TrendingUp, ton: 'vert' },
 };
 
@@ -96,6 +96,12 @@ function Bloc({ id, children }) {
       <div className="chap-bloc-corps">{children}</div>
     </section>
   );
+}
+
+/** Aperçu de la paillasse d'un atelier (public/images/labo/apercus/<id>.webp), s'il existe. */
+function apercu(id) {
+  const fichier = `/images/labo/apercus/${id}.webp`;
+  return existsSync(join(process.cwd(), 'public', fichier)) ? fichier : null;
 }
 
 /** « À retenir » : encadré jaune avec la toque, comme sur la fiche labo de référence. */
@@ -295,6 +301,15 @@ export default async function ChapitrePage({ params }) {
               ))}
               {experiencesDuChapitre(ch.ref).map((e) => (
                 <div key={e.id} className="chap-labo">
+                  {apercu(e.id) ? (
+                    <Link href={`/laboratoire/experiences/${e.id}`} className="chap-labo-apercu" prefetch={false}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={apercu(e.id)} alt={`Paillasse de l’atelier « ${e.titre} »`} loading="lazy" width={720} height={589} />
+                      <span className="chap-labo-lancer">
+                        <Box size={18} aria-hidden="true" /> Lancer la simulation
+                      </span>
+                    </Link>
+                  ) : null}
                   <Link href={`/laboratoire/experiences/${e.id}`} className="rub-lien chap-experience" prefetch={false}>
                     <span>
                       <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
@@ -324,24 +339,6 @@ export default async function ChapitrePage({ params }) {
               <Quiz questions={contenu.quiz} refChapitre={ch.ref} />
             </Bloc>
 
-            <Bloc id="references">
-              <ul className="chap-refs">
-                {contenu.references.map((r) => (
-                  <li key={r.titre}>
-                    {r.url ? (
-                      <a href={r.url} className="underline" target="_blank" rel="noopener noreferrer">
-                        {r.titre}
-                      </a>
-                    ) : (
-                      r.titre
-                    )}
-                    <small>
-                      {[r.auteur, r.droits, r.note].filter(Boolean).join(' · ')}
-                    </small>
-                  </li>
-                ))}
-              </ul>
-            </Bloc>
 
             <Bloc id="progression">
               <Progression refChapitre={ch.ref} nbExercices={contenu.exercices.length} nbQuiz={contenu.quiz.length} />
