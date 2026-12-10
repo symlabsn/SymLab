@@ -1265,3 +1265,7 @@
 .fg-icone--patron-carton { background: linear-gradient(#c99d63, #c99d63) 3px 11px / 23px 8px no-repeat, linear-gradient(#e2c08c, #e2c08c) 11px 3px / 8px 24px no-repeat, #1f6b57; }
 .fg-icone--couches-cm3 { background: repeating-linear-gradient(0deg, #2fb6a3 0 4px, #8fe3d6 4px 8px) 6px 5px / 17px 20px no-repeat, #3a4658; }
 .fg-icone--etal-arachides { background: repeating-linear-gradient(90deg, #d8a31c 0 5px, #1f5fa8 5px 10px, #f3ead2 10px 15px, #b3261e 15px 20px) 0 5px / 100% 8px no-repeat, linear-gradient(#a5562c, #a5562c) 5px 18px / 19px 6px no-repeat, #3a4658; }
+/* Jetons et carrelage (maths 5e, A2) */
+.dv-icone--jetons { background: radial-gradient(circle at 30% 35%, #1d5fd1 0 5px, transparent 6px), radial-gradient(circle at 70% 35%, #1d5fd1 0 5px, transparent 6px), radial-gradient(circle at 30% 72%, #f08a24 0 5px, transparent 6px), #eef3fb; }
+.dv-icone--sol-carrelage { background: repeating-linear-gradient(45deg, #fde8e6 0 3px, #c0392b 3px 4px); }
+.dv-icone--carreaux-carres { background: conic-gradient(#7fb0f0 0 25%, #d8e7fb 0 50%, #7fb0f0 0 75%, #d8e7fb 0) 0 0 / 14px 14px; }

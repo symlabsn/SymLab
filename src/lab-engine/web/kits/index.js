@@ -26,6 +26,7 @@ const CHARGEURS = {
   'quartier-sante': () => import('./quartier'),
   'maquette-erosion': () => import('./erosion'),
   'figures-mobiles': () => import('./figures'),
+  'jetons-diviseurs': () => import('./diviseurs'),
   'angles-droites': () => import('./angles'),
   'prisme-droit': () => import('./prisme'),
 };
