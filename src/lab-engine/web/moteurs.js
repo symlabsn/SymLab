@@ -2,5 +2,6 @@
 // (fiche de TP, rapports).
 import { moteurCircuit } from '@/lab-engine/models/circuit/moteur';
 import { moteurGeometrie } from '@/lab-engine/models/geometrie/moteur';
+import { moteurAmidon } from '@/lab-engine/models/amidon/moteur';
 
-export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie };
+export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon };

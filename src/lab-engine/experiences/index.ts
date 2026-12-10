@@ -1,10 +1,11 @@
 /** Catalogue des expériences du SymLab Virtual Lab Engine. Chacune est reliée à un chapitre. */
 import { loiOhm3e } from './loi-ohm-3e';
 import { perpendiculaires6e } from './perpendiculaires-6e';
+import { amidon6e } from './amidon-6e';
 
 // Les expériences ont des modèles différents : le catalogue les range sans distinguer leurs types.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e };
+export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e };
 
 export const experienceDe = (id: string) => EXPERIENCES[id] ?? null;
 

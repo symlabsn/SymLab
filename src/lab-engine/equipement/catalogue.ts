@@ -481,6 +481,34 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: null, vue2d: GEO_2D },
     modele: 'constructions-geometriques',
   },
+  // ------------------------------------------------------------------ SVT : amidon d'une feuille (6e)
+  ...(
+    [
+      ['plante-panachee', 'Plante verte à feuilles panachées', 'Plante en pot (par exemple un géranium panaché) dont les feuilles ont un centre vert et une bordure blanche, sans chlorophylle.', 'Comparer une partie verte et une partie sans chlorophylle d’une même feuille.', ['Arrose-la la veille ; manipule les feuilles sans les froisser.'], []],
+      ['lampe-eclairage', 'Lampe d’éclairage', 'Lampe placée au-dessus de la plante.', 'Éclairer la plante pendant une durée choisie.', ['Allume la lampe puis fais passer le temps : seules les feuilles encore sur la plante reçoivent la lumière.'], ['Ne touche pas l’ampoule chaude.']],
+      ['cache-aluminium', 'Cache en papier aluminium', 'Bande de papier aluminium pliée sur les deux faces d’une feuille.', 'Priver de lumière une partie de la feuille.', ['Pose le cache avant d’éclairer la plante ; il doit couvrir les deux faces.'], []],
+      ['bain-alcool', 'Bécher d’eau bouillante et alcool chaud au bain-marie', 'Bécher d’eau bouillante et tube d’alcool (éthanol) chauffé au bain-marie.', 'Tuer les cellules (eau bouillante) puis dissoudre la chlorophylle (alcool chaud) : la feuille se décolore.', ['Plonge la feuille 1 minute dans l’eau bouillante, puis dans l’alcool chaud jusqu’à ce qu’elle blanchisse, puis rince-la.'], ['L’alcool est inflammable : il se chauffe au bain-marie, jamais sur la flamme. Manipulation faite par l’enseignant en classe.']],
+      ['eau-iodee', 'Eau iodée', 'Solution brun-jaune de diiode.', 'Révéler l’amidon : il devient bleu-noir au contact de l’eau iodée.', ['Étale la feuille décolorée dans une boîte de Petri et recouvre-la d’eau iodée ; observe après une minute.'], ['Tache la peau et les vêtements : porte une blouse.']],
+    ] as [string, string, string, string, string[], string[]][]
+  ).map(([id, nom, description, fonction, utilisation, securite]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'svt' as const,
+    categorie: 'SVT · nutrition des végétaux',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites: 'Modèle qualitatif : durées indicatives (48 h d’obscurité, au moins 4 h d’éclairement).',
+    interactions: ['utiliser'],
+    etats: [],
+    comportement: 'Calculé par le modèle « amidon d’une feuille » (src/lab-engine/models/amidon).',
+    utilisation,
+    securite,
+    visuel: { vue3d: null, vue2d: 'src/lab-engine/web/amidon/Paillasse2D.jsx' },
+    modele: 'amidon-feuille',
+  })),
   // ------------------------------------------------------------------ Chimie
   ...[
     ['becher', 'Bécher', 'Récipient cylindrique à bec verseur.', 'Contenir et mélanger des liquides ; ses graduations sont indicatives.', '50 mL à 250 mL ; graduations à ± 5 % environ'],
