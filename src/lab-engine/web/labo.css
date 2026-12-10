@@ -554,3 +554,9 @@
 /* Partage décimal (maths 6e, A6) */
 .pa-icone--blocs-base-dix { background: linear-gradient(90deg, #1553c1 0 55%, #1a8f4a 55% 75%, #e08a00 75%); }
 .pa-icone--assiettes-partage { background: radial-gradient(circle, #f6f1e7 0 45%, #c9b48d 46% 60%, transparent 61%); }
+/* Remplissage (maths 6e, A8) */
+.rp-icone--robinet-debit { background: linear-gradient(180deg, #8a97a8 0 40%, #3d8fe0 40%); }
+.rp-icone--bidon-gradue { background: linear-gradient(0deg, #3d8fe0 0 45%, #dfeaf6 45%); border: 1px solid #0a2257; }
+.rp-icone--chronometre { background: radial-gradient(circle, #fff 0 50%, #0a2257 52% 62%, transparent 64%); }
+.rp-chrono { font-weight: 700; }
+.rp-grad { font-size: 0.72rem; padding: 1px 4px; }

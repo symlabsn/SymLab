@@ -9,5 +9,6 @@ import kitBlocs from './blocs';
 import kitDroite from './droite';
 import kitProduit from './produit';
 import kitPartage from './partage';
+import kitRemplissage from './remplissage';
 
-export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage };
+export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage, [kitRemplissage.moteur.id]: kitRemplissage };

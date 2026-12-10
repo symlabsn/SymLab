@@ -397,7 +397,7 @@ export default function LaboExperience({ id }) {
           </Panneau>
           {kit.graphique && (
             <Panneau id="graphique" titre="Graphique dynamique" Icon={BarChart3} onglet="graphique" actif={onglet} className="lb-panneau--bleu">
-              <Graphique exp={exp} store={store} />
+              <Graphique exp={exp} store={store} evolution={kit.evolution !== false} />
             </Panneau>
           )}
           <Panneau id="tableau" titre={`Tableau de mesures (${etat.mesures.length})`} Icon={Table2} onglet="mesures" actif={onglet}>

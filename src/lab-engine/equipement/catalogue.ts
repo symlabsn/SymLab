@@ -525,6 +525,32 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ Maths : remplissage (6e, A8)
+  ...(
+    [
+      ['robinet-debit', 'Robinet à débit réglable', 'Robinet', 'Coule à débit constant, de 0,4 à 3 L par minute.', 'Fournir le même volume d’eau à chaque minute.', 'Débit constant choisi dans une liste ; pas de pression ni de fuite.', ['Règle le débit, puis « Ouvrir 30 s » ou « Ouvrir 1 min ».']],
+      ['bidon-gradue', 'Bidon gradué de 20 L', 'Bidon', 'Bidon transparent gradué tous les 0,5 L, de 0 à 20 L.', 'Lire le volume d’eau versé.', 'Niveau lu au décilitre ; il déborde au-delà de 20 L.', ['Lis le niveau sur la graduation, puis enregistre la mesure.', '« Vider le bidon » remet le chronomètre à zéro.']],
+      ['chronometre', 'Chronomètre', 'Chrono', 'Compte le temps d’ouverture du robinet, par demi-minutes.', 'Mesurer la durée de remplissage.', 'Temps par pas de 30 s.', ['Le chronomètre s’arrête quand le robinet se ferme et repart quand il se rouvre.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · proportionnalité',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['ouvrir', 'vider', 'regler'],
+    etats: [],
+    comportement: 'Calculé par le modèle « remplissage d’un bidon » (src/lab-engine/models/remplissage).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/remplissage/Scene3D.jsx', vue2d: 'src/lab-engine/web/remplissage/Vue2D.jsx' },
+    modele: 'remplissage-bidon',
+  })),
   // ------------------------------------------------------------------ Maths : rectangle produit (6e)
   ...(
     [
