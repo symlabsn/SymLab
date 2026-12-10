@@ -570,3 +570,8 @@
 .ac-jeton--op.is-refus { border-color: #c0392b; background: #fde8e6; }
 .ac-valeur { font-weight: 800; font-size: 1rem; color: #0a2257; pointer-events: none; }
 .ac-op { font-weight: 800; font-size: 0.95rem; color: #fff; background: #0a2257; border-radius: 999px; padding: 0 7px; pointer-events: none; }
+/* Repère du plan (maths 6e, A10) */
+.rq-grad { font-size: 0.7rem; font-weight: 700; color: #0a2257; pointer-events: none; }
+.rq-nom { font-weight: 800; color: #0a2257; background: rgba(255, 255, 255, 0.85); border-radius: 4px; padding: 0 4px; pointer-events: none; }
+.rq-icone--repere-plan { background: linear-gradient(#0a2257, #0a2257) 50% 0 / 2px 100% no-repeat, linear-gradient(#0a2257, #0a2257) 0 50% / 100% 2px no-repeat, repeating-linear-gradient(0deg, #dbe8fb 0 4px, #fff 4px 8px); }
+.rq-icone--epingles { background: radial-gradient(circle at 50% 35%, #e08a00 0 28%, transparent 30%), linear-gradient(#0a2257, #0a2257) 50% 60% / 2px 40% no-repeat; }

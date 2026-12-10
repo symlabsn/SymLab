@@ -51,6 +51,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `organisation-calcul-6e` | 6e | Maths A7 Organisation d’un calcul | arbre-calcul 1.0.0 | brouillon |
 | `proportionnalite-6e` | 6e | Maths A8 Proportionnalité | remplissage-bidon 1.0.0 | brouillon |
 | `relatifs-6e` | 6e | Maths A9 Nombres décimaux relatifs | droite-graduee 1.0.0 | brouillon |
+| `repere-plan-6e` | 6e | Maths A10 Repérage sur la droite et le plan | repere-plan 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

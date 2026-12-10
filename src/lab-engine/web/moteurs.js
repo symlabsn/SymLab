@@ -12,5 +12,6 @@ import { moteurProduit } from '@/lab-engine/models/produit/moteur';
 import { moteurPartage } from '@/lab-engine/models/partage/moteur';
 import { moteurRemplissage } from '@/lab-engine/models/remplissage/moteur';
 import { moteurCalcul } from '@/lab-engine/models/calcul/moteur';
+import { moteurRepere } from '@/lab-engine/models/repere/moteur';
 
-export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite, [moteurProduit.id]: moteurProduit, [moteurPartage.id]: moteurPartage, [moteurRemplissage.id]: moteurRemplissage, [moteurCalcul.id]: moteurCalcul };
+export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite, [moteurProduit.id]: moteurProduit, [moteurPartage.id]: moteurPartage, [moteurRemplissage.id]: moteurRemplissage, [moteurCalcul.id]: moteurCalcul, [moteurRepere.id]: moteurRepere };
