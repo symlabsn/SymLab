@@ -82,3 +82,9 @@ supprimée : chacune garde son adresse `/simulations/<id>`.
 
 Ces tests vérifient la forme et la cohérence ; ils ne remplacent pas la relecture d'un
 enseignant.
+
+## 2026-12-10 — Simulations du catalogue sans chapitre
+Relevé : 63 simulations sur 155 ne sont citées par aucun chapitre (fiches `src/modules/courses/fiches`,
+contenus `src/contenus`, anciens cours). Choix de Momar (10 décembre, 02:26 UTC) : les **masquer**
+du catalogue et de la recherche (`src/app/simulations/sansChapitre.js`), puis, classe par classe,
+rattacher celles qui correspondent à un chapitre et supprimer les autres. Aucune n'a été relue.
