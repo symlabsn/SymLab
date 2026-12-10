@@ -6,7 +6,8 @@ import { ChevronRight, ClipboardCheck, FlaskConical, Info } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Footer from '@/components/Footer';
 import { courses } from '@/app/courses/courseData';
-import { CLASSES, MATIERES_BIBLIO, ORDRE_MATIERES, TP_COLLEGE, trouverClasse } from './classes';
+import { CLASSES, MATIERES_BIBLIO, NIVEAUX_COMPLETS, ORDRE_MATIERES, TP_COLLEGE, lienChapitres, lienTP, trouverClasse } from './classes';
+import { useEffect } from 'react';
 
 const tpParId = (id) => TP_COLLEGE.find((t) => t.id === id) || null;
 
@@ -32,6 +33,26 @@ export default function Bibliotheque({ cycle, classe, matiere, vue, tp, resume =
   const c = trouverClasse(cycle, classe);
 
   // Collège : le cours (ou le TP guidé) s'ouvre dans le module du collège.
+  // Niveau complet : l'ancien module n'est plus ouvert, on va aux nouvelles pages.
+  const versNouveau =
+    cycle === 'college' && NIVEAUX_COMPLETS.includes(c.id) && (vue === 'cours' || tp)
+      ? tp
+        ? tpParId(tp)?.experience
+          ? lienTP(tpParId(tp))
+          : null
+        : lienChapitres(c.id, matiere && c.matieres.includes(matiere) ? matiere : c.matieres[0])
+      : null;
+  useEffect(() => {
+    if (versNouveau) router.replace(versNouveau);
+  }, [versNouveau, router]);
+  if (versNouveau) {
+    return (
+      <p className="p-6 pt-24 text-center" style={{ color: 'var(--muted)' }}>
+        Ouverture de la nouvelle page… <Link href={versNouveau}>Continuer</Link>
+      </p>
+    );
+  }
+
   if (cycle === 'college' && (vue === 'cours' || tp)) {
     const leTP = tp ? tpParId(tp) : null;
     return (
@@ -202,7 +223,11 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
           <>
             <LienChapitres classe={classe} chapitres={chapitres} />
             <Lien
-              href={url({ cycle: 'college', classe: classe.id, matiere: m, vue: 'cours' })}
+              href={
+                NIVEAUX_COMPLETS.includes(classe.id)
+                  ? lienChapitres(classe.id, m)
+                  : url({ cycle: 'college', classe: classe.id, matiere: m, vue: 'cours' })
+              }
               titre="Cours et exercices"
               detail={`Les chapitres du programme de ${classe.label}`}
             />
@@ -212,7 +237,7 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
             {tps.map((t) => (
               <Link
                 key={t.id}
-                href={url({ cycle: 'college', classe: classe.id, matiere: m, tp: t.id })}
+                href={lienTP(t)}
                 className="rub-lien bib-tp"
               >
                 <span>

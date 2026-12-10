@@ -45,6 +45,20 @@ const nextConfig = {
             // reçoit son expérience sur le nouveau moteur du laboratoire.
             { source: '/simulations', destination: '/laboratoire', permanent: false },
             { source: '/simulations/:id([^./]+)', destination: '/laboratoire', permanent: false },
+            // Anciennes activités de SVT 6e : chaque leçon a son atelier sur le nouveau laboratoire.
+            ...Object.entries({
+                // Même liste que ACTIVITES_6E_REMPLACEES (src/components/college/remplacants.js).
+                'tri-categories': 'inventaire-milieu-6e',
+                'cle-determination': 'boite-choix-6e',
+                'experience-amidon': 'amidon-feuille-6e',
+                microscope: 'cellules-microscope-6e',
+                germination: 'germination-6e',
+                'ordre-etapes': 'paludisme-quartier-6e',
+            }).map(([id, exp]) => ({
+                source: `/laboratoire/activites/${id}`,
+                destination: `/laboratoire/experiences/${exp}`,
+                permanent: false,
+            })),
         ];
     },
 };

@@ -270,14 +270,17 @@ test('PC 4e, équation-bilan : 2 H₂ + O₂ → 2 H₂O, la masse se conserve',
   await expect(fig.locator('.svt-bilan')).toContainText('36 g');
 });
 
-test('le TP guidé de la germination est relié à son chapitre, dans les deux sens', async ({ page }) => {
+test('le TP guidé de la germination ouvre l’atelier du nouveau laboratoire, relié à son chapitre', async ({ page }) => {
   await page.goto('/bibliotheque/6e/svt/l8-comment-obtenir-une-nouvelle-plante');
   const tp = page.locator('#simulation').getByRole('link', { name: /TP guidé · Les conditions de la germination/ });
-  await expect(tp).toBeVisible();
-  await tp.click();
-  await expect(page).toHaveURL(/tp=germination/);
-  const bandeau = page.locator('.bib-tp-chapitre');
-  await expect(bandeau).toContainText('Ce TP guidé fait partie du chapitre');
-  await bandeau.getByRole('link', { name: /L8 · Comment obtenir une nouvelle plante/ }).click();
-  await expect(page).toHaveURL(/l8-comment-obtenir-une-nouvelle-plante$/);
+  await expect(tp).toHaveAttribute('href', '/laboratoire/experiences/germination-6e');
+});
+
+test('6e : l’ancien module de cours mène aux nouvelles pages et à la paillasse 3D', async ({ page }) => {
+  await page.goto('/bibliotheque?cycle=college&classe=6e&matiere=svt&vue=cours');
+  await expect(page).toHaveURL(/\/bibliotheque\/6e\/svt$/);
+  await page.goto('/bibliotheque?cycle=college&classe=6e&matiere=svt&tp=germination');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/germination-6e$/);
+  await page.goto('/laboratoire/activites/tri-categories');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/inventaire-milieu-6e$/);
 });
