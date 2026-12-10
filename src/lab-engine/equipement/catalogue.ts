@@ -525,6 +525,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/partage/Scene3D.jsx', vue2d: 'src/lab-engine/web/partage/Vue2D.jsx' },
     modele: 'partage-decimal',
   },
+  // ------------------------------------------------------------------ Maths : arbre de calcul (6e, A7)
+  ...(
+    [
+      ['tableau-calcul', 'Tableau de calcul', 'Tableau', 'L’expression écrite en ligne ; chaque signe d’opération se touche.', 'Choisir l’opération à effectuer.', 'Nombres positifs ; au plus 60 caractères.', ['Touche le signe de l’opération à faire. Si les priorités ne sont pas respectées, le choix est refusé et expliqué.']],
+      ['arbre-calcul', 'Arbre de calcul', 'Arbre', 'Schéma qui se construit à chaque étape : les nombres en haut, le résultat en bas.', 'Voir l’ordre des opérations et la dernière opération.', 'Suit l’ordre conventionnel des priorités.', ['La case verte du bas est le résultat ; son signe donne le nom de l’expression.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · organisation d’un calcul',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['effectuer', 'ecrire'],
+    etats: [],
+    comportement: 'Calculé par le modèle « arbre de calcul » (src/lab-engine/models/calcul).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/calcul/Scene3D.jsx', vue2d: 'src/lab-engine/web/calcul/Vue2D.jsx' },
+    modele: 'arbre-calcul',
+  })),
   // ------------------------------------------------------------------ Maths : remplissage (6e, A8)
   ...(
     [

@@ -48,6 +48,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `rangement-decimaux-6e` | 6e | Maths A4 Rangement des décimaux | droite-graduee 1.0.0 | brouillon |
 | `multiplication-decimaux-6e` | 6e | Maths A5 Multiplication | rectangle-produit 1.0.0 | brouillon |
 | `division-decimaux-6e` | 6e | Maths A6 Division | partage-decimal 1.0.0 | brouillon |
+| `organisation-calcul-6e` | 6e | Maths A7 Organisation d’un calcul | arbre-calcul 1.0.0 | brouillon |
 | `proportionnalite-6e` | 6e | Maths A8 Proportionnalité | remplissage-bidon 1.0.0 | brouillon |
 | `relatifs-6e` | 6e | Maths A9 Nombres décimaux relatifs | droite-graduee 1.0.0 | brouillon |
 
