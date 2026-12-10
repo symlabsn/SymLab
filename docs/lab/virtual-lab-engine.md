@@ -35,6 +35,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `perpendiculaires-6e` | 6e | Maths G3 Droites perpendiculaires et parallèles | constructions-geometriques 1.0.0 | brouillon |
 | `inventaire-milieu-6e` | 6e | SVT L1 Les composantes de l’environnement | inventaire-milieu 1.0.0 | brouillon |
 | `boite-choix-6e` | 6e | SVT L2 Classification et répartition des êtres vivants | boite-choix 1.0.0 | brouillon |
+| `reseau-alimentaire-6e` | 6e | SVT L3 Les relations dans l’environnement | reseau-alimentaire 1.0.0 | brouillon |
 | `amidon-feuille-6e` | 6e | SVT L4 Production d’aliments par les végétaux chlorophylliens | amidon-feuille 1.0.0 | brouillon |
 | `cercle-6e` | 6e | Maths G2 Le cercle | constructions-geometriques 1.1.0 | brouillon |
 | `symetrie-6e` | 6e | Maths G4 Symétrie orthogonale | constructions-geometriques 1.1.0 | brouillon |
