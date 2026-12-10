@@ -1,0 +1,29 @@
+// Anciennes simulations du module du collège et leur atelier sur le nouveau laboratoire.
+/** Ancienne simulation → atelier du nouveau laboratoire (tests/unit/college-sims.test.js). */
+export const REMPLACANTS = {
+  // SVT 6e (src/app/courses/data/svt6e.js)
+  EnvironmentExplorer: 'inventaire-milieu-6e',
+  VertebrateClassification: 'boite-choix-6e',
+  FoodChain: 'reseau-alimentaire-6e',
+  Photosynthesis: 'amidon-feuille-6e',
+  AgricultureLab: 'bacs-culture-6e',
+  AnimalLocomotion: 'membres-deplacement-6e',
+  CellDiscovery: 'cellules-microscope-6e',
+  PlantGrowth: 'germination-6e',
+  MalariaCycle: 'paludisme-quartier-6e',
+  AscarisPrevention: 'ascaridiase-quartier-6e',
+  CholeraFilter: 'cholera-quartier-6e',
+  LandscapeBuilder: 'erosion-paysage-6e',
+  // Maths 6e
+  'angles-measurement': 'angles-6e',
+};
+
+/** Anciennes activités de SVT 6e (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
+export const ACTIVITES_6E_REMPLACEES = {
+  'tri-categories': 'inventaire-milieu-6e',
+  'cle-determination': 'boite-choix-6e',
+  'experience-amidon': 'amidon-feuille-6e',
+  microscope: 'cellules-microscope-6e',
+  germination: 'germination-6e',
+  'ordre-etapes': 'paludisme-quartier-6e',
+};

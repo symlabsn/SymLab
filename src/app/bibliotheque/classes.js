@@ -20,6 +20,7 @@ const chapitre = (ref, code, titre, page = null) => ({ ref, code, titre, page })
 export const TP_COLLEGE = [
   {
     id: 'germination', classe: '6e', matiere: 'svt', titre: 'Les conditions de la germination',
+    experience: 'germination-6e',
     chapitre: chapitre('svt-6e:L8', 'L8', 'Comment obtenir une nouvelle plante ?', '/bibliotheque/6e/svt/l8-comment-obtenir-une-nouvelle-plante'),
   },
   {
@@ -47,8 +48,20 @@ export const TP_COLLEGE = [
 /** TP guidés d'un chapitre (« svt-6e:L8 »). */
 export const tpDuChapitre = (ref) => TP_COLLEGE.filter((t) => t.chapitre.ref === ref);
 
-/** Adresse d'un TP guidé dans le module du collège. */
-export const lienTP = (t) => `/bibliotheque?cycle=college&classe=${t.classe}&matiere=${t.matiere}&tp=${t.id}`;
+/** Adresse d'un TP guidé : l'atelier du nouveau laboratoire s'il existe, sinon le module du collège. */
+export const lienTP = (t) =>
+  t.experience
+    ? `/laboratoire/experiences/${t.experience}`
+    : `/bibliotheque?cycle=college&classe=${t.classe}&matiere=${t.matiere}&tp=${t.id}`;
+
+/**
+ * Classes du collège dont tous les chapitres ont leur page et leur atelier du nouveau laboratoire :
+ * l'ancien module « cours » n'y est plus utilisé (demande du 10 décembre 2026).
+ */
+export const NIVEAUX_COMPLETS = ['6e'];
+const MATIERE_V2 = { ma: 'mathematiques', pc: 'physique-chimie', svt: 'svt' };
+/** Liste des chapitres (nouvelle bibliothèque) d'une classe et d'une matière. */
+export const lienChapitres = (classe, matiere) => `/bibliotheque/${classe}/${MATIERE_V2[matiere] || matiere}`;
 
 export const CLASSES = {
   college: [

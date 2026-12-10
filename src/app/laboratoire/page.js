@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import { SUBJECTS, publishedInvestigations } from '@/modules/lab';
 import { TP_COLLEGE, lienTP } from '@/app/bibliotheque/classes';
 import { DEMOS_SVT } from '@/components/svt/registre-svt';
+import { ACTIVITES_6E_REMPLACEES } from '@/components/college/remplacants';
 import { DEMOS_PC } from '@/components/pc/registre-pc';
 import { EXPERIENCES } from '@/lab-engine/experiences';
 import { MODES } from '@/lab-engine/core/types';
@@ -176,13 +177,15 @@ export default function LaboratoirePage() {
         </section>
 
         <section className="rub-section" id="svt-materiel" aria-labelledby="labo-svt">
-          <h2 id="labo-svt">Matériel et activités de SVT</h2>
+          <h2 id="labo-svt">Matériel et activités de SVT de 5e</h2>
           <p>
-            À manipuler au doigt ou au clavier, avec une fiche à remplir dans chaque leçon de SVT de 6e. Modèles simplifiés et
-            testés ; un enseignant de SVT ne les a pas encore relus.
+            À manipuler au doigt ou au clavier, avec une fiche à remplir. En 6e, chaque leçon a désormais son atelier sur la
+            paillasse 3D du laboratoire virtuel (plus haut).
           </p>
           <div className="rub-grille">
-            {Object.entries(DEMOS_SVT).map(([id, d]) => (
+            {Object.entries(DEMOS_SVT)
+              .filter(([id]) => !ACTIVITES_6E_REMPLACEES[id])
+              .map(([id, d]) => (
               <Link key={id} href={`/laboratoire/activites/${id}`} className="rub-lien">
                 <span>
                   {d.titre}

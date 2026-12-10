@@ -124,7 +124,8 @@ export default async function ChapitresPage({ params }) {
                 ))}
               </p>
 
-              {anciens.length ? (
+              {/* Niveau complet (toutes les pages de chapitre existent) : l'ancien cours n'est plus proposé. */}
+              {anciens.length && avecPage < couverture.total ? (
                 <div className="rub-grille">
                   {anciens.map((id) => (
                     <Link key={id} href={lienAncienCours(c, m, id)} className="rub-lien">
