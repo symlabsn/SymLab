@@ -11,7 +11,6 @@ import Texte from '@/components/chapitre/Texte';
 import Visualisation from '@/components/chapitre/Visualisation';
 import { contenuDe } from '@/contenus';
 import { experiencesDuChapitre } from '@/lab-engine/experiences';
-import { SOURCES } from '@/modules/academic';
 import { PARTIES_CHAPITRE, statut } from '@/modules/content';
 import { CLASSES_BIBLIO, MATIERES_V2, chapitresDe, classeBiblio, matiereV2, trouverChapitre } from '@/modules/courses';
 import '../../../chapitre.css';
@@ -65,7 +64,6 @@ export default async function ChapitrePage({ params }) {
   const contenu = t ? contenuDe(t.chapitre.ref) : null;
   if (!c || !m || !t || !contenu || !t.chapitre.fiche.contenu) notFound();
   const { programme, partie, chapitre: ch, precedent, suivant } = t;
-  const source = SOURCES[programme.source];
   const s = statut(ch.fiche.statut);
   const lien = (x) => `/bibliotheque/${c.id}/${m.id}/${x.slug}`;
 
@@ -114,23 +112,6 @@ export default async function ChapitrePage({ params }) {
           </nav>
 
           <div className="chap-corps">
-            <Bloc id="reference">
-              <ul className="chap-liste">
-                <li>
-                  Programme : {m.nomLong || m.label}, {c.nom}, {partie.titre}, chapitre <b>{ch.code}</b> « {ch.title} ».
-                </li>
-                <li>
-                  Source du programme : {source?.title || programme.source}
-                  {source?.date ? `, ${source.date}` : ''}.
-                </li>
-                <li>
-                  Version de la page : {contenu.version}, rédigée par {contenu.redaction.par} le{' '}
-                  {new Date(contenu.redaction.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}.
-                  {contenu.redaction.note ? ` ${contenu.redaction.note}` : ''}
-                </li>
-              </ul>
-            </Bloc>
-
             <Bloc id="objectifs">
               <ul className="chap-liste">
                 {contenu.objectifs.map((o) => (
