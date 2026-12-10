@@ -530,3 +530,6 @@
 .gl-points { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .gl-points .lb-outil { min-width: 40px; justify-content: center; }
 .gl-carte rect[data-carte] { cursor: crosshair; }
+/* Aires sur plaque quadrillée (maths 6e, G7) */
+.ai-icone--plaque-quadrillee { background: repeating-linear-gradient(0deg, #fbfdff 0 5px, #9fb2cc 5px 6px), #fbfdff; background-blend-mode: multiply; }
+.ai-icone--formes-carton { background: conic-gradient(from 45deg, #1553c1 0 25%, #b49ae0 25% 50%, #f2b51d 50% 75%, #2fa24f 75%); }
