@@ -1269,3 +1269,6 @@
 .dv-icone--jetons { background: radial-gradient(circle at 30% 35%, #1d5fd1 0 5px, transparent 6px), radial-gradient(circle at 70% 35%, #1d5fd1 0 5px, transparent 6px), radial-gradient(circle at 30% 72%, #f08a24 0 5px, transparent 6px), #eef3fb; }
 .dv-icone--sol-carrelage { background: repeating-linear-gradient(45deg, #fde8e6 0 3px, #c0392b 3px 4px); }
 .dv-icone--carreaux-carres { background: conic-gradient(#7fb0f0 0 25%, #d8e7fb 0 50%, #7fb0f0 0 75%, #d8e7fb 0) 0 0 / 14px 14px; }
+/* Bandes de fractions (maths 5e, A3) */
+.fr-icone--bandes-fractions { background: linear-gradient(90deg, #3d7be0 0 66%, #fff 66%) top / 100% 45% no-repeat, linear-gradient(90deg, #2fa24f 0 75%, #fff 75%) bottom / 100% 45% no-repeat, #0a2257; }
+.fr-icone--cutter-fractions { background: repeating-linear-gradient(90deg, #f5f7fb 0 5px, #0a2257 5px 6px); }
