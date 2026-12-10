@@ -76,6 +76,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `puissances-5e` | 5e | Maths A1 Puissances dans D | arbre-calcul 1.1.0 | brouillon |
 | `diviseurs-5e` | 5e | Maths A2 Multiples et diviseurs | jetons-diviseurs 1.0.0 | brouillon |
 | `fractions-5e` | 5e | Maths A3 Fractions | bandes-fractions 1.0.0 | brouillon |
+| `trajet-echelle-5e` | 5e | Maths A4 Proportionnalité | trajet-echelle 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

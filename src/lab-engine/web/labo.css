@@ -1272,3 +1272,8 @@
 /* Bandes de fractions (maths 5e, A3) */
 .fr-icone--bandes-fractions { background: linear-gradient(90deg, #3d7be0 0 66%, #fff 66%) top / 100% 45% no-repeat, linear-gradient(90deg, #2fa24f 0 75%, #fff 75%) bottom / 100% 45% no-repeat, #0a2257; }
 .fr-icone--cutter-fractions { background: repeating-linear-gradient(90deg, #f5f7fb 0 5px, #0a2257 5px 6px); }
+/* Plan à l'échelle et moto (maths 5e, A4) */
+.tj-icone--plan-quartier { background: linear-gradient(30deg, transparent 45%, #e07b00 45% 55%, transparent 55%), #f4efe2; }
+.tj-icone--regle-plan { background: repeating-linear-gradient(90deg, #f7f3c6 0 4px, #0a2257 4px 5px); }
+.tj-icone--moto-compteur { background: radial-gradient(circle at 28% 70%, #222 0 5px, transparent 6px), radial-gradient(circle at 72% 70%, #222 0 5px, transparent 6px), linear-gradient(#c0392b, #c0392b) center 40% / 60% 25% no-repeat, #eef3fb; }
+.tj-icone--chrono-trajet { background: radial-gradient(circle, #fff 0 50%, #0a2257 52% 62%, transparent 64%); }
