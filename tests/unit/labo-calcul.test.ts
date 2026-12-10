@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculDepart, disposition, effectuer, lire, prochaine, type Calcul } from '../../src/lab-engine/models/calcul/modele';
+import { calculDepart, derniereOperation, disposition, effectuer, lire, normaliser, prochaine, type Calcul } from '../../src/lab-engine/models/calcul/modele';
 import { moteurCalcul, resoudreCalcul } from '../../src/lab-engine/models/calcul/moteur';
 
 /** Effectue toujours l'opération prioritaire jusqu'au bout. */
@@ -43,5 +43,30 @@ describe('modèle arbre de calcul', () => {
     expect(d.profondeur).toBe(2);
     const m = moteurCalcul.mesurer(c, resoudreCalcul(c));
     expect(m).toMatchObject({ expression: '(3 + 4) × 5', valeur: 35, derniere: '×', erreurs: 0 });
+  });
+  it('puissances (5e, A1) : priorité, écriture, liste', () => {
+    expect(normaliser('5^2 + 2^2')).toBe('5² + 2²');
+    expect(normaliser('(5+2)²')).toBe('(5 + 2)²');
+    expect(lire('2^(3)')).toBeNull();
+    expect(lire('2^1,5')).toBeNull();
+    expect(lire('2^13')).toBeNull();
+    expect(resoudreCalcul(finir(calculDepart('3 × 2²'))).valeur).toBe(12);
+    expect(resoudreCalcul(finir(calculDepart('(3 × 2)²'))).valeur).toBe(36);
+    expect(resoudreCalcul(finir(calculDepart('5² + 2²'))).valeur).toBe(29);
+    expect(resoudreCalcul(finir(calculDepart('(5 + 2)²'))).valeur).toBe(49);
+    expect(resoudreCalcul(finir(calculDepart('0,5³'))).valeur).toBe(0.125);
+    expect(resoudreCalcul(finir(calculDepart('4,7 × 10³'))).valeur).toBe(4700);
+    expect(resoudreCalcul(finir(calculDepart('60 : (2 + 3)² + 1'))).valeur).toBe(3.4);
+    expect(resoudreCalcul(finir(calculDepart('2³ × 2²'))).valeur).toBe(32);
+    let c = calculDepart('3 × 2²');
+    c = effectuer(c, 1);
+    expect(c.refus?.raison).toMatch(/puissances se calculent avant/);
+    c = effectuer(c, 3);
+    expect(c.etapes).toEqual(['2² = 4']);
+    const f = finir(calculDepart('5² + 2²', ['2⁵', '5^2 + 2^2']));
+    expect(f.liste).toEqual(['2⁵', '5² + 2²']);
+    expect(moteurCalcul.mesurer(f, resoudreCalcul(f))).toMatchObject({ expression: '5² + 2²', valeur: 29, derniere: '+' });
+    const p = finir(calculDepart('(5 + 2)²'));
+    expect(derniereOperation(p)).toBe('^');
   });
 });

@@ -11,7 +11,7 @@ import type { MesureCalcul, ResultatCalcul } from '../models/calcul/moteur';
 type Etat = EtatSession<Calcul, ResultatCalcul, MesureCalcul>;
 const toutes = (s: Etat) => s.mesures.map((m) => m.donnees).filter((d): d is MesureCalcul => !!d);
 const fini = (s: Etat, expr: string, f: (d: MesureCalcul) => boolean = () => true) => toutes(s).some((d) => d.termine && d.expression === expr && f(d));
-const NOMS = { '+': 'une somme', '−': 'une différence', '×': 'un produit', ':': 'un quotient' } as const;
+const NOMS = { '+': 'une somme', '−': 'une différence', '×': 'un produit', ':': 'un quotient', '^': 'une puissance' } as const;
 const sansParentheses = (e: string) => e.replace(/[()\s]/g, '');
 
 export const calcul6e: DefinitionExperience<Calcul, ResultatCalcul, MesureCalcul> = {

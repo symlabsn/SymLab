@@ -76,7 +76,7 @@ function Contenu({ store, api }) {
             </Html>
             {n.op && (
               <Html position={[p[0] + 0.72, p[1] + 0.42, 0.2]} center className="ac-op" zIndexRange={[20, 0]}>
-                {n.op}
+                {n.op === '^' ? 'xⁿ' : n.op}
               </Html>
             )}
           </group>

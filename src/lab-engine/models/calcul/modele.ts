@@ -5,9 +5,10 @@
  * désignent (parenthèses les plus intérieures d'abord, puis × et : de gauche à droite, puis + et −
  * de gauche à droite) et compte les choix refusés. Chaque étape ajoute un nœud à l'arbre de calcul.
  */
-export const VERSION_MODELE_CALCUL = '1.0.0';
+export const VERSION_MODELE_CALCUL = '1.1.0';
 
-export type Op = '+' | '−' | '×' | ':';
+/** '^' : puissance (5e, A1), exposant entier naturel écrit en exposant (5²) ou avec ^ (5^2). */
+export type Op = '+' | '−' | '×' | ':' | '^';
 export type Jeton = { k: 'n'; v: number; noeud: string } | { k: 'op'; o: Op } | { k: '(' } | { k: ')' };
 
 export interface Noeud {
@@ -28,16 +29,23 @@ export interface Calcul {
   erreurs: number;
   /** Dernier choix refusé (index dans la ligne) et la raison. */
   refus: { i: number; raison: string } | null;
+  /** Expressions proposées dans les réglages (sinon EXPRESSIONS). */
+  liste?: string[];
 }
 
 export const EXPRESSIONS = ['3 + 4 × 5', '(3 + 4) × 5', '20 − 8 − 2', '18 − 6 : 3', '2 × (10 − (3 + 4))', '7,5 + 2,5 × 4 − 6 : 2'];
 
 const arrondi = (x: number) => Math.round(x * 10000) / 10000;
 export const texteNb = (x: number) => String(arrondi(x)).replace('.', ',').replace('-', '−');
+const EXPOSANTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** 12 → ¹² */
+export const exposant = (n: number) => String(n).split('').map((c) => EXPOSANTS[Number(c)] ?? c).join('');
+const EXPOSANT_MAX = 12;
 
 /** Lit une expression écrite (chiffres, virgule, + - − × x * : / ÷, parenthèses). Renvoie null si elle est mal formée. */
 export function lire(texte: string): Jeton[] | null {
-  const t = texte.replace(/\s+/g, '');
+  // 5² → 5^2 ; on garde la suite de chiffres en exposant.
+  const t = texte.replace(/\s+/g, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '^' + m.split('').map((c) => EXPOSANTS.indexOf(c)).join(''));
   if (!t || t.length > 60) return null;
   const jetons: Jeton[] = [];
   let i = 0;
@@ -54,12 +62,21 @@ export function lire(texte: string): Jeton[] | null {
     else if ('-−'.includes(c)) jetons.push({ k: 'op', o: '−' });
     else if ('×x*'.includes(c)) jetons.push({ k: 'op', o: '×' });
     else if (':/÷'.includes(c)) jetons.push({ k: 'op', o: ':' });
+    else if (c === '^') jetons.push({ k: 'op', o: '^' });
     else if (c === '(') jetons.push({ k: '(' });
     else if (c === ')') jetons.push({ k: ')' });
     else return null;
     i++;
   }
-  return bienFormee(jetons) ? jetons : null;
+  if (!bienFormee(jetons)) return null;
+  // Après ^ : un entier naturel écrit directement (pas de parenthèse), pas trop grand.
+  for (let k = 0; k < jetons.length; k++) {
+    const x = jetons[k];
+    if (x.k !== 'op' || x.o !== '^') continue;
+    const e = jetons[k + 1];
+    if (e?.k !== 'n' || !Number.isInteger(e.v) || e.v > EXPOSANT_MAX) return null;
+  }
+  return jetons;
 }
 
 /** nombre (op nombre)*, avec parenthèses équilibrées et non vides. */
@@ -83,9 +100,10 @@ function bienFormee(j: Jeton[]) {
   return prof === 0 && !attendNombre && j.some((x) => x.k === 'n');
 }
 
-export function calculDepart(texte = EXPRESSIONS[0]): Calcul {
-  const ligne = lire(texte) ?? lire(EXPRESSIONS[0])!;
+export function calculDepart(texte = EXPRESSIONS[0], liste?: string[]): Calcul {
+  const ligne = lire(texte) ?? lire(liste?.[0] ?? EXPRESSIONS[0])!;
   return {
+    ...(liste ? { liste: liste.map(normaliser) } : {}),
     depart: ecrire(ligne),
     ligne: simplifier(ligne),
     noeuds: ligne.filter((x): x is Extract<Jeton, { k: 'n' }> => x.k === 'n').map((x) => ({ id: x.noeud, op: null, v: x.v, enfants: [], ordre: 0 })),
@@ -97,9 +115,20 @@ export function calculDepart(texte = EXPRESSIONS[0]): Calcul {
 
 export const ecrire = (ligne: Jeton[]) =>
   ligne
-    .map((x) => (x.k === 'n' ? texteNb(x.v) : x.k === 'op' ? ` ${x.o} ` : x.k))
+    .map((x, i) => {
+      const avant = ligne[i - 1];
+      if (x.k === 'n') return avant?.k === 'op' && avant.o === '^' ? exposant(x.v) : texteNb(x.v);
+      if (x.k === 'op') return x.o === '^' ? '' : ` ${x.o} `;
+      return x.k;
+    })
     .join('')
     .trim();
+
+/** Écriture canonique d'une expression (« 5^2 + 1 » → « 5² + 1 »). */
+export const normaliser = (texte: string) => {
+  const l = lire(texte);
+  return l ? ecrire(l) : texte;
+};
 
 /** Enlève les parenthèses qui n'entourent plus qu'un nombre. */
 function simplifier(l: Jeton[]): Jeton[] {
@@ -124,6 +153,11 @@ export function prochaine(l: Jeton[]): number {
   const ops: number[] = [];
   for (let i = debut; i < fin; i++) if (l[i].k === 'op') ops.push(i);
   if (!ops.length) return -1;
+  const puissance = ops.find((i) => {
+    const x = l[i];
+    return x.k === 'op' && x.o === '^';
+  });
+  if (puissance !== undefined) return puissance;
   const fort = ops.find((i) => {
     const x = l[i];
     return x.k === 'op' && (x.o === '×' || x.o === ':');
@@ -137,13 +171,16 @@ const profondeur = (l: Jeton[], i: number) => l.slice(0, i).reduce((d, x) => d +
 export const termine = (c: Calcul) => c.ligne.length === 1;
 export const resultat = (c: Calcul) => (c.ligne[0]?.k === 'n' ? c.ligne[0].v : null);
 
-const appliquer = (o: Op, a: number, b: number) => arrondi(o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : a / b);
+const appliquer = (o: Op, a: number, b: number) => arrondi(o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : o === '^' ? a ** b : a / b);
+/** « 5 × 2 » ou « 5² » */
+export const texteOperation = (o: Op, a: number, b: number) => (o === '^' ? `${texteNb(a)}${exposant(b)}` : `${texteNb(a)} ${o} ${texteNb(b)}`);
 
 function raisonRefus(l: Jeton[], i: number, bonne: number): string {
   const x = l[i];
   const y = l[bonne];
   if (x.k !== 'op' || y.k !== 'op') return 'Choisis un signe d’opération.';
   if (profondeur(l, bonne) > profondeur(l, i) || (profondeur(l, bonne) > 0 && profondeur(l, i) === profondeur(l, bonne) && !memeBloc(l, i, bonne))) return 'Les calculs entre parenthèses se font en premier, en commençant par les plus intérieures.';
+  if (y.o === '^') return 'Les puissances se calculent avant les multiplications, les divisions, les additions et les soustractions.';
   if ((y.o === '×' || y.o === ':') && (x.o === '+' || x.o === '−')) return 'La multiplication et la division sont prioritaires sur l’addition et la soustraction.';
   return 'Ici, on calcule de gauche à droite.';
 }
@@ -166,7 +203,7 @@ export function effectuer(c: Calcul, i: number): Calcul {
     ...c,
     ligne,
     noeuds: [...c.noeuds, { id, op: o.o, v, enfants: [a.noeud, b.noeud], ordre: c.etapes.length + 1 }],
-    etapes: [...c.etapes, `${texteNb(a.v)} ${o.o} ${texteNb(b.v)} = ${texteNb(v)}`],
+    etapes: [...c.etapes, `${texteOperation(o.o, a.v, b.v)} = ${texteNb(v)}`],
     refus: null,
   };
 }

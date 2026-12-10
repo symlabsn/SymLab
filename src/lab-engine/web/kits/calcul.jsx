@@ -44,11 +44,11 @@ function Outils({ store, actions, api }) {
       <span className="ac-ligne" aria-label="Expression en cours">
         {c.ligne.map((x, i) =>
           x.k === 'op' ? (
-            <button key={i} type="button" className={`ac-jeton ac-jeton--op${c.refus?.i === i ? ' is-refus' : ''}`} data-geste={`op-${i}`} aria-label={`Effectuer ${operande(c.ligne[i - 1])} ${x.o} ${operande(c.ligne[i + 1])}`} onClick={() => actions.effectuer(i)}>
-              {x.o}
+            <button key={i} type="button" className={`ac-jeton ac-jeton--op${c.refus?.i === i ? ' is-refus' : ''}`} data-geste={`op-${i}`} aria-label={x.o === '^' ? `Calculer ${operande(c.ligne[i - 1])} à la puissance ${operande(c.ligne[i + 1])}` : `Effectuer ${operande(c.ligne[i - 1])} ${x.o} ${operande(c.ligne[i + 1])}`} onClick={() => actions.effectuer(i)}>
+              {x.o === '^' ? 'puiss.' : x.o}
             </button>
           ) : (
-            <span key={i} className="ac-jeton">
+            <span key={i} className={`ac-jeton${c.ligne[i - 1]?.k === 'op' && c.ligne[i - 1].o === '^' ? ' ac-jeton--exposant' : ''}`}>
               {x.k === 'n' ? texteNb(x.v) : x.k}
             </span>
           ),
@@ -93,14 +93,15 @@ function Reglages({ store, actions }) {
   const c = useStore(store, (s) => s.montage);
   const sel = useStore(store, (s) => s.selection);
   const [texte, setTexte] = useState('');
+  const liste = c.liste ?? EXPRESSIONS;
   return (
     <div className="rg">
       <div className="rg-bloc">
         <label className="gf-angle-cible">
           <span>Expression</span>
-          <select value={EXPRESSIONS.includes(c.depart) ? c.depart : ''} data-reglage="expression" onChange={(e) => e.target.value && actions.expression(e.target.value)}>
+          <select value={liste.includes(c.depart) ? c.depart : ''} data-reglage="expression" onChange={(e) => e.target.value && actions.expression(e.target.value)}>
             <option value="">(la mienne)</option>
-            {EXPRESSIONS.map((x) => (
+            {liste.map((x) => (
               <option key={x} value={x}>
                 {x}
               </option>
@@ -122,7 +123,7 @@ function Reglages({ store, actions }) {
             Calculer
           </button>
         </form>
-        <p className="gd-note">Pour multiplier, tape × ou x ou * ; pour diviser, : ou /.</p>
+        <p className="gd-note">Pour multiplier, tape × ou x ou * ; pour diviser, : ou / ; pour une puissance, ^ (5^2 s’écrit 5²).</p>
       </div>
       <Presentation type={sel && equipement(sel) ? sel : 'tableau-calcul'} />
     </div>

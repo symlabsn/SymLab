@@ -19,15 +19,15 @@ export function creerInteractions(store) {
     },
     expression(texte) {
       if (!C.lire(texte)) {
-        get().annoncer('attention', 'Expression mal écrite : utilise des nombres, + − × : et des parenthèses fermées.');
+        get().annoncer('attention', 'Expression mal écrite : utilise des nombres, + − × :, ^ pour une puissance (exposant entier jusqu’à 12) et des parenthèses fermées.');
         return false;
       }
       get().voir('arbre-calcul');
-      get().modifier(() => C.calculDepart(texte));
+      get().modifier((m) => C.calculDepart(texte, m.liste));
       return true;
     },
     recommencer() {
-      get().modifier((m) => C.calculDepart(m.depart));
+      get().modifier((m) => C.calculDepart(m.depart, m.liste));
     },
   };
 }
