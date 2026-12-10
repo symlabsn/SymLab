@@ -20,8 +20,8 @@ test('de la Bibliothèque au chapitre, par la liste des chapitres', async ({ pag
   await page.getByRole('link', { name: /Nombres décimaux arithmétiques/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CHAPITRE}$`));
   await expect(page.getByRole('heading', { level: 1, name: 'Nombres décimaux arithmétiques' })).toBeVisible();
-  // Le statut honnête est affiché : brouillon, non relu.
-  await expect(page.getByText('Brouillon avec activités interactives, non relu').first()).toBeVisible();
+  // Plus de bandeau « brouillon / non relu » (décision du porteur du projet, 2026-12-10).
+  await expect(page.getByText(/non relu/)).toHaveCount(0);
   // Les 13 parties sont présentes.
   await expect(page.locator('.chap-bloc')).toHaveCount(13);
 });
@@ -80,11 +80,8 @@ test('la droite graduée se règle au clavier et zoome sur les centièmes', asyn
 test('la recherche filtre les chapitres par classe, matière et statut', async ({ page }) => {
   await page.goto('/recherche?classe=6e&matiere=mathematiques&type=Chapitre');
   await expect(page.getByText('19 résultats')).toBeVisible();
-  // Les 19 chapitres de 6e ont une page V2 en brouillon interactif ; aucun n'est seulement rédigé.
-  await page.locator('.rech-filtres select').nth(2).selectOption('content_draft');
-  await expect(page.getByText(/Aucun résultat/)).toBeVisible();
-  await page.locator('.rech-filtres select').nth(2).selectOption('interactive_draft');
-  await expect(page.getByText('19 résultats', { exact: true })).toBeVisible();
+  // Le filtre de statut ne propose plus les brouillons.
+  await expect(page.locator('.rech-filtres select').nth(2).locator('option[value="interactive_draft"]')).toHaveCount(0);
   await page.getByRole('link', { name: /A1 · Nombres décimaux arithmétiques/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CHAPITRE}$`));
 });

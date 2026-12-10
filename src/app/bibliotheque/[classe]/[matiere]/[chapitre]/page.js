@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft, ChevronRight, FlaskConical, TriangleAlert } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FlaskConical } from 'lucide-react';
 import Footer from '@/components/Footer';
 import Exercices from '@/components/chapitre/Exercices';
 import FicheResume from '@/components/chapitre/FicheResume';
@@ -11,7 +11,7 @@ import Texte from '@/components/chapitre/Texte';
 import Visualisation from '@/components/chapitre/Visualisation';
 import { contenuDe } from '@/contenus';
 import { experiencesDuChapitre } from '@/lab-engine/experiences';
-import { PARTIES_CHAPITRE, statut } from '@/modules/content';
+import { PARTIES_CHAPITRE } from '@/modules/content';
 import { CLASSES_BIBLIO, MATIERES_V2, chapitresDe, classeBiblio, matiereV2, trouverChapitre } from '@/modules/courses';
 import '../../../chapitre.css';
 
@@ -64,7 +64,6 @@ export default async function ChapitrePage({ params }) {
   const contenu = t ? contenuDe(t.chapitre.ref) : null;
   if (!c || !m || !t || !contenu || !t.chapitre.fiche.contenu) notFound();
   const { programme, partie, chapitre: ch, precedent, suivant } = t;
-  const s = statut(ch.fiche.statut);
   const lien = (x) => `/bibliotheque/${c.id}/${m.id}/${x.slug}`;
 
   return (
@@ -92,13 +91,7 @@ export default async function ChapitrePage({ params }) {
           </p>
         </header>
 
-        <p className="rub-note chap-avertissement" style={{ marginTop: 16 }}>
-          <TriangleAlert size={18} aria-hidden="true" />
-          <span>
-            {s.label}. Ce chapitre est un brouillon original de SymLab : un enseignant de la matière doit encore le relire.
-            Si tu vois une erreur, écris à <a href="mailto:contact@symlab.sn" className="underline">contact@symlab.sn</a>.
-          </span>
-        </p>
+
 
         <div className="chap">
           <nav className="chap-sommaire" aria-label="Parties du chapitre">
@@ -228,7 +221,7 @@ export default async function ChapitrePage({ params }) {
                   <span>
                     <FlaskConical size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
                     {e.titre}
-                    <small>Laboratoire virtuel : modes guidé, libre et défi, mesures calculées par le modèle, fiche de TP remplie au fil de l’expérience (brouillon à vérifier)</small>
+                    <small>Laboratoire virtuel : modes guidé, libre et défi, mesures calculées par le modèle, fiche de TP remplie au fil de l’expérience</small>
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />
                 </Link>

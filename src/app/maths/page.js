@@ -65,7 +65,7 @@ export default function MathsPage() {
                   <span>
                     {e.titre}
                     <small>
-                      {e.classe} · {e.chapitreTitre} (brouillon à vérifier)
+                      {e.classe} · {e.chapitreTitre}
                     </small>
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />

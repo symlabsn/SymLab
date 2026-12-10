@@ -46,7 +46,7 @@ import {
 import { creerSession } from '@/lab-engine/core/session';
 import { stockageNavigateur } from '@/lab-engine/core/stockage';
 import { progression } from '@/lab-engine/core/evaluation';
-import { MODES, STATUTS_EXPERIENCE } from '@/lab-engine/core/types';
+import { MODES } from '@/lab-engine/core/types';
 import { experienceDe } from '@/lab-engine/experiences';
 import { KITS } from './kits';
 import TableauMesures, { BoutonEnregistrer, Observations } from './panneaux/TableauMesures';
@@ -216,7 +216,6 @@ export default function LaboExperience({ id }) {
   const [note3d, setNote3d] = useState(null);
   const scene = useRef(null);
   const enregistrer = useMemo(() => kit.apresEnregistrement(store), [store, kit]);
-  const statut = STATUTS_EXPERIENCE.find((x) => x.id === exp.statut);
   const restrictions = exp.boite ? exp.boite(etat.mode, etat.defiId).restrictions : [];
 
   // 2D d'office si l'appareil n'a pas WebGL ou demande d'économiser les données.
@@ -333,9 +332,6 @@ export default function LaboExperience({ id }) {
             </span>
             <span className="lb-info">
               <Clock size={16} aria-hidden="true" /> {exp.dureeMinutes} min
-            </span>
-            <span className="lb-statut" title={statut?.description}>
-              Brouillon · {statut?.label.toLowerCase()}
             </span>
           </div>
           <div className="lb-barre-progression" aria-hidden="true">

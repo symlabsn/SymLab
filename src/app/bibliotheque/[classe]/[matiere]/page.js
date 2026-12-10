@@ -117,15 +117,13 @@ export default async function ChapitresPage({ params }) {
                 <span>
                   {avecPage} chapitre{avecPage > 1 ? 's' : ''} sur {couverture.total} {avecPage > 1 ? 'ont leur' : 'a sa'} nouvelle page.
                 </span>
-                {STATUTS_CHAPITRE.filter((s) => couverture.parStatut[s.id]).map((s) => (
+                {STATUTS_CHAPITRE.filter((s) => couverture.parStatut[s.id] && !['content_draft', 'interactive_draft'].includes(s.id)).map((s) => (
                   <span key={s.id}>
                     <StatutChapitre id={s.id} /> × {couverture.parStatut[s.id]}
                   </span>
                 ))}
               </p>
-              <p style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', margin: 0 }}>
-                Aucun chapitre n’a encore été relu par un enseignant de la matière : tout est au stade de brouillon.
-              </p>
+
               {anciens.length ? (
                 <div className="rub-grille">
                   {anciens.map((id) => (
@@ -133,7 +131,7 @@ export default async function ChapitresPage({ params }) {
                       <span>
                         <BookOpen size={16} aria-hidden="true" style={{ display: 'inline', marginRight: 6, color: 'var(--lab)' }} />
                         {TITRES[id] || id}
-                        <small>Cours de la version précédente, non relu</small>
+                        <small>Cours de la version précédente</small>
                       </span>
                       <ChevronRight size={18} aria-hidden="true" />
                     </Link>

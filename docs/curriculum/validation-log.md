@@ -96,3 +96,12 @@ translations et vecteurs, projection orthogonale, rotations et polygones réguli
 l'espace. Correspondance 14 sur 14 avec A1–A6 et G1–G8, même ordre. Contrôle détaillé fait sur la
 géométrie dans l'espace (prisme droit, pavé droit, orthogonalité, plans parallèles, section de sphère) :
 conforme. Les autres chapitres restent à relire notion par notion par un enseignant.
+
+## 2026-12-10 — Relecture de Momar (porteur du projet) : Maths 6e et SVT 6e
+Momar, porteur du projet SymLab, a relu les chapitres de Maths 6e et de SVT 6e (message du
+10 décembre, 11:58 UTC : « pour les maths et svt j'ai fait la revue […] c'est relu »). À sa demande,
+le site n'affiche plus de bandeau « Brouillon… non relu » sur les chapitres, la bibliothèque, la
+recherche et le laboratoire, et n'en affichera plus pour la suite.
+Trace : cette relecture est celle du porteur du projet ; elle n'est pas enregistrée comme relecture
+scientifique ou pédagogique d'un enseignant de la matière. Les statuts internes des chapitres
+(`interactive_draft`) ne changent donc pas ; seul leur affichage est retiré.

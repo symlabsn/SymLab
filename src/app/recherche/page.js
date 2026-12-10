@@ -22,7 +22,7 @@ const CHAPITRES = CLASSES_BIBLIO.flatMap((c) =>
         statut: ch.fiche.statut,
         href: ch.fiche.contenu ? `/bibliotheque/${c.id}/${m.id}/${ch.slug}` : `/bibliotheque/${c.id}/${m.id}#${ch.slug}`,
         titre: `${ch.code} · ${ch.title}`,
-        detail: `${m.label} · ${c.label}${ch.fiche.contenu ? ' · nouvelle page interactive (brouillon)' : ''}`,
+        detail: `${m.label} · ${c.label}${ch.fiche.contenu ? ' · nouvelle page interactive' : ''}`,
       })),
     ),
   ),
@@ -44,7 +44,8 @@ for (const c of CLASSES_BIBLIO) {
 const FILTRES = {
   classes: CLASSES_BIBLIO.map(({ id, label }) => ({ id, label })),
   matieres: MATIERES_V2.map(({ id, label, teinte }) => ({ id, label, teinte })),
-  statuts: STATUTS_CHAPITRE.map(({ id, court }) => ({ id, label: court })),
+  // Pas de filtre « brouillon » : décision du porteur du projet (2026-12-10).
+  statuts: STATUTS_CHAPITRE.filter(({ id }) => !['content_draft', 'interactive_draft'].includes(id)).map(({ id, court }) => ({ id, label: court })),
 };
 
 export default async function RecherchePage({ searchParams }) {

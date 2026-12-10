@@ -6,7 +6,7 @@ import { TP_COLLEGE } from '@/app/bibliotheque/classes';
 import { DEMOS_SVT } from '@/components/svt/registre-svt';
 import { DEMOS_PC } from '@/components/pc/registre-pc';
 import { EXPERIENCES } from '@/lab-engine/experiences';
-import { MODES, STATUTS_EXPERIENCE } from '@/lab-engine/core/types';
+import { MODES } from '@/lab-engine/core/types';
 
 export const metadata = {
   title: 'Laboratoire · SymLab',
@@ -25,7 +25,7 @@ const MOTEURS = [
     existe: [
       'Enquêtes : loi d’Ohm, pendule, ressort, bissap',
       'TP guidés : masse volumique, lentille, pH',
-      'Matériel de la 4e (brouillons) : balance et éprouvette, dynamomètre, circuits, optique, mélanges, chimie',
+      'Matériel de la 4e : balance et éprouvette, dynamomètre, circuits, optique, mélanges, chimie',
     ],
     prevu:
       'Matériel à manipuler (piles, fils, résistances, interrupteurs, multimètres), verrerie, instruments (balance, thermomètre, pH-mètre, chronomètre) et montages interactifs, chapitre par chapitre, en commençant par le collège.',
@@ -39,7 +39,7 @@ const MOTEURS = [
     Icon: Leaf,
     teinte: 'svt',
     existe: [
-      'Microscope optique, test de l’amidon, germination (brouillons de la 6e)',
+      'Microscope optique, test de l’amidon, germination (6e)',
       'Enquêtes : le cœur pendant l’effort, le temps de réaction',
       'Modèles 3D du vivant (cellule, ADN, organes)',
     ],
@@ -89,7 +89,6 @@ export default function LaboratoirePage() {
                   <span className={`rub-ico ${TEINTE[e.discipline]}`} style={{ background: `var(--${TEINTE[e.discipline]}-soft)`, color: `var(--${TEINTE[e.discipline]})` }}>
                     {e.discipline === 'maths' ? <Shapes size={22} aria-hidden="true" /> : e.discipline === 'svt' ? <Leaf size={22} aria-hidden="true" /> : <Atom size={22} aria-hidden="true" />}
                   </span>
-                  <span className="pill warn">Brouillon · {STATUTS_EXPERIENCE.find((x) => x.id === e.statut)?.label.toLowerCase()}</span>
                 </div>
                 <h3>{e.titre}</h3>
                 <p>
