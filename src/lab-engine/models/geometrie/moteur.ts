@@ -68,6 +68,19 @@ export function lireInstrument(f: Figure): Lecture | null {
     const v = lire(angleDroites(d1, d2), LECTURE.rapporteur);
     return { type: 'angle', objets, valeur: v, unite: '°', texte: `angle entre ${objets} : ${nf(v, 0)}°`, repere: { x: s.x, y: s.y } };
   }
+  if (i.type === 'angle3') {
+    const a = P(i.a);
+    const o = P(i.o);
+    const b = P(i.b);
+    if (!a || !o || !b) return null;
+    const objets = `angle ${a.nom}${o.nom}${b.nom}`;
+    const ua = norme(a.x - o.x, a.y - o.y);
+    const ub = norme(b.x - o.x, b.y - o.y);
+    if (ua < 1e-9 || ub < 1e-9) return { type: 'angle', objets, valeur: null, unite: '°', texte: `${objets} : le sommet doit être distinct des deux autres points.`, repere: null };
+    const c = Math.max(-1, Math.min(1, ((a.x - o.x) * (b.x - o.x) + (a.y - o.y) * (b.y - o.y)) / (ua * ub)));
+    const v = lire((Math.acos(c) * 180) / Math.PI, LECTURE.rapporteur);
+    return { type: 'angle', objets, valeur: v, unite: '°', texte: `${objets} = ${nf(v, 0)}°`, repere: { x: o.x, y: o.y } };
+  }
   const p = P(i.p);
   const d = D(i.d);
   if (!p || !d) return null;

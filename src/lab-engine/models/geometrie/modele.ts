@@ -11,7 +11,7 @@
  * Documentation : docs/lab/modeles/constructions-geometriques.md.
  */
 
-export const VERSION_MODELE_GEOMETRIE = '1.0.0';
+export const VERSION_MODELE_GEOMETRIE = '1.1.0';
 
 /** Feuille de travail, en centimètres. */
 export const FEUILLE = { largeur: 18, hauteur: 11 };
@@ -19,7 +19,7 @@ export const FEUILLE = { largeur: 18, hauteur: 11 };
 /** Tolérances de lecture des instruments. */
 export const LECTURE = { regle: 0.1, rapporteur: 1 };
 
-export type OutilConstruction = 'regle' | 'equerre' | 'parallele' | 'compas';
+export type OutilConstruction = 'regle' | 'equerre' | 'parallele' | 'compas' | 'rapporteur';
 
 export interface Point {
   id: string;
@@ -40,6 +40,10 @@ export interface Droite {
   dy: number;
   /** Instrument qui l'a tracée et objets d'appui (droite de référence, points). */
   outil: OutilConstruction | 'enonce';
+  /** Demi-droite d'origine (x ; y), dans le sens de (dx ; dy) ; sinon droite entière. */
+  demi?: boolean;
+  /** Segment : la demi-droite s'arrête à ce point (côté d'un polygone donné par l'énoncé). */
+  jusqua?: { x: number; y: number };
   appuis: string[];
   fixe?: boolean;
 }
@@ -60,6 +64,8 @@ export type Instrument =
   | { type: 'longueur'; a: string; b: string }
   | { type: 'angle'; d1: string; d2: string }
   | { type: 'distance'; p: string; d: string }
+  /** Angle AOB (de 0 à 180°) défini par trois points : un point de chaque côté et le sommet O. */
+  | { type: 'angle3'; a: string; o: string; b: string }
   | null;
 
 export interface Figure {

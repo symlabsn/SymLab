@@ -58,7 +58,7 @@ export const cercle6e: DefinitionExperience<Figure, ResultatGeometrie, MesureGeo
   statut: 'a-verifier-scientifiquement',
   revues: { calculs: null, consignes: null, animations: null, pedagogie: null },
   moteur: 'constructions-geometriques',
-  modele: { id: 'constructions-geometriques', version: '1.0.0', documentation: 'docs/lab/modeles/constructions-geometriques.md' },
+  modele: { id: 'constructions-geometriques', version: '1.1.0', documentation: 'docs/lab/modeles/constructions-geometriques.md' },
   discipline: 'maths',
   disciplineLabel: 'Mathématiques',
   classe: '6e',
