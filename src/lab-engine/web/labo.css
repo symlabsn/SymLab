@@ -515,3 +515,9 @@
 .gf-angle-cible { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; }
 .gf-angle-cible input { width: 80px; padding: 6px 8px; border: 1px solid #c8d4e6; border-radius: 8px; font: inherit; }
 .gf-regle, .gf-rapporteur { pointer-events: none; } /* les instruments posés ne bloquent pas les gestes sur la feuille */
+/* ——— Kit « pavé droit » (maths 6e) ——— */
+.pv-face { cursor: pointer; }
+.pv-dim { font: 600 8px/1 system-ui, sans-serif; fill: #0a2257; }
+.pv-titre { font: 700 10px/1 system-ui, sans-serif; fill: #3d4b60; }
+.pv-icone--pave-carton { background: linear-gradient(135deg, #f2b51d 0 50%, #e98a4a 50%); }
+.pv-icone--cubes-unite { background: repeating-linear-gradient(90deg, #1553c1 0 6px, #3a4658 6px 8px); }
