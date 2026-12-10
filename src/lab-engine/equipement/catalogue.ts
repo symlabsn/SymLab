@@ -506,6 +506,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
     modele: 'pave-droit',
   })),
+  // ------------------------------------------------------------------ Maths : globe terrestre (6e)
+  ...(
+    [
+      ['globe-terrestre', 'Globe terrestre quadrillé', 'Sphère qui représente la Terre, avec l’axe des pôles, l’équateur, le méridien d’origine (Greenwich), et des parallèles et méridiens tous les 15°.', 'Se repérer sur une sphère.', ['Tourne le globe avec le doigt ou la souris ; montre les lignes avec les boutons.']],
+      ['curseur-coordonnees', 'Curseur de lecture des coordonnées', 'Instrument qui vise un point du globe et trace l’arc de sa latitude (depuis l’équateur) et l’arc de sa longitude (depuis Greenwich).', 'Mesurer la latitude et la longitude d’un point.', ['Touche un point pour le viser, lis ses coordonnées puis enregistre la mesure.']],
+    ] as [string, string, string, string, string[]][]
+  ).map(([id, nom, description, fonction, utilisation]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'maths' as const,
+    categorie: 'Géométrie · sphère',
+    description,
+    fonction,
+    proprietes: [],
+    unites: ['°'],
+    limites: 'Degrés entiers ; latitude de 90° S à 90° N, longitude de 180° O à 180° E.',
+    interactions: ['tourner', 'viser', 'placer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « globe terrestre » (src/lab-engine/models/globe).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/globe/Scene3D.jsx', vue2d: 'src/lab-engine/web/globe/Vue2D.jsx' },
+    modele: 'globe-terrestre',
+  })),
   // ------------------------------------------------------------------ SVT : amidon d'une feuille (6e)
   ...(
     [

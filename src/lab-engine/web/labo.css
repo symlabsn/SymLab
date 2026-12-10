@@ -131,7 +131,7 @@
    on touche à travers eux une borne ou un appareil ; seuls leurs boutons restent actifs. */
 .lb-pile-messages {
   position: absolute; bottom: 64px; right: 12px; width: min(360px, calc(100% - 24px));
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 30;
 }
 .lb-pile-messages, .lb-pile-messages * { pointer-events: none; }
 .lb-pile-messages :is(button, a, summary) { pointer-events: auto; }
@@ -521,3 +521,12 @@
 .pv-titre { font: 700 10px/1 system-ui, sans-serif; fill: #3d4b60; }
 .pv-icone--pave-carton { background: linear-gradient(135deg, #f2b51d 0 50%, #e98a4a 50%); }
 .pv-icone--cubes-unite { background: repeating-linear-gradient(90deg, #1553c1 0 6px, #3a4658 6px 8px); }
+/* Globe terrestre (maths 6e, G9) */
+.gl-icone--globe-terrestre { background: radial-gradient(circle at 35% 35%, #cfe3f7, #5b7397); border-radius: 50%; }
+.gl-icone--curseur-coordonnees { background: conic-gradient(#e07b00 0 25%, #1a8f4a 25% 50%, #3a4658 50%); border-radius: 50%; }
+.gl-point button { all: unset; cursor: pointer; padding: 0 6px; font-weight: 700; }
+.gl-point.is-vise { outline: 2px solid #f2b51d; }
+.gl-lecture { font-size: 0.95rem; white-space: nowrap; }
+.gl-points { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.gl-points .lb-outil { min-width: 40px; justify-content: center; }
+.gl-carte rect[data-carte] { cursor: crosshair; }
