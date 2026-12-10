@@ -166,7 +166,7 @@ function LienChapitres({ classe, chapitres }) {
     <Lien
       href={`/bibliotheque/${classe.id}/${matiere}`}
       titre="Chapitres du programme"
-      detail={`${total} chapitres · ${pages ? `${pages} nouvelle${pages > 1 ? 's' : ''} page${pages > 1 ? 's' : ''} interactive${pages > 1 ? 's' : ''} (brouillon)` : 'nouvelles pages en préparation'}`}
+      detail={`${total} chapitres · ${pages ? `${pages} nouvelle${pages > 1 ? 's' : ''} page${pages > 1 ? 's' : ''} interactive${pages > 1 ? 's' : ''}` : 'nouvelles pages en préparation'}`}
     />
   );
 }

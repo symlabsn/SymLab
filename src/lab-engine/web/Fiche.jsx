@@ -107,9 +107,6 @@ export function FicheRapport({ r }) {
       <header className="ft-tete">
         <p className="ft-sur">Fiche de TP · SymLab</p>
         <h1>{r.titre}</h1>
-        <p className="ft-brouillon">
-          Brouillon SymLab ({r.identification.statut.toLowerCase()}) : contenu original, à relire par un professeur de physique-chimie avant usage en classe.
-        </p>
       </header>
 
       <Rubrique n={1} titre="Identification">

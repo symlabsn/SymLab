@@ -210,7 +210,7 @@ export default function Recherche({ q, initial = {}, enquetes, chapitres = [], c
                 <Link key={r.href} href={r.href} className="rub-lien">
                   <span>
                     <span className="tag neutral rech-type">{r.type}</span> {r.titre}
-                    {r.statut ? <span className={`rech-statut${r.statut === 'not_started' ? '' : ' rech-statut-actif'}`}>{libelleStatut[r.statut]}</span> : null}
+                    {r.statut && libelleStatut[r.statut] ? <span className={`rech-statut${r.statut === 'not_started' ? '' : ' rech-statut-actif'}`}>{libelleStatut[r.statut]}</span> : null}
                     {r.detail && <small>{r.detail}</small>}
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />
