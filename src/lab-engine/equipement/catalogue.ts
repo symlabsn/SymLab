@@ -481,6 +481,31 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: null, vue2d: GEO_2D },
     modele: 'constructions-geometriques',
   },
+  // ------------------------------------------------------------------ Maths : solides (6e)
+  ...(
+    [
+      ['pave-carton', 'Pavé droit en carton', 'Boîte en forme de pavé droit dont les dimensions se règlent (longueur, largeur, hauteur, en centimètres entiers).', 'Observer faces, arêtes et sommets ; déplier la boîte pour obtenir son patron.', ['Règle les trois dimensions, puis déplie ou replie la boîte avec le curseur.']],
+      ['cubes-unite', 'Cubes unité de 1 cm³', 'Petits cubes de 1 cm d’arête.', 'Remplir le pavé couche par couche pour mesurer son volume.', ['Ajoute un cube ou une couche entière ; compte les cubes quand la boîte est pleine.']],
+    ] as [string, string, string, string, string[]][]
+  ).map(([id, nom, description, fonction, utilisation]) => ({
+    id,
+    nom,
+    nomCourt: nom.split(' ')[0],
+    domaine: 'maths' as const,
+    categorie: 'Géométrie · solides',
+    description,
+    fonction,
+    proprietes: [],
+    unites: ['cm', 'cm²', 'cm³'],
+    limites: 'Dimensions entières de 1 à 6 cm ; les cubes unité remplissent exactement la boîte.',
+    interactions: ['régler', 'déplier', 'remplir'],
+    etats: [],
+    comportement: 'Calculé par le modèle « pavé droit » (src/lab-engine/models/pave).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/pave/Scene3D.jsx', vue2d: 'src/lab-engine/web/pave/Vue2D.jsx' },
+    modele: 'pave-droit',
+  })),
   // ------------------------------------------------------------------ SVT : amidon d'une feuille (6e)
   ...(
     [

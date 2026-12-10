@@ -39,6 +39,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `angles-6e` | 6e | Maths G5 Angles | constructions-geometriques 1.1.0 | brouillon |
 | `polygones-6e` | 6e | Maths G6 Polygones | constructions-geometriques 1.1.0 | brouillon |
 | `alignement-6e` | 6e | Maths G1 Introduction à la géométrie | constructions-geometriques 1.1.0 | brouillon |
+| `pave-droit-6e` | 6e | Maths G8 Géométrie dans l’espace | pave-droit 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

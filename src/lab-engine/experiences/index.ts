@@ -7,10 +7,11 @@ import { symetrie6e } from './symetrie-6e';
 import { angles6e } from './angles-6e';
 import { polygones6e } from './polygones-6e';
 import { alignement6e } from './alignement-6e';
+import { pave6e } from './pave-6e';
 
 // Les expériences ont des modèles différents : le catalogue les range sans distinguer leurs types.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e, [cercle6e.id]: cercle6e, [symetrie6e.id]: symetrie6e, [angles6e.id]: angles6e, [polygones6e.id]: polygones6e, [alignement6e.id]: alignement6e };
+export const EXPERIENCES: Record<string, any> = { [loiOhm3e.id]: loiOhm3e, [perpendiculaires6e.id]: perpendiculaires6e, [amidon6e.id]: amidon6e, [cercle6e.id]: cercle6e, [symetrie6e.id]: symetrie6e, [angles6e.id]: angles6e, [polygones6e.id]: polygones6e, [alignement6e.id]: alignement6e, [pave6e.id]: pave6e };
 
 export const experienceDe = (id: string) => EXPERIENCES[id] ?? null;
 
