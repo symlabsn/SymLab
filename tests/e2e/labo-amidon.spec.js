@@ -1,6 +1,6 @@
-// Expérience « amidon d'une feuille éclairée » (SVT 6e, leçon L4) : protocole guidé complet,
-// défi « sans placard », lien depuis la leçon. Les couleurs viennent du modèle
-// (tests/unit/labo-amidon.test.ts), jamais d'une valeur écrite dans la page.
+// Expérience « plantes sous cloche » (SVT 6e, leçon L4, fiche SV6-04) : protocole guidé complet
+// (cache, potasse, capteurs de CO₂, tests à l'eau iodée), défi « sans eau », lien depuis la
+// leçon. Les couleurs et les valeurs viennent du modèle (tests/unit/labo-amidon.test.ts).
 import { expect, test } from './fixtures';
 
 const EXP = '/laboratoire/experiences/amidon-feuille-6e';
@@ -11,51 +11,77 @@ async function ouvrir(page) {
   await expect(page.locator('.lb[data-pret="oui"]')).toBeVisible({ timeout: 60_000 });
 }
 const geste = (page, id) => page.locator(`[data-geste="${id}"]`).click();
-async function test_iode(page) {
+async function onglet(page, testInfo, nom) {
+  if (testInfo.project.name !== 'ordinateur') await page.getByRole('tab', { name: nom }).click();
+}
+async function regler(page, testInfo, id) {
+  await onglet(page, testInfo, 'Réglages');
+  await page.locator(`[data-reglage="${id}"]`).click();
+}
+async function tester(page) {
   for (const e of ['eau-bouillante', 'alcool', 'rincage', 'eau-iodee']) await geste(page, e);
 }
 async function enregistrer(page, testInfo) {
-  if (testInfo.project.name !== 'ordinateur') await page.getByRole('tab', { name: 'Mesures' }).click();
+  await onglet(page, testInfo, 'Mesures');
   await page.getByRole('button', { name: /Enregistrer la mesure/ }).click();
 }
 const zone = (page, z) => page.locator(`[data-mesure="feuille-en-test"] [data-zone="${z}"] strong`);
 
 test.use({ reducedMotion: 'reduce' });
 
-test('mode guidé : la partie verte éclairée seule devient bleu-noir', async ({ page }, testInfo) => {
+test('mode guidé : témoin A (cache) et cloche B privée de CO₂ par la potasse', async ({ page }, testInfo) => {
   await ouvrir(page);
-  for (const m of ['plante-panachee', 'lampe-eclairage', 'cache-aluminium', 'bain-alcool', 'eau-iodee']) await page.locator(`[data-materiel="${m}"]`).click();
+  for (const m of ['plante-panachee', 'cloche-verre', 'potasse', 'capteur-co2']) await page.locator(`[data-materiel="${m}"]`).click();
   await geste(page, 'obscurite');
-  await geste(page, 'feuille-F1');
+  await geste(page, 'feuille-A1');
   await geste(page, 'cache');
-  await geste(page, 'lampe');
+  await regler(page, testInfo, 'B-air-potasse');
+  await expect(page.locator('[data-differences="1"]')).toContainText('l’air (CO₂)');
+  await geste(page, 'lampes');
   await geste(page, 'h4');
+  // Capteurs : le CO₂ baisse dans la cloche A et tombe presque à zéro dans la cloche B.
+  await onglet(page, testInfo, 'Mesures');
+  await expect(page.locator('[data-mesure="co2-A"]')).toContainText('227');
+  await expect(page.locator('[data-mesure="co2-B"]')).toContainText('6');
+  await geste(page, 'feuille-A1');
   await geste(page, 'prelever');
-  // Eau bouillante, alcool chaud, rinçage, eau iodée.
-  await test_iode(page);
+  await tester(page);
+  await onglet(page, testInfo, 'Mesures');
   await expect(zone(page, 'verte-eclairee')).toHaveText('bleu-noir');
   await expect(zone(page, 'verte-cachee')).toContainText('brun-jaune');
   await expect(zone(page, 'blanche')).toContainText('brun-jaune');
   await enregistrer(page, testInfo);
-  await expect(page.locator('#lb-tableau')).toContainText('48 h d’obscurité ; cache ; 4 h de lumière');
-  if (testInfo.project.name !== 'ordinateur') await page.getByRole('tab', { name: 'Guide' }).click();
-  await expect(page.locator('.lb-progression')).toContainText('8 étape(s) sur 8');
+  await geste(page, 'ranger');
+  await geste(page, 'feuille-B1');
+  await geste(page, 'prelever');
+  await tester(page);
+  await onglet(page, testInfo, 'Mesures');
+  await expect(zone(page, 'verte-eclairee')).toContainText('brun-jaune');
+  await enregistrer(page, testInfo);
+  await expect(page.locator('#lb-tableau')).toContainText('potasse (air privé de CO₂)');
+  await onglet(page, testInfo, 'Guide');
+  await expect(page.locator('.lb-progression')).toContainText('7 étape(s) sur 7');
 });
 
-test('défi : sans placard, la partie cachée contient déjà de l’amidon', async ({ page }, testInfo) => {
+test('défi : une plante au sol sec ne fabrique pas d’amidon', async ({ page }, testInfo) => {
   await ouvrir(page);
   await page.getByRole('radio', { name: 'Mode Défi' }).click();
-  await geste(page, 'feuille-F2');
-  await geste(page, 'cache');
-  await geste(page, 'lampe');
+  await onglet(page, testInfo, 'Guide');
+  await page.getByRole('radio', { name: 'Une plante sans eau' }).click();
+  await geste(page, 'obscurite');
+  await regler(page, testInfo, 'B-arrosage-seche');
+  await geste(page, 'lampes');
   await geste(page, 'h4');
-  await geste(page, 'prelever');
-  await test_iode(page);
-  await expect(zone(page, 'verte-cachee')).toHaveText('bleu-noir');
-  await enregistrer(page, testInfo);
-  if (testInfo.project.name !== 'ordinateur') await page.getByRole('tab', { name: 'Guide' }).click();
+  for (const id of ['A2', 'B2']) {
+    await geste(page, `feuille-${id}`);
+    await geste(page, 'prelever');
+    await tester(page);
+    await enregistrer(page, testInfo);
+    await geste(page, 'ranger');
+  }
+  await onglet(page, testInfo, 'Guide');
   await page.getByRole('button', { name: /Vérifier/ }).first().click();
-  await expect(page.locator('#lb-guide')).toContainText('amidon fabriqué avant l’expérience');
+  await expect(page.locator('#lb-guide')).toContainText('L’eau est nécessaire');
 });
 
 test('la leçon L4 mène à l’expérience', async ({ page }) => {

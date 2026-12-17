@@ -256,8 +256,8 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
  * Salle de sciences : paillasse en bois, lumière de fenêtre, salle floue derrière (comme sur
  * une photographie).
  */
-export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair' }) {
-  const tex = useMemo(() => repeter(bois(teinteBois), Math.max(1, table[0] / 0.55), Math.max(0.6, table[1] / 0.55)), [table, teinteBois]);
+export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair', plateau = 'bois' }) {
+  const tex = useMemo(() => (plateau === 'resine' ? { color: '#30363d', roughness: 0.34, metalness: 0.05 } : repeter(bois(teinteBois), Math.max(1, table[0] / 0.55), Math.max(0.6, table[1] / 0.55))), [table, teinteBois, plateau]);
   const fondTex = useMemo(() => fondSalle(), []);
   return (
     <>
