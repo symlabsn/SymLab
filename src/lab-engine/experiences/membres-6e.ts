@@ -1,99 +1,158 @@
 /**
- * SVT 6e, leçon L6 « Déplacement chez les animaux ».
- * Atelier : modèles articulés de quatre animaux ; mesurer les membres antérieur et postérieur,
- * comparer leurs longueurs, observer le mode d'appui, lever une patte pour voir les articulations.
- * Longueurs de modèles schématiques (ordres de grandeur). Contenu original SymLab, à relire par un
- * professeur de SVT.
+ * SVT 6e, leçon L6 « Déplacement chez les animaux : adaptation aux déplacements en milieu
+ * terrestre, aérien et aquatique » (fiche SV6-06).
+ * Atelier : trois animaux modèles (cheval, pigeon biset, tilapia du Nil) dans trois décors (piste
+ * de savane, ciel, fleuve en coupe). L'élève tourne les modèles, isole les organes locomoteurs et
+ * le squelette, met chaque animal en mouvement dans son milieu puis dans un autre, chronomètre,
+ * compare vitesses et distances par cycle, et remplit le tableau d'adaptation.
+ * Valeurs : ordres de grandeur publiés (validation-log, SV6-06). Contenu original SymLab, à relire
+ * par un professeur de SVT.
  */
 import type { DefinitionExperience, EtatSession } from '../core/session';
-import { NOM_APPUI, animal, atelierDepart, texteCm, type Atelier } from '../models/membres/modele';
+import { ANIMAUX_IDS, COURT_MILIEU, allureDe, animal, atelierDepart, casesJustes, temps, texteKmh, texteM, texteS, texteNombre, type Atelier, type IdAnimal } from '../models/membres/modele';
 import type { MesureMembres, ResultatMembres } from '../models/membres/moteur';
 
 type Etat = EtatSession<Atelier, ResultatMembres, MesureMembres>;
 const toutes = (s: Etat) => s.mesures.map((m) => m.donnees).filter((d): d is MesureMembres => !!d);
-const complets = (s: Etat) => new Set(toutes(s).filter((d) => d.rapport != null).map((d) => d.animal));
-const appuisJustes = (s: Etat) => new Set(toutes(s).filter((d) => d.appui && d.appui === animal(d.animal).appui).map((d) => d.animal));
-const virgule = (x: number | null) => (x == null ? '—' : String(x).replace('.', ','));
+const chronos = (s: Etat) => toutes(s).filter((d) => d.possible && d.temps != null);
+const natifs = (s: Etat) => new Set(chronos(s).filter((d) => d.natif).map((d) => d.animal));
+const echanges = (s: Etat) => toutes(s).filter((d) => !d.natif && (d.temps != null || !d.possible));
+const meilleur = (s: Etat, id: IdAnimal, milieu: string) =>
+  chronos(s)
+    .filter((d) => d.animal === id && d.milieu === milieu)
+    .reduce<MesureMembres | null>((m, d) => (!m || (d.kmh ?? 0) > (m.kmh ?? 0) ? d : m), null);
+const GALOP = allureDe(animal('cheval'), 'terre', 'galop')!;
 
 export const membres6e: DefinitionExperience<Atelier, ResultatMembres, MesureMembres> = {
   id: 'membres-deplacement-6e',
-  version: '1.0.0',
+  version: '2.0.0',
   statut: 'a-verifier-scientifiquement',
   revues: { calculs: null, consignes: null, animations: null, pedagogie: null },
   moteur: 'membres-animaux',
-  modele: { id: 'membres-animaux', version: '1.0.0', documentation: 'docs/lab/modeles/membres-animaux.md' },
+  modele: { id: 'membres-animaux', version: '2.0.0', documentation: 'docs/lab/modeles/membres-animaux.md' },
   discipline: 'svt',
   disciplineLabel: 'SVT',
   classe: '6e',
   chapitre: 'svt-6e:L6',
   chapitreTitre: 'L6 · Déplacement chez les animaux',
   chapitreUrl: '/bibliotheque/6e/svt/l6-deplacement-chez-les-animaux',
-  titre: 'Membres et déplacement',
-  dureeMinutes: 35,
+  titre: 'Courir, voler, nager : trois animaux dans trois milieux',
+  dureeMinutes: 50,
   modes: ['guide', 'libre', 'defi'],
-  problematique: 'Comment la forme des membres d’un animal est-elle en rapport avec sa façon de se déplacer ?',
-  objectifs: ['Décrire un membre locomoteur : trois segments articulés.', 'Comparer les membres antérieurs et postérieurs d’un coureur, d’un marcheur et d’un sauteur.', 'Reconnaître les modes d’appui plantigrade, digitigrade et onguligrade.'],
-  competences: ['Observer', 'Mesurer', 'Calculer un rapport', 'Comparer et conclure'],
-  prerequis: ['Groupes de vertébrés (L2)'],
-  materiel: [
-    { equipement: 'modeles-animaux', quantite: 4, role: 'Modèles articulés : cheval, chien, Homme, grenouille.' },
-    { equipement: 'metre-ruban', quantite: 1, role: 'Mesure chaque segment d’un membre.' },
-    { equipement: 'loupe', quantite: 1, role: 'Observe la partie du membre qui touche le sol.' },
+  problematique: 'Comment le corps et les organes locomoteurs du cheval, du pigeon et du tilapia sont-ils adaptés à leur milieu de déplacement ?',
+  objectifs: [
+    'Nommer les organes locomoteurs d’un animal terrestre, d’un oiseau et d’un poisson.',
+    'Reconnaître les trois segments du membre antérieur, de la patte du cheval à l’aile du pigeon.',
+    'Mesurer une vitesse (distance ÷ temps) et comparer les performances dans chaque milieu.',
+    'Relier la forme du corps et des organes locomoteurs au milieu : c’est une adaptation.',
   ],
-  securite: ['Sur un animal vivant, on observe sans le gêner ni le blesser ; on ne manipule pas un animal inconnu.'],
-  hypothese: { question: 'Un animal qui se déplace en sautant a…', propositions: ['des membres postérieurs beaucoup plus longs que les antérieurs', 'quatre membres de même longueur', 'des membres antérieurs plus longs que les postérieurs'] },
+  competences: ['Observer', 'Mesurer et calculer une vitesse', 'Comparer', 'Construire un tableau', 'Conclure'],
+  prerequis: ['Groupes de vertébrés (L2)', 'Milieux de vie (L1)'],
+  materiel: [
+    { equipement: 'modele-cheval', quantite: 1, role: 'Cheval articulé : membres, sabots, squelette.' },
+    { equipement: 'modele-pigeon', quantite: 1, role: 'Pigeon biset articulé : ailes, plumes, squelette.' },
+    { equipement: 'modele-tilapia', quantite: 1, role: 'Tilapia du Nil articulé : nageoires, colonne vertébrale.' },
+    { equipement: 'piste-essais', quantite: 3, role: 'Trois décors d’essai : piste de savane, ciel, fleuve en coupe.' },
+    { equipement: 'chronometre-piste', quantite: 1, role: 'Chronomètre et compteur de cycles de l’essai.' },
+    { equipement: 'calques-anatomie', quantite: 1, role: 'Couches « organes locomoteurs » et « squelette ».' },
+  ],
+  securite: ['Dans la nature, on observe les animaux sans les gêner ; on ne sort jamais un poisson de l’eau.'],
+  hypothese: {
+    question: 'Le tilapia avance facilement dans l’eau, mille fois plus dense que l’air, parce que…',
+    propositions: ['son corps est fuselé et sa nageoire caudale pousse l’eau', 'il est plus lourd que le cheval', 'ses nageoires ont trois segments comme nos bras'],
+  },
   protocole: [
-    { id: 'materiel', titre: 'Découvre le matériel', consigne: 'Touche les modèles, le mètre ruban et la loupe.', aide: 'Dans la boîte à matériel.', fait: (s) => ['modeles-animaux', 'metre-ruban', 'loupe'].every((x) => s.vus.includes(x)) },
-    { id: 'mesures', titre: 'Mesure les membres', consigne: 'Pour au moins trois animaux, mesure le membre antérieur et le membre postérieur, puis enregistre.', aide: 'Choisis l’animal dans les réglages, puis « Mesurer l’antérieur » et « Mesurer le postérieur ».', fait: (s) => complets(s).size >= 3 },
-    { id: 'appuis', titre: 'Observe les appuis', consigne: 'Pour le cheval, le chien et l’Homme, regarde la partie orange au contact du sol, choisis le mode d’appui et enregistre.', aide: 'Toute la plante, les doigts, ou un sabot ?', fait: (s) => toutes(s).filter((d) => d.appui).map((d) => d.animal).filter((v, i, t) => t.indexOf(v) === i).length >= 3 },
-    { id: 'articulations', titre: 'Fais jouer les articulations', consigne: 'Lève une patte : quels segments bougent les uns par rapport aux autres ?', aide: 'Bouton « Lever une patte ».', fait: (s) => s.montage.articulationVue },
+    { id: 'materiel', titre: 'Découvre le matériel', consigne: 'Touche les trois modèles, la piste d’essais, le chronomètre et les calques d’anatomie.', aide: 'Dans la boîte à matériel.', fait: (s) => ['modele-cheval', 'modele-pigeon', 'modele-tilapia', 'piste-essais', 'chronometre-piste', 'calques-anatomie'].every((x) => s.vus.includes(x)) },
+    { id: 'isoler', titre: 'Isole les organes locomoteurs', consigne: 'Pour chaque animal, affiche la couche « Organes locomoteurs » ou « Squelette » et tourne le modèle.', aide: 'Réglages : couche ; gestes : « Tourner ».', fait: (s) => ANIMAUX_IDS.every((id) => s.montage.observes[id].length > 0) },
+    { id: 'essais', titre: 'Chacun dans son milieu', consigne: 'Mets chaque animal en mouvement dans son milieu (cheval sur terre, pigeon dans l’air, tilapia dans l’eau), chronomètre et enregistre.', aide: 'Choisis une allure, puis « Chronométrer », puis « Enregistrer la mesure ».', fait: (s) => natifs(s).size >= 3 },
+    { id: 'echanges', titre: 'Change de milieu', consigne: 'Essaie au moins deux animaux dans un autre milieu que le leur et enregistre ce qui se passe.', aide: 'Réglages : milieu de l’essai. Certains déplacements sont impossibles : note-le aussi.', fait: (s) => echanges(s).length >= 2 },
+    { id: 'tableau', titre: 'Tableau d’adaptation', consigne: 'Remplis les neuf cases du tableau d’adaptation : organes du déplacement, forme du corps, revêtement.', aide: 'Appuie-toi sur tes observations et tes mesures.', fait: (s) => casesJustes(s.montage) === 9 },
   ],
   questions: [
-    { id: 'rapport', question: 'Pour la grenouille, combien vaut « longueur du postérieur ÷ longueur de l’antérieur » (au centième) ?', type: 'nombre', unite: '', tolerance: 0.02, attendu: () => 3.22, explication: '11,6 cm ÷ 3,6 cm ≈ 3,22 : le membre postérieur est plus de trois fois plus long.' },
-    { id: 'cheval', question: 'Quel est le mode d’appui du cheval ?', type: 'choix', options: ['plantigrade', 'digitigrade', 'onguligrade'], correct: 2, explication: 'Le cheval marche sur l’extrémité d’un doigt protégée par un sabot.' },
-    { id: 'segments', question: 'Combien de segments articulés compte un membre ?', type: 'choix', options: ['deux', 'trois', 'cinq'], correct: 1, explication: 'Bras, avant-bras, main ; cuisse, jambe, pied.' },
+    { id: 'vitesse', question: `Au galop, le cheval parcourt 100 m en ${texteS(temps(100, GALOP))}. Quelle est sa vitesse en km/h (à l’unité près) ?`, type: 'nombre', unite: 'km/h', tolerance: 1, attendu: () => Math.round((100 / temps(100, GALOP)) * 3.6), explication: `100 m ÷ ${texteS(temps(100, GALOP))} ≈ ${texteNombre(100 / temps(100, GALOP), 1)} m/s ; × 3,6 ≈ ${texteNombre(Math.round((100 / temps(100, GALOP)) * 3.6), 0)} km/h.` },
+    { id: 'homologie', question: 'L’aile du pigeon et le membre antérieur du cheval sont formés…', type: 'choix', options: ['des mêmes trois segments : bras, avant-bras, main', 'de deux segments seulement', 'de rayons, comme une nageoire'], correct: 0, explication: 'L’aile est un membre antérieur transformé : humérus, radius et cubitus, os de la main, comme chez le cheval.' },
+    { id: 'eau', question: 'Dans l’eau, le tilapia (0,5 kg) va plus vite que le cheval (450 kg) parce que…', type: 'choix', options: ['son corps fuselé glisse et sa nageoire caudale pousse l’eau', 'il est plus lourd', 'il a des sabots'], correct: 0, explication: 'Corps fuselé sans cou, écailles couvertes de mucus, nageoires : le tilapia est adapté au milieu aquatique.' },
+    { id: 'appui', question: 'Quel est le mode d’appui du cheval ?', type: 'choix', options: ['plantigrade', 'digitigrade', 'onguligrade'], correct: 2, explication: 'Le cheval ne touche le sol que par l’ongle d’un seul doigt : le sabot.' },
   ],
-  conclusionAttendue: 'Un membre est formé de trois segments articulés. Chez le sauteur (grenouille), les membres postérieurs sont beaucoup plus longs que les antérieurs ; le coureur (cheval) a des membres longs et ne touche le sol que par un sabot. La forme des membres est en rapport avec le mode de déplacement : c’est une adaptation.',
+  conclusionAttendue:
+    'Chaque animal se déplace surtout dans son milieu, grâce à des organes locomoteurs adaptés : le cheval court sur quatre membres longs terminés par un sabot, le pigeon vole avec des ailes couvertes de plumes, le tilapia nage grâce à son corps fuselé et à ses nageoires. L’aile du pigeon et la patte avant du cheval ont les mêmes trois segments (bras, avant-bras, main) ; leur forme diffère selon le milieu. Hors de son milieu, un animal se déplace mal ou pas du tout : ses caractères sont des adaptations à son milieu.',
   defis: [
     {
-      id: 'sauteur',
-      titre: 'Trouve le sauteur',
-      enonce: 'Par la mesure, trouve l’animal dont le membre postérieur est plus de deux fois plus long que l’antérieur, et enregistre.',
+      id: 'foulee',
+      titre: 'Une foulée de plus de 5 m',
+      enonce: 'Trouve et enregistre l’allure du cheval où une seule foulée couvre plus de 5 m.',
       reussi: (s) => {
-        const d = toutes(s).find((x) => (x.rapport ?? 0) > 2);
-        return d ? { ok: true, message: `Bravo : ${d.nom}, rapport ${virgule(d.rapport)}. Les longs membres postérieurs propulsent le saut.` } : { ok: false, message: 'Mesure les deux membres de chaque animal et compare.' };
+        const d = chronos(s).find((x) => x.animal === 'cheval' && (x.parCycle ?? 0) > 5);
+        return d ? { ok: true, message: `Bravo : au ${d.nomAllure?.toLowerCase()}, ${texteM(d.parCycle ?? 0, 1)} par foulée. Le cheval allonge ses membres et quitte le sol à chaque foulée.` } : { ok: false, message: 'Chronomètre le cheval à plusieurs allures : divise la distance par le nombre de foulées.' };
       },
     },
     {
-      id: 'appuis',
-      titre: 'Trois appuis',
-      enonce: 'Enregistre le bon mode d’appui pour le cheval, le chien et l’Homme.',
+      id: 'eau',
+      titre: 'Le plus rapide dans l’eau',
+      enonce: 'Chronomètre le cheval et le tilapia dans l’eau, chacun à sa meilleure allure, et enregistre. Qui gagne ?',
       reussi: (s) => {
-        const ok = appuisJustes(s);
-        const manquants = ['cheval', 'chien', 'homme'].filter((x) => !ok.has(x));
-        return manquants.length === 0 ? { ok: true, message: 'Bravo : onguligrade, digitigrade, plantigrade.' } : { ok: false, message: `Encore à trouver : ${manquants.map((x) => animal(x).nom).join(', ')}.` };
+        const c = meilleur(s, 'cheval', 'eau');
+        const t = meilleur(s, 'tilapia', 'eau');
+        if (!c || !t) return { ok: false, message: `Encore à enregistrer dans l’eau : ${[!c && 'le cheval', !t && 'le tilapia'].filter(Boolean).join(' et ')}.` };
+        if (t.allure !== 'rapide') return { ok: false, message: 'Essaie aussi la nage rapide du tilapia.' };
+        return { ok: true, message: `Bravo : tilapia ${texteKmh(t.kmh ?? 0)}, cheval ${texteKmh(c.kmh ?? 0)}. Le petit poisson fuselé est plus rapide dans l’eau que le grand cheval.` };
+      },
+    },
+    {
+      id: 'aile',
+      titre: 'L’aile est un bras',
+      enonce: 'Affiche le squelette du cheval et celui du pigeon, et compare les segments du membre antérieur.',
+      reussi: (s) => {
+        const ok = ['cheval', 'pigeon'].every((id) => s.montage.observes[id as IdAnimal].includes('squelette'));
+        return ok ? { ok: true, message: 'Bravo : bras (bleu), avant-bras (vert), main (orange) chez les deux. L’aile est un membre antérieur transformé.' } : { ok: false, message: 'Choisis la couche « Squelette » pour le cheval, puis pour le pigeon.' };
       },
     },
   ],
-  limites: ['Longueurs de modèles schématiques (adulte de taille moyenne) : des ordres de grandeur supposés, à vérifier sur de vrais squelettes.', 'Les modèles ne marchent pas : seules la forme et les articulations sont représentées.'],
-  pistesLibres: ['Compare le rapport postérieur ÷ antérieur du cheval et du chien : les coureurs se ressemblent-ils ?', 'Pourquoi le rapport de l’Homme est-il plus grand que celui du chien ?'],
+  limites: [
+    'Vitesses et cadences moyennes d’animaux adultes (ordres de grandeur publiés) : un animal réel varie selon sa taille, sa forme et le terrain.',
+    'Les trois animaux sont à la même échelle, comme dans la réalité : le pigeon et le tilapia paraissent petits à côté du cheval (barre d’échelle : 1 m ou 10 cm).',
+    'Le chronomètre n’ajoute pas d’erreur de déclenchement ; les temps longs sont accélérés à l’écran.',
+  ],
+  pistesLibres: [
+    'Au galop, la foulée est plus de trois fois plus longue qu’au pas : le cheval va plus vite en allongeant ses foulées et en les accélérant.',
+    'Le vol plané est-il plus rapide que le vol battu ? Que fait le pigeon pour ne pas descendre ?',
+    'Compare la distance parcourue par battement de queue du tilapia en nage lente et en nage rapide.',
+  ],
   exercicesComplementaires: [
-    { titre: 'Rapport', enonce: 'Un lièvre a un membre antérieur de 15 cm et un postérieur de 30 cm. Calcule le rapport. Est-il plutôt sauteur ?', reponse: '30 ÷ 15 = 2 : oui, ses membres postérieurs sont deux fois plus longs.' },
-    { titre: 'Appui', enonce: 'Le chat marche sur ses doigts. Quel est son mode d’appui ?', reponse: 'Digitigrade.' },
+    { titre: 'Vitesse', enonce: 'Un pigeon parcourt 100 m en 5,9 s. Calcule sa vitesse en m/s puis en km/h.', reponse: '100 ÷ 5,9 ≈ 17 m/s ; 17 × 3,6 ≈ 61 km/h.' },
+    { titre: 'Foulée', enonce: 'Au trot, un cheval fait 1,4 foulée par seconde à 3,9 m/s. Quelle distance parcourt-il à chaque foulée ?', reponse: '3,9 ÷ 1,4 ≈ 2,8 m.' },
+    { titre: 'Adaptation', enonce: 'Le canard a des pattes palmées, des plumes et des ailes. Dans quels milieux peut-il se déplacer ?', reponse: 'Sur terre (il marche), dans l’eau (il nage avec ses pattes palmées) et dans l’air (il vole).' },
   ],
   analyse: (s) => {
     const ms = toutes(s);
-    const dernier = ms.filter((d) => d.rapport != null).at(-1);
+    const dernier = ms.filter((d) => d.temps != null).at(-1);
+    const interpretation: string[] = [];
+    if (dernier) interpretation.push(`${dernier.nom} (${dernier.nomAllure?.toLowerCase()}) : ${texteM(dernier.distance, 0)} ÷ ${texteS(dernier.temps ?? 0)} = ${texteNombre(dernier.vitesse ?? 0, 2)} m/s, soit ${texteKmh(dernier.kmh ?? 0)}.`);
+    const bests = ANIMAUX_IDS.map((id) => meilleur(s, id, animal(id).milieu)).filter((d): d is MesureMembres => !!d);
+    if (bests.length === 3) interpretation.push(`Dans leur milieu : ${bests.map((d) => `${d.nom.split(' ')[0].toLowerCase()} ${texteKmh(d.kmh ?? 0)}`).join(', ')}.`);
+    const imp = ms.filter((d) => !d.possible);
+    if (imp.length) interpretation.push(`Impossible : ${imp.map((d) => `${d.nom.split(' ')[0].toLowerCase()} (${COURT_MILIEU[d.milieu].toLowerCase()})`).filter((v, i, t) => t.indexOf(v) === i).join(', ')}.`);
     return {
-      colonnes: ['n°', 'Animal', 'Antérieur', 'Postérieur', 'Post. ÷ ant.', 'Appui noté'],
+      colonnes: ['n°', 'Animal', 'Milieu', 'Allure', 'Distance', 'Temps', 'Vitesse', 'Cycles', 'Par cycle'],
       lignes: s.mesures.map((m) => {
         const d = m.donnees;
-        if (!d) return [String(m.n), '—', '—', '—', '—', '—'];
-        return [String(m.n), d.nom, d.anterieur != null ? texteCm(d.anterieur) : '—', d.posterieur != null ? texteCm(d.posterieur) : '—', virgule(d.rapport), d.appui ? NOM_APPUI[d.appui].split(' (')[0] : '—'];
+        if (!d) return [String(m.n), '—', '—', '—', '—', '—', '—', '—', '—'];
+        if (!d.possible) return [String(m.n), d.nom, COURT_MILIEU[d.milieu], 'impossible', '—', '—', '—', '—', '—'];
+        return [
+          String(m.n),
+          d.nom,
+          COURT_MILIEU[d.milieu],
+          d.nomAllure ?? 'repos',
+          d.temps != null ? texteM(d.distance, 0) : '—',
+          d.temps != null ? texteS(d.temps) : '—',
+          d.kmh != null ? texteKmh(d.kmh) : '—',
+          d.cycles != null ? texteNombre(d.cycles) : '—',
+          d.parCycle != null ? texteM(d.parCycle) : '—',
+        ];
       }),
-      axes: { x: { nom: 'antérieur', unite: 'cm' }, y: { nom: 'postérieur', unite: 'cm' } },
+      axes: { x: { nom: 'cadence', unite: 'cycles/s' }, y: { nom: 'vitesse', unite: 'km/h' } },
       series: [],
-      interpretation: dernier ? [`${dernier.nom} : postérieur ÷ antérieur = ${virgule(dernier.rapport)}.`, (dernier.rapport ?? 0) > 2 ? 'Membres postérieurs bien plus longs : adaptation au saut.' : 'Membres de longueurs voisines.'] : [],
+      interpretation,
     };
   },
   montageInitial: () => atelierDepart(),
