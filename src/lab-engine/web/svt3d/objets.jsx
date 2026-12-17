@@ -127,7 +127,7 @@ export function reliefSol({ l = 16, p = 8, creux = [], relief = 0.06 }) {
  * raccorder au grand sol de l'extérieur (percé à ses dimensions). Les abords des mares sont plus
  * sombres et la couleur varie à grande échelle (pas de motif répété visible).
  */
-export function Sol({ l = 16, p = 8, hauteur, creux = [], type = 'sable' }) {
+export function Sol({ l = 16, p = 8, hauteur, creux = [], type = 'sable', tuile = 4 }) {
   const geo = useMemo(() => {
     const g = terrain({ l, p, seg: 192, relief: hauteur, repetition: l / 4 });
     const pos = g.attributes.position;
@@ -136,7 +136,7 @@ export function Sol({ l = 16, p = 8, hauteur, creux = [], type = 'sable' }) {
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
-      uv.setXY(i, x / 4, -z / 4);
+      uv.setXY(i, x / tuile, -z / tuile);
       let k = 0.93 + 0.12 * fbm2(x * 0.18 + 3, z * 0.18, { octaves: 3 });
       for (const [cx, cz, r] of creux) {
         const d = Math.hypot(x - cx, z - cz) / r;
@@ -146,7 +146,7 @@ export function Sol({ l = 16, p = 8, hauteur, creux = [], type = 'sable' }) {
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     return g;
-  }, [l, p, hauteur, creux]);
+  }, [l, p, hauteur, creux, tuile]);
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ ...repeter(sol(type), 1), vertexColors: true, roughness: 0.95 }), [type]);
   return <mesh geometry={geo} material={mat} receiveShadow />;
 }

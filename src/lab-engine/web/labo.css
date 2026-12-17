@@ -283,7 +283,7 @@
 .md-autres { margin: 0; padding-left: 18px; font-size: 0.82rem; }
 .tm-enregistrer { width: 100%; }
 .tm-vide, .gr-vide { color: var(--muted, #5b6777); font-size: 0.88rem; margin: 0; }
-.tm-defile { overflow-x: auto; }
+.tm-defile { overflow-x: auto; position: relative; }
 .tm table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .tm th, .tm td { padding: 5px 6px; border-bottom: 1px solid #e3e8ef; text-align: left; vertical-align: top; }
 .tm th { background: #f4f7fc; color: var(--lb-nuit); font-weight: 800; white-space: nowrap; }
@@ -653,6 +653,63 @@
 .rs-pastille--herbivore { background: #e0a400; }
 .rs-pastille--omnivore { background: #d9772b; }
 .rs-pastille--carnivore { background: #c0392b; }
+.rs-pastille--decomposeur { background: #8b5a2b; }
+.rs-icone--compteur-populations { background: linear-gradient(#1553c1, #1553c1) 10% 100% / 18% 45% no-repeat, linear-gradient(#3f9a4a, #3f9a4a) 41% 100% / 18% 80% no-repeat, linear-gradient(#c0392b, #c0392b) 72% 100% / 18% 30% no-repeat; }
+/* Étiquettes de population posées dans la savane (cliquables) */
+.rs-badge {
+  display: grid; gap: 1px; justify-items: center; padding: 3px 8px 4px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.94); border: 2px solid rgba(10, 34, 87, 0.25); color: #0a2257; font: 700 11.5px/1.2 system-ui, sans-serif;
+  box-shadow: 0 3px 10px rgba(10, 34, 87, 0.22); pointer-events: auto; transform: translateY(-50%);
+}
+.rs-badge:hover { border-color: #1553c1; }
+.rs-badge.is-choisi { background: #ffcf3a; border-color: #b58600; }
+.rs-badge.is-prive { border-color: #c0392b; }
+.rs-badge.is-disparu { opacity: 0.6; }
+.rs-badge.is-disparu .rs-badge-nom { text-decoration: line-through; }
+.rs-badge-nom { display: flex; align-items: center; gap: 4px; }
+.rs-badge-nom i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.rs-badge-pop { font-weight: 600; font-size: 10.5px; color: #3a4a66; display: flex; gap: 4px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.rs-badge-pop b { font-size: 10.5px; }
+.rs-badge-pop b.is-hausse { color: #17803d; }
+.rs-badge-pop b.is-baisse { color: #c0392b; }
+.rs-badge-alerte { font-size: 9.5px; color: #fff; background: #c0392b; border-radius: 6px; padding: 0 5px; }
+@media (max-width: 899px) {
+  .rs-badge { font-size: 9.5px; padding: 1px 5px 2px; border-width: 1.5px; border-radius: 8px; }
+  .rs-badge-pop { font-size: 9px; }
+  .rs-badge-pop b { font-size: 9px; }
+  .rs-badge-alerte { font-size: 8.5px; }
+}
+/* Tableau et courbes des populations */
+.rs-populations { margin-top: 8px; display: grid; gap: 8px; }
+.rs-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; background: #fff; border-radius: 10px; overflow: hidden; }
+.rs-table caption { text-align: left; font-weight: 700; font-size: 0.82rem; padding: 0 0 4px; color: #0a2257; }
+.rs-table th, .rs-table td { padding: 3px 6px; border-bottom: 1px solid #e6ecf5; text-align: right; }
+.rs-table th[scope='row'], .rs-table thead th:first-child { text-align: left; font-weight: 600; }
+.rs-table thead th { font-size: 0.72rem; color: #51607a; font-weight: 600; }
+.rs-table small { color: #6b7790; }
+.rs-table tr.is-baisse .rs-variation, .rs-table tr.is-disparu .rs-variation { color: #c0392b; font-weight: 700; }
+.rs-table tr.is-hausse .rs-variation { color: #17803d; font-weight: 700; }
+.rs-table tr.is-disparu th, .rs-table tr.is-disparu td { color: #9aa3b5; }
+.rs-table tr.is-cible { background: #fff6d6; }
+.rs-observer { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; display: inline-flex; align-items: center; gap: 4px; }
+.rs-observer:hover { color: #1553c1; text-decoration: underline; }
+.rs-observer span[aria-hidden='true']:last-child { font-size: 0.7rem; opacity: 0.7; }
+.rs-prive { color: #c0392b; font-weight: 700; display: block; font-size: 0.7rem; }
+.rs-courbes { margin: 0; background: #fff; border-radius: 10px; padding: 6px; }
+.rs-courbes svg { width: 100%; height: auto; display: block; }
+.rs-courbes-legende { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.74rem; color: #34405a; padding: 2px 4px; }
+.rs-courbes-legende i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.rs-saisons { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rs-saisons .mi-bouton { display: inline-flex; align-items: center; gap: 4px; }
+.rs-saisons .mi-bouton:disabled { opacity: 0.45; cursor: default; }
+.rs-saison { font-weight: 800; color: #0a2257; font-size: 0.82rem; padding: 0 4px; font-variant-numeric: tabular-nums; }
+.rs-saisons--compact .mi-bouton { min-height: 28px; padding: 2px 8px; font-size: 0.76rem; }
+.rs-fil { flex-direction: column; align-items: stretch; gap: 5px; }
+.rs-frise { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.rs-frise i { height: 5px; border-radius: 3px; background: #dfe6f2; }
+.rs-frise i.is-fait { background: #f5b000; }
+.rs-action--disparition.is-on { background: #c0392b; border-color: #c0392b; }
+.rs-action--augmentation.is-on { background: #17803d; border-color: #17803d; }
 .rs-legende { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: 0.85rem; }
 .rs-nom { font-weight: 800; color: #0a2257; background: rgba(255, 255, 255, 0.9); border-radius: 6px; padding: 1px 6px; pointer-events: none; white-space: nowrap; }
 .rs-nom.is-retire { opacity: 0.45; text-decoration: line-through; }

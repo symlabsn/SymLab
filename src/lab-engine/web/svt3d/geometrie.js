@@ -2,7 +2,7 @@
 // brins d'herbe, rochers, reliefs. Les formes sont lisses (normales calculées) et portent des
 // coordonnées de texture, pour recevoir les textures réalistes de textures.js.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { alea, fbm3, lisse } from './bruit';
 
 const V = (p) => (p.isVector3 ? p : new THREE.Vector3(p[0], p[1], p[2]));
@@ -174,8 +174,17 @@ export function rocher(rayon = 1, graine = 1, { aplati = 0.65, detail = 3, rugos
     if (y < -0.15) y = -0.15 + (y + 0.15) * 0.25;
     p.setXYZ(i, x * rayon, y * rayon, z * rayon);
   }
-  geo.computeVertexNormals();
-  return geo;
+  // Sommets soudés (surface lisse, sans facettes) ; coordonnées de texture par projection.
+  geo.deleteAttribute('normal');
+  geo.deleteAttribute('uv');
+  const lisseGeo = mergeVertices(geo);
+  geo.dispose();
+  const q = lisseGeo.attributes.position;
+  const uv = new Float32Array(q.count * 2);
+  for (let i = 0; i < q.count; i++) uv.set([(q.getX(i) + q.getZ(i) * 0.6) / rayon, (q.getY(i) + q.getZ(i) * 0.4) / rayon], i * 2);
+  lisseGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  lisseGeo.computeVertexNormals();
+  return lisseGeo;
 }
 
 /** Profil de largeur (0 à 1) d'une feuille selon sa forme, v de la base (0) à la pointe (1). */
