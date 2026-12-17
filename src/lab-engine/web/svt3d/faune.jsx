@@ -190,17 +190,21 @@ export function mergeSimple(geos) {
   const pos = [];
   const nor = [];
   const uv = [];
+  const col = [];
   const idx = [];
+  // Les couleurs par sommet sont gardées si toutes les géométries en ont.
+  const avecCouleur = geos.length > 0 && geos.every((g) => g.attributes.color);
   let base = 0;
-  for (const g0 of geos) {
-    const g = g0.index ? g0 : g0;
+  for (const g of geos) {
     const p = g.attributes.position;
     const n = g.attributes.normal;
     const u = g.attributes.uv;
+    const c = g.attributes.color;
     for (let i = 0; i < p.count; i++) {
       pos.push(p.getX(i), p.getY(i), p.getZ(i));
       nor.push(n.getX(i), n.getY(i), n.getZ(i));
       uv.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0);
+      if (avecCouleur) col.push(c.getX(i), c.getY(i), c.getZ(i));
     }
     if (g.index) for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i) + base);
     else for (let i = 0; i < p.count; i++) idx.push(i + base);
@@ -211,6 +215,7 @@ export function mergeSimple(geos) {
   r.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   r.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   r.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  if (avecCouleur) r.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   r.setIndex(idx);
   return r;
 }

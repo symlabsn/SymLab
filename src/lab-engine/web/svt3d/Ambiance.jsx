@@ -257,7 +257,7 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
  * une photographie).
  */
 export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair' }) {
-  const tex = useMemo(() => repeter(bois(teinteBois), table[0] / 2.2, table[1] / 2.2), [table, teinteBois]);
+  const tex = useMemo(() => repeter(bois(teinteBois), Math.max(1, table[0] / 0.55), Math.max(0.6, table[1] / 0.55)), [table, teinteBois]);
   const fondTex = useMemo(() => fondSalle(), []);
   return (
     <>
