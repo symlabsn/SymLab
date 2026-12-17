@@ -123,3 +123,28 @@ SVT ou un agent agricole :
   https://lrrd.org/lrrd9/5/fall95.htm
 - Coefficients de l'eau, de la fumure (compost, microdose), de l'ombrière et des conditions d'élevage :
   hypothèses d'ordre de grandeur, sans source précise ; seules les comparaisons qualitatives sont visées.
+
+## 2026-12-17 — SV6-06 courir, voler, nager : vitesses et cadences (recherche web, à vérifier)
+Valeurs utilisées par le modèle `membres-animaux` 2.0.0, toutes **à faire vérifier** par un professeur
+de SVT :
+- Galop : chevaux de concours complet aux Jeux de Séoul (1988), 12,09 m/s, foulée de 6,04 m,
+  2,00 foulées/s → galop 12,1 m/s ; 2 foulées/s. Source :
+  https://madbarn.com/research/gallop-kinematics-of-olympic-three-day-event-horses
+- Pas : 1,37 à 1,82 m/s, foulée de 1,57 à 1,93 m (Clayton, 1995, six chevaux de dressage) → pas
+  1,75 m/s ; 0,95 foulée/s. Source :
+  https://madbarn.com/research/comparison-of-the-stride-kinematics-of-the-collected-medium-and-extended-walks-in-horses
+- Trot : 3,25 à 5,5 m/s sur tapis roulant (chevaux de sang) → trot 3,9 m/s ; 1,4 foulée/s (cadence
+  supposée). Source :
+  https://madbarn.com/research/comparison-of-speed-dependent-time-force-and-spatial-parameters-between-franches-montagnes-and-european-warmblood-horses-walking-and-trotting-on-a-treadmill
+- Nage du cheval : environ 4 km/h au maximum → 1,1 m/s. Source :
+  https://www.horseandhound.co.uk/features/can-horses-swim-750010
+- Pigeon : vols en soufflerie de 6 à 20 m/s ; fréquence de battement à peu près constante quelle que
+  soit la vitesse (Tobalske et Dial, 1996, J. Exp. Biol. 199 : 263-280) → vol battu 17 m/s, vol plané
+  11 m/s ; **7 battements/s = estimation** (ordre de grandeur, non tirée de cette source). Source :
+  https://umimpact.umt.edu/en/publications/flight-kinematics-of-black-billed-magpies-and-pigeons-over-a-wide/
+- Tilapia du Nil : nage soutenue de 1 à 2 longueurs de corps par seconde (juvéniles, Brazilian
+  Archives of Biology and Technology, 2024) → nage lente 1,5 longueur/s (0,45 m/s pour 30 cm) ; nage
+  rapide 4 longueurs/s (1,2 m/s, sprint court, supposé). Source :
+  https://scielo.br/j/babt/a/PSxKsmNGnyKmr54ctxxNVqt/?lang=en
+- Masses et tailles (cheval 450 kg, pigeon 350 g, tilapia 500 g et 30 cm) et longueurs des segments du
+  membre antérieur : ordres de grandeur, sans source unique.

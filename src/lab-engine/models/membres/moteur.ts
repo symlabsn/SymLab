@@ -1,6 +1,22 @@
-/** Moteur « membres et déplacement » branché sur le Scientific Simulation Engine. */
+/** Moteur « déplacement dans trois milieux » branché sur le Scientific Simulation Engine. */
 import type { MoteurSimulation } from '../../core/session';
-import { NOM_APPUI, VERSION_MODELE_MEMBRES, animal, longueur, rapport, texteCm, type Appui, type Atelier } from './modele';
+import {
+  COURT_MILIEU,
+  VERSION_MODELE_MEMBRES,
+  allureDe,
+  animal,
+  cycles,
+  kmh,
+  parCycle,
+  possible,
+  temps,
+  texteKmh,
+  texteM,
+  texteS,
+  type Atelier,
+  type IdAnimal,
+  type Milieu,
+} from './modele';
 
 export interface Diagnostic {
   code: string;
@@ -9,33 +25,65 @@ export interface Diagnostic {
   composants: string[];
 }
 export interface ResultatMembres {
-  animal: string;
-  anterieur: number | null;
-  posterieur: number | null;
-  rapport: number | null;
+  animal: IdAnimal;
+  milieu: Milieu;
+  natif: boolean;
+  possible: boolean;
+  raison: string | null;
+  allure: string | null;
+  /** Vitesse de l'allure (m/s) et en km/h. */
+  vitesse: number | null;
+  kmh: number | null;
+  cadence: number | null;
+  distance: number;
+  /** Chronométrage terminé : temps (s), cycles comptés, distance par cycle (m). */
+  temps: number | null;
+  cycles: number | null;
+  parCycle: number | null;
   diagnostics: Diagnostic[];
 }
 export interface MesureMembres {
-  animal: string;
+  animal: IdAnimal;
   nom: string;
-  anterieur: number | null;
-  posterieur: number | null;
-  rapport: number | null;
-  appui: Appui | null;
+  milieu: Milieu;
+  natif: boolean;
+  possible: boolean;
+  allure: string | null;
+  nomAllure: string | null;
+  distance: number;
+  temps: number | null;
+  cycles: number | null;
+  vitesse: number | null;
+  kmh: number | null;
+  parCycle: number | null;
   texte: string;
 }
 
 export function resoudreMembres(s: Atelier): ResultatMembres {
   const a = animal(s.animal);
-  const r = s.releves[a.id];
-  const ant = r.anterieur ? longueur(a, 'anterieur') : null;
-  const post = r.posterieur ? longueur(a, 'posterieur') : null;
+  const ok = possible(a, s.milieu);
+  const al = allureDe(a, s.milieu, s.allure);
+  const e = s.essai;
+  const fini = !!e && !!al && e.animal === a.id && e.milieu === s.milieu && e.allure === al.id && e.distance === s.distance;
+  const diagnostics: Diagnostic[] = [];
+  if (!ok) diagnostics.push({ code: 'impossible', niveau: 'attention', message: a.impossible[s.milieu] ?? 'Déplacement impossible dans ce milieu.', composants: [`modele-${a.id}`] });
+  else if (!al) diagnostics.push({ code: 'repos', niveau: 'info', message: 'Choisis une allure : l’animal se met en mouvement ; puis chronomètre-le sur la distance choisie.', composants: ['chronometre-piste'] });
+  else if (s.milieu !== a.milieu) diagnostics.push({ code: 'hors-milieu', niveau: 'info', message: `${a.nom} hors de son milieu : il se déplace, mais lentement. Compare avec son allure dans le ${a.milieu === 'terre' ? 'milieu terrestre' : 'milieu aérien'}.`, composants: [`modele-${a.id}`] });
   return {
     animal: a.id,
-    anterieur: ant,
-    posterieur: post,
-    rapport: ant && post ? rapport(a) : null,
-    diagnostics: !ant && !post ? [{ code: 'rien', niveau: 'info', message: 'Pose le mètre ruban le long d’un membre pour le mesurer.', composants: ['metre-ruban'] }] : [],
+    milieu: s.milieu,
+    natif: s.milieu === a.milieu,
+    possible: ok,
+    raison: ok ? null : a.impossible[s.milieu] ?? null,
+    allure: al?.id ?? null,
+    vitesse: al?.vitesse ?? null,
+    kmh: al ? kmh(al.vitesse) : null,
+    cadence: al?.cadence ?? null,
+    distance: s.distance,
+    temps: fini && al ? temps(s.distance, al) : null,
+    cycles: fini && al ? cycles(s.distance, al) : null,
+    parCycle: fini && al ? parCycle(al) : null,
+    diagnostics,
   };
 }
 
@@ -45,9 +93,29 @@ export const moteurMembres: MoteurSimulation<Atelier, ResultatMembres, MesureMem
   resoudre: (montage) => ({ montage, resultat: resoudreMembres(montage), evenements: [] }),
   mesurer: (s, r) => {
     const a = animal(s.animal);
-    const appui = s.releves[a.id].appui;
-    const parts = [r.anterieur != null ? `antérieur ${texteCm(r.anterieur)}` : null, r.posterieur != null ? `postérieur ${texteCm(r.posterieur)}` : null, appui ? NOM_APPUI[appui].split(' (')[0] : null].filter(Boolean);
-    return { animal: a.id, nom: a.nom, anterieur: r.anterieur, posterieur: r.posterieur, rapport: r.rapport, appui, texte: `${a.nom} : ${parts.join(', ') || 'rien mesuré'}` };
+    const al = allureDe(a, s.milieu, s.allure);
+    const v = r.temps != null && r.temps > 0 ? Math.round((r.distance / r.temps) * 100) / 100 : null;
+    let texte: string;
+    if (!r.possible) texte = `${a.nom}, ${COURT_MILIEU[s.milieu].toLowerCase()} : impossible`;
+    else if (!al) texte = `${a.nom}, ${COURT_MILIEU[s.milieu].toLowerCase()} : au repos`;
+    else if (r.temps == null) texte = `${a.nom}, ${al.nom.toLowerCase()} : pas encore chronométré`;
+    else texte = `${a.nom}, ${al.nom.toLowerCase()} : ${texteM(r.distance, 0)} en ${texteS(r.temps)}, soit ${texteKmh(kmh(v ?? 0))}`;
+    return {
+      animal: a.id,
+      nom: a.nom,
+      milieu: s.milieu,
+      natif: r.natif,
+      possible: r.possible,
+      allure: al?.id ?? null,
+      nomAllure: al?.nom ?? null,
+      distance: r.distance,
+      temps: r.temps,
+      cycles: r.cycles,
+      vitesse: v,
+      kmh: v != null ? kmh(v) : null,
+      parCycle: r.cycles ? Math.round((r.distance / r.cycles) * 100) / 100 : null,
+      texte,
+    };
   },
   echantillon: () => ({}),
   annonce: () => '',

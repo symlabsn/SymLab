@@ -629,9 +629,12 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ SVT : membres et déplacement (6e, L6)
   ...(
     [
-      ['modeles-animaux', 'Modèles articulés d’animaux', 'Modèles', 'Modèles schématiques d’un cheval, d’un chien, d’un Homme et d’une grenouille, membres articulés.', 'Comparer la forme des membres.', 'Longueurs de modèles schématiques (ordres de grandeur).', ['Choisis un animal ; lève une patte pour voir les articulations.']],
-      ['metre-ruban', 'Mètre ruban', 'Mètre', 'Ruban souple gradué en centimètres.', 'Mesurer chaque segment d’un membre.', 'Lecture au millimètre près.', ['Suis le membre segment par segment et additionne les longueurs.']],
-      ['loupe', 'Loupe', 'Loupe', 'Lentille grossissante à manche.', 'Observer de près la partie du membre au contact du sol.', 'Grossissement d’environ 3 fois.', ['Approche la loupe de l’objet, puis ton œil de la loupe, jusqu’à voir net.']],
+      ['modele-cheval', 'Cheval articulé (modèle 3D)', 'Cheval', 'Modèle anatomique d’un cheval de 450 kg : pelage, muscles du corps, squelette et membres articulés qui marchent, trottent, galopent et nagent.', 'Observer un animal adapté à la course sur terre ferme.', 'Allures et cadences moyennes de chevaux de sport (ordres de grandeur).', ['Choisis une allure, puis tourne autour du cheval.', 'Couche « Squelette » : la patte avant a un bras, un avant-bras et une main.']],
+      ['modele-pigeon', 'Pigeon biset articulé (modèle 3D)', 'Pigeon', 'Modèle anatomique d’un pigeon de 350 g : plumes, ailes qui battent et se replient, squelette de l’aile, pattes qui marchent.', 'Observer un animal adapté au vol.', 'Vitesses mesurées en soufflerie ; fréquence de battement d’ailes : ordre de grandeur.', ['Fais-le voler (battu) puis planer : compare les ailes.', 'Couche « Organes » : les plumes de l’aile sont portées par la main.']],
+      ['modele-tilapia', 'Tilapia articulé (modèle 3D)', 'Tilapia', 'Modèle anatomique d’un tilapia du Nil de 30 cm : écailles, nageoires à rayons, colonne vertébrale qui ondule.', 'Observer un animal adapté à la nage.', 'Vitesse de nage en longueurs de corps par seconde (ordres de grandeur).', ['Compare la nage lente (nageoires pectorales) et la nage rapide (queue).']],
+      ['piste-essais', 'Berge d’essais', 'Berge', 'Berge du fleuve en coupe : une piste de terre avec des piquets tous les 5 m, l’air au-dessus et l’eau du fleuve.', 'Placer un animal dans un milieu : terre, air ou eau.', 'Pistes de 10, 25, 50 ou 100 m.', ['Choisis le milieu de l’essai ; l’animal y va s’il peut s’y déplacer.']],
+      ['chronometre-piste', 'Chronomètre de piste', 'Chrono', 'Chronomètre au dixième de seconde avec compteur de cycles (foulées, battements).', 'Mesurer le temps d’un parcours et compter les cycles.', 'Lecture au dixième de seconde.', ['Lance le chronomètre, attends l’arrivée, puis enregistre la mesure.']],
+      ['calques-anatomie', 'Calques d’anatomie', 'Calques', 'Trois calques : corps entier, organes locomoteurs colorés, squelette.', 'Isoler les membres, les ailes ou les nageoires.', 'Couleurs : bleu = bras, vert = avant-bras, orange = main ou nageoire caudale.', ['Choisis la couche « Organes », puis « Squelette » pour chaque animal.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
     id,
@@ -642,9 +645,9 @@ export const EQUIPEMENTS: Equipement[] = [
     description,
     fonction,
     proprietes: [],
-    unites: id === 'metre-ruban' ? ['cm'] : [],
+    unites: id === 'chronometre-piste' ? ['s'] : id === 'piste-essais' ? ['m'] : [],
     limites,
-    interactions: ['observer', 'mesurer'],
+    interactions: id.startsWith('modele-') ? ['tourner', 'isoler', 'animer'] : ['observer', 'mesurer'],
     etats: [],
     comportement: 'Calculé par le modèle « membres et déplacement » (src/lab-engine/models/membres).',
     utilisation,
