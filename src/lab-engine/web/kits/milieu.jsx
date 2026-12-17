@@ -80,6 +80,7 @@ function MesuresDirectes({ store }) {
 function Reglages({ store, actions }) {
   const m = useStore(store, (s) => s.montage);
   const choisi = useStore(store, (s) => s.extra.element ?? null);
+  const filtre = useStore(store, (s) => s.extra.filtre ?? null);
   const sel = useStore(store, (s) => s.selection);
   return (
     <div className="rg">
@@ -87,13 +88,24 @@ function Reglages({ store, actions }) {
         <p className="gd-note">
           Station : <strong>{NOM_STATION[m.station]}</strong>. Classe chaque élément trouvé.
         </p>
+        <div className="mi-filtre" role="group" aria-label="Surligner dans la scène">
+          <span>Surligner :</span>
+          {[[null, 'rien'], ...Object.entries(NOM_CATEGORIE)].map(([c, nom]) => (
+            <button key={c ?? 'rien'} type="button" className={`mi-bouton${filtre === c ? ' is-on' : ''}`} data-filtre={c ?? 'rien'} aria-pressed={filtre === c} onClick={() => actions.filtrer(c)}>
+              {nom}
+            </button>
+          ))}
+        </div>
         <ul className="mi-liste">
           {presents(m).map((e) => (
             <li key={e.id} className={`mi-ligne${e.id === choisi ? ' is-choisi' : ''}`} data-element={e.id}>
-              <span className="mi-nom">
+              <button type="button" className="mi-nom" data-observer={e.id} onClick={() => actions.choisir(e.id)} title="Observer de près dans la scène">
                 {m.classement[e.id] ? (bienClasse(m, e.id) ? '✓ ' : '✗ ') : ''}
                 {e.nom}
-              </span>
+                <span className="mi-loupe" aria-hidden="true">
+                  🔍
+                </span>
+              </button>
               <span className="mi-choix">
                 {Object.entries(NOM_CATEGORIE).map(([c, nom]) => (
                   <button key={c} type="button" className={`mi-bouton${m.classement[e.id] === c ? ' is-on' : ''}`} data-classer={`${e.id}:${c}`} onClick={() => actions.classer(e.id, c)}>

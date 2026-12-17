@@ -583,7 +583,10 @@
 .mi-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .mi-ligne { display: grid; gap: 4px; padding: 6px 8px; border-radius: 8px; background: #f5f8fd; }
 .mi-ligne.is-choisi { outline: 2px solid #1553c1; }
-.mi-nom { font-weight: 700; color: #0a2257; }
+.mi-nom { font: inherit; font-weight: 700; color: #0a2257; background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; min-height: 28px; }
+.mi-nom:hover { color: #1553c1; text-decoration: underline; }
+.mi-loupe { font-size: 0.8rem; opacity: 0.7; }
+.mi-filtre { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 8px; font-size: 0.82rem; font-weight: 700; color: #0a2257; }
 .mi-choix { display: flex; flex-wrap: wrap; gap: 4px; }
 .mi-bouton { border: 1px solid #9fb6d6; background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; cursor: pointer; min-height: 32px; }
 .mi-bouton.is-on { background: #1553c1; color: #fff; border-color: #1553c1; }
@@ -658,3 +661,23 @@
 .er-icone--arrosoir { background: radial-gradient(circle at 50% 60%, #4f8fc0 0 38%, transparent 40%); }
 .er-icone--ventilateur { background: conic-gradient(#9aa4b8 0 20%, transparent 20% 33%, #9aa4b8 33% 53%, transparent 53% 66%, #9aa4b8 66% 86%, transparent 86%); border-radius: 50%; }
 .er-icone--regle-plants { background: repeating-linear-gradient(0deg, #f6c75a 0 3px, #0a2257 3px 4px); }
+
+/* ——— Scènes 3D réalistes des ateliers de SVT ——— */
+.sv-toile { position: absolute; inset: 0; }
+.sv-toile canvas { display: block; }
+.sv-etiquette {
+  pointer-events: none; white-space: nowrap; transform: translateY(-50%);
+  padding: 4px 10px; border-radius: 999px; font: 700 12px/1.2 var(--font-sans, 'Lato', system-ui, sans-serif);
+  color: #0a2257; background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(10, 34, 87, 0.12);
+  box-shadow: 0 4px 14px rgba(10, 34, 87, 0.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.sv-etiquette--survol { background: rgba(10, 34, 87, 0.82); color: #fff; border-color: transparent; }
+.sv-etiquette--station { background: #1553c1; color: #fff; border-color: transparent; font-size: 12.5px; }
+.sv-etiquette--valeur { background: #0d2a22; color: #7df0c8; font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; }
+.sv-etiquette.mi-tag { padding: 2px 8px; font-size: 14px; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+.sv-etiquette.mi-tag--juste { background: #2fa84f; }
+.sv-etiquette.mi-tag--faux { background: #c0392b; }
+.sv-etiquette.mi-tag--vide, .sv-etiquette.mi-tag.is-choisi { background: #1553c1; }
+@media (max-width: 899px) {
+  .sv-etiquette { font-size: 11px; padding: 3px 8px; }
+}

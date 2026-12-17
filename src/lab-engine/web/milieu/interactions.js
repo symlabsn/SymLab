@@ -25,6 +25,9 @@ export function creerInteractions(store) {
       if (e.station !== m().station) get().modifier((x) => M.aller(x, e.station));
       get().ui({ extra: { ...get().extra, element: id } });
     },
+    filtrer(c) {
+      get().ui({ extra: { ...get().extra, filtre: c } });
+    },
     classer(id, c) {
       get().modifier((x) => M.classer(x, id, c));
       const e = M.element(id);
