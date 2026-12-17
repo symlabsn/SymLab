@@ -36,7 +36,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `inventaire-milieu-6e` | 6e | SVT L1 Les composantes de l’environnement | inventaire-milieu 1.0.0 | brouillon |
 | `boite-choix-6e` | 6e | SVT L2 Classification et répartition des êtres vivants | boite-choix 1.0.0 | brouillon |
 | `reseau-alimentaire-6e` | 6e | SVT L3 Les relations dans l’environnement | reseau-alimentaire 1.0.0 | brouillon |
-| `bacs-culture-6e` | 6e | SVT L5 Amélioration de la production d’aliments | bacs-culture 1.0.0 | brouillon |
+| `bacs-culture-6e` | 6e | SVT L5 Amélioration de la production d’aliments | bacs-culture 2.0.0 (mini-ferme) | brouillon |
 | `membres-deplacement-6e` | 6e | SVT L6 Déplacement chez les animaux | membres-animaux 1.0.0 | brouillon |
 | `cellules-microscope-6e` | 6e | SVT L7 Cellule et division cellulaire | microscope-optique 1.0.0 | brouillon |
 | `germination-6e` | 6e | SVT L8 Comment obtenir une nouvelle plante | germination 1.0.0 | brouillon |
