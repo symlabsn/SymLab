@@ -398,6 +398,94 @@ export function papierFiltre() {
   }, { relief: 1 });
 }
 
+// ——— Mini-ferme : sol craquelé, palissade en tiges de mil (crinting), fane, filet d'ombrage ———
+
+/** Sol sableux desséché, fendillé en plaques (parcelle jamais arrosée). */
+export function solCraquele() {
+  const A = rgb('#d9bd8e');
+  const B = rgb('#c4a170');
+  const S = rgb('#6d5234');
+  return fabriquer('sol-craquele', (u, v, o) => {
+    const n = fbm2(u * 5, v * 5, { periode: 5, octaves: 4 });
+    const [d1, d2] = worley2(u * 9 + fbm2(u * 20, v * 20, { periode: 20, octaves: 2 }) * 0.25, v * 9, 9, 11);
+    const fente = lisse(0.09, 0.02, d2 - d1);
+    const g = perlin2(u * 110, v * 110, 110, 110);
+    let c = mix(A, B, lisse(-0.5, 0.5, n));
+    c = mix(c, [c[0] * 1.06, c[1] * 1.05, c[2] * 1.03], lisse(0.25, 0.0, d1) * 0.4);
+    c = mix(c, S, fente * 0.85);
+    if (g > 0.45) c = mix(c, [0.95, 0.9, 0.8], 0.35);
+    o.c = c;
+    o.h = 0.55 + n * 0.15 - fente * 0.5 + lisse(0.5, 0, d1) * 0.08;
+    o.r = 0.97;
+  }, { relief: 2.6 });
+}
+
+/** Palissade en tiges de mil serrées (crinting), liées par des cordes horizontales. u : le long. */
+export function crinting() {
+  const T = rgb('#c9ad74');
+  const S = rgb('#8c703f');
+  const C = rgb('#6b5434');
+  return fabriquer('crinting', (u, v, o) => {
+    const x = u * 64;
+    const k = Math.floor(x);
+    const f = x - k;
+    const id = (Math.sin(k * 12.9898) * 43758.5453) % 1;
+    const tige = Math.sin(Math.PI * f);
+    const noeud = lisse(0.06, 0.0, Math.abs(((v * 3 + Math.abs(id) * 0.7) % 1) - 0.5) - 0.42);
+    let c = mix(T, S, 0.25 + Math.abs(id) * 0.5 - tige * 0.25);
+    c = mix(c, S, noeud * 0.5 + lisse(0.25, 0, tige) * 0.6);
+    const corde = [0.22, 0.75].some((y) => Math.abs(v - y) < 0.012 + 0.004 * Math.sin(u * 300));
+    if (corde) c = C;
+    c = mix(c, [c[0] * 0.8, c[1] * 0.78, c[2] * 0.75], lisse(0.6, 1, v) * 0.35);
+    o.c = c;
+    o.h = corde ? 0.95 : 0.3 + tige * 0.5 - noeud * 0.1;
+    o.r = 0.85;
+  }, { relief: 3 });
+}
+
+/** Fane d'arachide séchée (tiges et feuilles emmêlées) ; `riche` ajoute son et tourteau. */
+export function fane(riche = false) {
+  const V = rgb('#8a8a4a');
+  const J = rgb('#b49a5c');
+  const B = rgb('#6e5534');
+  const SON = rgb('#d8c08e');
+  const TOU = rgb('#7a5432');
+  return fabriquer(`fane-${riche ? 'ration' : 'seule'}`, (u, v, o) => {
+    const a = perlin2(u * 26 + v * 9, v * 26 - u * 11, 26, 26);
+    const b = perlin2(u * 34 - v * 13, v * 30 + u * 7, 34, 30);
+    const brins = Math.max(lisse(0.05, 0.0, Math.abs(a)), lisse(0.05, 0.0, Math.abs(b)) * 0.8);
+    const f = fbm2(u * 8, v * 8, { periode: 8, octaves: 4 });
+    let c = mix(V, J, lisse(-0.4, 0.5, f));
+    c = mix(c, B, (1 - brins) * 0.45);
+    let h = 0.35 + brins * 0.5 + f * 0.1;
+    if (riche) {
+      const [d1, , id] = worley2(u * 22, v * 22, 22, 4);
+      if (id < 0.55) {
+        const k = lisse(0.32, 0.18, d1);
+        c = mix(c, id < 0.25 ? TOU : SON, k);
+        h += k * 0.4;
+      }
+    }
+    o.c = c;
+    o.h = h;
+    o.r = 0.9;
+  }, { relief: 2.4 });
+}
+
+/** Filet d'ombrage vert tissé (transparent entre les mailles). */
+export function filetOmbrage() {
+  return fabriquer('filet-ombrage', (u, v, o) => {
+    const x = (u * 96) % 1;
+    const y = (v * 96) % 1;
+    const fil = Math.max(lisse(0.32, 0.12, Math.abs(x - 0.5)), lisse(0.32, 0.12, Math.abs(y - 0.5)));
+    const n = fbm2(u * 6, v * 6, { periode: 6, octaves: 3 });
+    o.c = [0.12 + n * 0.03, 0.32 + n * 0.05, 0.16];
+    o.a = 0.25 + fil * 0.7;
+    o.h = 0.4 + fil * 0.5;
+    o.r = 0.8;
+  }, { relief: 1.2 });
+}
+
 // ——— Toiles de fond peintes (flou de profondeur, comme une photo) ——————————————————————
 
 /**

@@ -105,3 +105,21 @@ recherche et le laboratoire, et n'en affichera plus pour la suite.
 Trace : cette relecture est celle du porteur du projet ; elle n'est pas enregistrée comme relecture
 scientifique ou pédagogique d'un enseignant de la matière. Les statuts internes des chapitres
 (`interactive_draft`) ne changent donc pas ; seul leur affichage est retiré.
+
+## 2026-12-17 — SV6-05 mini-ferme : ordres de grandeur sénégalais (recherche web, à vérifier)
+Valeurs utilisées par le modèle `bacs-culture` 2.0.0, toutes **à faire vérifier** par un professeur de
+SVT ou un agent agricole :
+- Rendement moyen du mil au Sénégal de l'ordre de **750 kg/ha** (valeur citée dans une étude sur les
+  rendements du mil ; 834 kg/ha à Kolda en 2013 selon l'ANSD citée par la même étude). Sources :
+  https://ajol.info/index.php/ijbcs/article/view/189370/178604 ;
+  https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_6/divers1/07949.pdf
+- Semences améliorées de mil (Souna, Thialack) : rendements supérieurs aux moyennes nationales de 15 %
+  (2014) à 30 % (2015) selon une note du CRES → coefficient 1,25 retenu. Source :
+  https://africaportal.org/wp-content/uploads/2023/06/les_notes_de_politique_du_cres_no.14.pdf
+- Embouche ovine : gains de 75 à 80 g/j en station (béliers Touabire, Sénégal) et 48 g/j en milieu
+  villageois (Buldgen et al., 1992) ; 147 à 175 g/j avec fane d'arachide et tourteau (essai au Mali).
+  Retenu : 30 g/j (pâturage seul de saison sèche, supposé), 75 g/j (fane), 150 g/j (ration d'embouche).
+  Sources : https://revues.cirad.fr/index.php/REMVT/article/download/8926/8920/8927 ;
+  https://lrrd.org/lrrd9/5/fall95.htm
+- Coefficients de l'eau, de la fumure (compost, microdose), de l'ombrière et des conditions d'élevage :
+  hypothèses d'ordre de grandeur, sans source précise ; seules les comparaisons qualitatives sont visées.
