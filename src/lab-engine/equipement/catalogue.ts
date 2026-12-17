@@ -731,6 +731,34 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/choix/Scene3D.jsx', vue2d: 'src/lab-engine/web/choix/Vue2D.jsx' },
     modele: 'boite-choix',
   })),
+  // ------------------------------------------------------------------ SVT : collection naturaliste (6e, L2)
+  ...(
+    [
+      ['collection-naturaliste', 'Collection naturaliste', 'Collection', 'Boîte vitrée à compartiments contenant des spécimens d’animaux du Sénégal (modèles).', 'Observer, comparer et classer des animaux.', 'Dix spécimens représentatifs ; ce sont des modèles, aucun animal n’est prélevé.', ['Touche un spécimen pour le poser sur le plateau d’observation.'], ['Dans la nature, on observe les animaux sans les tuer ni les garder.']],
+      ['loupe-collection', 'Loupe éclairante', 'Loupe', 'Loupe à grossissement × 3 avec éclairage annulaire.', 'Voir les caractères qui servent à classer : revêtement, pattes, antennes, nageoires.', 'Grossissement simulé.', ['Allume la loupe : les caractères visibles s’affichent sur le spécimen.'], []],
+      ['radiographie', 'Radiographie', 'Radio', 'Image aux rayons X qui montre le squelette interne.', 'Savoir si l’animal a une colonne vertébrale.', 'Image simulée ; en classe on utilise des photos de radiographies.', ['Active la radiographie : le corps devient transparent, le squelette apparaît.'], []],
+      ['cle-determination', 'Clé de détermination', 'Clé', 'Suite de questions à deux réponses (oui / non) qui mène au groupe de l’animal.', 'Identifier le groupe d’un animal pas à pas.', 'Clé simplifiée : dix groupes du programme de 6e.', ['Réponds à chaque question en observant le spécimen.'], []],
+      ['maquette-milieux', 'Maquette des milieux', 'Milieux', 'Plateau avec cinq milieux : mare, fleuve, sol humide, savane sèche, arbre.', 'Placer chaque animal là où il vit.', 'Un animal peut vivre dans plusieurs milieux.', ['Choisis le milieu du spécimen posé.'], []],
+    ] as [string, string, string, string, string, string, string[], string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation, securite]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · classification des êtres vivants',
+    description,
+    fonction,
+    proprietes: [],
+    unites: [],
+    limites,
+    interactions: ['observer', 'répondre', 'placer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « collection naturaliste » (src/lab-engine/models/classification).',
+    utilisation,
+    securite,
+    visuel: { vue3d: 'src/lab-engine/web/classification/Scene3D.jsx', vue2d: 'src/lab-engine/web/classification/Vue2D.jsx' },
+    modele: 'cle-determination',
+  })),
   // ------------------------------------------------------------------ SVT : inventaire d'un milieu (6e, L1)
   ...(
     [
