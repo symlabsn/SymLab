@@ -682,8 +682,9 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ SVT : réseau alimentaire (6e, L3)
   ...(
     [
-      ['cartes-savane', 'Cartes des êtres vivants de la savane', 'Cartes', 'Huit êtres vivants : herbe, mil, criquet, souris, poule, margouillat, serpent, épervier.', 'Représenter les maillons des chaînes alimentaires.', 'Savane simplifiée, régimes réduits à l’essentiel.', ['Vert : producteur ; jaune : herbivore ; orange : omnivore ; rouge : carnivore.']],
-      ['fleches', 'Flèches « est mangé par »', 'Flèches', 'Flèches à poser du mangé vers le mangeur.', 'Écrire les relations alimentaires.', 'Seules les relations réelles de cette savane sont acceptées.', ['Touche d’abord le mangé, puis le mangeur.']],
+      ['cartes-savane', 'Les êtres vivants de la savane', 'Êtres vivants', 'Neuf êtres vivants : herbe, mil, criquet, souris, poule, margouillat, serpent, épervier, et les décomposeurs du sol (champignons, bactéries, termites).', 'Représenter les maillons des chaînes alimentaires et du recyclage de la matière.', 'Savane simplifiée, régimes réduits à l’essentiel. Les petits animaux sont agrandis pour être vus.', ['Vert : producteur ; jaune : herbivore ; orange : omnivore ; rouge : carnivore ; brun : décomposeur.']],
+      ['fleches', 'Flèches de la matière', 'Flèches', 'Flèches à poser du mangé vers le mangeur (bleu), des restes vers les décomposeurs (brun), des décomposeurs vers les végétaux (vert, sels minéraux).', 'Écrire les relations alimentaires et le recyclage.', 'Seules les relations réelles de cette savane sont acceptées.', ['Touche d’abord le mangé (ou les restes), puis le mangeur.']],
+      ['compteur-populations', 'Compteur de populations', 'Populations', 'Effectif estimé de chaque population sur 1 km² de savane, saison après saison (tonnes pour l’herbe, le mil et les décomposeurs).', 'Suivre la cascade d’effets quand une population disparaît, diminue ou augmente.', 'Effectifs fictifs d’ordre de grandeur plausible ; modèle très simplifié (ni pluies, ni migrations, ni maladies).', ['Choisis une situation ou une action sur une population, puis fais passer les saisons.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
     id,
