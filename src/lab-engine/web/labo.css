@@ -503,7 +503,47 @@
   display: inline-block; padding: 2px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none;
   background: rgba(255, 255, 255, 0.9); color: #0a2257; font-size: 11px; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-.am-horloge3d { font-size: 12px; }
+.sv-etiquette.am-horloge3d { font-size: 12px; background: #0a2257; color: #fff; border-color: transparent; }
+.am-icone--cloche-verre { background: radial-gradient(ellipse 34% 44% at 50% 58%, #dcecf7 0 96%, transparent 100%), #3a4658; }
+.am-icone--potasse { background: radial-gradient(circle at 35% 60%, #fff 0 14%, transparent 16%), radial-gradient(circle at 60% 55%, #fff 0 14%, transparent 16%), radial-gradient(circle at 50% 72%, #fff 0 14%, transparent 16%), #3a4658; }
+.am-icone--bicarbonate-co2 { background: radial-gradient(circle at 40% 40%, #fff 0 8%, transparent 10%), radial-gradient(circle at 60% 30%, #fff 0 6%, transparent 8%), linear-gradient(180deg, #3a4658 0 45%, #e8edf2 45%); }
+.am-icone--capteur-co2 { background: linear-gradient(90deg, transparent 44%, #9aa4ad 44% 56%, transparent 56%), linear-gradient(180deg, #0b1726 0 40%, #3a4658 40%); }
+.am-capteurs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.am-capteur { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px solid #dbe4f1; border-top: 4px solid var(--am-cloche); }
+.am-capteur-titre { margin: 0; font-weight: 800; color: var(--am-cloche); font-size: 0.84rem; }
+.am-capteur-valeur { font-weight: 800; font-size: 1.25rem; color: #0a2257; font-variant-numeric: tabular-nums; }
+.am-capteur-valeur small { font-size: 0.72rem; font-weight: 700; color: #51607a; }
+.am-capteur-ligne { font-size: 0.78rem; color: #34405a; }
+.am-capteur-cond { color: #6a778c; font-size: 0.72rem; }
+.am-courbes { margin: 0; background: #fff; border-radius: 10px; padding: 6px; border: 1px solid #e3e9f4; }
+.am-courbes svg { width: 100%; height: auto; display: block; }
+.am-courbes-legende { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.74rem; color: #34405a; padding: 2px 4px; }
+.am-courbes-legende i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.am-courbes-legende i.am-tirets { background: repeating-linear-gradient(90deg, #9fb3d6 0 4px, transparent 4px 7px); }
+.am-cloches { display: flex; flex-direction: column; gap: 0; }
+.am-cloche { border-left: 4px solid var(--am-cloche); }
+.am-cloche .rg-label { color: var(--am-cloche); }
+.am-facteur { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 6px; }
+.am-facteur-nom { font-size: 0.8rem; font-weight: 700; color: #34405a; }
+.am-fil { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+.am-fil .lb-btn { display: inline-flex; align-items: center; gap: 4px; pointer-events: auto; }
+.am-ecran { font: 700 9px/1 'DejaVu Sans Mono', Menlo, monospace; fill: #7df0c8; }
+.am-schema-titre { font: 700 9px/1 system-ui, sans-serif; fill: #0a2257; }
+.sv-etiquette.am-tag { font-size: 11px; padding: 2px 7px; background: rgba(255, 255, 255, 0.92); }
+.sv-etiquette.am-tag--co2 { background: #3d4450; color: #fff; border-color: transparent; }
+.sv-etiquette.am-tag--o2 { background: #7cc8ff; color: #062a4a; border-color: transparent; }
+.sv-etiquette.am-tag--eau { background: #2f8fff; color: #fff; border-color: transparent; }
+.sv-etiquette.am-plaque { font-weight: 800; color: #fff; border-color: transparent; }
+.sv-etiquette.am-plaque--A { background: #1d6ff2; }
+.sv-etiquette.am-plaque--B { background: #d9480f; }
+.sv-etiquette.am-conditions { font-size: 11px; padding: 2px 8px; background: rgba(255, 255, 255, 0.88); color: #34405a; }
+.sv-etiquette.am-poste { font-size: 11px; padding: 2px 8px; background: rgba(255, 255, 255, 0.92); color: #0a2257; }
+.sv-etiquette.am-poste.is-fait { background: #2fa84f; color: #fff; border-color: transparent; }
+.sv-etiquette.am-poste--petri { background: #0a2257; color: #fff; border-color: transparent; }
+@media (max-width: 899px) {
+  .sv-etiquette.am-conditions { display: none; }
+  .sv-etiquette.am-poste, .sv-etiquette.am-tag { font-size: 10px; padding: 2px 6px; }
+}
 .am-lecture { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #dbe4f1; }
 .am-lecture ul { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .am-lecture li { display: grid; grid-template-columns: 22px 1fr; gap: 0 8px; align-items: center; font-size: 0.86rem; }

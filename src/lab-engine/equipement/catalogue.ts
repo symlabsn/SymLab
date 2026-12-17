@@ -991,8 +991,12 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ SVT : amidon d'une feuille (6e)
   ...(
     [
-      ['plante-panachee', 'Plante verte à feuilles panachées', 'Plante en pot (par exemple un géranium panaché) dont les feuilles ont un centre vert et une bordure blanche, sans chlorophylle.', 'Comparer une partie verte et une partie sans chlorophylle d’une même feuille.', ['Arrose-la la veille ; manipule les feuilles sans les froisser.'], []],
-      ['lampe-eclairage', 'Lampe d’éclairage', 'Lampe placée au-dessus de la plante.', 'Éclairer la plante pendant une durée choisie.', ['Allume la lampe puis fais passer le temps : seules les feuilles encore sur la plante reçoivent la lumière.'], ['Ne touche pas l’ampoule chaude.']],
+      ['plante-panachee', 'Plante verte à feuilles panachées', 'Plante en pot (un géranium panaché) dont les feuilles ont un centre vert et une bordure blanche, sans chlorophylle. Ses racines, couvertes de poils absorbants, puisent l’eau et les sels minéraux du sol.', 'Comparer une partie verte et une partie sans chlorophylle d’une même feuille ; observer les racines.', ['Arrose-la la veille ; manipule les feuilles sans les froisser.', 'Pour voir les racines, sors la motte du pot sans l’abîmer.'], []],
+      ['cloche-verre', 'Cloche en verre sur plaque', 'Cloche de verre d’environ 20 L posée sur une plaque de verre graissée : l’air y est enfermé.', 'Contrôler l’air que respire la plante (normal, sans CO₂ ou enrichi en CO₂).', ['Graisse le bord de la plaque pour que la cloche ferme bien ; on la soulève pour changer l’air.'], ['Verre fragile : soulève-la à deux mains.']],
+      ['lampe-eclairage', 'Lampe d’éclairage réglable', 'Lampe placée au-dessus de chaque cloche, réglable de 0 à 100 %.', 'Éclairer la plante avec une intensité et une durée choisies.', ['Règle la lampe puis fais passer le temps : seules les feuilles encore sur la plante reçoivent la lumière.'], ['Ne touche pas l’ampoule chaude.']],
+      ['potasse', 'Coupelle de potasse', 'Pastilles de potasse (hydroxyde de potassium) dans une coupelle.', 'Absorber le dioxyde de carbone de l’air de la cloche : la plante en est privée.', ['Pose la coupelle à côté du pot, puis referme la cloche.'], ['Corrosive : manipulée par l’enseignant, avec des gants et des lunettes.']],
+      ['bicarbonate-co2', 'Bécher de bicarbonate et de vinaigre', 'Petit bécher où le bicarbonate de sodium et le vinaigre dégagent du dioxyde de carbone.', 'Enrichir en CO₂ l’air de la cloche (environ 1 200 ppm au départ).', ['Pose le bécher sous la cloche, verse le vinaigre, referme aussitôt.'], []],
+      ['capteur-co2', 'Capteur de dioxyde de carbone', 'Sonde glissée dans le bouchon de la cloche, reliée à une console qui trace la courbe.', 'Mesurer la teneur en CO₂ de l’air de la cloche, en ppm (parties par million).', ['Lis la valeur et la courbe sur la console ; l’air extérieur contient environ 420 ppm.'], []],
       ['cache-aluminium', 'Cache en papier aluminium', 'Bande de papier aluminium pliée sur les deux faces d’une feuille.', 'Priver de lumière une partie de la feuille.', ['Pose le cache avant d’éclairer la plante ; il doit couvrir les deux faces.'], []],
       ['bain-alcool', 'Bécher d’eau bouillante et alcool chaud au bain-marie', 'Bécher d’eau bouillante et tube d’alcool (éthanol) chauffé au bain-marie.', 'Tuer les cellules (eau bouillante) puis dissoudre la chlorophylle (alcool chaud) : la feuille se décolore.', ['Plonge la feuille 1 minute dans l’eau bouillante, puis dans l’alcool chaud jusqu’à ce qu’elle blanchisse, puis rince-la.'], ['L’alcool est inflammable : il se chauffe au bain-marie, jamais sur la flamme. Manipulation faite par l’enseignant en classe.']],
       ['eau-iodee', 'Eau iodée', 'Solution brun-jaune de diiode.', 'Révéler l’amidon : il devient bleu-noir au contact de l’eau iodée.', ['Étale la feuille décolorée dans une boîte de Petri et recouvre-la d’eau iodée ; observe après une minute.'], ['Tache la peau et les vêtements : porte une blouse.']],
@@ -1007,13 +1011,13 @@ export const EQUIPEMENTS: Equipement[] = [
     fonction,
     proprietes: [],
     unites: [],
-    limites: 'Modèle qualitatif : durées indicatives (48 h d’obscurité, au moins 4 h d’éclairement).',
+    limites: 'Modèle semi-quantitatif : durées indicatives (48 h d’obscurité, environ 4 h d’éclairement), CO₂ indicatif pour une cloche de 20 L.',
     interactions: ['utiliser'],
     etats: [],
-    comportement: 'Calculé par le modèle « amidon d’une feuille » (src/lab-engine/models/amidon).',
+    comportement: 'Calculé par le modèle « plante sous cloche » (src/lab-engine/models/amidon).',
     utilisation,
     securite,
-    visuel: { vue3d: null, vue2d: 'src/lab-engine/web/amidon/Paillasse2D.jsx' },
+    visuel: { vue3d: 'src/lab-engine/web/amidon/Scene3D.jsx', vue2d: 'src/lab-engine/web/amidon/Paillasse2D.jsx' },
     modele: 'amidon-feuille',
   })),
   // ------------------------------------------------------------------ Chimie

@@ -233,7 +233,7 @@ export function feuille({ longueur = 1, largeur = 0.4, forme = 'ovale', courbure
 }
 
 /** Feuille ronde (géranium, nénuphar) : disque festonné, avec ou sans échancrure. */
-export function feuilleRonde({ rayon = 0.5, festons = 0, profondeur = 0.08, echancrure = 0, bombe = 0.08, segR = 6, segA = 40 } = {}) {
+export function feuilleRonde({ rayon = 0.5, festons = 0, profondeur = 0.08, echancrure = 0, bombe = 0.08, segR = 6, segA = 40, ondulation = 0 } = {}) {
   const pos = [0, bombe * rayon, 0];
   const uv = [0.5, 0.5];
   const debut = echancrure / 2;
@@ -243,7 +243,7 @@ export function feuilleRonde({ rayon = 0.5, festons = 0, profondeur = 0.08, echa
     for (let j = 0; j <= segA; j++) {
       const a = debut + (j / segA) * (fin - debut);
       const r = rayon * f * (1 - (festons ? profondeur * (0.5 - 0.5 * Math.cos(a * festons)) : 0));
-      const y = bombe * rayon * (1 - f * f) - 0.03 * rayon * Math.sin(a * 3) * f;
+      const y = bombe * rayon * (1 - f * f) - 0.03 * rayon * Math.sin(a * 3) * f + ondulation * rayon * f * f * Math.sin(a * (festons || 6) + 0.6);
       pos.push(Math.cos(a) * r, y, Math.sin(a) * r);
       uv.push(0.5 + (Math.cos(a) * f) / 2, 0.5 + (Math.sin(a) * f) / 2);
     }
