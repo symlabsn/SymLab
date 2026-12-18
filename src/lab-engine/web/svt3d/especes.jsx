@@ -16,6 +16,7 @@ import { attribuerReflet, materiauPlumage } from './peaux';
 import { lierOs, useSculpture } from './sculpture/charger';
 import { OS_CLOPORTE } from './sculpture/cloporte';
 import { OEIL as OEIL_CRIQUET, OS_CRIQUET } from './sculpture/criquet';
+import { OS_ARAIGNEE, YEUX as YEUX_ARAIGNEE } from './sculpture/araignee';
 
 const oeil = (r, couleur = '#0b0b0b') => (
   <>
@@ -375,8 +376,51 @@ function CriquetProcedural(props) {
 
 // ——— Araignée ———————————————————————————————————————————————————————————————————————————
 
-/** Araignée (≈ 2 cm de corps) : céphalothorax, abdomen à chevrons, 8 pattes annelées. */
+let araiPartagee = null;
+function preparerAraignee(donnees) {
+  if (araiPartagee?.donnees === donnees) return araiPartagee;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_ARAIGNEE).indexOf(n) + 1);
+  // Yeux : lisses et très brillants.
+  attribuerReflet(geo, (x, y, z) => {
+    let p = 0;
+    for (const [c, r] of YEUX_ARAIGNEE) p = Math.max(p, lisse(r * 1.5, r * 1.05, Math.hypot(x - c[0], y - c[1], Math.abs(z) - c[2])));
+    return [0, p];
+  });
+  araiPartagee = {
+    donnees,
+    geo,
+    poils: materiauPlumage({ motif: 'poils', echelle: 160, force: 0.35, bosse: 0.5, roughness: 0.82, sheen: 0.45, sheenRoughness: 0.45, sheenColor: new THREE.Color('#b39c78') }),
+  };
+  return araiPartagee;
+}
+
+/** Araignée-loup (corps ≈ 2,3 cm) sculptée : huit yeux, pattes annelées, abdomen marqué ; elle respire. */
 export function Araignee(props) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('araignee');
+  const modele = useMemo(() => {
+    if (!donnees) return null;
+    const p = preparerAraignee(donnees);
+    const oss = new Ossature();
+    oss.os('racine', null, [0, 0, 0]);
+    oss.os('corps', 'racine', OS_ARAIGNEE.corps);
+    oss.os('abdomen', 'corps', OS_ARAIGNEE.abdomen);
+    oss.finir();
+    const groupe = new THREE.Group();
+    groupe.add(oss.liste[0], oss.peau(p.geo, p.poils));
+    return { groupe, os: oss.par };
+  }, [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const b = anime ? Math.sin(TEMPS.value * 2.2) : 0;
+    modele.os.abdomen.scale.set(1 + b * 0.012, 1 + b * 0.02, 1 + b * 0.015);
+  });
+  if (erreur) return <AraigneeProcedurale {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
+/** Araignée en primitives, affichée si le modèle sculpté ne se charge pas. */
+function AraigneeProcedurale(props) {
   const geos = useMemo(() => {
     const ceph = new THREE.SphereGeometry(1, 24, 16);
     ceph.scale(0.0046, 0.0028, 0.0039);
