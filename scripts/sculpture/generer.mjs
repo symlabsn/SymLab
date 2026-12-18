@@ -25,6 +25,16 @@ console.log(`grille ${G.nx}×${G.ny}×${G.nz}, ${G.exacts} points exacts, ${((Da
 let { positions, indices } = surfaceNets(G);
 console.log(`surface : ${positions.length / 3} sommets, ${indices.length / 3} triangles`);
 projeter(sdf, positions, pas);
+// Pièce posée sur un autre maillage (ailes repliées sur le corps) : triangles cachés dedans retirés.
+if (def.occulteurs && def.cacher !== false) {
+  const dedans = scene(def.occulteurs());
+  const cache = new Uint8Array(positions.length / 3);
+  for (let i = 0; i < cache.length; i++) cache[i] = dedans.d(positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]) < -(def.enfoui ?? 0.0006) ? 1 : 0;
+  const garde = [];
+  for (let t = 0; t < indices.length; t += 3) if (!(cache[indices[t]] && cache[indices[t + 1]] && cache[indices[t + 2]])) garde.push(indices[t], indices[t + 1], indices[t + 2]);
+  indices = Uint32Array.from(garde);
+  console.log(`cachés retirés : ${indices.length / 3} triangles gardés`);
+}
 
 await MeshoptSimplifier.ready;
 await MeshoptEncoder.ready;
@@ -39,7 +49,10 @@ const P = new Float32Array(n * 3);
 for (let i = 0; i < remap.length; i++) if (remap[i] !== 0xffffffff) P.set(positions.subarray(i * 3, i * 3 + 3), remap[i] * 3);
 positions = P;
 const normales = projeter(sdf, positions, pas * 0.5);
-const ao = occlusion(sdf, positions, normales, def.occlusion ?? {});
+// Occlusion : l'animal lui-même, plus d'éventuelles formes voisines (le corps sous une aile repliée).
+const voisins = def.occulteurs ? scene(def.occulteurs()) : null;
+const sdfOmbre = voisins ? { d: (x, y, z) => Math.min(sdf.d(x, y, z), voisins.d(x, y, z)) } : sdf;
+const ao = occlusion(sdfOmbre, positions, normales, def.occlusion ?? {});
 const { si, sw, mats } = influences(sdf.elements, positions, def.os, def.matieres, def.influences ?? {});
 
 // Couleurs (sRGB 0..1) données par l'animal.

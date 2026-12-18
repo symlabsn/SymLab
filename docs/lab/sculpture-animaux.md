@@ -21,11 +21,29 @@ de la terre à modeler, puis transformé en un maillage continu et articulé.
    des pièces fines ajoutées sur l'os de la tête. Le service worker garde les modèles pour l'usage
    hors connexion. Si un modèle manque, l'ancien animal simplifié s'affiche.
 
+### Oiseaux : plumes en couches
+
+- Le plumage n'a pas de coordonnées de texture : `peaux.js` projette un motif de plumes sur trois
+  plans à partir de la position de repos (le motif suit l'oiseau quand il bouge), en relief léger.
+  L'attribut `reflet` dit, sommet par sommet, où le plumage est irisé (cou du pigeon) et où la peau
+  est nue (bec, cire, cercle de l'œil, pattes : plus lisses, sans motif).
+- Une couche de plumes qui épouse le corps se sculpte avec `groupe(formes, { decalage })` : le tronc
+  gonflé de quelques millimètres, coupé (`op: '&'`) par la région que couvre la couche. Les ailes
+  repliées du pigeon sont trois couches étagées (petites et moyennes couvertures, grandes
+  couvertures, secondaires) plus les primaires qui croisent sur la queue.
+- Une pièce posée sur un autre maillage déclare `occulteurs` : ces formes ombrent la pièce
+  (occlusion) et les triangles enfouis dedans sont retirés (`cacher: false` pour une pièce qui
+  bouge, comme l'aile déployée). `occlusion.etalon` corrige l'occlusion des champs approchés.
+- Le pigeon a trois fichiers : le corps (toujours visible), les ailes repliées et la queue fermée
+  (oiseau posé ou qui marche), les ailes déployées (vol). En vol, les rémiges et les rectrices sont
+  des plumes séparées glissées sous les couvertures, dessous plus pâle.
+
 ## Régénérer un animal
 
 ```
 node scripts/sculpture/generer.mjs cheval     # environ 25 s
 node scripts/sculpture/generer.mjs mouton     # environ 15 s
+node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -39,6 +57,8 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | --- | --- | --- | --- |
 | Cheval bai (liste, balzane) | SV6-06 `membres-deplacement-6e` | ≈ 1,52 m au garrot, allures par cinématique inverse | `cheval.bin` (60 000 triangles) |
 | Jeune bélier sahélien (robes blanche, tête brune, pie ; cornes au choix) | SV6-05 `bacs-culture-6e` | ≈ 0,70 m au garrot, embonpoint réglé par le modèle | `mouton.bin` (26 000 triangles) |
+| Pigeon biset « barres bleues » (cou irisé, deux barres noires, pattes rouges) | SV6-06 `membres-deplacement-6e` | ≈ 32 cm du bec au bout de la queue, envergure ≈ 65 cm | `pigeon.bin` (36 000), `pigeon-plis.bin` (16 000), `pigeon-aile.bin` (14 000) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
-individuels), squelette de la couche « squelette » encore schématique.
+individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le
+corps) ; squelette de la couche « squelette » encore schématique.

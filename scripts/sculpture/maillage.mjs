@@ -149,19 +149,27 @@ export function projeter(sdf, positions, h) {
 }
 
 /** Occlusion ambiante tirée du champ de distance (creux, plis, dessous du ventre). */
-export function occlusion(sdf, positions, normales, { pas = 0.03, n = 5, force = 1.6, sol = null } = {}) {
+export function occlusion(sdf, positions, normales, { pas = 0.03, n = 5, force = 1.6, sol = null, etalon = false } = {}) {
   const N = positions.length / 3;
   const ao = new Float32Array(N);
   for (let i = 0; i < N; i++) {
     const [x, y, z] = [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]];
     const [a, b, c] = [normales[i * 3], normales[i * 3 + 1], normales[i * 3 + 2]];
+    // `etalon` : les champs approchés (ellipsoïdes, unions douces, couches gonflées) croissent moins
+    // vite que la vraie distance ; on mesure leur pente juste au-dessus du point pour ne pas
+    // prendre ce défaut pour un creux.
+    let pente = 1;
+    if (etalon) {
+      const e = pas * 0.3;
+      pente = Math.max(0.5, Math.min(1, sdf.d(x + a * e, y + b * e, z + c * e) / e));
+    }
     let occ = 0;
     let w = 1;
     for (let s = 1; s <= n; s++) {
       const hh = pas * s;
       let d = sdf.d(x + a * hh, y + b * hh, z + c * hh);
-      if (sol != null) d = Math.min(d, y + b * hh - sol);
-      occ += (hh - d) * w;
+      if (sol != null) d = Math.min(d, (y + b * hh - sol) * pente);
+      occ += (hh * pente - d) * w;
       w *= 0.7;
     }
     ao[i] = Math.max(0, Math.min(1, 1 - (force * occ) / (pas * 2.2)));
