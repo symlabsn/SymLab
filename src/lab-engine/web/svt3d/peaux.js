@@ -2,7 +2,7 @@
 // à partir de la position de repos (le motif suit l'animal quand il bouge), relief des plumes,
 // reflets irisés et parties nues plus brillantes choisis sommet par sommet ; yeux d'oiseau.
 import * as THREE from 'three';
-import { ecaillesImbriquees, plumage } from './textures';
+import { ecaillesImbriquees, pelage, plumage } from './textures';
 import { lisse, perlin2 } from './bruit';
 
 const VERTEX_DECL = /* glsl */ `
@@ -17,6 +17,9 @@ uniform float echellePlume;
 uniform float forcePlume;
 uniform float bossePlume;
 uniform vec2 anisoPlume;
+uniform vec3 axeBarre;
+uniform vec3 couleurBarre;
+uniform vec4 reglageBarre;
 varying vec2 vReflet;
 varying vec3 vPosP;
 varying vec3 vNorP;
@@ -40,12 +43,15 @@ vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
 `;
 
 /**
- * Plumage (ou écailles) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un motif =
- * 18 rangs de plumes) ; `aniso` étire le motif ; la géométrie doit porter l'attribut `reflet`
- * (x : irisation, y : partie nue).
+ * Plumage (ou écailles, ou poils) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un
+ * motif = 18 rangs de plumes) ; `aniso` étire le motif ; la géométrie doit porter l'attribut
+ * `reflet` (x : irisation, y : partie nue). `barres` : fines barres colorées en travers du
+ * plumage clair (poitrine barrée des rapaces), nettes à toute distance quel que soit le maillage :
+ * { axe (perpendiculaire aux barres), periode (m), couleur (multiplie la teinte), largeur (0..1),
+ * onde (ondulation, en périodes) } ; l'attribut reflet.x marque alors les zones sans barres.
  */
-export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisation = false, aniso = [1, 1], motif = 'plumes', ...reste } = {}) {
-  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : plumage()).map;
+export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisation = false, aniso = [1, 1], motif = 'plumes', barres = null, ...reste } = {}) {
+  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : motif === 'poils' ? pelage() : plumage()).map;
   const m = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.82,
@@ -61,6 +67,12 @@ export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisat
     s.uniforms.forcePlume = { value: force };
     s.uniforms.bossePlume = { value: bosse };
     s.uniforms.anisoPlume = { value: new THREE.Vector2(...aniso) };
+    if (barres) {
+      const a = new THREE.Vector3(...barres.axe).normalize();
+      s.uniforms.axeBarre = { value: a.divideScalar(barres.periode) };
+      s.uniforms.couleurBarre = { value: new THREE.Color(barres.couleur ?? '#d9874f') };
+      s.uniforms.reglageBarre = { value: new THREE.Vector4(barres.largeur ?? 0.4, barres.onde ?? 0.15, barres.seuil ?? 0.3, barres.force ?? 0.85) };
+    }
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>\n${VERTEX_DECL}`)
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvReflet = reflet;\nvPosP = position;\nvNorP = normal;');
@@ -68,7 +80,7 @@ export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisat
       .replace('#include <common>', `#include <common>\n${FRAG_DECL}`)
       .replace(
         '#include <color_fragment>',
-        '#include <color_fragment>\nfloat hP = plumeTri();\nfloat plumeP = 1.0 - vReflet.y;\ndiffuseColor.rgb *= mix(1.0, hP * 1.4, forcePlume * plumeP);',
+        `#include <color_fragment>\nfloat hP = plumeTri();\nfloat plumeP = 1.0 - vReflet.y;\ndiffuseColor.rgb *= mix(1.0, hP * 1.4, forcePlume * plumeP);${barres ? BARRES : ''}`,
       )
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.38, vReflet.y);\nroughnessFactor = mix(roughnessFactor, 0.5, vReflet.x);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = perturbePlume(-vViewPosition, normal, vec2(dFdx(hP), dFdy(hP)) * bossePlume * plumeP, faceDirection);')
@@ -77,10 +89,24 @@ export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisat
         '#include <lights_physical_fragment>\n#ifdef USE_IRIDESCENCE\nmaterial.iridescence *= vReflet.x;\n#endif\n#ifdef USE_SHEEN\nmaterial.sheenColor *= plumeP;\n#endif',
       );
   };
-  m.customProgramCacheKey = () => `plumage-${irisation ? 1 : 0}`;
+  m.customProgramCacheKey = () => `plumage-${irisation ? 1 : 0}-${barres ? 1 : 0}`;
   m.userData.motif = motif;
   return m;
 }
+
+// Barres : seulement sur le plumage clair (la teinte de base dit où), légèrement ondulées, au
+// bord adouci selon la taille du pixel (pas de moiré au loin).
+const BARRES = /* glsl */ `
+{
+  float lumB = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
+  float cB = dot(vPosP, axeBarre) + sin(vPosP.z * 700.0 + vPosP.x * 300.0) * reglageBarre.y;
+  float fB = fract(cB);
+  float wB = max(fwidth(cB) * 1.2, 0.04);
+  float barre = smoothstep(0.0, wB, fB) * smoothstep(reglageBarre.x, reglageBarre.x - wB, fB);
+  barre *= smoothstep(0.12, 0.42, hP) * smoothstep(reglageBarre.z, reglageBarre.z + 0.2, lumB) * plumeP * (1.0 - vReflet.x) * (1.0 - smoothstep(0.35, 0.8, fwidth(cB)));
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * couleurBarre, barre * reglageBarre.w);
+}
+`;
 
 /** Ajoute l'attribut `reflet` : f(x, y, z, i) renvoie [irisation, nu] (position de repos). */
 export function attribuerReflet(g, f = () => [0, 0]) {
