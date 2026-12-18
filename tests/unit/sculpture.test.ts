@@ -9,6 +9,17 @@ import pigeon from '../../src/lab-engine/web/svt3d/sculpture/pigeon.js';
 import pigeonPlis from '../../src/lab-engine/web/svt3d/sculpture/pigeon-plis.js';
 import pigeonAile from '../../src/lab-engine/web/svt3d/sculpture/pigeon-aile.js';
 import tilapia, { osDe } from '../../src/lab-engine/web/svt3d/sculpture/tilapia.js';
+import poule, { OS_POULE } from '../../src/lab-engine/web/svt3d/sculpture/poule.js';
+import epervier, { BRANCHE, OS_EPERVIER } from '../../src/lab-engine/web/svt3d/sculpture/epervier.js';
+import souris, { OS_SOURIS } from '../../src/lab-engine/web/svt3d/sculpture/souris.js';
+import vipere, { CHAINE, LONGUEUR, rayon } from '../../src/lab-engine/web/svt3d/sculpture/vipere.js';
+
+/** Hauteur du dessus de la forme à la verticale de (x, z). */
+function dessus(s: { d: (x: number, y: number, z: number) => number }, x: number, z: number, depuis = 1) {
+  let y = depuis;
+  while (s.d(x, y, z) > 0 && y > -1) y -= 0.0005;
+  return y;
+}
 
 function entete(nom: string) {
   const b = readFileSync(`public/modeles/animaux/${nom}.bin`);
@@ -93,6 +104,61 @@ describe('sculpture par champs de distance', () => {
     expect(s.d(0.152, -0.0094, 0)).toBeLessThan(0);
     expect(s.d(0.151, -0.0126, 0)).toBeGreaterThan(0);
   });
+  it('poule : os dans le corps, doigts posés au sol, crête vers 41 cm', () => {
+    const s = scene(poule.formes());
+    for (const [nom, p] of Object.entries(OS_POULE)) expect(s.d(p[0], p[1], p[2]), nom).toBeLessThan(0);
+    // Jarret et tarse dans la peau ; bout du doigt du milieu posé (dans la forme, rien dessous).
+    expect(s.d(-0.003, 0.112, 0.046)).toBeLessThan(0);
+    expect(s.d(0.004, 0.06, 0.046)).toBeLessThan(0);
+    expect(s.d(0.05, 0.003, 0.048)).toBeLessThan(0);
+    expect(s.d(0.05, -0.002, 0.048)).toBeGreaterThan(0);
+    const crete = dessus(s, 0.145, 0);
+    expect(crete).toBeGreaterThan(0.4);
+    expect(crete).toBeLessThan(0.43);
+  });
+  it('épervier : perché, serres enroulées autour de la branche sans la traverser', () => {
+    const s = scene(epervier.formes());
+    for (const [nom, p] of Object.entries(OS_EPERVIER)) expect(s.d(p[0], p[1], p[2]), nom).toBeLessThan(0);
+    const [bx, by, r] = BRANCHE;
+    // Le centre de la branche reste libre ; un doigt passe devant elle, le pouce derrière.
+    expect(s.d(bx, by, 0.017)).toBeGreaterThan(0);
+    expect(s.d(bx + r + 0.0024, by, 0.017)).toBeLessThan(0);
+    expect(s.d(bx - (r + 0.0024) * 0.9, by + (r + 0.0024) * 0.42, 0.017 - 0.002)).toBeLessThan(0);
+    // Tête vers 24 cm au-dessus de la branche, queue qui pend sous elle.
+    const tete = dessus(s, 0.026, 0);
+    expect(tete).toBeGreaterThan(0.23);
+    expect(tete).toBeLessThan(0.25);
+    expect(s.d(-0.044, -0.07, 0)).toBeLessThan(0);
+  });
+  it('souris : os dans le corps, ventre et pieds au ras du sol, longue queue', () => {
+    const s = scene(souris.formes());
+    for (const [nom, p] of Object.entries(OS_SOURIS)) expect(s.d(p[0], p[1], p[2]), nom).toBeLessThan(0);
+    expect(s.d(0.0, 0.0015, 0)).toBeLessThan(0);
+    expect(s.d(-0.009, 0.0014, 0.0127)).toBeLessThan(0);
+    expect(s.d(-0.115, 0.0017, -0.0021)).toBeLessThan(0);
+    const dos = dessus(s, -0.008, 0, 0.1);
+    expect(dos).toBeGreaterThan(0.032);
+    expect(dos).toBeLessThan(0.038);
+  });
+  it('vipère : tête large et plate sur un cou étroit, ventre plat, chaîne d’os sur toute la longueur', () => {
+    const s = scene(vipere.formes());
+    const largeur = (x: number) => {
+      let z = 0.06;
+      while (s.d(x, 0.009, z) > 0 && z > 0) z -= 0.0002;
+      return z;
+    };
+    expect(largeur(-0.035)).toBeGreaterThan(largeur(-0.075) * 1.4);
+    expect(largeur(-0.45)).toBeGreaterThan(largeur(-0.035));
+    expect(dessus(s, -0.035, 0, 0.1)).toBeLessThan(0.025);
+    // Ventre posé à plat, rien sous le sol.
+    expect(s.d(-0.5, 0.003, 0)).toBeLessThan(0);
+    expect(s.d(-0.5, -0.0005, 0)).toBeGreaterThan(0);
+    expect(rayon(-0.45)).toBeCloseTo(0.036, 3);
+    expect(rayon(-0.999)).toBeLessThan(0.004);
+    const dernier = CHAINE.x0 - (CHAINE.n - 1) * CHAINE.pas;
+    expect(dernier).toBeGreaterThan(-LONGUEUR);
+    expect(dernier).toBeLessThan(-LONGUEUR + 0.03);
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -124,6 +190,10 @@ describe('fichiers des animaux sculptés', () => {
     ['pigeon-plis', pigeonPlis],
     ['pigeon-aile', pigeonAile],
     ['tilapia', tilapia],
+    ['poule', poule],
+    ['epervier', epervier],
+    ['souris', souris],
+    ['vipere', vipere],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);

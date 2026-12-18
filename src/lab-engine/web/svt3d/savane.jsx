@@ -11,6 +11,13 @@ import { alea, fbm3, lisse } from './bruit';
 import { bosseler, corps, degrade, feuille, profil, revolution } from './geometrie';
 import { ecailles, ecorce, pelage, plumage, repeter, sol } from './textures';
 import { mergeSimple, tube } from './faune';
+import { Ossature } from './ossature';
+import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
+import { lierOs, useSculpture } from './sculpture/charger';
+import { OS_POULE } from './sculpture/poule';
+import { HAUT as HAUT_EPERVIER, OS_EPERVIER } from './sculpture/epervier';
+import { OS_SOURIS } from './sculpture/souris';
+import { CHAINE as CHAINE_VIPERE, LONGUEUR as LONGUEUR_VIPERE, RAYON as RAYON_VIPERE } from './sculpture/vipere';
 
 const oeil = (r, couleur = '#0b0b0b') => (
   <>
@@ -46,8 +53,8 @@ function ellipsoide(rx, ry, rz, position, w = 14, h = 10) {
 
 // ——— Souris ——————————————————————————————————————————————————————————————————————————————
 
-/** Souris des champs (≈ 8 cm sans la queue) : pelage brun, ventre clair, oreilles roses. */
-export function Souris(props) {
+/** Souris simplifiée (modelée en primitives), affichée si le modèle sculpté ne se charge pas. */
+function SourisProcedurale(props) {
   const geos = useMemo(() => {
     const couleur = degrade([[0, '#b98f86'], [0.07, '#7e6a58'], [0.25, '#76624f'], [0.6, '#6f5b48'], [1, '#655240']], { ventre: '#e8dfcf', ventreForce: 0.75 });
     const c = corps({
@@ -107,13 +114,91 @@ export function Souris(props) {
   );
 }
 
+// Modèle sculpté (sculpture/souris.js), géométrie et matériaux partagés.
+let sourisPartagee = null;
+function preparerSouris(donnees) {
+  if (sourisPartagee?.donnees === donnees) return sourisPartagee;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_SOURIS).indexOf(n) + 1);
+  const b = donnees.base;
+  // Parties nues (truffe, oreilles, pattes, queue) : sans poils, plus lisses. Repérées à leur teinte rosée.
+  attribuerReflet(geo, (x, y, z, i) => {
+    const r = b[i * 4] / 255;
+    const g = b[i * 4 + 1] / 255;
+    const bl = b[i * 4 + 2] / 255;
+    const rose = lisse(0.03, 0.08, r - g) * lisse(0.0, 0.06, bl - g + 0.05) * lisse(0.55, 0.65, r);
+    const queue = lisse(-0.04, -0.046, x);
+    const pied = lisse(0.0035, 0.0018, y);
+    return [0, Math.max(rose, queue, pied)];
+  });
+  sourisPartagee = {
+    donnees,
+    geo,
+    pelage: materiauPlumage({ motif: 'poils', echelle: 9, aniso: [1, 1], force: 0.42, bosse: 0.6, roughness: 0.9, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color('#b59c84') }),
+    oeil: new THREE.MeshPhysicalMaterial({ color: '#070606', roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 }),
+    moustache: new THREE.LineBasicMaterial({ color: '#e6dfd2', transparent: true, opacity: 0.75 }),
+  };
+  return sourisPartagee;
+}
+
+function sourisSculptee(donnees) {
+  const p = preparerSouris(donnees);
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  for (const [nom, pos] of Object.entries(OS_SOURIS)) oss.os(nom, nom === 'corps' ? 'racine' : 'corps', pos);
+  oss.finir();
+  const peau = oss.peau(p.geo, p.pelage);
+  const [tx, ty] = OS_SOURIS.tete;
+  for (const s of [1, -1]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.0029, 16, 12), p.oeil);
+    e.position.set(0.0406 - tx, 0.0217 - ty, 0.0088 * s);
+    oss.par.tete.add(e);
+  }
+  // Vibrisses : longues moustaches qui partent des coussinets du museau.
+  const mous = [];
+  for (const s of [1, -1])
+    for (let k = 0; k < 6; k++) {
+      const a = -0.35 + k * 0.13;
+      const o = [0.048 - tx, 0.0135 - ty + (k % 3) * 0.0008, 0.0068 * s];
+      const L = 0.018 + (k % 2) * 0.006;
+      mous.push(...o, o[0] - 0.002 + Math.cos(a) * L * 0.35, o[1] + Math.sin(a) * L * 0.5, o[2] + L * 0.9 * s);
+    }
+  const moustaches = new THREE.BufferGeometry();
+  moustaches.setAttribute('position', new THREE.Float32BufferAttribute(mous, 3));
+  oss.par.tete.add(new THREE.LineSegments(moustaches, p.moustache));
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  return { groupe, os: oss.par };
+}
+
+/** Souris des champs (≈ 8 cm sans la queue) : pelage brun, ventre clair, oreilles roses. */
+export function Souris(props) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('souris');
+  const modele = useMemo(() => (donnees ? sourisSculptee(donnees) : null), [donnees]);
+  const graine = useMemo(() => Math.random() * 10, []);
+  useFrame(() => {
+    if (!modele) return;
+    const { tete, queue } = modele.os;
+    if (!anime) {
+      tete.rotation.set(0, 0, 0);
+      queue.rotation.set(0, 0, 0);
+      return;
+    }
+    const t = TEMPS.value + graine;
+    // La souris flaire : petits mouvements rapides du museau, regard de côté par moments.
+    const flaire = Math.sin(t * 23) * 0.04 * lisse(0.2, 0.6, Math.sin(t * 0.9));
+    tete.rotation.z = flaire + Math.sin(t * 0.7) * 0.08;
+    tete.rotation.y = Math.sin(Math.floor(t / 1.3) * 2.1) * 0.3;
+    queue.rotation.y = Math.sin(t * 1.6) * 0.18;
+  });
+  if (erreur) return <SourisProcedurale {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
 // ——— Poule de village ————————————————————————————————————————————————————————————————————
 
-/**
- * Poule de race locale (≈ 40 cm) : plumage roux, camail doré, queue sombre, crête et barbillons
- * rouges. `anim` (objet modifié par le parent) : { picore: 0..1, pas: phase des pattes }.
- */
-export function Poule({ anim = null, ...props }) {
+/** Poule simplifiée (modelée en primitives), affichée si le modèle sculpté ne se charge pas. */
+function PouleProcedurale({ anim = null, ...props }) {
   const { anime } = useAmbiance();
   const cou = useRef();
   const patteG = useRef();
@@ -231,6 +316,93 @@ export function Poule({ anim = null, ...props }) {
   );
 }
 
+// Modèle sculpté (sculpture/poule.js) : géométrie et matériaux partagés par toutes les poules.
+let poulePartagee = null;
+function preparerPoule(donnees) {
+  if (poulePartagee?.donnees === donnees) return poulePartagee;
+  const modele = new Ossature();
+  construireOsPoule(modele);
+  const geo = lierOs(donnees, (n) => modele.i(n));
+  const b = donnees.base;
+  // Reflets : queue noire à reflets verts ; crête, face, bec et pattes nus (plus lisses).
+  attribuerReflet(geo, (x, y, z, i) => {
+    const r = b[i * 4] / 255;
+    const g = b[i * 4 + 1] / 255;
+    const rouge = lisse(0.15, 0.3, r - g) * lisse(0.3, 0.5, r);
+    const bec = lisse(0.16, 0.163, x) * lisse(0.384, 0.378, y) * lisse(0.344, 0.35, y);
+    const patte = lisse(0.124, 0.118, y);
+    const queue = lisse(-0.112, -0.125, x) * lisse(0.28, 0.3, y) * lisse(0.14, 0.08, r + g);
+    return [queue, Math.max(rouge, bec, patte)];
+  });
+  poulePartagee = {
+    donnees,
+    geo,
+    plumage: materiauPlumage({ echelle: 4.5, force: 0.32, bosse: 0.5, irisation: true, roughness: 0.9 }),
+    oeil: materiauOeil('#d5821e', { anneau: '#e9b347', rayonIris: 0.24 }),
+  };
+  return poulePartagee;
+}
+
+function construireOsPoule(o) {
+  const P = OS_POULE;
+  o.os('racine', null, [0, 0, 0]);
+  o.os('corps', 'racine', P.corps);
+  o.os('cou', 'corps', P.cou);
+  o.os('tete', 'cou', P.tete);
+  o.os('queue', 'corps', P.queue);
+  o.os('jambeG', 'racine', P.jambeG);
+  o.os('jambeD', 'racine', P.jambeD);
+  return o.finir();
+}
+
+function pouleSculptee(donnees) {
+  const p = preparerPoule(donnees);
+  const oss = construireOsPoule(new Ossature());
+  const peau = oss.peau(p.geo, p.plumage);
+  for (const s of [1, -1]) {
+    const e = oeilOiseau(0.0052, s, p.oeil);
+    e.position.set(0.151 - OS_POULE.tete[0], 0.3772 - OS_POULE.tete[1], 0.0163 * s);
+    oss.par.tete.add(e);
+  }
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  const cou0 = oss.par.tete.position.clone();
+  return { groupe, os: oss.par, cou0 };
+}
+
+/**
+ * Poule de race locale (≈ 40 cm) : plumage roux, camail doré, queue noire à reflets verts, crête
+ * et barbillons rouges. `anim` (objet modifié par le parent) : { picore: 0..1, pas: phase des
+ * pattes, phase }. Picorer : le corps bascule aux hanches, le cou s'allonge et plonge, le bec
+ * touche le sol par petits coups.
+ */
+export function Poule({ anim = null, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('poule');
+  const modele = useMemo(() => (donnees ? pouleSculptee(donnees) : null), [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const { corps: c, cou, tete, queue, jambeG, jambeD } = modele.os;
+    const a = anim ?? { picore: 0, pas: 0 };
+    const t = TEMPS.value + (a.phase ?? 0);
+    const pk = anime ? a.picore : 0;
+    const coup = pk > 0 ? Math.max(0, Math.sin(t * 9)) ** 2 : 0;
+    const bob = anime ? Math.sin(t * 2.1) * 0.05 * (1 - pk) : 0;
+    c.rotation.z = -(0.22 + coup * 0.06) * pk;
+    c.position.y = OS_POULE.corps[1] - (0.012 + coup * 0.01) * pk;
+    cou.rotation.z = -(1.45 + coup * 0.45) * pk + bob;
+    tete.rotation.z = (0.55 + coup * 0.3) * pk - bob * 0.6;
+    // Le cou (replié en S sous les plumes) se déplie : la tête s'éloigne de sa base.
+    tete.position.copy(modele.cou0).multiplyScalar(1 + (0.3 + coup * 0.22) * pk);
+    queue.rotation.x = anime ? Math.sin(t * 1.3) * 0.04 : 0;
+    const p = anime ? Math.sin(a.pas ?? 0) * 0.35 : 0;
+    jambeG.rotation.z = p;
+    jambeD.rotation.z = -p;
+  });
+  if (erreur) return <PouleProcedurale anim={anim} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
 // ——— Serpent ————————————————————————————————————————————————————————————————————————————
 
 /** Chemin sinueux fermé autour d'un centre (pour faire ramper un serpent). */
@@ -249,11 +421,8 @@ export function cheminSinueux({ rx = 0.7, rz = 0.45, ondes = 9, amplitude = 0.06
   return new THREE.CatmullRomCurve3(pts, true, 'centripetal');
 }
 
-/**
- * Vipère heurtante (≈ 1 m) qui rampe le long d'un chemin : le corps suit exactement la trace de
- * la tête (comme un vrai serpent), dos sable à chevrons bruns, ventre clair.
- */
-export function Serpent({ chemin, longueur = 0.95, rayon = 0.03, vitesse = 0.09, depart = 0, ...props }) {
+/** Serpent simplifié (tube calculé), affiché si le modèle sculpté ne se charge pas. */
+function SerpentProcedural({ chemin, longueur = 0.95, rayon = 0.03, vitesse = 0.09, depart = 0, ...props }) {
   const { anime } = useAmbiance();
   const N = 56;
   const R = 12;
@@ -361,10 +530,161 @@ export function Serpent({ chemin, longueur = 0.95, rayon = 0.03, vitesse = 0.09,
   );
 }
 
+// Modèle sculpté (sculpture/vipere.js), allongé tout droit, courbé par une chaîne d'os.
+let viperePartagee = null;
+function preparerVipere(donnees) {
+  if (viperePartagee?.donnees === donnees) return viperePartagee;
+  const { x0, pas, n } = CHAINE_VIPERE;
+  const geo = new THREE.BufferGeometry();
+  for (const k of Object.keys(donnees.geo.attributes)) geo.setAttribute(k, donnees.geo.attributes[k]);
+  geo.setIndex(donnees.geo.index);
+  // Poids de peau : chaque sommet suit les deux os qui l'encadrent (mélange linéaire le long du
+  // corps : la peau reste continue quand la chaîne se courbe).
+  const P = geo.attributes.position;
+  const si = new Uint16Array(P.count * 4);
+  const sw = new Float32Array(P.count * 4);
+  for (let i = 0; i < P.count; i++) {
+    const f = Math.min(n - 1, Math.max(0, (x0 - P.getX(i)) / pas));
+    const k = Math.min(n - 2, Math.floor(f));
+    const w = f - k;
+    si[i * 4] = k + 1;
+    si[i * 4 + 1] = k + 2;
+    sw[i * 4] = 1 - w;
+    sw[i * 4 + 1] = w;
+  }
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+  attribuerReflet(geo);
+  geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
+  viperePartagee = {
+    donnees,
+    geo,
+    peau: materiauPlumage({ motif: 'ecailles', echelle: 30, aniso: [1, 0.62], force: 0.26, bosse: 0.7, roughness: 0.55, sheen: 0.1, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
+    oeil: new THREE.MeshPhysicalMaterial({ map: texOeilFente(), roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 }),
+    langue: new THREE.MeshStandardMaterial({ color: '#2b0f12', roughness: 0.45 }),
+  };
+  return viperePartagee;
+}
+
+/** Œil de vipère : iris bronze moucheté, pupille en fente verticale. */
+let oeilFente = null;
+function texOeilFente() {
+  if (oeilFente) return oeilFente;
+  const L = 128;
+  const cv = document.createElement('canvas');
+  cv.width = L;
+  cv.height = L;
+  const ctx = cv.getContext('2d');
+  const im = ctx.createImageData(L, L);
+  const iris = new THREE.Color('#b48d4c');
+  for (let y = 0; y < L; y++)
+    for (let x = 0; x < L; x++) {
+      const t = (y + 0.5) / L;
+      const a = (x / L) * Math.PI * 2;
+      const X = t * Math.cos(a);
+      const Yv = t * Math.sin(a);
+      let c;
+      if ((X / 0.028) ** 2 + (Yv / 0.17) ** 2 < 1) c = [0.02, 0.02, 0.02];
+      else if (t < 0.24) {
+        const m = 0.75 + 0.25 * Math.sin(a * 23 + t * 90) * Math.sin(a * 7 - t * 40);
+        c = [iris.r * m, iris.g * m, iris.b * m].map((v) => v * (1 - 0.4 * lisse(0.18, 0.24, t)));
+      } else c = [0.12, 0.09, 0.06];
+      const p = (y * L + x) * 4;
+      im.data[p] = c[0] * 255;
+      im.data[p + 1] = c[1] * 255;
+      im.data[p + 2] = c[2] * 255;
+      im.data[p + 3] = 255;
+    }
+  ctx.putImageData(im, 0, 0);
+  oeilFente = new THREE.CanvasTexture(cv);
+  oeilFente.colorSpace = THREE.SRGBColorSpace;
+  return oeilFente;
+}
+
+function vipereSculptee(donnees) {
+  const p = preparerVipere(donnees);
+  const { x0, pas, n } = CHAINE_VIPERE;
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  const chaine = [];
+  for (let k = 0; k < n; k++) chaine.push(oss.os(`v${k}`, 'racine', [x0 - k * pas, 0, 0]));
+  oss.finir();
+  const peau = oss.peau(p.geo, p.peau);
+  const tete = chaine[0];
+  for (const s of [1, -1]) {
+    const g = new THREE.SphereGeometry(0.0036, 18, 14);
+    g.rotateX((s * Math.PI) / 2);
+    const e = new THREE.Mesh(g, p.oeil);
+    e.position.set(-0.0212 - x0, 0.0122, 0.0163 * s);
+    e.rotation.y = 0.3 * s;
+    tete.add(e);
+  }
+  // Langue fourchue, sortie par à-coups (elle « goûte » l'air).
+  const tige = new THREE.CylinderGeometry(0.0006, 0.0008, 0.016, 6);
+  tige.rotateZ(-Math.PI / 2);
+  tige.translate(0.008, 0, 0);
+  const pointes = [1, -1].map((s) => {
+    const g = new THREE.CylinderGeometry(0.0002, 0.0005, 0.008, 5);
+    g.rotateZ(-Math.PI / 2);
+    g.translate(0.004, 0, 0);
+    g.rotateY(-0.35 * s);
+    g.translate(0.016, 0, 0);
+    return g;
+  });
+  const langue = new THREE.Mesh(mergeSimple([tige, ...pointes]), p.langue);
+  langue.position.set(-0.003 - x0, 0.0058, 0);
+  langue.scale.x = 0.001;
+  tete.add(langue);
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  return { groupe, chaine, langue };
+}
+
+/**
+ * Vipère heurtante (≈ 1 m) qui rampe le long d'un chemin : le corps suit exactement la trace de
+ * la tête (comme un vrai serpent), tête large et plate, dos sable à chevrons sombres, ventre clair.
+ */
+export function Serpent({ chemin, longueur = 0.95, rayon = 0.03, vitesse = 0.09, depart = 0, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('vipere');
+  const modele = useMemo(() => (donnees ? vipereSculptee(donnees) : null), [donnees]);
+  const L = useMemo(() => chemin.getLength(), [chemin]);
+  const tmp = useMemo(() => ({ P: new THREE.Vector3(), T: new THREE.Vector3() }), []);
+  const poser = (sTete, t) => {
+    const { x0, pas } = CHAINE_VIPERE;
+    const lambda = longueur / LONGUEUR_VIPERE;
+    const sigma = rayon / RAYON_VIPERE;
+    const { P, T } = tmp;
+    modele.chaine.forEach((b, k) => {
+      let s = (sTete - (-x0 + k * pas) * lambda) % L;
+      if (s < 0) s += L;
+      const u = s / L;
+      chemin.getPointAt(u, P);
+      chemin.getTangentAt(u, T);
+      b.position.set(P.x, P.y + (k < 3 ? (3 - k) * 0.0012 * sigma : 0), P.z);
+      b.rotation.set(0, Math.atan2(-T.z, T.x), k === 0 ? 0.08 : 0);
+      b.scale.setScalar(sigma);
+    });
+    // Langue : sortie brève toutes les 2,5 s environ, pointes qui vibrent.
+    const ph = (t % 2.6) / 2.6;
+    const sort = lisse(0.0, 0.04, ph) * lisse(0.2, 0.15, ph);
+    modele.langue.scale.x = Math.max(0.001, sort);
+    modele.langue.rotation.z = sort * Math.sin(t * 60) * 0.25;
+  };
+  useLayoutEffect(() => {
+    if (modele) poser(depart * L + longueur, 10);
+  }, [modele]); // eslint-disable-line react-hooks/exhaustive-deps
+  useFrame(() => {
+    if (modele && anime) poser(depart * L + longueur + TEMPS.value * vitesse, TEMPS.value + depart * 3);
+  });
+  if (erreur) return <SerpentProcedural chemin={chemin} longueur={longueur} rayon={rayon} vitesse={vitesse} depart={depart} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
 // ——— Épervier ———————————————————————————————————————————————————————————————————————————
 
-/** Épervier shikra perché (≈ 30 cm) : dos gris, poitrine barrée de roux, œil rouge orangé, bec crochu, pattes jaunes. */
-export function Epervier(props) {
+/** Épervier simplifié (modelé en primitives), affiché si le modèle sculpté ne se charge pas. */
+function EpervierProcedural(props) {
   const { anime } = useAmbiance();
   const tete = useRef();
   const queueRef = useRef();
@@ -461,6 +781,71 @@ export function Epervier(props) {
       </group>
     </group>
   );
+}
+
+// Modèle sculpté (sculpture/epervier.js), géométrie et matériaux partagés.
+let epervierPartage = null;
+function preparerEpervier(donnees) {
+  if (epervierPartage?.donnees === donnees) return epervierPartage;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_EPERVIER).indexOf(n) + 1);
+  // Parties nues (cire, bec, pattes) ; gorge et sous-caudales blanches sans barres (reflet.x).
+  attribuerReflet(geo, (x, y, z) => {
+    const bec = lisse(0.0415, 0.0445, x) * lisse(0.205, 0.21, y);
+    const patte = lisse(0.033, 0.029, y) * lisse(0.006, 0.009, Math.abs(z));
+    const gorge = lisse(0.205, 0.198, y) * lisse(0.018, 0.03, x) * lisse(0.16, 0.175, y);
+    const sous = lisse(0.05, 0.04, y) * lisse(0.004, -0.004, x);
+    return [Math.max(gorge, sous), Math.max(bec, patte)];
+  });
+  epervierPartage = {
+    donnees,
+    geo,
+    plumage: materiauPlumage({ echelle: 17, force: 0.14, bosse: 0.28, roughness: 0.86, barres: { axe: HAUT_EPERVIER, periode: 0.0042, couleur: '#c06f3e', largeur: 0.55, onde: 0.05 } }),
+    oeil: materiauOeil('#d8401a', { anneau: '#e7a13a', rayonIris: 0.24, pupille: 0.09 }),
+  };
+  return epervierPartage;
+}
+
+function epervierSculpte(donnees) {
+  const p = preparerEpervier(donnees);
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  for (const [nom, pos] of Object.entries(OS_EPERVIER)) oss.os(nom, nom === 'corps' ? 'racine' : 'corps', pos);
+  oss.finir();
+  const peau = oss.peau(p.geo, p.plumage);
+  for (const s of [1, -1]) {
+    const e = oeilOiseau(0.0053, s, p.oeil);
+    e.position.set(0.0355 - OS_EPERVIER.tete[0], 0.2235 - OS_EPERVIER.tete[1], 0.0156 * s);
+    e.rotation.y = 0.35 * s;
+    oss.par.tete.add(e);
+  }
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  return { groupe, os: oss.par };
+}
+
+/** Épervier shikra perché (≈ 30 cm) : dos gris, poitrine barrée de roux, œil rouge orangé, bec crochu, pattes jaunes. */
+export function Epervier(props) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('epervier');
+  const modele = useMemo(() => (donnees ? epervierSculpte(donnees) : null), [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const { tete, queue } = modele.os;
+    if (!anime) {
+      tete.rotation.set(0, 0, 0);
+      queue.rotation.z = 0;
+      return;
+    }
+    const t = TEMPS.value;
+    // L'épervier guette : la tête pivote par à-coups et s'incline un peu, la queue balance.
+    const cran = Math.floor(t / 1.7);
+    const cible = Math.sin(cran * 2.3) * 0.9;
+    tete.rotation.y += (cible - tete.rotation.y) * 0.15;
+    tete.rotation.x += (Math.sin(cran * 1.7) * 0.12 - tete.rotation.x) * 0.1;
+    queue.rotation.z = Math.sin(t * 1.1) * 0.05;
+  });
+  if (erreur) return <EpervierProcedural {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
 }
 
 // ——— Mil ————————————————————————————————————————————————————————————————————————————————

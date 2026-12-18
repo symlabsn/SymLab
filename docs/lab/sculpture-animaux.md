@@ -44,6 +44,22 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
 - Le pigeon a trois fichiers : le corps (toujours visible), les ailes repliées et la queue fermée
   (oiseau posé ou qui marche), les ailes déployées (vol). En vol, les rémiges et les rectrices sont
   des plumes séparées glissées sous les couvertures, dessous plus pâle.
+- Faune de la savane (SV6-03, `svt3d/savane.jsx`) : poule, épervier, souris et vipère ont chacun un
+  fichier et un petit squelette (classe `Ossature` de `svt3d/ossature.js`) ; géométrie et matériaux
+  sont partagés par tous les individus d'une espèce. Si un fichier manque, l'ancien modèle en
+  primitives s'affiche.
+  - Poule : le corps bascule aux hanches, le cou se déplie (l'os de la tête s'éloigne de celui du
+    cou) et plonge pour picorer ; les ailes repliées sont des couches du tronc, glissées vers
+    l'avant sous les plumes de la poitrine (coupe au fondu large).
+  - Épervier shikra : sculpté perché, serres enroulées sur une branche de 11 mm de rayon. Les fines
+    barres rousses de la poitrine viennent du matériau (`barres` de `materiauPlumage`) : elles sont
+    dessinées au pixel, nettes à toute distance, sur le plumage clair seulement (`reflet.x` les
+    retire de la gorge et des sous-caudales).
+  - Souris : pelage (`motif: 'poils'`), parties nues repérées à leur teinte rosée, moustaches.
+  - Vipère heurtante : sculptée tout droit (1 m), puis courbée le long de son chemin par une chaîne
+    de 33 os ; chaque sommet suit les deux os qui l'encadrent (poids linéaires calculés sur le
+    site), la longueur et le rayon voulus règlent l'espacement et l'échelle des os. Langue
+    fourchue sortie par à-coups, œil à pupille en fente.
 
 ## Régénérer un animal
 
@@ -52,6 +68,7 @@ node scripts/sculpture/generer.mjs cheval     # environ 25 s
 node scripts/sculpture/generer.mjs mouton     # environ 15 s
 node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
 node scripts/sculpture/generer.mjs tilapia     # environ 20 s
+node scripts/sculpture/generer.mjs poule       # environ 80 s (epervier 65 s, souris 25 s, vipere 25 s)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -67,6 +84,10 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Jeune bélier sahélien (robes blanche, tête brune, pie ; cornes au choix) | SV6-05 `bacs-culture-6e` | ≈ 0,70 m au garrot, embonpoint réglé par le modèle | `mouton.bin` (26 000 triangles) |
 | Tilapia du Nil (écailles imbriquées, opercule, lèvres épaisses, caudale rayée) | SV6-06 `membres-deplacement-6e` | ≈ 30 cm avec la caudale, corps découpé en tranches sur la chaîne de la queue | `tilapia.bin` (30 000 triangles) |
 | Pigeon biset « barres bleues » (cou irisé, deux barres noires, pattes rouges) | SV6-06 `membres-deplacement-6e` | ≈ 32 cm du bec au bout de la queue, envergure ≈ 65 cm | `pigeon.bin` (36 000), `pigeon-plis.bin` (16 000), `pigeon-aile.bin` (14 000) |
+| Poule de village rousse (camail doré, queue noire à reflets verts, crête simple) | SV6-03 `reseau-alimentaire-6e` | ≈ 41 cm au sommet de la crête ; marche et picore | `poule.bin` (26 000 triangles) |
+| Épervier shikra mâle (dos gris bleuté, poitrine barrée de roux, œil rouge) | SV6-03 `reseau-alimentaire-6e` | ≈ 30 cm, perché ; la tête guette par à-coups | `epervier.bin` (24 000 triangles) |
+| Souris des champs (dos brun, ventre crème, grandes oreilles) | SV6-03 `reseau-alimentaire-6e` | ≈ 8 cm + 8 cm de queue ; flaire | `souris.bin` (15 500 triangles) |
+| Vipère heurtante (tête triangulaire, chevrons sombres bordés de jaune) | SV6-03 `reseau-alimentaire-6e` | 1 m, rampe sur son chemin (chaîne de 33 os) | `vipere.bin` (22 000 triangles) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le
