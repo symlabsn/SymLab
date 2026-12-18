@@ -32,12 +32,12 @@ const MODELES = {
 const REPERES = {
   'chauve-souris': [[0.0, 0.055, 0], [0.03, 0.045, 0.25], [0.075, 0.065, 0.012]],
   tisserin: [[-0.012, 0.088, 0.016], [0.066, 0.086, 0], [0.004, 0.016, 0.011]],
-  margouillat: [[-0.02, 0.055, 0], [0.1, 0.012, 0.06], [-0.3, 0.02, 0]],
-  grenouille: [[0.0, 0.04, 0], [0.005, 0.004, 0.055], [0.022, 0.032, 0.015]],
+  margouillat: [[-0.02, 0.047, 0], [0.1, 0.006, 0.06], [-0.3, 0.011, 0.005]],
+  grenouille: [[-0.004, 0.027, 0], [0.006, 0.0012, 0.052], [0.008, 0.02, 0.016]],
   tilapia: [[0.0, 0.1, 0.022], [-0.035, 0.115, 0], [0.058, 0.072, 0.022]],
   criquet: [[0.006, 0.004, 0.013], [0.01, 0.022, 0], [0.045, 0.026, 0.009]],
   araignee: [[0.0, 0.012, 0.02], [-0.006, 0.015, 0], [0.009, 0.011, 0]],
-  cloporte: [[0.0, 0.001, 0.006], [0.0, 0.005, 0], [0.014, 0.003, 0.006]],
+  cloporte: [[-0.001, 0.0005, 0.0042], [0.0, 0.0024, 0], [0.0086, 0.0012, 0.0039]],
   escargot: [[0.045, 0.02, 0.012], [-0.012, 0.08, 0], [0.077, 0.045, 0.011]],
   ver: [[-0.03, 0.009, 0], [0.04, 0.007, 0.004], [0.0, 0.011, 0.012]],
 };
@@ -175,7 +175,7 @@ function Plateau({ loupe, radio, children, etiquettes = null }) {
       <group ref={disque} position={[0, 0.062, 0]}>
         <mesh position={[0, 0.006, 0]} receiveShadow>
           <cylinderGeometry args={[0.2, 0.2, 0.012, 64]} />
-          <meshPhysicalMaterial color={radio ? '#0a1626' : '#f4f6f8'} roughness={0.15} clearcoat={0.6} />
+          <meshPhysicalMaterial color={radio ? '#0a1626' : '#dde1e6'} roughness={0.35} clearcoat={0.3} />
         </mesh>
         <group position={[0, 0.013, 0]}>
           {children}
@@ -205,7 +205,7 @@ function Plateau({ loupe, radio, children, etiquettes = null }) {
             <cylinderGeometry args={[0.08, 0.08, 0.008, 48]} />
             <meshPhysicalMaterial color="#ffffff" roughness={0.02} clearcoat={1} transparent opacity={0.18} depthWrite={false} />
           </mesh>
-          {loupe && <pointLight position={[0, -0.05, 0]} intensity={0.9} distance={0.9} decay={2} color="#fff4dd" />}
+          {loupe && <pointLight position={[0, -0.05, 0]} intensity={0.5} distance={0.9} decay={2} color="#fff4dd" />}
         </group>
       </group>
     </group>

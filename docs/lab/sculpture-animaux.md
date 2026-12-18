@@ -73,6 +73,13 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
     articulations que la peau : un test vérifie que chaque point d'appui est dans la peau.
   - La radiographie (`useRadiographie`) revérifie à chaque image les maillages du spécimen : un
     animal sculpté chargé après l'allumage passe aussi aux rayons X, dans sa pose courante.
+- Cloporte (SV6-02 `boite-choix-6e` et collection) : la carapace est une forme sur mesure
+  (`carapace()` dans `sculpture/cloporte.js`) : voûte aux bords minces dont l'avant de chaque
+  anneau plonge sous le bord arrière du précédent (plaques en tuiles, coins en dents sur le
+  contour). Os : corps, deux groupes de pattes qui alternent en marche, deux antennes qui tâtent.
+  Une boîte en montre vingt : maillage et matériau partagés, une ossature par individu.
+- Option `poidsCouleur` d'un animal : la simplification tient compte des couleurs du maillage
+  dense (marbrures, bords clairs), sinon les petites taches deviennent des triangles.
 
 ## Régénérer un animal
 
@@ -82,7 +89,7 @@ node scripts/sculpture/generer.mjs mouton     # environ 15 s
 node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
 node scripts/sculpture/generer.mjs tilapia     # environ 20 s
 node scripts/sculpture/generer.mjs poule       # environ 80 s (epervier 65 s, souris 25 s, vipere 25 s)
-node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s)
+node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s, cloporte 17 s)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -104,6 +111,7 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Vipère heurtante (tête triangulaire, chevrons sombres bordés de jaune) | SV6-03 `reseau-alimentaire-6e` | 1 m, rampe sur son chemin (chaîne de 33 os) | `vipere.bin` (22 000 triangles) |
 | Margouillat, agame des colons (mâle bleu à tête orange ; femelle brune) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 38 cm queue comprise ; pompes, hochements | `lezard.bin` (24 000 triangles) |
 | Grenouille des mares (type Ptychadena, dos vert ou brun tacheté) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 7 cm assise ; gorge qui bat | `grenouille.bin` (18 000 triangles) |
+| Cloporte des jardins (type Porcellio, gris ardoise marbré) | SV6-02 `boite-choix-6e`, `collection-naturaliste-6e` | ≈ 13 mm ; marche, antennes | `cloporte.bin` (14 000 triangles) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

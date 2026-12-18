@@ -2,7 +2,7 @@
 // à partir de la position de repos (le motif suit l'animal quand il bouge), relief des plumes,
 // reflets irisés et parties nues plus brillantes choisis sommet par sommet ; yeux d'oiseau.
 import * as THREE from 'three';
-import { ecaillesImbriquees, peauTachetee, pelage, plumage } from './textures';
+import { chitine, ecaillesImbriquees, peauTachetee, pelage, plumage } from './textures';
 import { fbm2, lisse, perlin2 } from './bruit';
 
 const VERTEX_DECL = /* glsl */ `
@@ -43,7 +43,7 @@ vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
 `;
 
 /**
- * Plumage (ou écailles, poils, peau tachetée d'amphibien) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un
+ * Plumage (ou écailles, poils, peau tachetée d'amphibien, cuticule granuleuse d'arthropode) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un
  * motif = 18 rangs de plumes) ; `aniso` étire le motif ; la géométrie doit porter l'attribut
  * `reflet` (x : irisation, y : partie nue). `barres` : fines barres colorées en travers du
  * plumage clair (poitrine barrée des rapaces), nettes à toute distance quel que soit le maillage :
@@ -51,7 +51,7 @@ vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
  * onde (ondulation, en périodes) } ; l'attribut reflet.x marque alors les zones sans barres.
  */
 export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisation = false, aniso = [1, 1], motif = 'plumes', barres = null, ...reste } = {}) {
-  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : motif === 'poils' ? pelage() : motif === 'peau' ? peauTachetee() : plumage()).map;
+  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : motif === 'poils' ? pelage() : motif === 'peau' ? peauTachetee() : motif === 'chitine' ? chitine() : plumage()).map;
   const m = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.82,

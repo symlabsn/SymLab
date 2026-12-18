@@ -39,7 +39,22 @@ if (def.occulteurs && def.cacher !== false) {
 await MeshoptSimplifier.ready;
 await MeshoptEncoder.ready;
 if (def.triangles && indices.length / 3 > def.triangles) {
-  const [s, err] = MeshoptSimplifier.simplify(indices, positions, 3, def.triangles * 3, def.erreur ?? 0.0015, []);
+  let s;
+  let err;
+  if (def.poidsCouleur) {
+    // Petits animaux aux motifs fins (taches, bords clairs) : la simplification tient compte des
+    // couleurs du maillage dense (sans les matières), sinon les taches deviennent des triangles.
+    const nd = projeter(sdf, positions, pas * 0.5);
+    const nv = positions.length / 3;
+    const cols = new Float32Array(nv * 3);
+    for (let i = 0; i < nv; i++) {
+      const c = def.couleur([positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]], {}, [nd[i * 3], nd[i * 3 + 1], nd[i * 3 + 2]]);
+      cols.set(c.slice(0, 3), i * 3);
+    }
+    MeshoptSimplifier.useExperimentalFeatures = true;
+    const w = def.poidsCouleur;
+    [s, err] = MeshoptSimplifier.simplifyWithAttributes(indices, positions, 3, cols, 3, [w, w, w], null, def.triangles * 3, def.erreur ?? 0.0015);
+  } else [s, err] = MeshoptSimplifier.simplify(indices, positions, 3, def.triangles * 3, def.erreur ?? 0.0015, []);
   indices = s;
   console.log(`simplifié : ${indices.length / 3} triangles (erreur ${err.toFixed(5)})`);
 }
