@@ -13,6 +13,12 @@ import poule, { OS_POULE } from '../../src/lab-engine/web/svt3d/sculpture/poule.
 import epervier, { BRANCHE, OS_EPERVIER } from '../../src/lab-engine/web/svt3d/sculpture/epervier.js';
 import souris, { OS_SOURIS } from '../../src/lab-engine/web/svt3d/sculpture/souris.js';
 import vipere, { CHAINE, LONGUEUR, rayon } from '../../src/lab-engine/web/svt3d/sculpture/vipere.js';
+import lezard, { OS_LEZARD, SQUELETTE_MARGOUILLAT } from '../../src/lab-engine/web/svt3d/sculpture/lezard.js';
+import grenouille, { OS_GRENOUILLE, SQUELETTE_GRENOUILLE } from '../../src/lab-engine/web/svt3d/sculpture/grenouille.js';
+
+type Squelette = { vertebres: [number[][], number, number]; crane: [number[], number[]]; os: [number[][], number][] };
+/** Tous les points d'appui du squelette de radiographie (vertèbres, crâne, os). */
+const pointsSquelette = (sq: Squelette) => [...sq.vertebres[0], sq.crane[0], ...sq.os.flatMap(([p]) => p)] as [number, number, number][];
 
 /** Hauteur du dessus de la forme à la verticale de (x, z). */
 function dessus(s: { d: (x: number, y: number, z: number) => number }, x: number, z: number, depuis = 1) {
@@ -159,6 +165,31 @@ describe('sculpture par champs de distance', () => {
     expect(dernier).toBeGreaterThan(-LONGUEUR);
     expect(dernier).toBeLessThan(-LONGUEUR + 0.03);
   });
+  it('margouillat : squelette de radiographie dans la peau, pattes posées, très longue queue', () => {
+    const s = scene(lezard.formes());
+    for (const p of Object.values(OS_LEZARD)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    for (const p of pointsSquelette(SQUELETTE_MARGOUILLAT as Squelette)) expect(s.d(...p)).toBeLessThan(0);
+    // Mains et pieds au sol, ventre au-dessus ; museau vers 17 cm, queue jusqu'à −37 cm.
+    expect(s.d(0.099, 0.002, 0.059)).toBeLessThan(0);
+    expect(s.d(-0.057, 0.002, -0.073)).toBeLessThan(0);
+    expect(s.d(0.02, 0.012, 0)).toBeGreaterThan(0);
+    expect(s.d(0.17, 0.032, 0)).toBeLessThan(0);
+    expect(s.d(0.18, 0.032, 0)).toBeGreaterThan(0);
+    expect(s.d(-0.37, 0.007, -0.016)).toBeLessThan(0);
+  });
+  it('grenouille : assise, squelette dans la peau, orteils palmés au sol, yeux sur le dessus', () => {
+    const s = scene(grenouille.formes());
+    for (const p of Object.values(OS_GRENOUILLE)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    for (const p of pointsSquelette(SQUELETTE_GRENOUILLE as Squelette)) expect(s.d(...p)).toBeLessThan(0);
+    // Pied à plat et palmure entre deux orteils, rien sous le sol.
+    expect(s.d(-0.002, 0.0012, 0.047)).toBeLessThan(0);
+    expect(s.d(0.0057, 0.0009, 0.0489)).toBeLessThan(0);
+    expect(s.d(0.0057, -0.0005, 0.0489)).toBeGreaterThan(0);
+    // Bosses des yeux aussi hautes que le milieu du crâne, museau plat qui descend devant.
+    const oeil = dessus(s, 0.0222, 0.0098, 0.06);
+    expect(oeil).toBeGreaterThan(dessus(s, 0.0222, 0, 0.06) - 0.0006);
+    expect(dessus(s, 0.035, 0, 0.06)).toBeLessThan(oeil - 0.003);
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -194,6 +225,8 @@ describe('fichiers des animaux sculptés', () => {
     ['epervier', epervier],
     ['souris', souris],
     ['vipere', vipere],
+    ['lezard', lezard],
+    ['grenouille', grenouille],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);

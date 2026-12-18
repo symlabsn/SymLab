@@ -31,10 +31,19 @@ const MATERIAU_RADIO = new THREE.ShaderMaterial({
   depthWrite: false,
   side: THREE.DoubleSide,
   uniforms: { couleur: { value: new THREE.Color('#8fc2ff') } },
-  vertexShader: `varying vec3 vN; varying vec3 vV;
+  // Les morceaux de three prennent en charge les animaux à ossature (SkinnedMesh) : la radio
+  // suit alors leur pose courante au lieu de leur pose de repos.
+  vertexShader: `#include <common>
+    #include <skinning_pars_vertex>
+    varying vec3 vN; varying vec3 vV;
     void main() {
-      vec4 mv = modelViewMatrix * vec4(position, 1.0);
-      vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+      #include <skinbase_vertex>
+      #include <beginnormal_vertex>
+      #include <skinnormal_vertex>
+      #include <begin_vertex>
+      #include <skinning_vertex>
+      vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
+      vN = normalize(normalMatrix * objectNormal); vV = normalize(-mv.xyz);
       gl_Position = projectionMatrix * mv;
     }`,
   fragmentShader: `uniform vec3 couleur; varying vec3 vN; varying vec3 vV;
@@ -50,23 +59,32 @@ const MATERIAU_OS = new THREE.MeshBasicMaterial({ color: '#f2f7ff', toneMapped: 
  * (contours lumineux, intérieur transparent), et les rend ensuite.
  */
 export function useRadiographie(ref, actif) {
-  useLayoutEffect(() => {
-    const g = ref.current;
-    if (!g) return undefined;
-    const changes = [];
-    if (actif)
-      g.traverse((o) => {
-        if (o.isMesh && !o.userData.os) {
-          changes.push([o, o.material, o.castShadow]);
-          o.material = MATERIAU_RADIO;
-          o.castShadow = false;
-        }
-      });
-    return () => changes.forEach(([o, m, c]) => {
-      o.material = m;
-      o.castShadow = c;
+  // Les animaux sculptés arrivent après coup (fichier chargé) : on revérifie à chaque image que
+  // tous les maillages du groupe portent le matériau radio, et on rend les leurs à l'arrêt.
+  const originaux = useRef(new Map());
+  const appliquer = () => {
+    ref.current?.traverse((o) => {
+      if (!o.isMesh || o.userData.os || o.material === MATERIAU_RADIO) return;
+      originaux.current.set(o, [o.material, o.castShadow]);
+      o.material = MATERIAU_RADIO;
+      o.castShadow = false;
     });
-  }, [ref, actif]);
+  };
+  useFrame(() => {
+    if (actif) appliquer();
+  });
+  useLayoutEffect(() => {
+    if (actif) appliquer();
+    const memo = originaux.current;
+    return () => {
+      memo.forEach(([m, c], o) => {
+        o.material = m;
+        o.castShadow = c;
+      });
+      memo.clear();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [actif]);
 }
 
 /** Squelette : os en tubes (listes de points) et crâne (ellipsoïde). */
@@ -782,23 +800,7 @@ export const SQUELETTE_ROUSSETTE = {
 };
 
 /** Squelettes des deux animaux de la bibliothèque déjà existants (mêmes repères que leurs corps). */
-export const SQUELETTE_MARGOUILLAT = {
-  vertebres: [[[0.14, 0.036, 0], [0.07, 0.04, 0], [0.0, 0.035, 0], [-0.08, 0.028, 0], [-0.22, 0.013, 0.02], [-0.37, 0.007, -0.018]], 44, 0.0042],
-  crane: [[0.152, 0.036, 0], [0.026, 0.011, 0.012]],
-  os: [1, -1].flatMap((s) => [
-    [[[0.075, 0.034, 0.012 * s], [0.085, 0.03, 0.045 * s], [0.095, 0.012, 0.055 * s], [0.1, 0.004, 0.06 * s]], 0.0022],
-    [[[-0.055, 0.03, 0.011 * s], [-0.03, 0.03, 0.055 * s], [-0.05, 0.012, 0.07 * s], [-0.06, 0.004, 0.072 * s]], 0.0026],
-    [[[0.07, 0.038, 0.004], [0.06, 0.024, 0.018 * s], [0.045, 0.02, 0.022 * s]], 0.0013],
-  ]),
-};
-export const SQUELETTE_GRENOUILLE = {
-  vertebres: [[[0.026, 0.024, 0], [0.008, 0.026, 0], [-0.012, 0.023, 0]], 10, 0.0026],
-  crane: [[0.03, 0.021, 0], [0.011, 0.005, 0.015]],
-  os: [
-    [[[-0.012, 0.023, 0], [-0.03, 0.016, 0]], 0.0015],
-    ...[1, -1].flatMap((s) => [
-      [[[-0.018, 0.013, 0.006 * s], [-0.002, 0.012, 0.03 * s], [0.004, 0.008, 0.034 * s], [-0.016, 0.006, 0.036 * s], [-0.03, 0.004, 0.03 * s], [-0.015, 0.002, 0.042 * s], [0.0, 0.0015, 0.05 * s]], 0.0017],
-      [[[0.016, 0.015, 0.008 * s], [0.022, 0.006, 0.022 * s], [0.03, 0.0015, 0.02 * s]], 0.0014],
-    ]),
-  ],
-};
+/** Le margouillat sculpté porte son propre squelette, sur les mêmes articulations que sa peau. */
+export { SQUELETTE_MARGOUILLAT } from './sculpture/lezard';
+/** La grenouille sculptée porte son propre squelette, sur les mêmes articulations que sa peau. */
+export { SQUELETTE_GRENOUILLE } from './sculpture/grenouille';

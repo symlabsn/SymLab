@@ -12,7 +12,7 @@ import { bosseler, corps, degrade, feuille, profil, revolution } from './geometr
 import { ecailles, ecorce, pelage, plumage, repeter, sol } from './textures';
 import { mergeSimple, tube } from './faune';
 import { Ossature } from './ossature';
-import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
+import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau, texOeilPupille } from './peaux';
 import { lierOs, useSculpture } from './sculpture/charger';
 import { OS_POULE } from './sculpture/poule';
 import { HAUT as HAUT_EPERVIER, OS_EPERVIER } from './sculpture/epervier';
@@ -560,45 +560,10 @@ function preparerVipere(donnees) {
     donnees,
     geo,
     peau: materiauPlumage({ motif: 'ecailles', echelle: 30, aniso: [1, 0.62], force: 0.26, bosse: 0.7, roughness: 0.55, sheen: 0.1, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
-    oeil: new THREE.MeshPhysicalMaterial({ map: texOeilFente(), roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 }),
+    oeil: new THREE.MeshPhysicalMaterial({ map: texOeilPupille('#b48d4c', { axe: 'v' }), roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 }),
     langue: new THREE.MeshStandardMaterial({ color: '#2b0f12', roughness: 0.45 }),
   };
   return viperePartagee;
-}
-
-/** Œil de vipère : iris bronze moucheté, pupille en fente verticale. */
-let oeilFente = null;
-function texOeilFente() {
-  if (oeilFente) return oeilFente;
-  const L = 128;
-  const cv = document.createElement('canvas');
-  cv.width = L;
-  cv.height = L;
-  const ctx = cv.getContext('2d');
-  const im = ctx.createImageData(L, L);
-  const iris = new THREE.Color('#b48d4c');
-  for (let y = 0; y < L; y++)
-    for (let x = 0; x < L; x++) {
-      const t = (y + 0.5) / L;
-      const a = (x / L) * Math.PI * 2;
-      const X = t * Math.cos(a);
-      const Yv = t * Math.sin(a);
-      let c;
-      if ((X / 0.028) ** 2 + (Yv / 0.17) ** 2 < 1) c = [0.02, 0.02, 0.02];
-      else if (t < 0.24) {
-        const m = 0.75 + 0.25 * Math.sin(a * 23 + t * 90) * Math.sin(a * 7 - t * 40);
-        c = [iris.r * m, iris.g * m, iris.b * m].map((v) => v * (1 - 0.4 * lisse(0.18, 0.24, t)));
-      } else c = [0.12, 0.09, 0.06];
-      const p = (y * L + x) * 4;
-      im.data[p] = c[0] * 255;
-      im.data[p + 1] = c[1] * 255;
-      im.data[p + 2] = c[2] * 255;
-      im.data[p + 3] = 255;
-    }
-  ctx.putImageData(im, 0, 0);
-  oeilFente = new THREE.CanvasTexture(cv);
-  oeilFente.colorSpace = THREE.SRGBColorSpace;
-  return oeilFente;
 }
 
 function vipereSculptee(donnees) {
