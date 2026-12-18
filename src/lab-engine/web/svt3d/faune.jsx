@@ -9,7 +9,12 @@ import * as THREE from 'three';
 import { TEMPS, onduler, useAmbiance } from './Ambiance';
 import { corps, degrade, profil } from './geometrie';
 import { chitine, ecailles, peauTachetee, repeter } from './textures';
-import { alea } from './bruit';
+import { alea, lisse } from './bruit';
+import { Ossature } from './ossature';
+import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau, texOeilPupille } from './peaux';
+import { lierOs, recolorer, useSculpture } from './sculpture/charger';
+import { OS_LEZARD } from './sculpture/lezard';
+import { OS_GRENOUILLE, partDos } from './sculpture/grenouille';
 
 /** Tube effilé passant par des points (pattes, doigts, antennes). */
 export function tube(points, r0, r1 = r0 * 0.6, radial = 8, segments = 10) {
@@ -20,8 +25,8 @@ const oeilMat = () => new THREE.MeshStandardMaterial({ color: '#0b0b0b', roughne
 
 // ——— Margouillat (agame des colons) —————————————————————————————————————————————————————
 
-/** Margouillat mâle (tête orange, corps bleu nuit) ou femelle (brune). Le museau vers +x. */
-export function Lezard({ male = true, actif = true, ...props }) {
+/** Margouillat simplifié (modelé en primitives), affiché si le modèle sculpté ne se charge pas. */
+function LezardProcedural({ male = true, actif = true, ...props }) {
   const { anime } = useAmbiance();
   const racine = useRef();
   const geos = useMemo(() => {
@@ -82,6 +87,97 @@ export function Lezard({ male = true, actif = true, ...props }) {
           </mesh>
         ))}
       </group>
+    </group>
+  );
+}
+
+// Modèle sculpté (sculpture/lezard.js) : géométries mâle et femelle, matériaux partagés.
+const lezardsPartages = new Map();
+function preparerLezard(donnees, male) {
+  const cle = male ? 'm' : 'f';
+  const deja = lezardsPartages.get(cle);
+  if (deja?.donnees === donnees) return deja;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_LEZARD).indexOf(n) + 1);
+  if (!male) {
+    // Femelle et jeune : brun, taches pâles sur le dos, flancs orangés, ventre crème.
+    const brun = new THREE.Color('#7a5c3e');
+    const sombre = new THREE.Color('#5a4330');
+    const pale = new THREE.Color('#c9b48d');
+    const orange = new THREE.Color('#c27a3c');
+    const creme = new THREE.Color('#ddd0b0');
+    const n = geo.attributes.normal;
+    recolorer(geo, donnees, (x, y, z, b, i) => {
+      const ny = n.getY(i);
+      const c = brun.clone().lerp(sombre, lisse(0.3, 0.9, ny) * 0.5);
+      const tache = lisse(0.55, 0.85, Math.sin(x * 260) * Math.sin(z * 520 + 1.3)) * lisse(0.4, 0.8, ny) * lisse(0.12, 0.1, x) * lisse(-0.2, -0.15, x);
+      c.lerp(pale, tache * 0.8);
+      c.lerp(orange, lisse(0.2, -0.1, ny) * lisse(0.1, 0.06, x) * lisse(-0.04, 0.0, x) * 0.6);
+      c.lerp(creme, lisse(-0.25, -0.7, ny));
+      c.lerp(sombre, lisse(-0.3, -0.36, x) * 0.6);
+      if (b[2] < b[0] * 0.75 && b[0] < 0.3) c.copy(sombre).multiplyScalar(0.8);
+      return c;
+    });
+  }
+  attribuerReflet(geo, (x, y, z, i) => [0, lisse(0.0018, 0.0008, y)]);
+  const part = {
+    donnees,
+    geo,
+    peau: materiauPlumage({ motif: 'ecailles', echelle: 85, aniso: [1, 0.8], force: 0.28, bosse: 0.65, roughness: 0.62, sheen: 0.05, clearcoat: 0.15, clearcoatRoughness: 0.6 }),
+    oeil: materiauOeil(male ? '#6b3a1c' : '#5a3b22', { anneau: '#d2a24a', rayonIris: 0.26, pupille: 0.08 }),
+  };
+  lezardsPartages.set(cle, part);
+  return part;
+}
+
+function lezardSculpte(donnees, male) {
+  const p = preparerLezard(donnees, male);
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  oss.os('corps', 'racine', OS_LEZARD.corps);
+  oss.os('tete', 'corps', OS_LEZARD.tete);
+  oss.os('queue1', 'corps', OS_LEZARD.queue1);
+  oss.os('queue2', 'queue1', OS_LEZARD.queue2);
+  oss.finir();
+  const peau = oss.peau(p.geo, p.peau);
+  for (const s of [1, -1]) {
+    const e = oeilOiseau(0.0034, s, p.oeil);
+    e.position.set(0.1558 - OS_LEZARD.tete[0], 0.0421 - OS_LEZARD.tete[1], 0.0099 * s);
+    e.rotation.y = 0.15 * s;
+    oss.par.tete.add(e);
+  }
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  return { groupe, os: oss.par };
+}
+
+/** Margouillat mâle (tête orange, corps bleu nuit) ou femelle (brune). Le museau vers +x. */
+export function Lezard({ male = true, actif = true, ...props }) {
+  const { anime } = useAmbiance();
+  const racine = useRef();
+  const { donnees, erreur } = useSculpture('lezard');
+  const modele = useMemo(() => (donnees ? lezardSculpte(donnees, male) : null), [donnees, male]);
+  useFrame(() => {
+    if (!racine.current || !modele) return;
+    const { tete, queue1, queue2 } = modele.os;
+    if (!anime || !actif) {
+      racine.current.rotation.z = 0;
+      racine.current.position.y = 0;
+      tete.rotation.z = 0;
+      return;
+    }
+    // Les « pompes » du margouillat : il se dresse sur ses pattes avant et hoche la tête.
+    const t = TEMPS.value % 5;
+    const pompe = t < 2.4 ? Math.max(0, Math.sin((t / 2.4) * Math.PI * 3)) : 0;
+    racine.current.rotation.z = pompe * 0.16;
+    racine.current.position.y = pompe * 0.008;
+    tete.rotation.z = pompe * 0.22;
+    queue1.rotation.y = Math.sin(TEMPS.value * 0.9) * 0.08;
+    queue2.rotation.y = Math.sin(TEMPS.value * 0.9 - 0.8) * 0.14;
+  });
+  if (erreur) return <LezardProcedural male={male} actif={actif} {...props} />;
+  return (
+    <group {...props}>
+      <group ref={racine}>{modele && <primitive object={modele.groupe} />}</group>
     </group>
   );
 }
@@ -223,7 +319,7 @@ export function mergeSimple(geos) {
 // ——— Grenouille ——————————————————————————————————————————————————————————————————————————
 
 /** Grenouille au repos : pattes repliées, gorge qui palpite, yeux dorés. Museau vers +x. */
-export function Grenouille({ teinte = '#6f8f3a', ...props }) {
+function GrenouilleProcedurale({ teinte = '#6f8f3a', ...props }) {
   const { anime } = useAmbiance();
   const gorge = useRef();
   const corpsRef = useRef();
@@ -285,6 +381,66 @@ export function Grenouille({ teinte = '#6f8f3a', ...props }) {
       </mesh>
     </group>
   );
+}
+
+// Modèle sculpté (sculpture/grenouille.js) : une géométrie par teinte du dos, matériaux partagés.
+const grenouillesPartagees = new Map();
+function preparerGrenouille(donnees, teinte) {
+  const deja = grenouillesPartagees.get(teinte);
+  if (deja?.donnees === donnees) return deja;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_GRENOUILLE).indexOf(n) + 1);
+  const ct = new THREE.Color(teinte).convertLinearToSRGB();
+  const n = geo.attributes.normal;
+  // Le dos sculpté est blanc : il prend la teinte demandée (taches et raie gardées).
+  recolorer(geo, donnees, (x, y, z, b, i) => {
+    const k = partDos(y, n.getY(i));
+    return new THREE.Color().setRGB(b[0] * (1 + (ct.r - 1) * k), b[1] * (1 + (ct.g - 1) * k), b[2] * (1 + (ct.b - 1) * k), THREE.SRGBColorSpace);
+  });
+  attribuerReflet(geo);
+  const part = {
+    donnees,
+    geo,
+    peau: materiauPlumage({ motif: 'peau', echelle: 22, force: 0.35, bosse: 0.45, roughness: 0.46, sheen: 0, clearcoat: 0.32, clearcoatRoughness: 0.3 }),
+    oeil: new THREE.MeshPhysicalMaterial({ map: texOeilPupille('#e0be5a', { axe: 'h', rayonIris: 0.92 }), roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02 }),
+  };
+  grenouillesPartagees.set(teinte, part);
+  return part;
+}
+
+function grenouilleSculptee(donnees, teinte) {
+  const p = preparerGrenouille(donnees, teinte);
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  oss.os('corps', 'racine', OS_GRENOUILLE.corps);
+  oss.os('gorge', 'corps', OS_GRENOUILLE.gorge);
+  oss.finir();
+  const peau = oss.peau(p.geo, p.peau);
+  for (const s of [1, -1]) {
+    const e = oeilOiseau(0.0052, s, p.oeil);
+    e.position.set(0.0224, 0.0262 - OS_GRENOUILLE.corps[1], 0.0104 * s);
+    e.rotation.x = -0.55 * s;
+    oss.par.corps.add(e);
+  }
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  return { groupe, os: oss.par };
+}
+
+/** Grenouille de mare assise (≈ 7 cm) : elle respire et gonfle sa gorge. Le museau vers +x. */
+export function Grenouille({ teinte = '#6f8f3a', ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('grenouille');
+  const modele = useMemo(() => (donnees ? grenouilleSculptee(donnees, teinte) : null), [donnees, teinte]);
+  useFrame(() => {
+    if (!modele) return;
+    const { corps: c, gorge } = modele.os;
+    const t = anime ? TEMPS.value : 0;
+    const g = anime ? Math.max(0, Math.sin(t * 7)) : 0;
+    gorge.scale.set(1, 1 + g * 0.45, 1 + g * 0.12);
+    c.scale.set(1, 1 + Math.sin(t * 1.6) * 0.03 * (anime ? 1 : 0), 1 + Math.sin(t * 1.6) * 0.02 * (anime ? 1 : 0));
+  });
+  if (erreur) return <GrenouilleProcedurale teinte={teinte} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
 }
 
 // ——— Têtards ——————————————————————————————————————————————————————————————————————————————

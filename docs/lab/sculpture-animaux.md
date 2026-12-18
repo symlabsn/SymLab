@@ -60,6 +60,19 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
     de 33 os ; chaque sommet suit les deux os qui l'encadrent (poids linéaires calculés sur le
     site), la longueur et le rayon voulus règlent l'espacement et l'échelle des os. Langue
     fourchue sortie par à-coups, œil à pupille en fente.
+- Faune de la cour et de la collection (SV6-01 `inventaire-milieu-6e`, SV6-02
+  `collection-naturaliste-6e`, `svt3d/faune.jsx`) : margouillat et grenouille.
+  - Margouillat (agame) : mâle en livrée (corps bleu nuit, tête orange, queue pâle puis orange) ;
+    la femelle est recolorée par le site (brune, taches pâles, flancs orangés). Pompes et
+    hochements de tête.
+  - Grenouille : assise, pattes arrière repliées en Z aux orteils palmés ; la teinte du dos est
+    donnée par le site (`partDos`), la gorge bat et le corps respire. Œil à pupille horizontale
+    (`texOeilPupille`, iris doré veiné).
+  - Le squelette de radiographie de ces deux animaux (`SQUELETTE_MARGOUILLAT`,
+    `SQUELETTE_GRENOUILLE`) est écrit dans leur fichier de sculpture à partir des mêmes
+    articulations que la peau : un test vérifie que chaque point d'appui est dans la peau.
+  - La radiographie (`useRadiographie`) revérifie à chaque image les maillages du spécimen : un
+    animal sculpté chargé après l'allumage passe aussi aux rayons X, dans sa pose courante.
 
 ## Régénérer un animal
 
@@ -69,6 +82,7 @@ node scripts/sculpture/generer.mjs mouton     # environ 15 s
 node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
 node scripts/sculpture/generer.mjs tilapia     # environ 20 s
 node scripts/sculpture/generer.mjs poule       # environ 80 s (epervier 65 s, souris 25 s, vipere 25 s)
+node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -88,6 +102,8 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Épervier shikra mâle (dos gris bleuté, poitrine barrée de roux, œil rouge) | SV6-03 `reseau-alimentaire-6e` | ≈ 30 cm, perché ; la tête guette par à-coups | `epervier.bin` (24 000 triangles) |
 | Souris des champs (dos brun, ventre crème, grandes oreilles) | SV6-03 `reseau-alimentaire-6e` | ≈ 8 cm + 8 cm de queue ; flaire | `souris.bin` (15 500 triangles) |
 | Vipère heurtante (tête triangulaire, chevrons sombres bordés de jaune) | SV6-03 `reseau-alimentaire-6e` | 1 m, rampe sur son chemin (chaîne de 33 os) | `vipere.bin` (22 000 triangles) |
+| Margouillat, agame des colons (mâle bleu à tête orange ; femelle brune) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 38 cm queue comprise ; pompes, hochements | `lezard.bin` (24 000 triangles) |
+| Grenouille des mares (type Ptychadena, dos vert ou brun tacheté) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 7 cm assise ; gorge qui bat | `grenouille.bin` (18 000 triangles) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

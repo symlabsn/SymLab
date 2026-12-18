@@ -2,8 +2,8 @@
 // à partir de la position de repos (le motif suit l'animal quand il bouge), relief des plumes,
 // reflets irisés et parties nues plus brillantes choisis sommet par sommet ; yeux d'oiseau.
 import * as THREE from 'three';
-import { ecaillesImbriquees, pelage, plumage } from './textures';
-import { lisse, perlin2 } from './bruit';
+import { ecaillesImbriquees, peauTachetee, pelage, plumage } from './textures';
+import { fbm2, lisse, perlin2 } from './bruit';
 
 const VERTEX_DECL = /* glsl */ `
 attribute vec2 reflet;
@@ -43,7 +43,7 @@ vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
 `;
 
 /**
- * Plumage (ou écailles, ou poils) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un
+ * Plumage (ou écailles, poils, peau tachetée d'amphibien) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un
  * motif = 18 rangs de plumes) ; `aniso` étire le motif ; la géométrie doit porter l'attribut
  * `reflet` (x : irisation, y : partie nue). `barres` : fines barres colorées en travers du
  * plumage clair (poitrine barrée des rapaces), nettes à toute distance quel que soit le maillage :
@@ -51,7 +51,7 @@ vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
  * onde (ondulation, en périodes) } ; l'attribut reflet.x marque alors les zones sans barres.
  */
 export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisation = false, aniso = [1, 1], motif = 'plumes', barres = null, ...reste } = {}) {
-  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : motif === 'poils' ? pelage() : plumage()).map;
+  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : motif === 'poils' ? pelage() : motif === 'peau' ? peauTachetee() : plumage()).map;
   const m = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.82,
@@ -172,4 +172,51 @@ export function oeilOiseau(r, s, materiau) {
 
 export function materiauOeil(iris, options) {
   return new THREE.MeshPhysicalMaterial({ map: texOeil(iris, options), roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 });
+}
+
+const pupilles = new Map();
+/**
+ * Œil de reptile ou d'amphibien (même sphère que `oeilOiseau`) : iris moucheté, pupille en fente
+ * verticale (vipère) ou horizontale (grenouille).
+ */
+export function texOeilPupille(iris = '#b48d4c', { axe = 'v', rayonIris = 0.24 } = {}) {
+  const cle = `${iris}-${axe}-${rayonIris}`;
+  if (pupilles.has(cle)) return pupilles.get(cle);
+  const L = 256;
+  const cv = document.createElement('canvas');
+  cv.width = L;
+  cv.height = L;
+  const ctx = cv.getContext('2d');
+  const im = ctx.createImageData(L, L);
+  const ci = new THREE.Color(iris);
+  const [ax, ay] = axe === 'v' ? [0.028, 0.17] : [0.15, 0.06];
+  for (let y = 0; y < L; y++)
+    for (let x = 0; x < L; x++) {
+      const t = (y + 0.5) / L;
+      const a = (x / L) * Math.PI * 2;
+      // Sur la sphère tournée, cos(a) suit l'horizontale et sin(a) la verticale.
+      const X = t * Math.cos(a);
+      const Yv = t * Math.sin(a);
+      let c;
+      if ((X / ax) ** 2 + (Yv / ay) ** 2 < 1) c = [0.02, 0.02, 0.02];
+      else if (t < rayonIris) {
+        // Bruit en coordonnées cartésiennes (pas de grille polaire) : marbrure
+        // douce et fin réseau de veines sombres, comme un iris d'amphibien.
+        const k = 9 / rayonIris;
+        const m = 0.82 + 0.18 * fbm2(X * k, Yv * k, { octaves: 3 });
+        const veine = 1 - 0.4 * (1 - lisse(0.015, 0.055, Math.abs(perlin2(X * k * 1.7 + 5.3, Yv * k * 1.7 - 2.1))));
+        const bord = 1 - 0.45 * lisse(rayonIris - 0.06, rayonIris, t);
+        c = [ci.r * m * veine * bord, ci.g * m * veine * bord, ci.b * m * veine * bord];
+      } else c = [0.1, 0.08, 0.05];
+      const p = (y * L + x) * 4;
+      im.data[p] = Math.min(255, c[0] * 255);
+      im.data[p + 1] = Math.min(255, c[1] * 255);
+      im.data[p + 2] = Math.min(255, c[2] * 255);
+      im.data[p + 3] = 255;
+    }
+  ctx.putImageData(im, 0, 0);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  pupilles.set(cle, tex);
+  return tex;
 }
