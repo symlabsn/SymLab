@@ -78,6 +78,11 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
   anneau plonge sous le bord arrière du précédent (plaques en tuiles, coins en dents sur le
   contour). Os : corps, deux groupes de pattes qui alternent en marche, deux antennes qui tâtent.
   Une boîte en montre vingt : maillage et matériau partagés, une ossature par individu.
+- Criquet (SV6-03 savane, SV6-02 collection) : type criquet pèlerin (phase solitaire), élytres
+  tachetées en toit, pronotum en selle à carène et sillons, fémurs sauteurs en arêtes de poisson,
+  tibias rougeâtres. Os : corps, tête, antennes, fémurs, tibias. La scène donne `etat.saut`
+  (0 à 1 pendant un bond) : les tibias se détendent d'un coup, restent tendus en vol, se
+  replient avant de retomber.
 - Option `poidsCouleur` d'un animal : la simplification tient compte des couleurs du maillage
   dense (marbrures, bords clairs), sinon les petites taches deviennent des triangles.
 
@@ -89,7 +94,7 @@ node scripts/sculpture/generer.mjs mouton     # environ 15 s
 node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
 node scripts/sculpture/generer.mjs tilapia     # environ 20 s
 node scripts/sculpture/generer.mjs poule       # environ 80 s (epervier 65 s, souris 25 s, vipere 25 s)
-node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s, cloporte 17 s)
+node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s, cloporte 17 s, criquet 35 s)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -112,6 +117,7 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Margouillat, agame des colons (mâle bleu à tête orange ; femelle brune) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 38 cm queue comprise ; pompes, hochements | `lezard.bin` (24 000 triangles) |
 | Grenouille des mares (type Ptychadena, dos vert ou brun tacheté) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 7 cm assise ; gorge qui bat | `grenouille.bin` (18 000 triangles) |
 | Cloporte des jardins (type Porcellio, gris ardoise marbré) | SV6-02 `boite-choix-6e`, `collection-naturaliste-6e` | ≈ 13 mm ; marche, antennes | `cloporte.bin` (14 000 triangles) |
+| Criquet (type criquet pèlerin, phase solitaire) | SV6-03 `reseau-alimentaire-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 6 cm ailes comprises ; bonds | `criquet.bin` (20 000 triangles) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

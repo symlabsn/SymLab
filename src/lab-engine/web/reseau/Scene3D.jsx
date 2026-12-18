@@ -168,6 +168,8 @@ function Fumee({ actif }) {
 /** Criquet qui saute de touffe en touffe. */
 function CriquetSauteur({ home, graine }) {
   const ref = useRef();
+  // État lu par le criquet à chaque image : les pattes sauteuses se détendent pendant le bond.
+  const etat = useMemo(() => ({ saut: 0 }), []);
   const { anime } = useAmbiance();
   const pts = useMemo(() => points([home[0], 0, home[1]], 5, 0.3, graine), [home, graine]);
   useFrame(() => {
@@ -180,6 +182,7 @@ function CriquetSauteur({ home, graine }) {
     const a = pts[k % pts.length];
     const b = pts[(k + 1) % pts.length];
     const saut = Math.max(0, (f - 0.82) / 0.18);
+    etat.saut = saut;
     const x = a[0] + (b[0] - a[0]) * saut;
     const z = a[1] + (b[1] - a[1]) * saut;
     g.position.set(x, hauteur(x, z) + Math.sin(saut * Math.PI) * 0.28, z);
@@ -188,7 +191,7 @@ function CriquetSauteur({ home, graine }) {
   });
   return (
     <group ref={ref}>
-      <Criquet scale={5} />
+      <Criquet scale={5} etat={etat} />
     </group>
   );
 }

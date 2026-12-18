@@ -15,6 +15,7 @@ import { Ossature } from './ossature';
 import { attribuerReflet, materiauPlumage } from './peaux';
 import { lierOs, useSculpture } from './sculpture/charger';
 import { OS_CLOPORTE } from './sculpture/cloporte';
+import { OEIL as OEIL_CRIQUET, OS_CRIQUET } from './sculpture/criquet';
 
 const oeil = (r, couleur = '#0b0b0b') => (
   <>
@@ -257,8 +258,64 @@ function geometrieCloporte() {
 
 // ——— Criquet ————————————————————————————————————————————————————————————————————————————
 
-/** Criquet (≈ 6 cm) : tête, pronotum, abdomen annelé, 4 ailes repliées, pattes sauteuses. */
-export function Criquet(props) {
+let criqPartage = null;
+function preparerCriquet(donnees) {
+  if (criqPartage?.donnees === donnees) return criqPartage;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_CRIQUET).indexOf(n) + 1);
+  // Yeux composés : lisses et brillants.
+  attribuerReflet(geo, (x, y, z) => {
+    const d = Math.hypot((x - OEIL_CRIQUET[0]) / 0.0024, (y - OEIL_CRIQUET[1]) / 0.0032, (Math.abs(z) - OEIL_CRIQUET[2]) / 0.0018);
+    return [0, lisse(1.15, 0.9, d)];
+  });
+  criqPartage = {
+    donnees,
+    geo,
+    cuticule: materiauPlumage({ motif: 'chitine', echelle: 70, force: 0.22, bosse: 0.35, roughness: 0.6, sheen: 0.1, sheenColor: new THREE.Color('#d8c89a'), clearcoat: 0.18, clearcoatRoughness: 0.5 }),
+  };
+  return criqPartage;
+}
+
+function criquetSculpte(donnees) {
+  const p = preparerCriquet(donnees);
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  const parent = { corps: 'racine', tibiaG: 'femurG', tibiaD: 'femurD', antenneG: 'tete', antenneD: 'tete' };
+  for (const [nom, pos] of Object.entries(OS_CRIQUET)) oss.os(nom, parent[nom] ?? 'corps', pos);
+  oss.finir();
+  const peau = oss.peau(p.geo, p.cuticule);
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  return { groupe, os: oss.par };
+}
+
+/**
+ * Criquet (≈ 6 cm) sculpté. `etat` (objet modifié par la scène) : `saut` de 0 à 1 pendant un
+ * bond ; les pattes sauteuses se détendent d'un coup, restent tendues en vol, puis se replient.
+ */
+export function Criquet({ etat = null, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('criquet');
+  const modele = useMemo(() => (donnees ? criquetSculpte(donnees) : null), [donnees]);
+  const graine = useMemo(() => Math.random() * 10, []);
+  useFrame(() => {
+    if (!modele) return;
+    const { tibiaG, tibiaD, femurG, femurD, antenneG, antenneD, tete } = modele.os;
+    const saut = anime ? (etat?.saut ?? 0) : 0;
+    // Détente : rapide au départ, repli à la fin du vol.
+    const e = saut > 0 ? lisse(0, 0.12, saut) * (1 - lisse(0.8, 1, saut)) : 0;
+    for (const t of [tibiaG, tibiaD]) t.rotation.z = -1.95 * e;
+    for (const f of [femurG, femurD]) f.rotation.z = 0.25 * e;
+    const t = anime ? TEMPS.value + graine : 0;
+    antenneG.rotation.set(0, Math.sin(t * 1.7) * 0.15, Math.sin(t * 2.9) * 0.1 - 0.25 * e);
+    antenneD.rotation.set(0, Math.sin(t * 1.7 + 1) * 0.15, Math.sin(t * 2.6 + 2) * 0.1 - 0.25 * e);
+    tete.rotation.y = anime ? Math.sin(Math.floor(t / 2.1) * 1.7) * 0.12 : 0;
+  });
+  if (erreur) return <CriquetProcedural {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
+/** Criquet en primitives, affiché si le modèle sculpté ne se charge pas. */
+function CriquetProcedural(props) {
   const geos = useMemo(() => {
     const couleur = degrade([[0, '#55602a'], [0.22, '#5f6b2e'], [0.3, '#6e6230'], [0.5, '#7a6a38'], [1, '#655630']], { ventre: '#b3a265', ventreForce: 0.6 });
     const c = corps({

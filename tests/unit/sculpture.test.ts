@@ -16,6 +16,7 @@ import vipere, { CHAINE, LONGUEUR, rayon } from '../../src/lab-engine/web/svt3d/
 import lezard, { OS_LEZARD, SQUELETTE_MARGOUILLAT } from '../../src/lab-engine/web/svt3d/sculpture/lezard.js';
 import grenouille, { OS_GRENOUILLE, SQUELETTE_GRENOUILLE } from '../../src/lab-engine/web/svt3d/sculpture/grenouille.js';
 import cloporte, { ANNEAUX, OS_CLOPORTE, anneau } from '../../src/lab-engine/web/svt3d/sculpture/cloporte.js';
+import criquet, { OS_CRIQUET, SAUTEUSE } from '../../src/lab-engine/web/svt3d/sculpture/criquet.js';
 
 type Squelette = { vertebres: [number[][], number, number]; crane: [number[], number[]]; os: [number[][], number][] };
 /** Tous les points d'appui du squelette de radiographie (vertèbres, crâne, os). */
@@ -211,6 +212,20 @@ describe('sculpture par champs de distance', () => {
     expect(pose).toBe(true);
     for (let x = -0.007; x < 0.011; x += 0.0005) for (let z = -0.005; z <= 0.005; z += 0.0005) expect(s.d(x, -0.00005, z)).toBeGreaterThan(0);
   });
+  it('criquet : os dans le corps, élytres en toit sur le dos, six pattes posées', () => {
+    const s = scene(criquet.formes());
+    for (const p of Object.values(OS_CRIQUET)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    // Les deux élytres se rejoignent sur la ligne du dos et dépassent le bout de l'abdomen.
+    expect(dessus(s, -0.01, 0, 0.03)).toBeGreaterThan(0.013);
+    expect(s.d(-0.032, 0.011, 0.0026)).toBeLessThan(0);
+    // Tarses posés au sol (pattes avant, intermédiaires, sauteuses), rien dessous.
+    for (const sg of [1, -1]) {
+      expect(s.d(0.0246, 0.0003, 0.0078 * sg)).toBeLessThan(0);
+      expect(s.d(0.0014, 0.0003, 0.0108 * sg)).toBeLessThan(0);
+      expect(s.d(SAUTEUSE.tarse[0], 0.0003, SAUTEUSE.tarse[2] * sg)).toBeLessThan(0);
+    }
+    for (let x = -0.035; x < 0.046; x += 0.001) for (let z = -0.012; z <= 0.012; z += 0.001) expect(s.d(x, -0.0002, z)).toBeGreaterThan(0);
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -249,6 +264,7 @@ describe('fichiers des animaux sculptés', () => {
     ['lezard', lezard],
     ['grenouille', grenouille],
     ['cloporte', cloporte],
+    ['criquet', criquet],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);
