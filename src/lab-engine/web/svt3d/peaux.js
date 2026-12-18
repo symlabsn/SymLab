@@ -2,7 +2,7 @@
 // à partir de la position de repos (le motif suit l'animal quand il bouge), relief des plumes,
 // reflets irisés et parties nues plus brillantes choisis sommet par sommet ; yeux d'oiseau.
 import * as THREE from 'three';
-import { plumage } from './textures';
+import { ecaillesImbriquees, plumage } from './textures';
 import { lisse, perlin2 } from './bruit';
 
 const VERTEX_DECL = /* glsl */ `
@@ -16,7 +16,7 @@ uniform sampler2D tPlume;
 uniform float echellePlume;
 uniform float forcePlume;
 uniform float bossePlume;
-uniform float brillanceNue;
+uniform vec2 anisoPlume;
 varying vec2 vReflet;
 varying vec3 vPosP;
 varying vec3 vNorP;
@@ -25,7 +25,8 @@ float plumeTri() {
   n /= (n.x + n.y + n.z);
   vec3 p = vPosP * echellePlume;
   // Rangs de plumes empilés le long du corps (axe x), pointes vers l'arrière.
-  return texture2D(tPlume, vec2(p.z, p.y)).r * n.x + texture2D(tPlume, vec2(p.z, -p.x)).r * n.y + texture2D(tPlume, vec2(p.y, -p.x)).r * n.z;
+  vec2 a = anisoPlume;
+  return texture2D(tPlume, vec2(p.z, p.y) * a).r * n.x + texture2D(tPlume, vec2(p.z, -p.x) * a).r * n.y + texture2D(tPlume, vec2(p.y, -p.x) * a).r * n.z;
 }
 vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
   vec3 sx = normalize(dFdx(surf_pos));
@@ -39,11 +40,12 @@ vec3 perturbePlume(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float fd) {
 `;
 
 /**
- * Plumage d'un animal sculpté. `echelle` : nombre de motifs par mètre (un motif = 18 rangs de
- * plumes) ; la géométrie doit porter l'attribut `reflet` (x : irisation, y : partie nue).
+ * Plumage (ou écailles) d'un animal sculpté. `echelle` : nombre de motifs par mètre (un motif =
+ * 18 rangs de plumes) ; `aniso` étire le motif ; la géométrie doit porter l'attribut `reflet`
+ * (x : irisation, y : partie nue).
  */
-export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisation = false, ...reste } = {}) {
-  const tex = plumage().map;
+export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisation = false, aniso = [1, 1], motif = 'plumes', ...reste } = {}) {
+  const tex = (motif === 'ecailles' ? ecaillesImbriquees() : plumage()).map;
   const m = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.82,
@@ -58,6 +60,7 @@ export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisat
     s.uniforms.echellePlume = { value: echelle };
     s.uniforms.forcePlume = { value: force };
     s.uniforms.bossePlume = { value: bosse };
+    s.uniforms.anisoPlume = { value: new THREE.Vector2(...aniso) };
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>\n${VERTEX_DECL}`)
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvReflet = reflet;\nvPosP = position;\nvNorP = normal;');
@@ -75,6 +78,7 @@ export function materiauPlumage({ echelle = 14, force = 0.5, bosse = 0.5, irisat
       );
   };
   m.customProgramCacheKey = () => `plumage-${irisation ? 1 : 0}`;
+  m.userData.motif = motif;
   return m;
 }
 

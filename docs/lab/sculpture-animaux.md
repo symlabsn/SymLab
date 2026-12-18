@@ -21,6 +21,13 @@ de la terre à modeler, puis transformé en un maillage continu et articulé.
    des pièces fines ajoutées sur l'os de la tête. Le service worker garde les modèles pour l'usage
    hors connexion. Si un modèle manque, l'ancien animal simplifié s'affiche.
 
+### Poissons : écailles
+
+Même matériau que le plumage avec le motif `ecailles` (écailles imbriquées en quinconce,
+`textures.js`), plus verni et argenté sur les flancs. Le corps du tilapia est une suite de cônes
+aplatis, un par tranche, chacun porté par l'os de la queue qui le traverse : la nage ondule la peau
+sans cassure. Nageoires à rayons et squelette restent des pièces fines posées sur le site.
+
 ### Oiseaux : plumes en couches
 
 - Le plumage n'a pas de coordonnées de texture : `peaux.js` projette un motif de plumes sur trois
@@ -44,6 +51,7 @@ de la terre à modeler, puis transformé en un maillage continu et articulé.
 node scripts/sculpture/generer.mjs cheval     # environ 25 s
 node scripts/sculpture/generer.mjs mouton     # environ 15 s
 node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
+node scripts/sculpture/generer.mjs tilapia     # environ 20 s
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -57,6 +65,7 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | --- | --- | --- | --- |
 | Cheval bai (liste, balzane) | SV6-06 `membres-deplacement-6e` | ≈ 1,52 m au garrot, allures par cinématique inverse | `cheval.bin` (60 000 triangles) |
 | Jeune bélier sahélien (robes blanche, tête brune, pie ; cornes au choix) | SV6-05 `bacs-culture-6e` | ≈ 0,70 m au garrot, embonpoint réglé par le modèle | `mouton.bin` (26 000 triangles) |
+| Tilapia du Nil (écailles imbriquées, opercule, lèvres épaisses, caudale rayée) | SV6-06 `membres-deplacement-6e` | ≈ 30 cm avec la caudale, corps découpé en tranches sur la chaîne de la queue | `tilapia.bin` (30 000 triangles) |
 | Pigeon biset « barres bleues » (cou irisé, deux barres noires, pattes rouges) | SV6-06 `membres-deplacement-6e` | ≈ 32 cm du bec au bout de la queue, envergure ≈ 65 cm | `pigeon.bin` (36 000), `pigeon-plis.bin` (16 000), `pigeon-aile.bin` (14 000) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils

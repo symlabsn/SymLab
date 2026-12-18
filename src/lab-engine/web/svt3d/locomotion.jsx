@@ -16,6 +16,7 @@ import { fbm3, lisse, perlin2 } from './bruit';
 import { AV, AR, PATTES, PIVOT, champ as champCheval } from './sculpture/cheval';
 import { grouper, lierOs, useSculpture } from './sculpture/charger';
 import { irise as irisePigeon } from './sculpture/pigeon';
+import { hauteur as hauteurTilapia } from './sculpture/tilapia';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
 import { draper, geoMeches, texMeches } from './poils';
 
@@ -1615,11 +1616,11 @@ const CHAINE_POISSON = [[0.04, 0, 0], [0.02, 0, 0], [-0.02, 0, 0], [-0.055, 0, 0
 const OS_QUEUE = ['corps', 'q1', 'q2', 'q3', 'q4', 'q5'];
 const NAGEOIRES = {
   dorsale: [
-    [[0.066, 0.05, 0], [0.04, 0.056, 0], [0.0, 0.057, 0], [-0.04, 0.049, 0], [-0.07, 0.034, 0], [-0.089, 0.022, 0]],
+    [[0.066, 0.05, 0], [0.04, 0.056, 0], [0.0, 0.057, 0], [-0.04, 0.047, 0], [-0.07, 0.029, 0], [-0.089, 0.018, 0]],
     [[0.062, 0.063, 0], [0.036, 0.08, 0], [-0.004, 0.086, 0], [-0.046, 0.087, 0], [-0.088, 0.07, 0], [-0.118, 0.038, 0]],
   ],
   anale: [
-    [[-0.018, -0.042, 0], [-0.05, -0.035, 0], [-0.084, -0.02, 0]],
+    [[-0.018, -0.041, 0], [-0.05, -0.032, 0], [-0.084, -0.017, 0]],
     [[-0.026, -0.058, 0], [-0.07, -0.066, 0], [-0.11, -0.034, 0]],
   ],
   caudale: [
@@ -1691,13 +1692,15 @@ function geoTilapia(o) {
   const impaires = [];
   const rayonsOs = [];
   for (const [nom, [b, e]] of Object.entries(NAGEOIRES)) {
-    const { g, cb, ce } = nageoire(b, e, { rayons: nom === 'dorsale' ? 26 : nom === 'caudale' ? 16 : 12 });
+    const { g, cb, ce } = nageoire(b, e, { rayons: nom === 'dorsale' ? 26 : nom === 'caudale' ? 16 : 12, rangs: nom === 'caudale' ? 28 : 10 });
     poidsCorps(g);
     peindre(g, (x, y, z, i) => {
       const u = g.attributes.uv.getX(i);
       const v = g.attributes.uv.getY(i);
       C.set('#8d8f7f');
-      if (nom !== 'anale' && Math.sin(u * 40 + v * 9) > 0.55) C.lerp(C2.set('#3d3b33'), 0.55);
+      // Caudale à bandes verticales régulières (signe du tilapia du Nil), dorsale tachetée en biais.
+      if (nom === 'caudale') C.lerp(C2.set('#2f2e28'), 0.62 * lisse(0.2, 0.6, Math.sin(v * Math.PI * 9 + 0.6)));
+      else if (nom === 'dorsale' && Math.sin(u * 40 + v * 9) > 0.55) C.lerp(C2.set('#3d3b33'), 0.55);
       if (v > 0.85) C.lerp(C2.set(nom === 'caudale' || nom === 'dorsale' ? '#b8554a' : '#8d7d6c'), 0.6);
       g.userData.role = nom;
       return C;
@@ -1761,65 +1764,129 @@ function geoTilapia(o) {
   return { corpsGeo, nageoiresGeo, nageoiresRole, osGeo, ecaillesTex };
 }
 
+/** Tilapia de secours, tout en géométrie simple (modèle sculpté introuvable). */
+function tilapiaProcedural() {
+  const oss = ossatureTilapia();
+  const g = geoTilapia(oss);
+  const peauM = new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: g.ecaillesTex.normalMap, normalScale: new THREE.Vector2(0.4, 0.4), roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.35, iridescence: 0.3 });
+  const nag = texNageoire();
+  const nageoiresM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, normalMap: nag.normalMap, roughness: 0.45, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  const roleM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, roughness: 0.45, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0]);
+  const corpsM = oss.peau(g.corpsGeo, peauM);
+  const nageoiresMs = oss.peau(g.nageoiresGeo, nageoiresM);
+  const nageoiresC = oss.peau(g.nageoiresRole, roleM);
+  nageoiresC.visible = false;
+  nageoiresMs.castShadow = false;
+  const osM = oss.peau(g.osGeo, materiaux().os);
+  osM.visible = false;
+  groupe.add(corpsM, nageoiresMs, nageoiresC, osM);
+  const oeilM = new THREE.MeshPhysicalMaterial({ color: '#0c0c0a', roughness: 0.05, clearcoat: 1 });
+  const irisM = new THREE.MeshStandardMaterial({ color: '#c9a84a', roughness: 0.4 });
+  for (const s of [1, -1]) {
+    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 14, 10), irisM);
+    iris.position.set(0.124 - 0.04, 0.012, 0.0115 * s);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.0048, 12, 8), oeilM);
+    p.position.set(0.0012, 0, 0.0042 * s);
+    iris.add(p);
+    oss.par.tete.add(iris);
+  }
+  const parts = {
+    peau: [
+      { mesh: corpsM, normal: peauM, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: nageoiresMs, normal: nageoiresM, fantomeSi: ['squelette'] },
+    ],
+    organes: [
+      { mesh: nageoiresMs, couleur: null },
+      { mesh: nageoiresC, couleur: nageoiresC },
+    ],
+    os: [osM],
+  };
+  return { groupe, os: oss.par, materiaux: [peauM, nageoiresM, roleM, oeilM, irisM], couche: (c) => appliquerCouche(parts, c) };
+}
+
+/** Corps sculpté (écailles, opercule, lèvres) ; nageoires à rayons et squelette du modèle simple. */
+function tilapiaSculpte(donnees) {
+  const oss = ossatureTilapia();
+  const g = geoTilapia(oss);
+  g.corpsGeo.dispose();
+  const geo = lierOs(donnees, (n) => oss.i(n));
+  // Reflet argenté des flancs ; museau et lèvres sans écailles.
+  attribuerReflet(geo, (x, y) => {
+    const h = hauteurTilapia(x, y);
+    return [0.45 * lisse(0.7, 0.1, h) * lisse(-0.9, -0.3, h) * lisse(0.13, 0.1, x), lisse(0.128, 0.14, x)];
+  });
+  const peauM = materiauPlumage({ motif: 'ecailles', echelle: 13, aniso: [1, 1], force: 0.3, bosse: 0.7, irisation: true, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3, sheen: 0 });
+  const nag = texNageoire();
+  const nageoiresM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, normalMap: nag.normalMap, roughness: 0.45, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  const roleM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, roughness: 0.45, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0]);
+  const corpsM = oss.peau(geo, peauM);
+  const nageoiresMs = oss.peau(g.nageoiresGeo, nageoiresM);
+  const nageoiresC = oss.peau(g.nageoiresRole, roleM);
+  nageoiresC.visible = false;
+  nageoiresMs.castShadow = false;
+  const osM = oss.peau(g.osGeo, materiaux().os);
+  osM.visible = false;
+  groupe.add(corpsM, nageoiresMs, nageoiresC, osM);
+  // Œil de poisson : grande pupille noire, iris doré.
+  const oeilM = materiauOeil('#c9a24a', { pupille: 0.13, rayonIris: 0.34, anneau: '#e6cf78' });
+  const yeux = [1, -1].map((s) => {
+    const e = oeilOiseau(0.0068, s, oeilM);
+    e.position.set(0.124 - 0.04, 0.012, 0.0106 * s);
+    oss.par.tete.add(e);
+    return e;
+  });
+  const parts = {
+    peau: [
+      { mesh: corpsM, normal: peauM, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: nageoiresMs, normal: nageoiresM, fantomeSi: ['squelette'] },
+    ],
+    organes: [
+      { mesh: nageoiresMs, couleur: null },
+      { mesh: nageoiresC, couleur: nageoiresC },
+    ],
+    os: [osM],
+  };
+  return {
+    groupe,
+    os: oss.par,
+    materiaux: [peauM, nageoiresM, roleM, oeilM],
+    couche: (c) => {
+      appliquerCouche(parts, c);
+      yeux.forEach((o) => (o.visible = c === 'entier'));
+    },
+  };
+}
+
 /**
  * Tilapia du Nil (≈ 30 cm). `allure` : null (immobile, nageoires qui frémissent), 'lente' ou
  * 'rapide'. Tête vers +x, centré sur l'origine.
  */
 export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couche = 'entier', onOs, ...props }) {
   const { anime } = useAmbiance();
-  const modele = useMemo(() => {
-    const oss = ossatureTilapia();
-    const g = geoTilapia(oss);
-    const peauM = new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: g.ecaillesTex.normalMap, normalScale: new THREE.Vector2(0.4, 0.4), roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.35, iridescence: 0.3 });
-    const nag = texNageoire();
-    const nageoiresM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, normalMap: nag.normalMap, roughness: 0.45, transparent: true, side: THREE.DoubleSide, depthWrite: false });
-    const roleM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, roughness: 0.45, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
-    const groupe = new THREE.Group();
-    groupe.add(oss.liste[0]);
-    const corpsM = oss.peau(g.corpsGeo, peauM);
-    const nageoiresMs = oss.peau(g.nageoiresGeo, nageoiresM);
-    const nageoiresC = oss.peau(g.nageoiresRole, roleM);
-    nageoiresC.visible = false;
-    nageoiresMs.castShadow = false;
-    const osM = oss.peau(g.osGeo, materiaux().os);
-    osM.visible = false;
-    groupe.add(corpsM, nageoiresMs, nageoiresC, osM);
-    const oeilM = new THREE.MeshPhysicalMaterial({ color: '#0c0c0a', roughness: 0.05, clearcoat: 1 });
-    const irisM = new THREE.MeshStandardMaterial({ color: '#c9a84a', roughness: 0.4 });
-    for (const s of [1, -1]) {
-      const iris = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 14, 10), irisM);
-      iris.position.set(0.124 - 0.04, 0.012, 0.0115 * s);
-      const p = new THREE.Mesh(new THREE.SphereGeometry(0.0048, 12, 8), oeilM);
-      p.position.set(0.0012, 0, 0.0042 * s);
-      iris.add(p);
-      oss.par.tete.add(iris);
-    }
-    const parts = {
-      peau: [
-        { mesh: corpsM, normal: peauM, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: nageoiresMs, normal: nageoiresM, fantomeSi: ['squelette'] },
-      ],
-      organes: [
-        { mesh: nageoiresMs, couleur: null },
-        { mesh: nageoiresC, couleur: nageoiresC },
-      ],
-      os: [osM],
-    };
-    return { groupe, os: oss.par, parts, materiaux: [peauM, nageoiresM, roleM, oeilM, irisM] };
-  }, []);
-  useEffect(() => appliquerCouche(modele.parts, couche), [modele, couche]);
-  useEffect(() => onOs?.(modele.os), [modele, onOs]);
+  const { donnees, erreur } = useSculpture('tilapia');
+  const modele = useMemo(() => (donnees ? tilapiaSculpte(donnees) : erreur ? tilapiaProcedural() : null), [donnees, erreur]);
+  useEffect(() => {
+    modele?.couche(couche);
+  }, [modele, couche]);
+  useEffect(() => {
+    if (modele) onOs?.(modele.os);
+  }, [modele, onOs]);
   useEffect(
     () => () => {
-      modele.groupe.traverse((o) => {
-        if (o.isMesh) o.geometry.dispose();
+      modele?.groupe.traverse((o) => {
+        if (o.isMesh && !o.userData.partage) o.geometry.dispose();
       });
-      modele.materiaux.forEach((m) => m.dispose());
+      modele?.materiaux.forEach((m) => m.dispose());
     },
     [modele],
   );
   const cycle = useRef(0);
   useFrame((_, dt) => {
+    if (!modele) return;
     const d = Math.min(dt, 0.05);
     const f = allure ? cadence : 0.6;
     if (anime) cycle.current = frac(cycle.current + d * f * ralenti);
@@ -1838,6 +1905,7 @@ export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couch
       os[`pelv${cc}`].rotation.x = s * (allure === 'rapide' ? 0.3 : 0.1 * Math.sin(t * 1.7));
     }
   });
+  if (!modele) return null;
   return <primitive object={modele.groupe} {...props} />;
 }
 
