@@ -8,6 +8,7 @@ import mouton from '../../src/lab-engine/web/svt3d/sculpture/mouton.js';
 import pigeon from '../../src/lab-engine/web/svt3d/sculpture/pigeon.js';
 import pigeonPlis from '../../src/lab-engine/web/svt3d/sculpture/pigeon-plis.js';
 import pigeonAile from '../../src/lab-engine/web/svt3d/sculpture/pigeon-aile.js';
+import tilapia, { osDe } from '../../src/lab-engine/web/svt3d/sculpture/tilapia.js';
 
 function entete(nom: string) {
   const b = readFileSync(`public/modeles/animaux/${nom}.bin`);
@@ -76,6 +77,22 @@ describe('sculpture par champs de distance', () => {
     expect(plis.d(-0.18, 0.004, 0)).toBeLessThan(0);
     expect(plis.d(-0.19, 0.004, 0)).toBeGreaterThan(0);
   });
+  it('tilapia : chaîne de la queue dans le corps, corps haut et comprimé, lèvres en avant', () => {
+    const s = scene(tilapia.formes());
+    for (const x of [0.04, 0.02, -0.02, -0.055, -0.085, -0.1]) expect(s.d(x, 0.003, 0)).toBeLessThan(0);
+    expect(osDe(0.1)).toBe('tete');
+    expect(osDe(-0.09)).toBe('q4');
+    let y = 0.1;
+    while (s.d(0.02, y, 0) > 0) y -= 0.0005;
+    expect(y).toBeGreaterThan(0.058);
+    expect(y).toBeLessThan(0.07);
+    let z = 0.05;
+    while (s.d(0.02, 0.008, z) > 0) z -= 0.0005;
+    expect(z).toBeLessThan(0.026);
+    // Lèvres au bout du museau, bouche ouverte entre elles.
+    expect(s.d(0.152, -0.0094, 0)).toBeLessThan(0);
+    expect(s.d(0.151, -0.0126, 0)).toBeGreaterThan(0);
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -106,6 +123,7 @@ describe('fichiers des animaux sculptés', () => {
     ['pigeon', pigeon],
     ['pigeon-plis', pigeonPlis],
     ['pigeon-aile', pigeonAile],
+    ['tilapia', tilapia],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);

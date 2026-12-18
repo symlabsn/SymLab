@@ -307,6 +307,50 @@ export function ecailles(periode = 14) {
   }, { relief: 3, repeter: false });
 }
 
+/**
+ * Écailles imbriquées de poisson, raccordables : en quinconce, chaque écaille recouvre celle qui la
+ * suit vers la queue (+v) ; on voit sa partie arrière bombée, liseré sombre au bord. Motif de
+ * 10 rangs (le long de v) sur 8 écailles (le long de u).
+ */
+export function ecaillesImbriquees() {
+  const NU = 8;
+  const NV = 10;
+  const R = 0.78;
+  return fabriquer('ecailles-imbriquees', (u, v, o) => {
+    const x = u * NU;
+    const y = v * NV;
+    let best = null;
+    for (let dj = -2; dj <= 1; dj++) {
+      const j = Math.floor(y) + dj;
+      const dec = ((j % 2) + 2) % 2 ? 0.5 : 0;
+      for (let di = -1; di <= 1; di++) {
+        const i = Math.floor(x - dec) + di;
+        const cx = i + dec + 0.5;
+        const cy = j + 0.5;
+        // Écaille un peu plus large que haute ; décalée vers l'arrière (partie cachée devant).
+        const d = Math.hypot((x - cx) / 0.95, y - cy) / R;
+        if (d < 1 && (!best || cy < best.cy)) {
+          // Teinte propre à chaque écaille (même valeur d'un bord à l'autre du motif).
+          const h = Math.sin((((i % NU) + NU) % NU) * 127.1 + (((j % NV) + NV) % NV) * 311.7) * 43758.5453;
+          best = { d, cy, cx, id: h - Math.floor(h) };
+        }
+      }
+    }
+    if (!best) {
+      o.c = [0.6, 0.6, 0.6];
+      o.h = 0;
+      return;
+    }
+    const arriere = lisse(-0.2, 0.6, y - best.cy);
+    const bord = lisse(0.78, 0.97, best.d) * arriere;
+    const dome = 1 - best.d * best.d;
+    const l = 0.86 + 0.08 * dome - 0.3 * bord + (best.id - 0.5) * 0.07;
+    o.c = [l, l, l];
+    o.h = 0.35 + 0.45 * dome - 0.4 * bord;
+    o.r = 0.4 + 0.2 * bord;
+  }, { relief: 1.8, taille: 256 });
+}
+
 /** Peau humide et tachetée (grenouille, têtard). */
 export function peauTachetee() {
   return fabriquer('peau-tachetee', (u, v, o) => {
