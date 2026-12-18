@@ -792,14 +792,14 @@ function preparerEpervier(donnees) {
   attribuerReflet(geo, (x, y, z) => {
     const bec = lisse(0.0415, 0.0445, x) * lisse(0.205, 0.21, y);
     const patte = lisse(0.033, 0.029, y) * lisse(0.006, 0.009, Math.abs(z));
-    const gorge = lisse(0.205, 0.198, y) * lisse(0.018, 0.03, x) * lisse(0.16, 0.175, y);
+    const gorge = lisse(0.186, 0.194, y) * lisse(0.018, 0.03, x);
     const sous = lisse(0.05, 0.04, y) * lisse(0.004, -0.004, x);
     return [Math.max(gorge, sous), Math.max(bec, patte)];
   });
   epervierPartage = {
     donnees,
     geo,
-    plumage: materiauPlumage({ echelle: 17, force: 0.14, bosse: 0.28, roughness: 0.86, barres: { axe: HAUT_EPERVIER, periode: 0.0042, couleur: '#c06f3e', largeur: 0.55, onde: 0.05 } }),
+    plumage: materiauPlumage({ echelle: 14, force: 0.2, bosse: 0.32, roughness: 0.86, barres: { axe: HAUT_EPERVIER, periode: 0.0038, couleur: '#b4622f', largeur: 0.52, onde: 0.16 } }),
     oeil: materiauOeil('#d8401a', { anneau: '#e7a13a', rayonIris: 0.24, pupille: 0.09 }),
   };
   return epervierPartage;
