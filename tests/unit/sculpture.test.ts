@@ -15,6 +15,7 @@ import souris, { OS_SOURIS } from '../../src/lab-engine/web/svt3d/sculpture/sour
 import vipere, { CHAINE, LONGUEUR, rayon } from '../../src/lab-engine/web/svt3d/sculpture/vipere.js';
 import lezard, { OS_LEZARD, SQUELETTE_MARGOUILLAT } from '../../src/lab-engine/web/svt3d/sculpture/lezard.js';
 import grenouille, { OS_GRENOUILLE, SQUELETTE_GRENOUILLE } from '../../src/lab-engine/web/svt3d/sculpture/grenouille.js';
+import cloporte, { ANNEAUX, OS_CLOPORTE, anneau } from '../../src/lab-engine/web/svt3d/sculpture/cloporte.js';
 
 type Squelette = { vertebres: [number[][], number, number]; crane: [number[], number[]]; os: [number[][], number][] };
 /** Tous les points d'appui du squelette de radiographie (vertèbres, crâne, os). */
@@ -190,6 +191,26 @@ describe('sculpture par champs de distance', () => {
     expect(oeil).toBeGreaterThan(dessus(s, 0.0222, 0, 0.06) - 0.0006);
     expect(dessus(s, 0.035, 0, 0.06)).toBeLessThan(oeil - 0.003);
   });
+  it('cloporte : plaques en tuiles, pattes au sol, os dans le corps', () => {
+    const s = scene(cloporte.formes());
+    for (const p of Object.values(OS_CLOPORTE)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    expect(ANNEAUX).toHaveLength(14);
+    expect(anneau(ANNEAUX[4] + 0.0001)[0]).toBe(3);
+    // Le bord arrière d'un anneau est plus haut que l'avant de l'anneau suivant (marche).
+    const haut = (x: number) => {
+      let y = 0.004;
+      while (s.d(x, y, 0) > 0) y -= 0.00001;
+      return y;
+    };
+    expect(haut(ANNEAUX[4] + 0.00015) - haut(ANNEAUX[4] - 0.00004)).toBeGreaterThan(0.00004);
+    expect(haut(0)).toBeGreaterThan(0.0024);
+    expect(haut(0)).toBeLessThan(0.0032);
+    // Un bout de patte touche le sol hors du bord, rien ne passe dessous.
+    let pose = false;
+    for (let z = 0.0034; z < 0.0048; z += 0.00002) if (s.d(-0.00021, 0.00004, z) < 0) pose = true;
+    expect(pose).toBe(true);
+    for (let x = -0.007; x < 0.011; x += 0.0005) for (let z = -0.005; z <= 0.005; z += 0.0005) expect(s.d(x, -0.00005, z)).toBeGreaterThan(0);
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -227,6 +248,7 @@ describe('fichiers des animaux sculptés', () => {
     ['vipere', vipere],
     ['lezard', lezard],
     ['grenouille', grenouille],
+    ['cloporte', cloporte],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);

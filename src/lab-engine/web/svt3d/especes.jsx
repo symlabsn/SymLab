@@ -11,6 +11,10 @@ import { corps, degrade, feuille, profil, placer as placerGeo } from './geometri
 import { chitine, ecailles, pelage, peauTachetee, plumage, repeter } from './textures';
 import { lisse } from './bruit';
 import { mergeSimple, tube } from './faune';
+import { Ossature } from './ossature';
+import { attribuerReflet, materiauPlumage } from './peaux';
+import { lierOs, useSculpture } from './sculpture/charger';
+import { OS_CLOPORTE } from './sculpture/cloporte';
 
 const oeil = (r, couleur = '#0b0b0b') => (
   <>
@@ -122,7 +126,8 @@ export function Squelette({ os = [], crane = null, vertebres = null }) {
 /** Cloporte (≈ 1,6 cm) : carapace en 7 plaques, 14 pattes, 2 antennes. */
 let GEO_CLOPORTE = null;
 let MAT_CLOPORTE = null;
-export function Cloporte({ marche = false, phase = 0, ...props }) {
+/** Cloporte en primitives, affiché si le modèle sculpté ne se charge pas. */
+function CloporteProcedural({ marche = false, phase = 0, ...props }) {
   const { anime } = useAmbiance();
   const pattesRef = useRef();
   // Géométrie et matériaux partagés : une boîte à choix en montre vingt.
@@ -146,6 +151,69 @@ export function Cloporte({ marche = false, phase = 0, ...props }) {
       <mesh geometry={geos.autres} material={mats.patte} castShadow />
     </group>
   );
+}
+
+let clopPartage = null;
+function preparerCloporte(donnees) {
+  if (clopPartage?.donnees === donnees) return clopPartage;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_CLOPORTE).indexOf(n) + 1);
+  const b = donnees.base;
+  // Yeux noirs : lisses et brillants (ni granules ni reflet satiné).
+  attribuerReflet(geo, (x, y, z, i) => [0, lisse(0.12, 0.06, (b[i * 4] + b[i * 4 + 1] + b[i * 4 + 2]) / 765)]);
+  clopPartage = {
+    donnees,
+    geo,
+    cuticule: materiauPlumage({ motif: 'chitine', echelle: 150, force: 0.3, bosse: 0.45, roughness: 0.7, sheen: 0.08, sheenColor: new THREE.Color('#9aa0a8') }),
+  };
+  return clopPartage;
+}
+
+function cloporteSculpte(donnees) {
+  const p = preparerCloporte(donnees);
+  const oss = new Ossature();
+  oss.os('racine', null, [0, 0, 0]);
+  for (const [nom, pos] of Object.entries(OS_CLOPORTE)) oss.os(nom, nom === 'corps' ? 'racine' : 'corps', pos);
+  oss.finir();
+  const peau = oss.peau(p.geo, p.cuticule);
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau);
+  const repos = Object.fromEntries(Object.entries(oss.par).map(([n, o]) => [n, o.position.clone()]));
+  return { groupe, os: oss.par, repos };
+}
+
+/**
+ * Cloporte (≈ 13 mm) sculpté : plaques en tuiles, antennes coudées, sept paires de pattes. En
+ * marche, les pattes vont et viennent en deux groupes alternés et les antennes tâtent le sol.
+ */
+export function Cloporte({ marche = false, phase = 0, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('cloporte');
+  const modele = useMemo(() => (donnees ? cloporteSculpte(donnees) : null), [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const { pattesA, pattesB, antenneG, antenneD } = modele.os;
+    const R = modele.repos;
+    const t = TEMPS.value + phase;
+    if (!anime) {
+      pattesA.position.copy(R.pattesA);
+      pattesB.position.copy(R.pattesB);
+      antenneG.rotation.set(0, 0, 0);
+      antenneD.rotation.set(0, 0, 0);
+      return;
+    }
+    if (marche) {
+      // Deux groupes de pattes en opposition : l'un pousse au sol, l'autre revient levé.
+      const a = t * 22;
+      for (const [o, r, f] of [[pattesA, R.pattesA, 0], [pattesB, R.pattesB, Math.PI]]) {
+        o.position.set(r.x + Math.sin(a + f) * 0.00032, r.y + Math.max(0, Math.cos(a + f)) * 0.00016, r.z);
+      }
+    }
+    // Antennes : balayage lent, petits tapotements vers le sol.
+    antenneG.rotation.set(0, Math.sin(t * 2.3) * 0.22 + 0.05, Math.sin(t * 7.1) * 0.12 - 0.05);
+    antenneD.rotation.set(0, Math.sin(t * 2.3 + 1.4) * 0.22 - 0.05, Math.sin(t * 6.3 + 0.7) * 0.12 - 0.05);
+  });
+  if (erreur) return <CloporteProcedural marche={marche} phase={phase} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
 }
 
 function geometrieCloporte() {
