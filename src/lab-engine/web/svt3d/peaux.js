@@ -102,8 +102,10 @@ const BARRES = /* glsl */ `
   float cB = dot(vPosP, axeBarre) + sin(vPosP.z * 700.0 + vPosP.x * 300.0) * reglageBarre.y;
   float fB = fract(cB);
   float wB = max(fwidth(cB) * 1.2, 0.04);
-  float barre = smoothstep(0.0, wB, fB) * smoothstep(reglageBarre.x, reglageBarre.x - wB, fB);
-  barre *= smoothstep(0.12, 0.42, hP) * smoothstep(reglageBarre.z, reglageBarre.z + 0.2, lumB) * plumeP * (1.0 - vReflet.x) * (1.0 - smoothstep(0.35, 0.8, fwidth(cB)));
+  // Largeur variable d'un rang à l'autre (barres irrégulières, comme de vraies plumes).
+  float lB = reglageBarre.x * (0.7 + 0.6 * fract(sin(floor(cB) * 12.9898) * 43758.5453));
+  float barre = smoothstep(0.0, wB, fB) * smoothstep(lB, lB - wB, fB);
+  barre *= smoothstep(0.02, 0.3, hP) * smoothstep(reglageBarre.z, reglageBarre.z + 0.2, lumB) * plumeP * (1.0 - vReflet.x) * (1.0 - smoothstep(0.35, 0.8, fwidth(cB)));
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * couleurBarre, barre * reglageBarre.w);
 }
 `;
