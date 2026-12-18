@@ -15,6 +15,8 @@ import { ecailles, fabriquer, pelage, plumage, repeter } from './textures';
 import { fbm3, lisse, perlin2 } from './bruit';
 import { AV, AR, PATTES, PIVOT, champ as champCheval } from './sculpture/cheval';
 import { grouper, lierOs, useSculpture } from './sculpture/charger';
+import { irise as irisePigeon } from './sculpture/pigeon';
+import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
 import { draper, geoMeches, texMeches } from './poils';
 
 export const COULEUR_SEGMENT = { 1: '#2f6fe0', 2: '#22a447', 3: '#f08a1c', 0: '#a7b0c2' };
@@ -968,8 +970,7 @@ function texRemige() {
  * Plume plate : base B, direction d (dans le plan horizontal), longueur L, largeur w ; `avant` :
  * part de la largeur du côté du bord d'attaque. Normale vers le haut. Renvoie une géométrie.
  */
-function plume(B, d, L, w, { avant = 0.3, cote = 1, courbe = 0.06 } = {}) {
-  const nl = 8;
+function plume(B, d, L, w, { avant = 0.3, cote = 1, courbe = 0.06, nl = 8 } = {}) {
   const n = new THREE.Vector3(d.z, 0, -d.x).multiplyScalar(cote);
   const pos = [];
   const uv = [];
@@ -1138,14 +1139,17 @@ function geoPigeon(o) {
         const a = ((a0 + (a1 - a0) * f) * Math.PI) / 180;
         const z = (z0 + (z1 - z0) * f) * s;
         const d = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a) * s);
-        const pl = plume(new THREE.Vector3(0.025, 0.0235 - f * 0.0005 - (g === 'pri' ? 0.001 : g === 'sec' ? 0.0005 : 0), z), d, Ls[k], g === 'pri' ? 0.022 - f * 0.004 : 0.025, { avant: g === 'pri' ? 0.25 : 0.35, cote: s, courbe: 0.05 });
+        const pl = plume(new THREE.Vector3(0.025, 0.0222 - f * 0.0005 - (g === 'pri' ? 0.001 : g === 'sec' ? 0.0005 : 0), z), d, Ls[k], g === 'pri' ? 0.022 - f * 0.004 : 0.025, { avant: g === 'pri' ? 0.25 : 0.35, cote: s, courbe: 0.05, nl: g === 'pri' ? 8 : 20 });
         const bande = g !== 'pri';
         peindre(pl, (x, y, zz, i) => {
           const u = pl.attributes.uv.getY(i);
           if (g === 'pri') C.set('#6b7179').lerp(C2.set('#2a2d33'), lisse(0.35, 0.85, u));
           else {
-            C.set('#959ba4').lerp(C2.set('#4a4f57'), lisse(0.75, 1, u) * 0.8);
-            if (bande && u > 0.22 && u < 0.4) C.lerp(C2.set('#1d1f23'), lisse(0.22, 0.26, u) * lisse(0.4, 0.36, u));
+            // Gris des couvertures, bout sombre ; deux barres noires juste derrière les couvertures
+            // (pointe des grandes couvertures et des secondaires, chez le biset).
+            C.set('#9aa1ab').lerp(C2.set('#4a4f57'), lisse(0.75, 1, u) * 0.8);
+            const b = Math.max(lisse(0.38, 0.41, u) * lisse(0.51, 0.48, u), lisse(0.58, 0.61, u) * lisse(0.71, 0.68, u));
+            if (bande) C.lerp(C2.set('#17181c'), b * (g === 'ter' ? 0.9 : 1 - f * 0.55));
           }
           return C;
         });
@@ -1352,6 +1356,166 @@ function poserPigeon(os, allure, c, v, f, t, deploye = false) {
   }
 }
 
+/** Pigeon de secours, tout en géométrie simple (modèle sculpté introuvable). */
+function pigeonProcedural() {
+  const oss = ossaturePigeon();
+  const g = geoPigeon(oss);
+  const pl = repeter(plumage(), 9, 9);
+  const rem = texRemige();
+  const plumageM = new THREE.MeshStandardMaterial({ vertexColors: true, normalMap: pl.normalMap, normalScale: new THREE.Vector2(0.3, 0.3), roughness: 0.85 });
+  const couM = new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: pl.normalMap, roughness: 0.45, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [250, 650] });
+  const plumesM = new THREE.MeshStandardMaterial({ vertexColors: true, map: rem.map, normalMap: rem.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.75, side: THREE.DoubleSide });
+  const corneM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 });
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0]);
+  const segment = segmentsPigeon(oss);
+  const corpsM = oss.peau(g.corpsGeo, plumageM);
+  const couMs = oss.peau(g.couGeo, couM);
+  const becM = oss.peau(g.becGeo, corneM);
+  const membranesM = oss.peau(g.membranesGeo, plumageM);
+  const membranesC = oss.peau(varianteSegments(g.membranesGeo, segment), materiaux().segments);
+  const plumesMs = oss.peau(g.plumesGeo, plumesM);
+  const plumesC = oss.peau(varianteSegments(g.plumesGeo, (i) => segment(i) || null), new THREE.MeshStandardMaterial({ vertexColors: true, map: rem.map, roughness: 0.6, side: THREE.DoubleSide }));
+  const pattesM = oss.peau(g.pattesGeo, corneM);
+  const pattesC = oss.peau(varianteSegments(g.pattesGeo, segment), materiaux().segments);
+  for (const m of [membranesC, plumesC, pattesC]) m.visible = false;
+  groupe.add(corpsM, couMs, becM, membranesM, membranesC, plumesMs, plumesC, pattesM, pattesC);
+  const oeilM = new THREE.MeshPhysicalMaterial({ color: '#e0761c', roughness: 0.1, clearcoat: 1 });
+  const pupilleM = new THREE.MeshBasicMaterial({ color: '#080808' });
+  for (const s of [1, -1]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 12, 8), oeilM);
+    e.position.set(0.107 - 0.092, 0.066 - 0.056, 0.0118 * s);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 8, 6), pupilleM);
+    p.position.set(0.0006, 0.0002, 0.0032 * s);
+    e.add(p);
+    oss.par.tete.add(e);
+  }
+  const os = squelettePigeon(oss);
+  const parts = {
+    peau: [
+      { mesh: corpsM, normal: plumageM, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: couMs, normal: couM, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: becM, normal: corneM, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: membranesM, normal: plumageM, fantomeSi: ['squelette'] },
+      { mesh: plumesMs, normal: plumesM, fantomeSi: ['squelette'] },
+      { mesh: pattesM, normal: corneM, fantomeSi: ['squelette'] },
+    ],
+    organes: [
+      { mesh: membranesM, couleur: null },
+      { mesh: membranesC, couleur: membranesC },
+      { mesh: plumesMs, couleur: null },
+      { mesh: plumesC, couleur: plumesC },
+      { mesh: pattesM, couleur: null },
+      { mesh: pattesC, couleur: pattesC },
+    ],
+    os,
+  };
+  return { groupe, os: oss.par, materiaux: [plumageM, couM, plumesM, corneM, oeilM, pupilleM, plumesC.material], couche: (c) => appliquerCouche(parts, c) };
+}
+
+/** Rémiges, membranes et rectrices séparées (vol) ; corps sculpté ; ailes repliées sculptées. */
+function pigeonSculpte(corpsD, plisD, aileD) {
+  const oss = ossaturePigeon();
+  const io = (n) => oss.i(n);
+  const g = geoPigeon(oss);
+  const M = materiaux();
+  const geo = lierOs(corpsD, io);
+  const jambes = new Set(COTES.flatMap(([c]) => ['cuisse', 'jambe', 'tarse', 'doigts'].map((n) => io(`${n}${c}`))));
+  const si = geo.attributes.skinIndex;
+  const sw = geo.attributes.skinWeight;
+  const partJambe = (v) => {
+    let m = 0;
+    for (let j = 0; j < 4; j++) if (jambes.has(si.getComponent(v, j))) m += sw.getComponent(v, j);
+    return m;
+  };
+  // Reflets : cou irisé ; bec, cire, cercle de l'œil et pattes nus (plus lisses, sans plumes).
+  attribuerReflet(geo, (x, y, z) => {
+    const bec = lisse(0.112, 0.116, x) * lisse(0.07, 0.064, y);
+    const oeil = lisse(0.0068, 0.0052, Math.hypot(x - 0.1055, y - 0.0655)) * lisse(0.008, 0.011, Math.abs(z));
+    const patte = lisse(-0.0575, -0.0595, y);
+    return [irisePigeon(x, y), Math.max(bec, oeil, patte)];
+  });
+  grouper(geo, partJambe);
+  const plumageM = materiauPlumage({ echelle: 20, force: 0.14, bosse: 0.22, irisation: true });
+  const cache = new THREE.MeshBasicMaterial({ visible: false });
+  const peau = oss.peau(geo, [plumageM, plumageM]);
+  const segGeo = varianteSegments(geo, segmentsPigeon(oss));
+  segGeo.groups = geo.groups.map((x) => ({ ...x }));
+  const peauSeg = oss.peau(segGeo, [cache, M.segments]);
+  peauSeg.visible = false;
+  // Ailes repliées et queue fermée.
+  const plisGeo = attribuerReflet(lierOs(plisD, io));
+  const plisM = materiauPlumage({ echelle: 11, force: 0.25, bosse: 0.3 });
+  const plis = oss.peau(plisGeo, plisM);
+  // Plumes de vol (séparées), comme le pigeon simple.
+  const rem = texRemige();
+  const plumesM = new THREE.MeshStandardMaterial({ vertexColors: true, map: rem.map, normalMap: rem.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.75, side: THREE.DoubleSide });
+  // Dessous des rémiges (face avant des plumes) plus pâle, gris argenté, comme chez le vrai pigeon.
+  // L'ordre des sommets diffère d'une aile à l'autre : le dessous se repère à la normale de repos.
+  plumesM.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vDessous;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDessous = normal.y < 0.0 ? 1.0 : 0.0;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vDessous;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\nif (gl_FrontFacing == (vDessous > 0.5)) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.74, 0.77), 0.6);');
+  };
+  plumesM.customProgramCacheKey = () => 'remiges-dessous';
+  const segment = segmentsPigeon(oss);
+  // Ailes déployées : bord d'attaque et couvertures sculptés.
+  const aileGeo = attribuerReflet(lierOs(aileD, io));
+  const aileM = materiauPlumage({ echelle: 13, force: 0.22, bosse: 0.28, side: THREE.DoubleSide });
+  const membranesM = oss.peau(aileGeo, aileM);
+  const membranesC = oss.peau(varianteSegments(aileGeo, segment), M.segments);
+  const plumesMs = oss.peau(g.plumesGeo, plumesM);
+  const plumesCM = new THREE.MeshStandardMaterial({ vertexColors: true, map: rem.map, roughness: 0.6, side: THREE.DoubleSide });
+  const plumesC = oss.peau(varianteSegments(g.plumesGeo, (i) => segment(i) || null), plumesCM);
+  for (const x of [g.corpsGeo, g.couGeo, g.becGeo, g.pattesGeo, g.membranesGeo]) x.dispose();
+  // Yeux : iris orange strié, pupille noire, vernis.
+  const oeilM = materiauOeil('#e2681a', { anneau: '#f0b040' });
+  const yeux = [1, -1].map((s) => {
+    const e = oeilOiseau(0.0042, s, oeilM);
+    e.position.set(0.1055 - 0.092, 0.0655 - 0.056, 0.0102 * s);
+    oss.par.tete.add(e);
+    return e;
+  });
+  const os = squelettePigeon(oss);
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0], peau, peauSeg, plis, membranesM, membranesC, plumesMs, plumesC);
+  let etat = { c: 'entier', plie: true };
+  const appliquer = () => {
+    const { c, plie } = etat;
+    const entier = c === 'entier';
+    peau.material = entier ? [plumageM, plumageM] : c === 'locomoteur' ? [M.fantome, cache] : [M.fantome, M.fantome];
+    peau.castShadow = entier;
+    peauSeg.visible = c === 'locomoteur';
+    plis.visible = entier && plie;
+    membranesM.visible = (entier && !plie) || c === 'squelette';
+    plumesMs.visible = membranesM.visible;
+    membranesM.material = entier ? aileM : M.fantome;
+    plumesMs.material = entier ? plumesM : M.fantome;
+    membranesC.visible = c === 'locomoteur';
+    plumesC.visible = c === 'locomoteur';
+    yeux.forEach((o) => (o.visible = entier));
+    for (const o of os) o.visible = c === 'squelette';
+  };
+  appliquer();
+  return {
+    groupe,
+    os: oss.par,
+    materiaux: [plumageM, plisM, aileM, plumesM, plumesCM, oeilM, cache],
+    couche: (c) => {
+      etat = { ...etat, c };
+      appliquer();
+    },
+    plier: (plie) => {
+      if (plie === etat.plie) return;
+      etat = { ...etat, plie };
+      appliquer();
+    },
+  };
+}
+
 /**
  * Pigeon biset (gris bleuté, deux barres noires sur l'aile, cou irisé). `allure` : null (posé),
  * 'battu' (vol battu), 'plane' (vol plané) ou 'marche'. Repère : corps à l'origine, sol posé à
@@ -1359,79 +1523,42 @@ function poserPigeon(os, allure, c, v, f, t, deploye = false) {
  */
 export function Pigeon({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, ...props }) {
   const { anime } = useAmbiance();
-  const modele = useMemo(() => {
-    const oss = ossaturePigeon();
-    const g = geoPigeon(oss);
-    const pl = repeter(plumage(), 9, 9);
-    const rem = texRemige();
-    const plumageM = new THREE.MeshStandardMaterial({ vertexColors: true, normalMap: pl.normalMap, normalScale: new THREE.Vector2(0.3, 0.3), roughness: 0.85 });
-    const couM = new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: pl.normalMap, roughness: 0.45, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [250, 650] });
-    const plumesM = new THREE.MeshStandardMaterial({ vertexColors: true, map: rem.map, normalMap: rem.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.75, side: THREE.DoubleSide });
-    const corneM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 });
-    const groupe = new THREE.Group();
-    groupe.add(oss.liste[0]);
-    const segment = segmentsPigeon(oss);
-    const corpsM = oss.peau(g.corpsGeo, plumageM);
-    const couMs = oss.peau(g.couGeo, couM);
-    const becM = oss.peau(g.becGeo, corneM);
-    const membranesM = oss.peau(g.membranesGeo, plumageM);
-    const membranesC = oss.peau(varianteSegments(g.membranesGeo, segment), materiaux().segments);
-    const plumesMs = oss.peau(g.plumesGeo, plumesM);
-    const plumesC = oss.peau(varianteSegments(g.plumesGeo, (i) => segment(i) || null), new THREE.MeshStandardMaterial({ vertexColors: true, map: rem.map, roughness: 0.6, side: THREE.DoubleSide }));
-    const pattesM = oss.peau(g.pattesGeo, corneM);
-    const pattesC = oss.peau(varianteSegments(g.pattesGeo, segment), materiaux().segments);
-    for (const m of [membranesC, plumesC, pattesC]) m.visible = false;
-    groupe.add(corpsM, couMs, becM, membranesM, membranesC, plumesMs, plumesC, pattesM, pattesC);
-    const oeilM = new THREE.MeshPhysicalMaterial({ color: '#e0761c', roughness: 0.1, clearcoat: 1 });
-    const pupilleM = new THREE.MeshBasicMaterial({ color: '#080808' });
-    for (const s of [1, -1]) {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 12, 8), oeilM);
-      e.position.set(0.107 - 0.092, 0.066 - 0.056, 0.0118 * s);
-      const p = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 8, 6), pupilleM);
-      p.position.set(0.0006, 0.0002, 0.0032 * s);
-      e.add(p);
-      oss.par.tete.add(e);
-    }
-    const os = squelettePigeon(oss);
-    const parts = {
-      peau: [
-        { mesh: corpsM, normal: plumageM, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: couMs, normal: couM, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: becM, normal: corneM, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: membranesM, normal: plumageM, fantomeSi: ['squelette'] },
-        { mesh: plumesMs, normal: plumesM, fantomeSi: ['squelette'] },
-        { mesh: pattesM, normal: corneM, fantomeSi: ['squelette'] },
-      ],
-      organes: [
-        { mesh: membranesM, couleur: null },
-        { mesh: membranesC, couleur: membranesC },
-        { mesh: plumesMs, couleur: null },
-        { mesh: plumesC, couleur: plumesC },
-        { mesh: pattesM, couleur: null },
-        { mesh: pattesC, couleur: pattesC },
-      ],
-      os,
-    };
-    return { groupe, os: oss.par, parts, materiaux: [plumageM, couM, plumesM, corneM, oeilM, pupilleM, plumesC.material] };
-  }, []);
-  useEffect(() => appliquerCouche(modele.parts, couche), [modele, couche]);
-  useEffect(() => onOs?.(modele.os), [modele, onOs]);
+  const corpsS = useSculpture('pigeon');
+  const plisS = useSculpture('pigeon-plis');
+  const aileS = useSculpture('pigeon-aile');
+  const pret = corpsS.donnees && plisS.donnees && aileS.donnees;
+  const rate = corpsS.erreur || plisS.erreur || aileS.erreur;
+  const modele = useMemo(
+    () => (pret ? pigeonSculpte(corpsS.donnees, plisS.donnees, aileS.donnees) : rate ? pigeonProcedural() : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [corpsS.donnees, plisS.donnees, aileS.donnees, rate],
+  );
+  const vol = allure === 'battu' || allure === 'plane';
+  useEffect(() => {
+    modele?.couche(couche);
+    modele?.plier?.(!vol);
+  }, [modele, couche, vol]);
+  useEffect(() => {
+    if (modele) onOs?.(modele.os);
+  }, [modele, onOs]);
   useEffect(
     () => () => {
-      modele.groupe.traverse((o) => {
-        if (o.isMesh) o.geometry.dispose();
+      modele?.groupe.traverse((o) => {
+        if (o.isMesh && !o.userData.partage) o.geometry.dispose();
       });
-      modele.materiaux.forEach((m) => m.dispose());
+      modele?.materiaux.forEach((m) => m.dispose());
     },
     [modele],
   );
   const cycle = useRef(0);
   useFrame((_, dt) => {
+    if (!modele) return;
     const d = Math.min(dt, 0.05);
     if (anime && allure) cycle.current = frac(cycle.current + d * (cadence || 0.5) * ralenti);
     const c = anime ? cycle.current : allure === 'battu' ? 0.45 : 0.3;
     poserPigeon(modele.os, allure, c, vitesse, cadence, anime ? TEMPS.value : 0, couche !== 'entier');
   });
+  if (!modele) return null;
   return <primitive object={modele.groupe} {...props} />;
 }
 

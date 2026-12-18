@@ -166,6 +166,13 @@ export function scene(elements) {
             b[i] = Math.min(b[i], e.boite[i]);
             b[i + 3] = Math.max(b[i + 3], e.boite[i + 3]);
           }
+      // Une intersection ne peut que réduire la boîte.
+      for (const e of liste)
+        if (e.op === '&' && e.boite)
+          for (let i = 0; i < 3; i++) {
+            b[i] = Math.max(b[i], e.boite[i] - e.k);
+            b[i + 3] = Math.min(b[i + 3], e.boite[i + 3] + e.k);
+          }
       return b;
     },
     d(x, y, z) {
@@ -186,6 +193,21 @@ export function scene(elements) {
       }
       return d;
     },
+  };
+}
+
+/**
+ * Sous-scène employée comme une seule forme, gonflée de `decalage` : couche de plumes qui épouse
+ * le corps (corps gonflé, coupé par la région que couvre la couche), carapace...
+ */
+export function groupe(elements, { decalage = 0, ...meta } = {}) {
+  const s = scene(elements);
+  const b = s.boite();
+  return {
+    ...meta,
+    type: 'groupe',
+    boite: [b[0] - decalage, b[1] - decalage, b[2] - decalage, b[3] + decalage, b[4] + decalage, b[5] + decalage],
+    d: (x, y, z) => s.d(x, y, z) - decalage,
   };
 }
 
