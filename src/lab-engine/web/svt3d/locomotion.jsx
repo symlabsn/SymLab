@@ -13,6 +13,9 @@ import { TEMPS, useAmbiance } from './Ambiance';
 import { corps, feuille, profil } from './geometrie';
 import { ecailles, fabriquer, pelage, plumage, repeter } from './textures';
 import { fbm3, lisse, perlin2 } from './bruit';
+import { AV, AR, PATTES, PIVOT, champ as champCheval } from './sculpture/cheval';
+import { grouper, lierOs, useSculpture } from './sculpture/charger';
+import { draper, geoMeches, texMeches } from './poils';
 
 export const COULEUR_SEGMENT = { 1: '#2f6fe0', 2: '#22a447', 3: '#f08a1c', 0: '#a7b0c2' };
 const T2 = Math.PI * 2;
@@ -181,7 +184,7 @@ function varianteSegments(geo, segmentDeOs) {
   const col = new Float32Array(si.count * 3);
   for (let i = 0; i < si.count; i++) {
     C.setRGB(0, 0, 0);
-    for (let j = 0; j < 2; j++) {
+    for (let j = 0; j < 4; j++) {
       const w = sw.getComponent(i, j);
       if (w <= 0) continue;
       C2.set(COULEUR_SEGMENT[segmentDeOs(si.getComponent(i, j)) ?? 0]);
@@ -274,15 +277,7 @@ function ik2(jx, jy, kx, ky, l1, l2, signe) {
 
 // ——— Cheval ———————————————————————————————————————————————————————————————————————————————
 
-const AV = { sommet: [0.5, 1.45], epaule: [0.7, 1.06], coude: [0.52, 0.84], carpe: [0.54, 0.5], boulet: [0.545, 0.2], sol: [0.6, 0] };
-const AR = { hanche: [-0.6, 1.12], grasset: [-0.4, 0.8], jarret: [-0.66, 0.53], boulet: [-0.63, 0.2], sol: [-0.57, 0] };
-const PATTES = [
-  { id: 'AG', av: true, z: 0.17 },
-  { id: 'AD', av: true, z: -0.17 },
-  { id: 'PG', av: false, z: 0.16 },
-  { id: 'PD', av: false, z: -0.16 },
-];
-const PIVOT_CHEVAL = [0, 1.15];
+const PIVOT_CHEVAL = PIVOT;
 
 /** Allures du cheval : phases d'appui de chaque membre, part d'appui, lever du sabot, flexions. */
 export const ALLURES_CHEVAL = {
@@ -707,6 +702,216 @@ function poserCheval(os, al, c, v, f, t) {
 /** Pose statique d'une allure (moins de mouvement) : une phase parlante du cycle. */
 const PHASE_FIXE = { pas: 0.12, trot: 0.2, galop: 0.55, nage: 0.25 };
 
+/** Cheval de secours (formes simples) si le modèle sculpté ne peut pas être chargé. */
+function chevalProcedural() {
+  const oss = ossatureCheval();
+  const g = geoCheval(oss);
+  const p = repeter(pelage(), 6, 6);
+  const crin = repeter(pelage(), 2, 10);
+  const robe = new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: p.normalMap, normalScale: new THREE.Vector2(0.7, 0.7), roughness: 0.78, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color('#b97b4a') });
+  const crins = new THREE.MeshStandardMaterial({ vertexColors: true, normalMap: crin.normalMap, normalScale: new THREE.Vector2(1.2, 1.2), roughness: 0.5 });
+  const corne = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45 });
+  const oreille = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.7 });
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0]);
+  const corpsM = oss.peau(g.corpsGeo, robe);
+  const membresM = oss.peau(g.membresGeo, robe);
+  const membresC = oss.peau(varianteSegments(g.membresGeo, segmentsCheval(oss)), materiaux().segments);
+  membresC.visible = false;
+  const crinsM = oss.peau(g.crinsGeo, crins);
+  const oreillesM = oss.peau(g.oreillesGeo, oreille);
+  const sabotsM = oss.peau(g.sabotsGeo, corne);
+  const sabotsC = oss.peau(uni(g.sabotsGeo.clone(), COULEUR_SEGMENT[3]), materiaux().segments);
+  sabotsC.visible = false;
+  groupe.add(corpsM, membresM, membresC, crinsM, oreillesM, sabotsM, sabotsC);
+  // Yeux.
+  const oeilMat = new THREE.MeshPhysicalMaterial({ color: '#1a0f08', roughness: 0.05, clearcoat: 1 });
+  for (const s of [1, -1]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 14, 10), oeilMat);
+    e.position.set(1.155 - 1.05, 1.865 - 1.91, 0.083 * s);
+    oss.par.tete.add(e);
+  }
+  const os = squeletteCheval(oss);
+  const parts = {
+    peau: [
+      { mesh: corpsM, normal: robe, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: crinsM, normal: crins, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: oreillesM, normal: oreille, fantomeSi: ['locomoteur', 'squelette'] },
+      { mesh: membresM, normal: robe, fantomeSi: ['squelette'] },
+      { mesh: sabotsM, normal: corne, fantomeSi: ['squelette'] },
+    ],
+    organes: [
+      { mesh: membresM, couleur: null },
+      { mesh: membresC, couleur: membresC },
+      { mesh: sabotsM, couleur: null },
+      { mesh: sabotsC, couleur: sabotsC },
+    ],
+    os,
+  };
+  return { groupe, os: oss.par, oss, materiaux: [robe, crins, corne, oreille, oeilMat], couche: (c) => appliquerCouche(parts, c) };
+}
+
+/** Os des membres du cheval (part de membre d'un sommet, pour la couche « organes locomoteurs »). */
+const OS_MEMBRES_CHEVAL = new Set(PATTES.flatMap((p) => (p.av ? ['scap', 'hum', 'rad', 'can', 'pat'] : ['fem', 'tib', 'can', 'pat']).map((n) => `${n}_${p.id}`)));
+
+/** Crinière, toupet et queue en mèches posées sur la peau, avec leurs poids de peau. */
+function crinsCheval(oss, sdf) {
+  const io = (n) => oss.i(n);
+  const meches = [];
+  // Crinière : du garrot à la nuque, mèches tombant sur le côté gauche (+z), plus longues au milieu.
+  const A = [0.5, 1.5];
+  const B = [1.02, 1.97];
+  const N = 70;
+  for (let k = 0; k < N; k++) {
+    const t = (k + 0.5) / N;
+    const x = A[0] + (B[0] - A[0]) * t;
+    const y = A[1] + (B[1] - A[1]) * t;
+    // Racine sur le bord supérieur de la crête.
+    let ry = y + 0.03;
+    while (sdf.d(x, ry, 0) > 0.002 && ry > y - 0.2) ry -= 0.004;
+    const long = 0.11 + 0.13 * Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.7;
+    for (const dz of [-0.008, 0.008]) {
+      const pts = draper(sdf, [x, ry + 0.004, dz], [-0.1, 0.55, 1], { longueur: long, segments: 9, souplesse: 0.32, pesanteur: [-0.12, -1, 0.15], marge: 0.007, ondulation: 0.25, graine: k * 7 + (dz > 0 ? 1 : 2) });
+      meches.push({ points: pts, largeur: 0.03, largeurFin: 0.016, os: 'criniere' });
+    }
+  }
+  // Toupet : de la nuque sur le front.
+  for (let k = 0; k < 10; k++) {
+    const z = (k / 9 - 0.5) * 0.06;
+    const pts = draper(sdf, [1.04, 2.0, z], [1, 0.2, z * 4], { longueur: 0.16, segments: 7, souplesse: 0.28, pesanteur: [0.6, -1, z * 3], marge: 0.006, graine: 300 + k });
+    meches.push({ points: pts, largeur: 0.028, largeurFin: 0.012, os: 'toupet' });
+  }
+  // Queue : du tronçon de la queue jusqu'au-dessous du jarret.
+  for (let k = 0; k < 80; k++) {
+    const r = Math.sin(k * 12.9898) * 43758.5453;
+    const f = r - Math.floor(r);
+    const t = (k % 8) / 7;
+    const racine = [-0.9 - 0.07 * t, 1.41 - 0.14 * t, (f - 0.5) * 0.07];
+    const pts = draper(sdf, racine, [-0.7, 0.1, (f - 0.5) * 0.6], { longueur: 0.78 + 0.18 * f - 0.25 * t, segments: 12, souplesse: 0.22, pesanteur: [-0.05, -1, (f - 0.5) * 0.25], marge: 0.008, ondulation: 0.18, graine: 500 + k });
+    meches.push({ points: pts, largeur: 0.045, largeurFin: 0.03, os: 'queue' });
+  }
+  const parOs = (cle) => meches.filter((m) => m.os === cle);
+  const gCrin = geoMeches(parOs('criniere'), { cote: [0, 0, 1] });
+  chaine(gCrin, [[0.45, 1.5, 0], [0.66, 1.39, 0], [1.05, 1.91, 0], [1.12, 2.0, 0]], [io('cou'), io('cou'), io('tete')], { base: io('corps'), fondu: [0.12, 0.05, 0.06, 0.04] });
+  const gToupet = rigide(geoMeches(parOs('toupet'), { cote: [0, 0, 1] }), io('tete'));
+  const gQueue = geoMeches(parOs('queue'), { cote: [0, 0, 1] });
+  chaine(gQueue, [[-0.93, 1.43, 0], [-1.03, 1.22, 0], [-1.07, 0.92, 0], [-1.07, 0.3, 0]], ['q1', 'q2', 'q3'].map(io), { base: io('corps'), fondu: [0.04, 0.1, 0.12, 0.05] });
+  return fusion([gCrin, gToupet, gQueue]);
+}
+
+/**
+ * Oreille de cheval : cornet effilé ouvert vers l'avant (axe +y, ouverture vers +x). Deux
+ * feuillets : dos de l'oreille couleur de robe (bords et pointe noirs), creux pâle et poilu.
+ */
+function geoOreille({ longueur = 0.15, rayon = 0.042, robe = '#6f3418', bord = '#1c1714', creux = '#7d6150' } = {}) {
+  const sL = 14;
+  const sA = 16;
+  const ouverture = 2.35;
+  const feuillets = [];
+  const cR = new THREE.Color(robe);
+  const cB = new THREE.Color(bord);
+  const cC = new THREE.Color(creux);
+  for (const interieur of [false, true]) {
+    const pos = [];
+    const col = [];
+    const idx = [];
+    for (let i = 0; i <= sL; i++) {
+      const u = i / sL;
+      const w = rayon * Math.sin(Math.PI * (0.2 + 0.8 * u)) ** 0.75 * (interieur ? 0.86 : 1);
+      for (let j = 0; j <= sA; j++) {
+        const th = -ouverture + (2 * ouverture * j) / sA;
+        const prof = interieur ? 0.8 : 1;
+        pos.push(-Math.cos(th) * w * prof + 0.025 * u * u, u * longueur, Math.sin(th) * w);
+        const bordure = lisse(ouverture - 0.5, ouverture, Math.abs(th));
+        if (interieur) C.copy(cC).lerp(cB, lisse(0.7, 0.95, u) * 0.7);
+        else C.copy(cR).lerp(cB, Math.max(bordure, lisse(0.6, 0.85, u)) * 0.9);
+        col.push(C.r, C.g, C.b);
+      }
+    }
+    for (let i = 0; i < sL; i++)
+      for (let j = 0; j < sA; j++) {
+        const a = i * (sA + 1) + j;
+        const b = a + sA + 1;
+        if (interieur) idx.push(a, a + 1, b, b, a + 1, b + 1);
+        else idx.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    feuillets.push(g);
+  }
+  return fusion(feuillets);
+}
+
+/** Cheval sculpté : peau continue (os, muscles, sabots) chargée de public/modeles/animaux. */
+function chevalSculpte(donnees) {
+  const oss = ossatureCheval();
+  const io = (n) => oss.i(n);
+  const geo = lierOs(donnees, io);
+  const si = geo.attributes.skinIndex;
+  const sw = geo.attributes.skinWeight;
+  const membre = new Set([...OS_MEMBRES_CHEVAL].map(io));
+  const partMembre = (v) => {
+    let m = 0;
+    for (let j = 0; j < 4; j++) if (membre.has(si.getComponent(v, j))) m += sw.getComponent(v, j);
+    return m;
+  };
+  grouper(geo, partMembre);
+  const M = materiaux();
+  const robe = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.58, sheen: 0.55, sheenRoughness: 0.45, sheenColor: new THREE.Color('#c98a55'), clearcoat: 0.12, clearcoatRoughness: 0.5 });
+  const cache = new THREE.MeshBasicMaterial({ visible: false });
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0]);
+  const peau = oss.peau(geo, [robe, robe]);
+  const segGeo = varianteSegments(geo, segmentsCheval(oss));
+  segGeo.groups = geo.groups.map((g) => ({ ...g }));
+  const peauSeg = oss.peau(segGeo, [cache, M.segments]);
+  peauSeg.visible = false;
+  // Crins.
+  const sdf = champCheval();
+  const crinGeo = crinsCheval(oss, sdf);
+  const tex = texMeches(11);
+  const crins = new THREE.MeshStandardMaterial({ color: '#1a1410', map: tex, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.42, metalness: 0 });
+  const crinsM = oss.peau(crinGeo, crins);
+  crinsM.castShadow = true;
+  // Oreilles et yeux, portés par l'os de la tête.
+  const oreille = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });
+  const oreilles = [1, -1].map((s) => {
+    const g = geoOreille();
+    g.rotateY(-s * 0.2);
+    g.rotateZ(-0.15);
+    g.rotateX(s * 0.22);
+    g.translate(1.035 - 1.05, 1.965 - 1.91, 0.052 * s);
+    const m = new THREE.Mesh(g, oreille);
+    m.castShadow = true;
+    oss.par.tete.add(m);
+    return m;
+  });
+  const oeilMat = new THREE.MeshPhysicalMaterial({ color: '#160c07', roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 });
+  const yeux = [1, -1].map((s) => {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.021, 18, 14), oeilMat);
+    e.scale.set(1.15, 0.9, 0.85);
+    e.rotation.z = -0.5;
+    e.position.set(1.128 - 1.05, 1.898 - 1.91, 0.086 * s);
+    oss.par.tete.add(e);
+    return e;
+  });
+  const os = squeletteCheval(oss);
+  const couche = (c) => {
+    peau.material = c === 'entier' ? [robe, robe] : c === 'locomoteur' ? [M.fantome, cache] : [M.fantome, M.fantome];
+    peau.castShadow = c === 'entier';
+    peauSeg.visible = c === 'locomoteur';
+    crinsM.visible = c === 'entier';
+    oreilles.forEach((o) => (o.visible = c === 'entier'));
+    yeux.forEach((o) => (o.visible = c === 'entier'));
+    for (const o of os) o.visible = c === 'squelette';
+  };
+  groupe.add(peau, peauSeg, crinsM);
+  return { groupe, os: oss.par, oss, materiaux: [robe, crins, oreille, oeilMat, cache], couche };
+}
+
 /**
  * Cheval bai (robe baie, crins et extrémités noirs) articulé. `allure` : null (debout), 'pas',
  * 'trot', 'galop' ou 'nage' ; `vitesse` (m/s) et `cadence` (cycles/s) viennent du modèle ;
@@ -714,73 +919,32 @@ const PHASE_FIXE = { pas: 0.12, trot: 0.2, galop: 0.55, nage: 0.25 };
  */
 export function Cheval({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, ...props }) {
   const { anime } = useAmbiance();
-  const modele = useMemo(() => {
-    const oss = ossatureCheval();
-    const g = geoCheval(oss);
-    const p = repeter(pelage(), 6, 6);
-    const crin = repeter(pelage(), 2, 10);
-    const robe = new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: p.normalMap, normalScale: new THREE.Vector2(0.7, 0.7), roughness: 0.78, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color('#b97b4a') });
-    const crins = new THREE.MeshStandardMaterial({ vertexColors: true, normalMap: crin.normalMap, normalScale: new THREE.Vector2(1.2, 1.2), roughness: 0.5 });
-    const corne = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45 });
-    const oreille = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.7 });
-    const groupe = new THREE.Group();
-    groupe.add(oss.liste[0]);
-    const corpsM = oss.peau(g.corpsGeo, robe);
-    const membresM = oss.peau(g.membresGeo, robe);
-    const membresC = oss.peau(varianteSegments(g.membresGeo, segmentsCheval(oss)), materiaux().segments);
-    membresC.visible = false;
-    const crinsM = oss.peau(g.crinsGeo, crins);
-    const oreillesM = oss.peau(g.oreillesGeo, oreille);
-    const sabotsM = oss.peau(g.sabotsGeo, corne);
-    const sabotsC = oss.peau(uni(g.sabotsGeo.clone(), COULEUR_SEGMENT[3]), materiaux().segments);
-    sabotsC.visible = false;
-    groupe.add(corpsM, membresM, membresC, crinsM, oreillesM, sabotsM, sabotsC);
-    // Yeux.
-    const oeilMat = new THREE.MeshPhysicalMaterial({ color: '#1a0f08', roughness: 0.05, clearcoat: 1 });
-    for (const s of [1, -1]) {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 14, 10), oeilMat);
-      e.position.set(1.155 - 1.05, 1.865 - 1.91, 0.083 * s);
-      oss.par.tete.add(e);
-    }
-    const os = squeletteCheval(oss);
-    const parts = {
-      peau: [
-        { mesh: corpsM, normal: robe, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: crinsM, normal: crins, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: oreillesM, normal: oreille, fantomeSi: ['locomoteur', 'squelette'] },
-        { mesh: membresM, normal: robe, fantomeSi: ['squelette'] },
-        { mesh: sabotsM, normal: corne, fantomeSi: ['squelette'] },
-      ],
-      organes: [
-        { mesh: membresM, couleur: null },
-        { mesh: membresC, couleur: membresC },
-        { mesh: sabotsM, couleur: null },
-        { mesh: sabotsC, couleur: sabotsC },
-      ],
-      os,
-    };
-    return { groupe, os: oss.par, parts, oss, materiaux: [robe, crins, corne, oreille, oeilMat] };
-  }, []);
+  const { donnees, erreur } = useSculpture('cheval');
+  const modele = useMemo(() => (donnees ? chevalSculpte(donnees) : erreur ? chevalProcedural() : null), [donnees, erreur]);
   useEffect(() => {
-    appliquerCouche(modele.parts, couche);
+    modele?.couche(couche);
   }, [modele, couche]);
-  useEffect(() => onOs?.(modele.os), [modele, onOs]);
+  useEffect(() => {
+    if (modele) onOs?.(modele.os);
+  }, [modele, onOs]);
   useEffect(
     () => () => {
-      modele.groupe.traverse((o) => {
-        if (o.isMesh) o.geometry.dispose();
+      modele?.groupe.traverse((o) => {
+        if (o.isMesh && !o.userData.partage) o.geometry.dispose();
       });
-      modele.materiaux.forEach((m) => m.dispose());
+      modele?.materiaux.forEach((m) => m.dispose());
     },
     [modele],
   );
   const cycle = useRef(0);
   useFrame((_, dt) => {
+    if (!modele) return;
     const d = Math.min(dt, 0.05);
     if (anime && allure) cycle.current = frac(cycle.current + d * cadence * ralenti);
     const c = anime ? cycle.current : PHASE_FIXE[allure] ?? 0;
     poserCheval(modele.os, allure, c, vitesse, cadence, anime ? TEMPS.value : 0);
   });
+  if (!modele) return null;
   return <primitive object={modele.groupe} {...props} />;
 }
 
@@ -1557,4 +1721,4 @@ export const POINTS_CHEVAL = {
   main: [AV.carpe[0], (AV.carpe[1] + AV.sol[1]) / 2, 0.17],
   sabot: [AV.sol[0], 0.04, 0.17],
 };
-export { Ossature, chaine, rigide, fusion, peindre, uni, varianteSegments, osLong, mergeNonIndexe, ellipsoide, materiaux, appliquerCouche, ik2, angleBas, versBas };
+export { geoOreille, Ossature, chaine, rigide, fusion, peindre, uni, varianteSegments, osLong, mergeNonIndexe, ellipsoide, materiaux, appliquerCouche, ik2, angleBas, versBas };

@@ -14,6 +14,7 @@ const VERSION = 'v1';
 const PAGES = `symlab-pages-${VERSION}`;
 const ASSETS = 'symlab-assets'; // noms hachés : utiles d'une version à l'autre
 const RUNTIME = `symlab-runtime-${VERSION}`; // images, polices, KaTeX
+const MODELES = 'symlab-modeles'; // animaux sculptés du labo (public/modeles), quelques centaines de Ko
 const CORE = ['/', '/labo', '/labo/cahier', '/labo/libre'];
 const MAX_ASSETS = 400;
 const MAX_RUNTIME = 80;
@@ -29,7 +30,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      const keep = [PAGES, ASSETS, RUNTIME];
+      const keep = [PAGES, ASSETS, RUNTIME, MODELES];
       const keys = await caches.keys();
       await Promise.all(keys.filter((k) => k.startsWith('symlab-') && !keep.includes(k)).map((k) => caches.delete(k)));
       await self.clients.claim();
@@ -69,6 +70,10 @@ self.addEventListener('fetch', (event) => {
     // recharge alors la page, qui est servie depuis l'appareil.
     if (req.headers.get('RSC') === '1' || url.searchParams.has('_rsc')) return;
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/_vercel/')) return;
+    if (url.pathname.startsWith('/modeles/')) {
+      event.respondWith(modele(event, req));
+      return;
+    }
     if (
       req.destination === 'image' ||
       req.destination === 'font' ||
@@ -115,6 +120,20 @@ function staleWhileRevalidate(event, req) {
   return (async () => {
     const cache = await caches.open(RUNTIME);
     const hit = await cache.match(req, { ignoreVary: true });
+    return hit || network;
+  })();
+}
+
+// Modèle 3D : la copie enregistrée sert tout de suite (hors connexion aussi) et la version du
+// serveur la remplace en arrière-plan.
+function modele(event, req) {
+  const network = fetch(req).then(async (res) => {
+    if (res.ok && res.type === 'basic') await (await caches.open(MODELES)).put(req, res.clone());
+    return res;
+  });
+  event.waitUntil(network.catch(() => {}));
+  return (async () => {
+    const hit = await (await caches.open(MODELES)).match(req);
     return hit || network;
   })();
 }

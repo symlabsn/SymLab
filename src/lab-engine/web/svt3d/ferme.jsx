@@ -11,6 +11,9 @@ import { TEMPS, Particules, avecVent, useAmbiance } from './Ambiance';
 import { alea, fbm3, lisse } from './bruit';
 import { bosseler, corps, feuille, profil } from './geometrie';
 import { mergeSimple, tube } from './faune';
+import { Ossature, geoOreille } from './locomotion';
+import { lierOs, recolorer, useSculpture } from './sculpture/charger';
+import { JOINTS as OS_MOUTON } from './sculpture/mouton';
 import { bois, crinting, ecailles, fane, filetOmbrage, metalBrosse, pelage, repeter, sol, solCraquele, tole } from './textures';
 
 // ——— Outils de géométrie ————————————————————————————————————————————————————————————————
@@ -646,7 +649,7 @@ const ROBES = {
  * queue fine). Tête vers +x. `embonpoint` de 0 (maigre) à 1 (bien engraissé) ; `anim` : 'mange'
  * (tête dans la mangeoire), 'broute' (cherche l'herbe au sol), 'rumine' (couché debout, mâche).
  */
-export function Mouton({ embonpoint = 0.4, robe = 'touabire', cornes = false, anim = 'rumine', phase = 0, ...props }) {
+function MoutonSimple({ embonpoint = 0.4, robe = 'touabire', cornes = false, anim = 'rumine', phase = 0, ...props }) {
   const { anime } = useAmbiance();
   const e = Math.round(Math.max(0, Math.min(1, embonpoint)) * 20) / 20;
   const geos = useMemo(() => {
@@ -843,6 +846,166 @@ export function Mouton({ embonpoint = 0.4, robe = 'touabire', cornes = false, an
       </group>
     </group>
   );
+}
+
+/** Corne spiralée de bélier (anneaux de croissance en relief), de la base vers la pointe. */
+function geoCorne(s) {
+  // Spirale dans le plan (x, y) : la corne part vers le haut et l'arrière, descend derrière
+  // l'oreille puis revient vers l'avant, en s'écartant de la tête (z) et en s'amincissant.
+  const pts = [];
+  const p0 = new THREE.Vector3();
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const phi = 1.25 + t * Math.PI * 2 * 1.05;
+    const R = 0.062 * (1 - 0.3 * t);
+    const p = new THREE.Vector3(-0.012 + Math.cos(phi) * R, -0.04 + Math.sin(phi) * R, s * (0.085 * t + 0.015 * Math.sin(t * Math.PI)));
+    if (i === 0) p0.copy(p);
+    pts.push(p.sub(p0));
+  }
+  const courbe = new THREE.CatmullRomCurve3(pts);
+  const g = new THREE.TubeGeometry(courbe, 60, 1, 12, false);
+  const p = g.attributes.position;
+  const P = new THREE.Vector3();
+  const Q = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    const j = Math.floor(i / 13);
+    const t = j / 60;
+    courbe.getPointAt(Math.min(1, t), Q);
+    P.fromBufferAttribute(p, i).sub(Q);
+    const r = 0.022 * (1 - 0.78 * t) * (1 + 0.07 * Math.max(0, Math.sin(t * 80)));
+    P.normalize().multiplyScalar(r).add(Q);
+    p.setXYZ(i, P.x, P.y, P.z);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function robeMouton(robe, phase) {
+  const R = ROBES[robe] ?? ROBES.touabire;
+  const cCorps = new THREE.Color(R.corps);
+  const cTete = new THREE.Color(R.tete);
+  const cTache = R.taches ? new THREE.Color(R.taches) : null;
+  const cPattes = new THREE.Color('#c9bba2');
+  const cCreme = new THREE.Color(R.taches ? R.corps : '#e6d6b8');
+  const cGris = new THREE.Color('#b9b1a4');
+  const cBase = new THREE.Color();
+  return (x, y, z, b) => {
+    const poil = Math.min(b[0], b[1], b[2]) ** 6;
+    C.copy(cCorps);
+    C.lerp(cCreme, lisse(0.5, 0.68, y) * 0.35);
+    C.lerp(cGris, lisse(0.5, 0.4, y) * lisse(-0.2, 0.0, -Math.abs(z)) * 0.25);
+    // Tête (et haut de l'encolure) d'une autre couleur pour la robe « tête brune ».
+    C.lerp(cTete, lisse(0.27, 0.33, x + (y - 0.7) * 0.35) * lisse(0.55, 0.62, y));
+    C.lerp(cPattes, lisse(0.3, 0.06, y) * 0.55);
+    C.multiplyScalar(0.95 + 0.07 * fbm3(x * 30, y * 30, z * 30));
+    if (cTache) {
+      const n = fbm3(x * 6 + phase, y * 6, z * 6);
+      if (n > 0.1) C.lerp(cTache, lisse(0.1, 0.17, n));
+    }
+    cBase.setRGB(b[0], b[1], b[2], THREE.SRGBColorSpace);
+    return C.lerp(cBase, 1 - poil);
+  };
+}
+
+/** Mouton sculpté (peau continue chargée de public/modeles/animaux/mouton.bin). */
+function moutonSculpte(donnees, { embonpoint, robe, cornes, phase }) {
+  const oss = new Ossature();
+  oss.os('corps', null, OS_MOUTON.corps);
+  oss.os('cou', 'corps', OS_MOUTON.cou);
+  oss.os('tete', 'cou', OS_MOUTON.tete);
+  oss.os('q1', 'corps', OS_MOUTON.q1);
+  oss.os('q2', 'q1', OS_MOUTON.q2);
+  oss.finir();
+  const geo = lierOs(donnees, (n) => oss.i(n));
+  // Embonpoint : le ventre, les flancs et la croupe s'arrondissent (repère du fichier : 0,4).
+  const d = (embonpoint - 0.4) * 0.034;
+  if (Math.abs(d) > 1e-4) {
+    const p = geo.attributes.position.clone();
+    const n = geo.attributes.normal;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i);
+      const y = p.getY(i);
+      const m = lisse(0.4, 0.5, y) * lisse(0.29, 0.2, x) * lisse(-0.37, -0.28, x) * (y < 0.66 ? 1 : lisse(0.7, 0.62, y));
+      if (m <= 0) continue;
+      p.setXYZ(i, x + n.getX(i) * d * m * 0.5, y + n.getY(i) * d * m, p.getZ(i) + n.getZ(i) * d * m);
+    }
+    geo.setAttribute('position', p);
+  }
+  recolorer(geo, donnees, robeMouton(robe, phase));
+  const poil = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.82, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#fff6e6') });
+  const groupe = new THREE.Group();
+  groupe.add(oss.liste[0]);
+  const peau = oss.peau(geo, poil);
+  groupe.add(peau);
+  const R = ROBES[robe] ?? ROBES.touabire;
+  const oreille = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+  const tete = oss.par.tete;
+  const [tx, ty] = OS_MOUTON.tete;
+  for (const s of [1, -1]) {
+    const g = geoOreille({ longueur: 0.14, rayon: 0.032, robe: R.tete, bord: R.tete, creux: '#c79a90' });
+    g.rotateZ(0.5);
+    g.rotateX(s * (Math.PI / 2 + 0.95));
+    g.rotateY(-s * 0.25);
+    g.translate(0.335 - tx, 0.845 - ty, 0.04 * s);
+    const m = new THREE.Mesh(g, oreille);
+    m.castShadow = true;
+    tete.add(m);
+  }
+  const oeil = new THREE.MeshPhysicalMaterial({ color: '#3b2a12', roughness: 0.05, clearcoat: 1 });
+  for (const s of [1, -1]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.0105, 14, 10), oeil);
+    e.position.set(0.374 - tx, 0.811 - ty, 0.047 * s);
+    e.scale.set(1.15, 0.9, 0.8);
+    tete.add(e);
+  }
+  const corne = new THREE.MeshStandardMaterial({ color: '#a8977a', roughness: 0.6 });
+  if (cornes)
+    for (const s of [1, -1]) {
+      const m = new THREE.Mesh(geoCorne(s), corne);
+      m.position.set(0.33 - tx, 0.865 - ty, 0.03 * s);
+      m.castShadow = true;
+      tete.add(m);
+    }
+  return { groupe, os: oss.par, materiaux: [poil, oreille, oeil, corne] };
+}
+
+/**
+ * Jeune bélier d'embouche (type sahélien : haut sur pattes, poil ras, oreilles tombantes, longue
+ * queue fine). Tête vers +x. `embonpoint` de 0 (maigre) à 1 (bien engraissé) ; `anim` : 'mange'
+ * (tête dans la mangeoire), 'broute' (cherche l'herbe au sol), 'rumine' (debout, mâche).
+ */
+export function Mouton({ embonpoint = 0.4, robe = 'touabire', cornes = false, anim = 'rumine', phase = 0, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('mouton');
+  const e = Math.round(Math.max(0, Math.min(1, embonpoint)) * 20) / 20;
+  const modele = useMemo(() => (donnees ? moutonSculpte(donnees, { embonpoint: e, robe, cornes, phase }) : null), [donnees, e, robe, cornes, phase]);
+  useEffect(
+    () => () => {
+      modele?.groupe.traverse((o) => o.isMesh && o.geometry.dispose());
+      modele?.materiaux.forEach((m) => m.dispose());
+    },
+    [modele],
+  );
+  useFrame(() => {
+    if (!modele) return;
+    const os = modele.os;
+    const t = TEMPS.value + phase * 3.1;
+    const baisse = anim === 'mange' ? 0.95 : anim === 'broute' ? 1.25 : 0.05;
+    let r = -baisse;
+    if (anime) {
+      if (anim === 'mange') r += Math.sin(t * 5) * 0.06 + (Math.sin(t * 0.37) > 0.85 ? 0.7 : 0);
+      else if (anim === 'broute') r += Math.max(0, Math.sin(t * 0.8)) * 0.25 + Math.sin(t * 6) * 0.03;
+      else r += Math.sin(t * 0.3) * 0.08;
+    }
+    os.cou.rotation.z = r;
+    os.tete.rotation.z = anim === 'rumine' && anime ? Math.sin(t * 7) * 0.025 : 0;
+    os.tete.rotation.y = anim === 'rumine' && anime ? Math.sin(t * 0.21) * 0.15 : 0;
+    os.q1.rotation.x = anime ? Math.sin(t * 3.2) * 0.22 * (Math.sin(t * 0.5) > 0.3 ? 1 : 0.2) : 0;
+    os.q2.rotation.x = os.q1.rotation.x * 0.6;
+  });
+  if (erreur) return <MoutonSimple embonpoint={embonpoint} robe={robe} cornes={cornes} anim={anim} phase={phase} {...props} />;
+  if (!modele) return null;
+  return <primitive object={modele.groupe} {...props} />;
 }
 
 // ——— Enclos : mangeoire, abreuvoir, abri, clôture ———————————————————————————————————————————
