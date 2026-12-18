@@ -83,6 +83,10 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
   tibias rougeâtres. Os : corps, tête, antennes, fémurs, tibias. La scène donne `etat.saut`
   (0 à 1 pendant un bond) : les tibias se détendent d'un coup, restent tendus en vol, se
   replient avant de retomber.
+- Araignée-loup (SV6-02 collection) : huit yeux en trois rangées, chélicères, pédipalpes, pattes
+  à genoux hauts ; bande claire au milieu du céphalothorax, abdomen marqué ; il respire.
+- Couleurs selon les matières : les poids des matières ne sont jamais exactement nuls (fondu des
+  influences) ; mélanger avec le poids (`mix(c, x, mat.patte)`) plutôt que tester `!mat.patte`.
 - Option `poidsCouleur` d'un animal : la simplification tient compte des couleurs du maillage
   dense (marbrures, bords clairs), sinon les petites taches deviennent des triangles.
 
@@ -94,7 +98,7 @@ node scripts/sculpture/generer.mjs mouton     # environ 15 s
 node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis, pigeon-aile)
 node scripts/sculpture/generer.mjs tilapia     # environ 20 s
 node scripts/sculpture/generer.mjs poule       # environ 80 s (epervier 65 s, souris 25 s, vipere 25 s)
-node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s, cloporte 17 s, criquet 35 s)
+node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s, cloporte 17 s, criquet 35 s, araignee 20 s)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -118,6 +122,7 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Grenouille des mares (type Ptychadena, dos vert ou brun tacheté) | SV6-01 `inventaire-milieu-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 7 cm assise ; gorge qui bat | `grenouille.bin` (18 000 triangles) |
 | Cloporte des jardins (type Porcellio, gris ardoise marbré) | SV6-02 `boite-choix-6e`, `collection-naturaliste-6e` | ≈ 13 mm ; marche, antennes | `cloporte.bin` (14 000 triangles) |
 | Criquet (type criquet pèlerin, phase solitaire) | SV6-03 `reseau-alimentaire-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 6 cm ailes comprises ; bonds | `criquet.bin` (20 000 triangles) |
+| Araignée-loup (céphalothorax à bande claire, pattes annelées) | SV6-02 `collection-naturaliste-6e` | corps ≈ 2,3 cm, envergure ≈ 5 cm | `araignee.bin` (20 000 triangles) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

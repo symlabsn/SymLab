@@ -17,6 +17,7 @@ import lezard, { OS_LEZARD, SQUELETTE_MARGOUILLAT } from '../../src/lab-engine/w
 import grenouille, { OS_GRENOUILLE, SQUELETTE_GRENOUILLE } from '../../src/lab-engine/web/svt3d/sculpture/grenouille.js';
 import cloporte, { ANNEAUX, OS_CLOPORTE, anneau } from '../../src/lab-engine/web/svt3d/sculpture/cloporte.js';
 import criquet, { OS_CRIQUET, SAUTEUSE } from '../../src/lab-engine/web/svt3d/sculpture/criquet.js';
+import araignee, { OS_ARAIGNEE, PATTES, YEUX, articulations } from '../../src/lab-engine/web/svt3d/sculpture/araignee.js';
 
 type Squelette = { vertebres: [number[][], number, number]; crane: [number[], number[]]; os: [number[][], number][] };
 /** Tous les points d'appui du squelette de radiographie (vertèbres, crâne, os). */
@@ -226,6 +227,23 @@ describe('sculpture par champs de distance', () => {
     }
     for (let x = -0.035; x < 0.046; x += 0.001) for (let z = -0.012; z <= 0.012; z += 0.001) expect(s.d(x, -0.0002, z)).toBeGreaterThan(0);
   });
+  it('araignée : deux parties reliées, huit yeux, huit pattes aux genoux hauts et tarses posés', () => {
+    const s = scene(araignee.formes());
+    for (const p of Object.values(OS_ARAIGNEE)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    // Pédicelle étroit entre céphalothorax et abdomen.
+    let z = 0.004;
+    while (s.d(-0.0016, 0.0058, z) > 0 && z > 0) z -= 0.0001;
+    expect(z).toBeLessThan(0.0015);
+    for (const [c, r] of YEUX) for (const sg of [1, -1]) expect(s.d(c[0], c[1], c[2] * sg)).toBeLessThan(-r * 0.5);
+    for (const p of PATTES)
+      for (const sg of [1, -1]) {
+        const a = articulations(p, sg);
+        expect(a[2][1]).toBeGreaterThan(0.011);
+        expect(s.d(a[2][0], a[2][1], a[2][2])).toBeLessThan(0);
+        expect(s.d(a[5][0], 0.0002, a[5][2])).toBeLessThan(0);
+        expect(s.d(a[5][0], -0.0002, a[5][2])).toBeGreaterThan(0);
+      }
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -265,6 +283,7 @@ describe('fichiers des animaux sculptés', () => {
     ['grenouille', grenouille],
     ['cloporte', cloporte],
     ['criquet', criquet],
+    ['araignee', araignee],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);

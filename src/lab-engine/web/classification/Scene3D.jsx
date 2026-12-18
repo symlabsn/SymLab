@@ -36,7 +36,7 @@ const REPERES = {
   grenouille: [[-0.004, 0.027, 0], [0.006, 0.0012, 0.052], [0.008, 0.02, 0.016]],
   tilapia: [[0.0, 0.1, 0.022], [-0.035, 0.115, 0], [0.058, 0.072, 0.022]],
   criquet: [[0.005, 0.002, 0.0098], [0.0156, 0.0172, 0], [0.0378, 0.0207, 0.006]],
-  araignee: [[0.0, 0.012, 0.02], [-0.006, 0.015, 0], [0.009, 0.011, 0]],
+  araignee: [[0.0086, 0.012, 0.0099], [-0.0082, 0.0126, 0], [0.0088, 0.0085, 0]],
   cloporte: [[-0.001, 0.0005, 0.0042], [0.0, 0.0024, 0], [0.0086, 0.0012, 0.0039]],
   escargot: [[0.045, 0.02, 0.012], [-0.012, 0.08, 0], [0.077, 0.045, 0.011]],
   ver: [[-0.03, 0.009, 0], [0.04, 0.007, 0.004], [0.0, 0.011, 0.012]],
@@ -326,7 +326,7 @@ const cadrage = (aspect) => {
 
 export default function Scene3D({ store, actions, api }) {
   return (
-    <SceneSVT api={api} cadrage={cadrage} label="Laboratoire d’identification en 3D : collection naturaliste, plateau d’observation et maquette des milieux" controles={{ min: 0.25, max: 8, polaire: 1.35 }} distanceVise={0.9}>
+    <SceneSVT api={api} cadrage={cadrage} label="Laboratoire d’identification en 3D : collection naturaliste, plateau d’observation et maquette des milieux" controles={{ min: 0.25, max: 8, polaire: 1.35 }} distanceVise={0.9} exposition={0.78}>
       <Contenu store={store} actions={actions} api={api} />
     </SceneSVT>
   );
