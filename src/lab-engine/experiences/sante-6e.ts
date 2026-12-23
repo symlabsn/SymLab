@@ -6,7 +6,7 @@
  */
 import type { DefinitionExperience, EtatSession } from '../core/session';
 import { complete, DUREE, MESURES, NOM_MALADES, quartierDepart, texteMesures, type Maladie, type Quartier } from '../models/quartier/modele';
-import type { Gite } from '../models/quartier/atelier';
+import type { Gite, Sol } from '../models/quartier/atelier';
 import type { MesureQuartier, ResultatQuartier } from '../models/quartier/moteur';
 
 type Etat = EtatSession<Quartier, ResultatQuartier, MesureQuartier>;
@@ -16,6 +16,12 @@ const toutes = (s: Etat) => s.mesures.map((m) => m.donnees).filter((d): d is Mes
 const actives = (d: MesureQuartier) => Object.keys(d.poses).filter((k) => d.poses[k].length);
 const completes = (d: MesureQuartier) => actives(d).filter((k) => complete(d, k));
 const gite = (s: Etat) => s.montage.atelier as Gite;
+const sol = (s: Etat) => s.montage.atelier as Sol;
+/** Suivre puis couper la chaîne : les deux mêmes étapes pour les trois maladies. */
+const etapesChaine = (barrieres: number): Def['protocole'] => [
+  { id: 'chaine', titre: 'Suis la chaîne', consigne: 'Va à « Chaîne », suis les cinq étapes, puis remets le cycle dans l’ordre.', aide: '« Étape suivante » dans la barre d’outils ; les cartes sont dans « Réglages ».', fait: (s) => s.montage.chaine.vues.length === 5 && s.montage.chaine.ordre === 5 },
+  { id: 'couper', titre: 'Coupe la chaîne', consigne: `Pose une barrière à la fois et avance : trouve où elle arrête la chaîne. Essaie au moins ${barrieres === 3 ? 'trois' : 'deux'} barrières.`, aide: 'Retire la barrière avant d’en essayer une autre.', fait: (s) => s.montage.chaine.arrets.length >= barrieres },
+];
 const nom = (mal: Maladie, id: string) => MESURES[mal].find((x) => x.id === id)?.nom.toLowerCase() ?? id;
 
 /** `avant` : étapes d'observation propres à la maladie, placées avant les essais dans le quartier. */
@@ -82,8 +88,7 @@ export const paludisme6e: Def = {
   ], [
     { id: 'vecteur', titre: 'Reconnais le vecteur', consigne: 'Va à « Eau stagnante » et touche au moins cinq parties de l’anophèle femelle.', aide: 'Touche la trompe, les palpes, les ailes… ou choisis-les dans « Réglages ».', fait: (s) => gite(s).parties.length >= 5 },
     { id: 'gite', titre: 'De l’œuf au moustique', consigne: 'Laisse le seau ouvert jusqu’à l’envol des adultes, puis recommence en le couvrant ou en le vidant avant le jour 10.', aide: 'Dans « Eau stagnante » : + 1 jour, Couvrir, Vider.', fait: (s) => gite(s).acquis.includes('libre') && gite(s).acquis.includes('agi') },
-    { id: 'chaine', titre: 'Suis la chaîne', consigne: 'Va à « Chaîne », suis les cinq étapes, puis remets le cycle dans l’ordre.', aide: '« Étape suivante » dans la barre d’outils ; les cartes sont dans « Réglages ».', fait: (s) => s.montage.chaine.vues.length === 5 && s.montage.chaine.ordre === 5 },
-    { id: 'couper', titre: 'Coupe la chaîne', consigne: 'Pose une barrière à la fois et avance : trouve où elle arrête la chaîne. Essaie au moins trois barrières.', aide: 'Retire la barrière avant d’en essayer une autre.', fait: (s) => s.montage.chaine.arrets.length >= 3 },
+    ...etapesChaine(3),
   ]),
   id: 'paludisme-quartier-6e',
   chapitre: 'svt-6e:L9',
@@ -134,22 +139,30 @@ export const ascaridiase6e: Def = {
     { equipement: 'quartier', quantite: 1, role: 'Quartier fictif de 60 habitants.' },
     { equipement: 'latrine', quantite: 12, role: 'Latrines : les selles ne souillent plus le sol.' },
     { equipement: 'savon', quantite: 1, role: 'Lavage des mains au savon.' },
-    { equipement: 'microscope', quantite: 1, role: 'Observer les œufs d’ascaris (schéma).' },
+    { equipement: 'ascaris', quantite: 2, role: 'Une femelle et un mâle adultes, en vraie grandeur.' },
+    { equipement: 'oeuf-ascaris', quantite: 1, role: 'Suivre la maturation de l’œuf dans la terre.' },
+    { equipement: 'corps-transparent', quantite: 1, role: 'Suivre le trajet de la larve dans le corps.' },
+  ], [
+    { id: 'corps', titre: 'Le trajet dans le corps', consigne: 'Va à « Dans le sol » et touche les six organes que traverse la larve.', aide: 'Touche la maquette transparente, ou choisis les organes dans « Réglages ».', fait: (s) => sol(s).parties.length >= 6 },
+    { id: 'oeuf', titre: 'L’œuf dans le sol', consigne: 'Laisse mûrir un œuf dans un sol humide et à l’ombre, puis un « Nouvel œuf » dans un sol sec ou en plein soleil, au moins trois semaines.', aide: 'Règle le sol avant de faire passer les semaines.', fait: (s) => sol(s).acquis.includes('mur') && sol(s).acquis.includes('bloque') },
+    ...etapesChaine(3),
   ]),
   id: 'ascaridiase-quartier-6e',
   chapitre: 'svt-6e:L10',
   chapitreTitre: 'L10 · L’ascaridiase',
   chapitreUrl: '/bibliotheque/6e/svt/l10-l-ascaridiase',
   titre: 'Couper le cycle de l’ascaris',
-  dureeMinutes: 35,
+  dureeMinutes: 50,
   problematique: 'Comment empêcher les œufs d’ascaris de passer du sol à la bouche ?',
-  objectifs: ['Relier le cycle de l’ascaris (œufs qui mûrissent dans le sol) aux moyens de prévention.', 'Comparer des essais qui ne diffèrent que par une mesure.', 'Comprendre que soigner sans hygiène ne suffit pas.'],
+  objectifs: ['Reconnaître l’ascaris adulte et suivre le trajet de sa larve dans le corps.', 'Trouver les conditions dans lesquelles l’œuf mûrit dans le sol.', 'Relier le cycle de l’ascaris (œufs qui mûrissent dans le sol) aux moyens de prévention.', 'Comparer des essais qui ne diffèrent que par une mesure.', 'Comprendre que soigner sans hygiène ne suffit pas.'],
   competences: ['Comparer', 'Lire un graphique', 'Argumenter'],
   prerequis: ['Cycle de l’ascaris (cours L10)'],
   securite: ['Le déparasitage se fait sur conseil d’un agent de santé.'],
   hypothese: { question: 'Le déparasitage de tout le quartier, sans autre mesure, suffira-t-il ?', propositions: ['oui, plus personne n’aura de vers', 'non, on se réinfestera avec les œufs du sol'] },
   questions: [
     { id: 'direct', question: 'L’ascaridiase se transmet-elle directement d’une personne à une autre ?', type: 'choix', options: ['oui', 'non, l’œuf doit d’abord mûrir dans le sol'], correct: 1, explication: 'Il faut quelques semaines dans le sol pour que l’œuf devienne infestant.' },
+    { id: 'sol', question: 'Dans quel sol l’œuf d’ascaris mûrit-il le plus vite ?', type: 'choix', options: ['sec et en plein soleil', 'humide, chaud et à l’ombre', 'humide et frais'], correct: 1, explication: 'Il faut de l’eau, de la chaleur et de l’ombre. Dans un sol frais, l’œuf mûrit aussi, mais plus lentement.' },
+    { id: 'poumons', question: 'Pourquoi une personne infestée peut-elle tousser ?', type: 'choix', options: ['la larve passe par les poumons', 'le ver adulte vit dans les poumons', 'l’œuf reste dans la gorge'], correct: 0, explication: 'La larve va de l’intestin au sang, puis aux poumons ; elle remonte dans la gorge et est avalée. L’adulte vit dans l’intestin grêle.' },
     { id: 'retard', question: 'Pourquoi les nouveaux cas n’apparaissent-ils qu’après trois semaines environ ?', type: 'choix', options: ['les œufs doivent mûrir dans le sol', 'le ver met trois semaines à pondre'], correct: 0, explication: 'Dans le modèle, les œufs deviennent infestants 21 jours après avoir été déposés.' },
   ],
   conclusionAttendue: 'Les œufs d’ascaris sortent avec les selles et mûrissent dans le sol avant d’être avalés. Les latrines empêchent de souiller le sol ; le lavage des mains et des légumes empêche d’avaler les œufs. Le déparasitage soigne, mais sans hygiène on se réinfeste.',
@@ -165,10 +178,19 @@ export const ascaridiase6e: Def = {
         return dep && lat && dep.cas > lat.cas ? { ok: true, message: `Bravo : ${dep.cas} cas avec le déparasitage seul contre ${lat.cas} avec les latrines seules.` } : { ok: false, message: 'Fais un essai « déparasitage » seul et un essai « latrines » seules, jusqu’au jour 84.' };
       },
     },
+    {
+      id: 'quinze',
+      titre: 'Moins de 15 cas',
+      enonce: 'Trouve des mesures qui laissent moins de 15 cas au jour 84, et enregistre.',
+      reussi: (s) => {
+        const d = finales(s, 'ascaridiase').find((x) => x.cas < 15);
+        return d ? { ok: true, message: `Bravo : ${d.cas} cas avec ${texteMesures(d)}.` } : { ok: false, message: 'Combine les mesures et va jusqu’au jour 84.' };
+      },
+    },
   ],
-  limites: [LIMITE, 'Le nombre de vers par personne n’est pas modélisé : on compte seulement les porteurs.'],
+  limites: [LIMITE, 'Le nombre de vers par personne n’est pas modélisé : on compte seulement les porteurs.', 'Les œufs sont dessinés des milliers de fois plus grands ; les organes et les durées sont simplifiés (trois semaines pour un œuf dans un sol chaud, deux à trois mois pour un ver adulte).'],
   pistesLibres: ['Latrines et lavage des mains ensemble : combien de cas ?', 'Pourquoi la courbe monte-t-elle en escalier ?'],
-  exercicesComplementaires: [{ titre: 'Prévention', enonce: 'Cite deux gestes qui empêchent d’avaler des œufs d’ascaris.', reponse: 'Se laver les mains au savon ; laver fruits et légumes à l’eau potable.' }],
+  exercicesComplementaires: [{ titre: 'Prévention', enonce: 'Cite deux gestes qui empêchent d’avaler des œufs d’ascaris.', reponse: 'Se laver les mains au savon ; laver fruits et légumes à l’eau potable.' }, { titre: 'Le trajet de la larve', enonce: 'Range dans l’ordre : poumons, intestin (œuf avalé), gorge, sang, intestin (ver adulte).', reponse: 'Intestin (œuf avalé), sang, poumons, gorge, intestin (ver adulte).' }, { titre: 'Mesurer un ver', enonce: 'Une femelle mesure 25 cm et un mâle 17 cm. Quelle est la différence de longueur ?', reponse: '25 − 17 = 8 : la femelle mesure 8 cm de plus.' }],
 };
 
 export const cholera6e: Def = {

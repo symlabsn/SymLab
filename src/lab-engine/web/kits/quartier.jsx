@@ -4,10 +4,10 @@
 // à couper et cycle à remettre dans l'ordre.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { ArrowRight, CalendarPlus, Droplets, Link2, Microscope, Moon, Pause, Play, RotateCcw, Shield, ShieldCheck, Sun, Umbrella, Users } from 'lucide-react';
+import { ArrowRight, CalendarPlus, Droplets, Link2, Microscope, Moon, Pause, Play, RotateCcw, Shield, ShieldCheck, Sun, Thermometer, Umbrella, Users } from 'lucide-react';
 import { moteurQuartier } from '@/lab-engine/models/quartier/moteur';
 import * as A from '@/lab-engine/models/quartier/atelier';
-import { BARRIERES, ETAPES, PARTIES_ANOPHELE, cartes } from '@/lab-engine/models/quartier/chaine';
+import { BARRIERES, ETAPES, ORGANES, PARTIES_ANOPHELE, cartes } from '@/lab-engine/models/quartier/chaine';
 import { DUREE, MESURES, NOM_MALADES, PAS, complete } from '@/lab-engine/models/quartier/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
 import Vue2D from '../quartier/Vue2D';
@@ -18,7 +18,7 @@ import { Presentation } from '../circuit/Reglages';
 const Scene3D = dynamic(() => import('../quartier/Scene3D'), { ssr: false, loading: () => <div className="lb-chargement">Chargement du quartier en 3D…</div> });
 export const MATERIEL_QUARTIER = {
   paludisme: ['quartier', 'moustiquaire', 'gite-larvaire', 'anophele-geant', 'loupe-sang'],
-  ascaridiase: ['quartier', 'latrine', 'savon', 'microscope'],
+  ascaridiase: ['quartier', 'latrine', 'savon', 'ascaris', 'oeuf-ascaris', 'corps-transparent'],
   cholera: ['quartier', 'puits', 'savon', 'latrine'],
 };
 const NOM_STATION = {
@@ -83,6 +83,16 @@ function Outils({ store, actions }) {
           {b('gite-recommencer', 'Recommencer', RotateCcw, () => actions.recommencerGite())}
         </>
       )}
+      {station === 'atelier' && atelier.type === 'sol' && (
+        <>
+          {b('sol-jour', '+1 jour', CalendarPlus, () => actions.avancerSol(1), { off: atelier.jour >= A.JOURS_SOL })}
+          {b('sol-semaine', '+1 semaine', CalendarPlus, () => actions.avancerSol(7), { off: atelier.jour >= A.JOURS_SOL })}
+          {b('sol-recommencer', 'Nouvel œuf', RotateCcw, () => actions.recommencerSol())}
+          {b('sol-humide', atelier.humide ? 'Humide' : 'Sec', Droplets, () => actions.reglerSol('humide'), { on: atelier.humide, off: atelier.jour > 0 })}
+          {b('sol-chaud', atelier.chaud ? 'Chaud' : 'Frais', Thermometer, () => actions.reglerSol('chaud'), { on: atelier.chaud, off: atelier.jour > 0 })}
+          {b('sol-ombre', atelier.ombre ? 'Ombre' : 'Soleil', atelier.ombre ? Umbrella : Sun, () => actions.reglerSol('ombre'), { on: atelier.ombre, off: atelier.jour > 0 })}
+        </>
+      )}
     </div>
   );
 }
@@ -91,6 +101,11 @@ const PHASES = {
   paludisme: [[0, 'début'], [14, 'nouveaux cas'], [35, 'installation']],
   ascaridiase: [[0, 'œufs déposés'], [21, 'œufs mûrs'], [49, 'réinfestation']],
   cholera: [[0, 'premiers cas'], [5, 'propagation'], [17, 'fin de vague']],
+};
+const phasesSol = (s) => {
+  const d = A.dureeMaturation(s);
+  if (d === Infinity) return [[0, 'l’œuf ne mûrit pas']];
+  return [[0, 'cellule'], [0.35 * d, 'division'], [0.7 * d, 'larve'], ...(d < A.JOURS_SOL ? [[d, 'œuf mûr']] : [])];
 };
 /** Ligne du temps : quartier, ou stades du moustique dans le seau ; lecture continue. */
 function LigneDuTemps({ store, actions }) {
@@ -115,10 +130,10 @@ function LigneDuTemps({ store, actions }) {
       </div>
     );
   }
-  const gite = station === 'atelier' && q.atelier.type === 'gite';
-  const jour = gite ? q.atelier.jour : q.jour;
-  const max = gite ? A.JOURS_GITE : DUREE[q.maladie];
-  const phases = gite ? A.STADES_MOUSTIQUE.map((s) => [s.debut, s.nom]) : PHASES[q.maladie];
+  const type = station === 'atelier' ? q.atelier.type : 'quartier';
+  const jour = type === 'quartier' ? q.jour : q.atelier.jour;
+  const max = { gite: A.JOURS_GITE, sol: A.JOURS_SOL, quartier: DUREE[q.maladie] }[type];
+  const phases = type === 'gite' ? A.STADES_MOUSTIQUE.map((s) => [s.debut, s.nom]) : type === 'sol' ? phasesSol(q.atelier) : PHASES[q.maladie];
   const pos = (j) => `${(j / max) * 100}%`;
   return (
     <div className="lb-fil cu-frise" data-jour={jour}>
@@ -135,7 +150,7 @@ function LigneDuTemps({ store, actions }) {
       </div>
       <strong className="cu-frise-texte">
         Jour {jour}
-        <small>{gite ? 'seau d’eau oublié' : 'quartier'}</small>
+        <small>{{ gite: 'seau d’eau oublié', sol: 'œuf dans le sol', quartier: 'quartier' }[type]}</small>
       </strong>
     </div>
   );
@@ -172,6 +187,16 @@ function MesuresDirectes({ store }) {
       <>
         {carte('gite-jour', 'Durée', 'depuis la ponte', `jour ${q.atelier.jour}`, CalendarPlus)}
         {A.STADES_MOUSTIQUE.map((s) => carte(`gite-${s.id}`, s.nom[0].toUpperCase() + s.nom.slice(1), s.id === 'adulte' ? (p.prisonniers ? 'enfermés sous le couvercle' : 'envolés hors du seau') : 'dans le seau', String(s.id === 'adulte' && p.prisonniers ? p.prisonniers : p[s.id]), Droplets))}
+      </>
+    );
+  }
+  if (station === 'atelier' && q.atelier.type === 'sol') {
+    const s = q.atelier;
+    return (
+      <>
+        {carte('sol-jour', 'Durée', 'depuis que l’œuf est dans le sol', `jour ${s.jour}`, CalendarPlus)}
+        {carte('sol-maturation', 'Maturation', A.stadeOeuf(A.maturation(s)), `${Math.round(A.maturation(s) * 100)} %`, Droplets)}
+        {carte('sol-infestant', 'Œuf infestant ?', 'peut-il donner un ver si on l’avale ?', A.maturation(s) >= 1 ? 'oui' : 'non', ShieldCheck)}
       </>
     );
   }
@@ -285,6 +310,40 @@ function ReglagesGite({ q, extra, actions }) {
   );
 }
 
+function ReglagesSol({ q, extra, actions }) {
+  const s = q.atelier;
+  const bloque = A.dureeMaturation(s) === Infinity;
+  return (
+    <>
+      <div className="qs-etape">
+        <p className="rg-label">
+          Jour {s.jour} · {bloque && s.jour ? 'l’œuf ne mûrit pas' : A.stadeOeuf(A.maturation(s))}
+        </p>
+        <p>Un œuf d’ascaris est invisible à l’œil nu : une quinzaine d’œufs côte à côte font à peu près un millimètre. Ici, il est ouvert pour montrer l’intérieur.</p>
+      </div>
+      <p className="rg-label">Le sol</p>
+      {[['humide', 'Sol humide'], ['chaud', 'Sol chaud'], ['ombre', 'À l’ombre']].map(([k, nom]) => (
+        <label key={k} className="qs-mesure">
+          <input type="checkbox" checked={s[k]} disabled={s.jour > 0} data-reglage={`sol-${k}`} onChange={() => actions.reglerSol(k)} />
+          <span>{nom}</span>
+        </label>
+      ))}
+      <p className="gd-note">{s.jour > 0 ? '« Nouvel œuf » pour changer les conditions.' : 'Change une seule condition à la fois, puis fais passer les semaines.'}</p>
+      <p className="rg-label">
+        Le trajet dans le corps ({s.parties.length}/{Object.keys(ORGANES).length})
+      </p>
+      <div className="mi-choix" role="group" aria-label="Organes traversés par la larve">
+        {Object.entries(ORGANES).map(([k, p]) => (
+          <button key={k} type="button" className={`mi-bouton${extra.partie === k ? ' is-on' : ''}`} data-partie={k} onClick={() => { actions.regarder('corps'); actions.partie(k); }}>
+            {p.nom}
+          </button>
+        ))}
+      </div>
+      {extra.partie && <p className="gd-note">{ORGANES[extra.partie]?.role}</p>}
+    </>
+  );
+}
+
 function Reglages({ store, actions }) {
   const q = useStore(store, (s) => s.montage);
   const extra = useStore(store, (s) => s.extra) ?? {};
@@ -295,6 +354,7 @@ function Reglages({ store, actions }) {
       {station === 'quartier' && <ReglagesQuartier q={q} extra={extra} actions={actions} />}
       {station === 'chaine' && <ReglagesChaine q={q} actions={actions} />}
       {station === 'atelier' && q.atelier.type === 'gite' && <ReglagesGite q={q} extra={extra} actions={actions} />}
+      {station === 'atelier' && q.atelier.type === 'sol' && <ReglagesSol q={q} extra={extra} actions={actions} />}
       <Presentation type={sel && equipement(sel) ? sel : 'quartier'} />
     </div>
   );

@@ -6,8 +6,11 @@ import * as Q from '@/lab-engine/models/quartier/modele';
 import { NOM_GITE, TYPES_GITE } from '../svt3d/noms-gites';
 
 /** Stations disponibles pour chaque maladie. */
-export const STATIONS = { paludisme: ['quartier', 'chaine', 'atelier'], ascaridiase: ['quartier'], cholera: ['quartier'] };
-const VERS = { moustiquaire: 'quartier', 'gite-larvaire': 'atelier', 'anophele-geant': 'atelier', 'loupe-sang': 'chaine' };
+export const STATIONS = { paludisme: ['quartier', 'chaine', 'atelier'], ascaridiase: ['quartier', 'chaine', 'atelier'], cholera: ['quartier'] };
+const VERS = { moustiquaire: 'quartier', 'gite-larvaire': 'atelier', 'anophele-geant': 'atelier', 'loupe-sang': 'chaine', 'oeuf-ascaris': 'atelier', 'corps-transparent': 'atelier', ascaris: 'atelier' };
+/** Ce que montre la caméra de la station « observation de près » pour chaque matériel. */
+const REGARD = { 'anophele-geant': 'moustique', 'gite-larvaire': 'seau', 'oeuf-ascaris': 'oeuf', 'corps-transparent': 'corps', ascaris: 'vers' };
+const MATERIEL = Object.fromEntries(Object.entries(REGARD).map(([m, r]) => [r, m]));
 const SANS_CIBLE = { maison: null, gite: null, poste: false, puits: false };
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
@@ -67,8 +70,7 @@ export function creerInteractions(store) {
       get().ui({ selection: id });
       const s = VERS[id] ?? 'quartier';
       if (STATIONS[q().maladie].includes(s)) api.allerA(s, true);
-      if (id === 'anophele-geant') api.regarder('moustique');
-      if (id === 'gite-larvaire') api.regarder('seau');
+      if (REGARD[id]) api.regarder(REGARD[id]);
     },
     allerA(s, garder = false) {
       arreter();
@@ -145,7 +147,10 @@ export function creerInteractions(store) {
       get().modifier((x) => Q.avancer(x, n));
     },
     lancer() {
-      if (station() === 'atelier') suite(() => majAtelier((g) => A.avancerGite(g, 1)), () => q().atelier.jour >= A.JOURS_GITE, () => api.direGite(), 1100);
+      if (station() === 'atelier') {
+        const sol = q().atelier.type === 'sol';
+        suite(() => majAtelier((g) => (sol ? A.avancerSol(g, 1) : A.avancerGite(g, 1))), () => q().atelier.jour >= (sol ? A.JOURS_SOL : A.JOURS_GITE), () => (sol ? api.direSol() : api.direGite()), sol ? 420 : 1100);
+      }
       else suite(() => get().modifier((x) => Q.avancer(x, 1)), () => q().jour >= Q.DUREE[q().maladie], () => dire(resumeQuartier()), 8000 / Q.DUREE[q().maladie]);
     },
     arreter,
@@ -198,7 +203,7 @@ export function creerInteractions(store) {
     regarder(quoi) {
       if (station() !== 'atelier') api.allerA('atelier', true);
       majExtra({ regard: quoi, vueAtelier: (extra().vueAtelier ?? 0) + 1 });
-      get().voir(quoi === 'moustique' ? 'anophele-geant' : 'gite-larvaire');
+      get().voir(MATERIEL[quoi]);
     },
     direGite() {
       const g = q().atelier;
@@ -225,11 +230,39 @@ export function creerInteractions(store) {
       majAtelier(A.recommencerGite);
       dire('Nouvelle ponte dans un seau d’eau propre : jour 0.');
     },
+    // ——— Œuf d'ascaris dans le sol
+    direSol() {
+      const s = q().atelier;
+      const m = A.maturation(s);
+      if (A.dureeMaturation(s) === Infinity) dire(s.jour ? `Jour ${s.jour} : ${s.humide ? 'en plein soleil' : 'dans un sol sec'}, l’œuf ne mûrit pas et se dessèche peu à peu.` : 'Jour 0 : l’œuf vient d’être déposé dans ce sol.');
+      else dire(`Jour ${s.jour} : ${A.stadeOeuf(m)}.${m >= 1 ? ' Si on l’avale maintenant, on s’infeste.' : ''}`);
+    },
+    avancerSol(n) {
+      if (station() !== 'atelier') api.allerA('atelier');
+      majAtelier((s) => A.avancerSol(s, n));
+      get().voir('oeuf-ascaris');
+      api.direSol();
+    },
+    reglerSol(cle) {
+      if (q().atelier.jour > 0) {
+        dire('L’œuf est déjà dans ce sol : « Nouvel œuf » pour changer les conditions.', 'attention');
+        return;
+      }
+      majAtelier((s) => A.reglerSol(s, { [cle]: !s[cle] }));
+      const s = q().atelier;
+      dire({ humide: s.humide ? 'Sol arrosé : de l’eau reste entre les grains.' : 'Sol sec : plus d’eau entre les grains.', chaud: s.chaud ? 'Sol chaud, comme en saison des pluies.' : 'Sol frais.', ombre: s.ombre ? 'Sol à l’ombre des feuilles.' : 'Sol en plein soleil.' }[cle]);
+    },
+    recommencerSol() {
+      arreter();
+      majAtelier(A.recommencerSol);
+      dire('Un nouvel œuf est déposé dans le sol : jour 0. Choisis les conditions.');
+    },
     partie(id) {
       majAtelier((g) => A.nommerPartie(g, id));
       majExtra({ partie: id });
-      get().voir('anophele-geant');
-      const p = C.PARTIES_ANOPHELE[id];
+      const anophele = q().maladie === 'paludisme';
+      get().voir(anophele ? 'anophele-geant' : 'corps-transparent');
+      const p = (anophele ? C.PARTIES_ANOPHELE : C.ORGANES)[id];
       dire(`${p.nom[0].toUpperCase()}${p.nom.slice(1)} : ${p.role}`);
     },
   };

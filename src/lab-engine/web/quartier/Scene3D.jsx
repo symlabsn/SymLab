@@ -14,7 +14,6 @@ const cadrageQuartier = (aspect) => {
   const d = Math.max(20, 29.5 / Math.max(0.5, aspect));
   return { position: [0.5, 0.4 + d * 0.6, d * 0.8 - 0.4], cible: [0.5, 0.4, -0.4] };
 };
-const CADRAGES = { quartier: cadrageQuartier, chaine: cadrageChaine };
 
 function Regard({ store, api }) {
   const { station = 'quartier', maison = null, gite = null, poste = false, puits = false, vue = 0 } = useStore(store, (s) => s.extra) ?? {};
@@ -32,7 +31,7 @@ function Regard({ store, api }) {
 export default function Scene3D({ store, actions, api }) {
   const station = useStore(store, (s) => s.extra?.station ?? 'quartier');
   const maladie = useStore(store, (s) => s.montage.maladie);
-  const cadrage = station === 'atelier' ? cadrageAtelier[maladie] : CADRAGES[station];
+  const cadrage = { quartier: cadrageQuartier, chaine: cadrageChaine[maladie], atelier: cadrageAtelier[maladie] }[station];
   const limites = station === 'quartier' ? { min: 1.2, max: 48, polaire: 1.45 } : { min: 0.25, max: 16, polaire: 1.5 };
   return (
     <SceneSVT api={api} cadrage={cadrage} label="Quartier en 3D : maisons, familles, mesures de prévention et transmission de la maladie" controles={limites} distanceVise={6} exposition={0.95}>

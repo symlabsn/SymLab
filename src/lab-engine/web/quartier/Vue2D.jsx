@@ -1,9 +1,9 @@
 'use client';
 // Vue 2D de chaque station : plan du quartier et courbe des malades ; chaîne de transmission en
-// boucle avec ses barrières ; seau d'eau en coupe avec les stades du moustique.
+// boucle avec ses barrières ; observation rapprochée (seau d'eau, œuf d'ascaris et corps).
 import { useStore } from 'zustand';
 import * as A from '@/lab-engine/models/quartier/atelier';
-import { BARRIERES, ETAPES, coupures } from '@/lab-engine/models/quartier/chaine';
+import { BARRIERES, ETAPES, ORGANES, coupures } from '@/lab-engine/models/quartier/chaine';
 import { DUREE, simuler } from '@/lab-engine/models/quartier/modele';
 import { COULEUR, GITES, MAISONS, POSTE, PUITS, place } from './disposition';
 
@@ -174,11 +174,63 @@ function Seau2D({ g }) {
   );
 }
 
+function Sol2D({ s, choisi, actions }) {
+  const m = A.maturation(s);
+  const bloque = A.dureeMaturation(s) === Infinity;
+  const n = [1, 2, 4, 8, 16, 32][Math.min(5, Math.floor(Math.min(1, m / 0.7) * 5.99))];
+  const R = bloque ? 30 - Math.min(1, s.jour / 21) * 11 : 30 / Math.sqrt(n) + (n > 1 ? 2 : 0);
+  const O = { bouche: [327, 44], gorge: [327, 66], poumons: [327, 92], foie: [316, 122], estomac: [342, 126], intestin: [328, 158] };
+  return (
+    <svg viewBox="0 0 420 240" className="am-paillasse" role="img" aria-label={`Œuf d’ascaris dans le sol, jour ${s.jour} : ${A.stadeOeuf(m)}`}>
+      <rect width="420" height="240" fill="#f7faff" />
+      <rect x="14" y="52" width="230" height="150" fill={s.humide ? '#7c5d3f' : '#d2b184'} />
+      {Array.from({ length: 60 }, (_, i) => {
+        const x = 22 + ((i * 47) % 214);
+        const y = 60 + ((i * 29) % 134);
+        return Math.hypot(x - 129, (y - 127) * 0.85) > 62 ? <circle key={i} cx={x} cy={y} r={3 + (i % 5)} fill={s.humide ? '#5d432b' : '#b98f5c'} /> : null;
+      })}
+      <path d="M14 52 h230" stroke="#4f8f2e" strokeWidth={s.ombre ? 6 : 1.5} />
+      {!s.ombre && <circle cx="222" cy="26" r="13" fill="#ffc928" />}
+      <text x="14" y="42" className="pv-dim">
+        sol {s.humide ? 'humide' : 'sec'}, {s.chaud ? 'chaud' : 'frais'}, {s.ombre ? 'à l’ombre' : 'au soleil'}
+      </text>
+      <ellipse cx="129" cy="127" rx="46" ry="56" fill="#f3e6bd" stroke="#a06a26" strokeWidth="9" strokeDasharray="7 2.5" />
+      {m < 0.7 || bloque ? (
+        Array.from({ length: n }, (_, i) => {
+          const a = i * 2.4;
+          const d = n === 1 ? 0 : 5.4 * Math.sqrt(i + 0.6) * (n < 9 ? 1.5 : 0.98);
+          return <circle key={i} cx={129 + Math.cos(a) * d} cy={127 + Math.sin(a) * d * 1.2} r={R} fill={bloque && s.jour > 8 ? '#8f6d52' : '#dba57f'} stroke="#7a3b5a" strokeWidth="0.8" />;
+        })
+      ) : (
+        <path d="M129 96 C160 96 162 158 130 158 C102 158 104 112 130 112 C148 112 148 142 131 142" fill="none" stroke="#c98d63" strokeWidth={6 + 3 * (1 - m)} strokeLinecap="round" />
+      )}
+      <text x="129" y="218" textAnchor="middle" fontSize="10" fill="#0a2257">
+        Jour {s.jour} : {bloque && s.jour ? 'l’œuf ne mûrit pas' : A.stadeOeuf(m)}
+      </text>
+      {/* Corps : organes à toucher. */}
+      <path d="M327 22 a19 21 0 0 1 9 39 v8 q32 4 34 26 l5 74 h-14 l-6 -52 v88 h-56 v-88 l-6 52 h-14 l5 -74 q2 -22 34 -26 v-8 a19 21 0 0 1 9 -39" fill="#e3eefb" stroke="#8aa6cc" />
+      {Object.entries(O).map(([k, [x, y]]) => {
+        const on = choisi === k;
+        const p = { fill: on ? '#1553c1' : { bouche: '#c76a5c', gorge: '#d9b9a8', poumons: '#e7a9a1', foie: '#8d3a2c', estomac: '#dc7f70', intestin: '#e2957f' }[k], stroke: s.parties.includes(k) ? '#0a2257' : 'none', onClick: () => actions?.partie(k), 'data-organe': k, style: { cursor: 'pointer' } };
+        if (k === 'poumons') return <g key={k} {...p}><ellipse cx={x - 13} cy={y + 4} rx="9" ry="17" /><ellipse cx={x + 13} cy={y + 4} rx="9" ry="17" /></g>;
+        if (k === 'intestin') return <rect key={k} {...p} x={x - 19} y={y - 15} width="38" height="30" rx="11" />;
+        if (k === 'gorge') return <rect key={k} {...p} x={x - 3.5} y={y - 14} width="7" height="27" rx="3" />;
+        return <ellipse key={k} {...p} cx={x} cy={y} rx={k === 'bouche' ? 6 : 12} ry={k === 'bouche' ? 3.4 : 8} />;
+      })}
+      <text x="327" y="230" textAnchor="middle" className="pv-dim">
+        {choisi ? ORGANES[choisi].nom : 'touche un organe'}
+      </text>
+    </svg>
+  );
+}
+
 export default function Vue2D({ store, actions }) {
   const q = useStore(store, (s) => s.montage);
   const r = useStore(store, (s) => s.resultat);
   const station = useStore(store, (s) => s.extra?.station ?? 'quartier');
+  const partie = useStore(store, (s) => s.extra?.partie ?? null);
   if (station === 'chaine') return <Boucle q={q} actions={actions} />;
   if (station === 'atelier' && q.atelier.type === 'gite') return <Seau2D g={q.atelier} />;
+  if (station === 'atelier' && q.atelier.type === 'sol') return <Sol2D s={q.atelier} choisi={partie} actions={actions} />;
   return <Plan q={q} r={r} actions={actions} />;
 }

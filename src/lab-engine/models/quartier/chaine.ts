@@ -104,6 +104,16 @@ export function ranger(m: Maladie, c: Chaine, id: string): { chaine: Chaine; jus
   return { chaine: juste ? { ...c, ordre: c.ordre + 1 } : { ...c, fautes: c.fautes + 1 }, juste };
 }
 
+/** Organes que traversent la larve et le ver d'ascaris : maquette transparente du corps (L10). */
+export const ORGANES: Record<string, { nom: string; role: string }> = {
+  bouche: { nom: 'bouche', role: 'Les œufs mûrs entrent par la bouche, avec des mains sales ou un légume mal lavé.' },
+  estomac: { nom: 'estomac', role: 'Les œufs avalés le traversent ; leur coque épaisse les protège.' },
+  intestin: { nom: 'intestin grêle', role: 'Les larves sortent des œufs ici. Plus tard, les vers adultes y vivent et s’y nourrissent des aliments digérés.' },
+  foie: { nom: 'foie', role: 'Entrée dans le sang, la larve passe par le foie, puis par le cœur.' },
+  poumons: { nom: 'poumons', role: 'La larve grandit dans les poumons pendant une dizaine de jours : son passage peut faire tousser.' },
+  gorge: { nom: 'gorge', role: 'La larve remonte jusqu’à la gorge. Elle est avalée une seconde fois et redescend dans l’intestin.' },
+};
+
 /** Parties de l'anophèle femelle que l'élève touche et nomme. */
 export const PARTIES_ANOPHELE: Record<string, { nom: string; role: string }> = {
   trompe: { nom: 'trompe', role: 'Fine comme un cheveu, elle traverse la peau et aspire le sang.' },

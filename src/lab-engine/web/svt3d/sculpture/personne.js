@@ -230,7 +230,8 @@ export function personne({ nom, H, tete = 1, enfant = false, tenue, coiffe, carr
     os,
     matieres: ['peau', 'tissu', 'tissu2', 'cheveux', 'cuir', 'levre'],
     occlusion: { pas: 0.02, n: 5, force: 1, etalon: true },
-    influences: { douceur: 0.03, douceurMatiere: 0.0016 },
+    // Bras et mains ne tirent jamais sur le vêtement des hanches et des jambes, tout proche au repos.
+    influences: { douceur: 0.03, douceurMatiere: 0.0016, separer: [os.filter((o) => /^(bras|avb|main)/.test(o)), os.filter((o) => /^(bassin|cuisse|jambe|pied|jupe)/.test(o))] },
     formes,
     couleur,
     /** Yeux : centre (côté gauche) et rayon, dans le repère du corps. */

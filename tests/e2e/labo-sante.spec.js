@@ -79,6 +79,45 @@ test('paludisme en 2D : une moustiquaire posée maison par maison, boucle de tra
   await expect(page.getByRole('img', { name: /Chaîne de transmission, étape 2/ })).toBeVisible();
 });
 
+test('ascaridiase : corps, œuf dans le sol, chaîne coupée, puis quartier', async ({ page }, testInfo) => {
+  test.slow();
+  await ouvrir(page, 'ascaridiase-quartier-6e');
+  for (const m of ['quartier', 'latrine', 'savon', 'ascaris', 'oeuf-ascaris', 'corps-transparent']) await page.locator(`[data-materiel="${m}"]`).click();
+  await page.getByRole('button', { name: /2D/ }).first().click();
+  // Trajet de la larve, puis œuf qui mûrit et œuf qui se dessèche.
+  await geste(page, 'station-atelier');
+  await onglet(page, testInfo, 'Réglages');
+  for (const p of ['bouche', 'estomac', 'intestin', 'foie', 'poumons', 'gorge']) await page.locator(`[data-partie="${p}"]`).click();
+  for (let i = 0; i < 3; i++) await geste(page, 'sol-semaine');
+  await onglet(page, testInfo, 'Mesures');
+  await expect(page.locator('[data-mesure="sol-infestant"] output')).toHaveText('oui');
+  await geste(page, 'sol-recommencer');
+  await geste(page, 'sol-humide');
+  for (let i = 0; i < 3; i++) await geste(page, 'sol-semaine');
+  await expect(page.locator('[data-mesure="sol-maturation"] output')).toHaveText('0 %');
+  await geste(page, 'station-chaine');
+  for (let i = 0; i < 4; i++) await geste(page, 'etape');
+  await onglet(page, testInfo, 'Réglages');
+  for (const c of ['intestin', 'selles', 'sol', 'bouche', 'corps']) await page.locator(`[data-carte="${c}"]`).click();
+  for (const b of ['latrines', 'mains', 'deparasitage']) {
+    await geste(page, `barriere-${b}`);
+    for (let i = 0; i < 4; i++) await geste(page, 'etape');
+    await geste(page, `barriere-${b}`);
+  }
+  await onglet(page, testInfo, 'Mesures');
+  await expect(page.locator('[data-mesure="barrieres"] output')).toHaveText('3/4');
+  await geste(page, 'station-quartier');
+  const ids = ['latrines', 'mains', 'legumes', 'deparasitage'];
+  const sans = await essai(page, testInfo, ids, [], 12);
+  const lat = await essai(page, testInfo, ids, ['latrines'], 12);
+  await essai(page, testInfo, ids, ['deparasitage'], 12);
+  const tout = await essai(page, testInfo, ids, ids, 12);
+  expect(lat).toBeLessThan(sans);
+  expect(tout).toBeLessThan(15);
+  await onglet(page, testInfo, 'Guide');
+  await expect(page.locator('.lb-progression')).toContainText('8 étape(s) sur 8');
+});
+
 test('ascaridiase : soigner ne suffit pas (défi)', async ({ page }, testInfo) => {
   await ouvrir(page, 'ascaridiase-quartier-6e');
   await page.getByRole('radio', { name: 'Mode Défi' }).click();

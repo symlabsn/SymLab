@@ -1024,6 +1024,9 @@
 .qs-carte.is-juste span { background: #2f9e5b; color: #fff; }
 .qs-icone--anophele-geant { background: linear-gradient(20deg, transparent 46%, #6b5540 46% 54%, transparent 54%), radial-gradient(ellipse 34% 14% at 40% 30%, #dfe5e8 0 95%, transparent 100%), radial-gradient(ellipse 34% 14% at 62% 26%, #dfe5e8 0 95%, transparent 100%), #3a4658; }
 .qs-icone--loupe-sang { background: radial-gradient(circle at 40% 45%, #cf2f27 0 12%, transparent 14%), radial-gradient(circle at 60% 58%, #cf2f27 0 12%, transparent 14%), radial-gradient(circle, #7a1f1c 0 42%, #f4f7fb 44% 52%, transparent 54%); }
+.qs-icone--ascaris { background: radial-gradient(circle at 50% 104%, transparent 0 58%, #f3cdb8 60% 69%, transparent 71%), #23405f; }
+.qs-icone--oeuf-ascaris { background: radial-gradient(circle at 50% 50%, #dba57f 0 24%, #f3e6bd 26% 40%, #a06a26 42% 58%, transparent 60%); }
+.qs-icone--corps-transparent { background: radial-gradient(circle at 50% 22%, #bcd4f0 0 14%, transparent 16%), radial-gradient(ellipse 14% 12% at 50% 68%, #e2957f 0 90%, transparent 100%), radial-gradient(ellipse 30% 44% at 50% 72%, #bcd4f0 0 92%, transparent 98%), #16294d; }
 .qs-icone--quartier { background: linear-gradient(0deg, #e9d3ad 0 45%, transparent 45%), linear-gradient(135deg, transparent 50%, #b5653a 50%); }
 .qs-icone--moustiquaire { background: radial-gradient(ellipse 50% 60% at 50% 100%, #eef4ff 0 80%, #8aa3c0 82% 88%, transparent 90%); }
 .qs-icone--gite-larvaire { background: radial-gradient(ellipse 45% 25% at 50% 60%, #4f8fc0 0 90%, transparent 100%); }
