@@ -90,6 +90,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `cycle-fougere-5e` | 5e | Leçon 8 · Plantes sans fleurs | cycle-fougere 1.0.0 | brouillon |
 | `sols-5e` | 5e | L9 Les sols | diversite-sols 1.0.0 | brouillon |
 | `genese-sol-5e` | 5e | SVT 5e, L10 | genese-sol 1.0.0 | brouillon |
+| `roches-sedimentaires-5e` | 5e | SVT L11 Origine des roches sédimentaires | roches-sedimentaires 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
