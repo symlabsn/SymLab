@@ -508,6 +508,32 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/figures/Scene3D.jsx', vue2d: 'src/lab-engine/web/figures/Vue2D.jsx' },
     modele: 'figures-mobiles',
   })),
+  // ------------------------------------------------------------------ Maths : angles (5e)
+  ...(
+    [
+      ['demi-droites', 'Trois baguettes autour d’un point', 'Autour de O', 'Trois baguettes de même origine O, fixées par un clou.', 'Former des angles adjacents et lire leur somme.', 'Les baguettes tournent de 0° à 180°.', ['Fais glisser l’aimant A, B ou C : la baguette tourne autour de O.']],
+      ['droites-secante', 'Deux droites et une sécante', 'Sécante', 'Deux baguettes bleues (d₁) et (d₂), coupées par une baguette rouge (s).', 'Étudier les huit angles formés.', 'Inclinaisons limitées pour que les points d’intersection restent sur la planche.', ['Touche deux angles numérotés, puis choisis le nom de la paire.', 'Tourne (d₂) pour la rendre parallèle à (d₁).']],
+      ['passage-niveau', 'Passage à niveau', 'Passage à niveau', 'Deux rails, une route qui les traverse et ses barrières.', 'Retrouver les droites et la sécante dans la réalité.', 'Voie simplifiée ; écartement de 1,435 m quand les rails sont parallèles.', ['Change (d₂) sur la planche, puis reviens voir si le train peut passer.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Géométrie · angles',
+    description,
+    fonction,
+    proprietes: [],
+    unites: ['°'],
+    limites,
+    interactions: ['tourner', 'choisir', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « angles et droites » (src/lab-engine/models/angles).',
+    utilisation,
+    securite: id === 'passage-niveau' ? ['On ne marche jamais sur les rails d’une vraie voie ferrée.'] : [],
+    visuel: { vue3d: 'src/lab-engine/web/angles/Scene3D.jsx', vue2d: 'src/lab-engine/web/angles/Vue2D.jsx' },
+    modele: 'angles-droites',
+  })),
   // ------------------------------------------------------------------ Maths : solides (6e)
   ...(
     [

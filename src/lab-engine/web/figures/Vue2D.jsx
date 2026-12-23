@@ -49,7 +49,7 @@ function Angle({ o, a, b, valeur, couleur }) {
   );
 }
 
-function Poignee({ p, nom, couleur, id, svg, onGlisse, onTouche, onFleche, actif }) {
+export function Poignee({ p, nom, couleur, id, svg, onGlisse, onTouche, onFleche, actif }) {
   const g = useRef(null);
   const lire = (e) => {
     const m = svg.current.getScreenCTM().inverse();
