@@ -286,6 +286,31 @@ test('6e : l’ancien module de cours mène aux nouvelles pages et à la paillas
   await expect(page).toHaveURL(/\/laboratoire\/experiences\/inventaire-milieu-6e$/);
 });
 
+test('5e : l’ancien module de cours mène aux nouvelles pages et aux ateliers', async ({ page }) => {
+  for (const [m, nom] of [['ma', 'mathematiques'], ['svt', 'svt']]) {
+    await page.goto(`/bibliotheque?cycle=college&classe=5e&matiere=${m}&vue=cours`);
+    await expect(page).toHaveURL(new RegExp(`/bibliotheque/5e/${nom}$`));
+  }
+  await page.goto('/bibliotheque?cycle=college&classe=5e&matiere=ma&tp=fractions');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/fractions-5e$/);
+  await page.goto('/laboratoire/activites/roches-labo');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/roches-sedimentaires-5e$/);
+});
+
+for (const [matiere, n] of [['svt', 12], ['mathematiques', 15]])
+  test(`5e : chaque chapitre (${matiere}) montre sa simulation 3D à lancer`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(`/bibliotheque/5e/${matiere}`);
+    const liens = await page.locator('a.chx-ligne').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(liens.length).toBe(n);
+    for (const href of liens) {
+      await page.goto(href);
+      const lancer = page.locator('#simulation a.chap-labo-apercu').first();
+      await expect(lancer, href).toBeVisible();
+      await expect(lancer).toHaveAttribute('href', /^\/laboratoire\/experiences\/[a-z-]+-5e$/);
+    }
+  });
+
 test('6e : chaque leçon de SVT montre sa simulation 3D à lancer', async ({ page }) => {
   await page.goto('/bibliotheque/6e/svt');
   const liens = await page.locator('a.chx-ligne').evaluateAll((as) => as.map((a) => a.getAttribute('href')));

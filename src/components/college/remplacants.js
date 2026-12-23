@@ -24,7 +24,9 @@ export const REMPLACANTS = {
   FlowerReproduction: 'reproduction-fleurs-5e',
   SporeReproduction: 'cycle-fougere-5e',
   SoilScience: 'sols-5e',
+  SoilFormation: 'genese-sol-5e',
   SedimentaryRocks: 'roches-sedimentaires-5e',
+  RockManagement: 'carriere-5e',
   // Maths 6e
   'angles-measurement': 'angles-6e',
   // Maths 5e (src/app/courses/data/math5e.js)
@@ -33,12 +35,16 @@ export const REMPLACANTS = {
   'triangles-properties': 'triangles-5e',
 };
 
-/** Anciennes activités de SVT 6e (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
-export const ACTIVITES_6E_REMPLACEES = {
+/** Anciennes activités de SVT de 6e et de 5e (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
+export const ACTIVITES_REMPLACEES = {
   'tri-categories': 'inventaire-milieu-6e',
   'cle-determination': 'boite-choix-6e',
   'experience-amidon': 'amidon-feuille-6e',
   microscope: 'cellules-microscope-6e',
   germination: 'germination-6e',
   'ordre-etapes': 'paludisme-quartier-6e',
+  'aliments-labo': 'besoins-organisme-5e',
+  'test-co2': 'respiration-animaux-5e',
+  'sol-labo': 'sols-5e',
+  'roches-labo': 'roches-sedimentaires-5e',
 };
