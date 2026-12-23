@@ -1379,6 +1379,48 @@
 .cv-note--mauvais { background: #fbdedb; }
 
 /* Atelier « besoins de l'organisme » (SVT 5e, L4). */
+.fg-icone--animaux-transparents { background: radial-gradient(ellipse 34% 17% at 46% 50%, #7fb0f0aa 0 88%, #d7e8ff 92% 100%, transparent 102%), radial-gradient(circle at 60% 50%, #e0483c 0 9%, transparent 11%), linear-gradient(60deg, transparent 47%, #7fb0f0 48% 56%, transparent 57%) 86% 50% / 26% 46% no-repeat, #1c3550; }
+.fg-icone--fiche-respiration { background: linear-gradient(#1f7a43, #1f7a43) 28% 34% / 12% 9% no-repeat, linear-gradient(#1f7a43, #1f7a43) 28% 54% / 12% 9% no-repeat, linear-gradient(#b9c4d6, #b9c4d6) 28% 74% / 12% 9% no-repeat, repeating-linear-gradient(#8fa3c4 0 7%, transparent 7% 21%) 66% 62% / 34% 50% no-repeat, linear-gradient(#fff, #fff) 50% 55% / 64% 72% no-repeat, #35507a; }
+.fg-icone--compteur-souffle { background: linear-gradient(#d23a2c, #d23a2c) 50% 38% / 5% 24% no-repeat, radial-gradient(circle at 50% 56%, #fff 0 29%, #2b3a55 31% 37%, transparent 39%), linear-gradient(#2b3a55, #2b3a55) 50% 12% / 16% 10% no-repeat, #a9c7e8; }
+.fg-icone--surfaces-geantes { background: repeating-linear-gradient(90deg, #d9372c 0 9%, transparent 9% 17%) 50% 40% / 74% 52% no-repeat, linear-gradient(#f0e2c8, #f0e2c8) 50% 76% / 80% 13% no-repeat, #1f6470; }
+.fg-icone--enceinte-respiration { background: radial-gradient(circle at 40% 66%, #8a9a3c 0 9%, transparent 11%), radial-gradient(circle at 58% 70%, #b9a24a 0 8%, transparent 10%), linear-gradient(#dff0fa99, #dff0fa99) 50% 66% / 54% 54% no-repeat, linear-gradient(#444c58, #444c58) 50% 24% / 60% 10% no-repeat, linear-gradient(#e0483c, #e0483c) 62% 14% / 6% 26% no-repeat, #4d6f8f; }
+.rs-trouve { background: #0f5fc4; border-color: #bfe0ff; }
+.rs-panneau { gap: 5px; }
+.rs-lieux { gap: 4px; }
+.rs-lieux .pg-bouton { min-height: 34px; padding: 3px 8px; font-size: 0.77rem; }
+.rs-chrono { display: grid; grid-template-columns: 68px 1fr 48px; align-items: center; gap: 8px; color: #0a2257; font-variant-numeric: tabular-nums; }
+.rs-chrono output { font-weight: 800; font-size: 1.1rem; text-align: center; }
+.rs-plus { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 52px; border: 0; border-radius: 13px; background: #1450c4; color: #fff; font: inherit; font-weight: 800; touch-action: manipulation; }
+.rs-plus:active { background: #0a2257; }
+.rs-plus:disabled { opacity: 0.45; }
+.rs-plus:focus-visible { outline: 3px solid #ffcf3a; outline-offset: 2px; }
+.rs-passage { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; color: #0a2257; }
+.rs-passage .nu-barre::after { display: none; }
+.rs-passage .nu-barre { height: 13px; }
+.rs-curseurs { display: grid; gap: 2px; }
+.rs-curseurs .rg-rangee { font-size: 0.76rem; margin: 0; color: #0a2257; min-height: 30px; }
+@media (max-width: 899px) {
+  /* Les curseurs restent fins : le modèle géant garde la moitié de la vue. */
+  .lb .rs-curseurs { gap: 0; }
+  .lb .rs-curseurs .rg-rangee { min-height: 32px; gap: 6px; }
+  .lb .rs-curseurs input[type='range'] { min-height: 32px; height: 32px; padding: 0; border: 0; background: none; box-shadow: none; }
+  .rs-panneau[data-passage] { gap: 2px; padding: 8px 10px; }
+  .rs-panneau[data-passage] .pg-question:not(.is-alerte) { display: none; }
+}
+.rs-lectures { width: 100%; border-collapse: collapse; font-size: 0.77rem; color: #0a2257; font-variant-numeric: tabular-nums; }
+.rs-lectures th, .rs-lectures td { padding: 3px 4px; text-align: left; border-top: 1px solid #dbe4f2; }
+.rs-lectures thead th { border-top: 0; font-size: 0.7rem; color: #46567a; }
+.rs-fiche td, .rs-fiche th { font-size: 0.78rem; }
+.rs-fiche td.is-juste { background: #dff3e5; color: #14552a; font-weight: 700; }
+.rs-fiche td.is-faux { background: #fbdedb; color: #8f1f15; font-weight: 700; }
+.rs-schema { display: block; width: min(560px, 100%); height: auto; max-height: 100%; margin: 0 auto; }
+.rs-enceinte { gap: 10px; }
+.rs-flacons { display: flex; justify-content: center; gap: 24px; color: #0a2257; font-size: 0.8rem; text-align: center; }
+.rs-flacons figure { margin: 0; }
+.rs-flacons svg { width: 64px; }
+@keyframes rs-souffle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02, 1.05); } }
+.rs-souffle { transform-box: fill-box; transform-origin: 50% 50%; animation: rs-souffle 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rs-souffle { animation: none; } }
 .nu-famille { font-size: 0.72rem; }
 .nu-famille--energetique { background: #7a5200 !important; color: #fff !important; }
 .nu-famille--batisseur { background: #96281a !important; color: #fff !important; }
