@@ -105,6 +105,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `translations-vecteurs-4e` | 4e | Maths G5 Translations et vecteurs | translations-vecteurs 1.0.0 | brouillon |
 | `projection-orthogonale-4e` | 4e | Maths G6 Projection orthogonale | projection-orthogonale 1.0.0 | brouillon |
 | `rotations-polygones-4e` | 4e | Maths G7 Rotations et polygones réguliers | rotations-polygones 1.0.0 | brouillon |
+| `geometrie-espace-4e` | 4e | Maths G8 Géométrie dans l'espace | geometrie-espace 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
