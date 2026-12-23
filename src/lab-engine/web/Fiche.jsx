@@ -319,7 +319,7 @@ function Courbe({ mesures }) {
       </text>
       {mesures.series.map((s, i) => (
         <g key={s.nom}>
-          {s.modele && <line x1={X(0)} y1={Y(0)} x2={X(xmax)} y2={Y(s.modele.pente * xmax)} stroke={couleurs[i % 4]} strokeDasharray="5 4" />}
+          {s.modele && <line x1={X(0)} y1={Y(s.modele.ordonnee ?? 0)} x2={X(xmax)} y2={Y((s.modele.ordonnee ?? 0) + s.modele.pente * xmax)} stroke={couleurs[i % 4]} strokeDasharray="5 4" />}
           {s.points.map((p, k) => (
             <circle key={k} cx={X(p.x)} cy={Y(p.y)} r={3.5} fill={couleurs[i % 4]} />
           ))}

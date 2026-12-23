@@ -39,8 +39,8 @@ function optionsCaracteristique(analyse, modelisation) {
         type: 'line',
         name: `Modèle : ${s.modele.etiquette}`,
         data: [
-          [0, 0],
-          [xmax * 1.05, s.modele.pente * xmax * 1.05],
+          [0, s.modele.ordonnee ?? 0],
+          [xmax * 1.05, (s.modele.ordonnee ?? 0) + s.modele.pente * xmax * 1.05],
         ],
         showSymbol: false,
         lineStyle: { color: couleur, type: 'dashed', width: 2 },

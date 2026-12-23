@@ -1268,10 +1268,16 @@
 /* Jetons et carrelage (maths 5e, A2) */
 /* Bandes de fractions (maths 5e, A3) */
 /* Plan à l'échelle et moto (maths 5e, A4) */
-.tj-icone--plan-quartier { background: linear-gradient(30deg, transparent 45%, #e07b00 45% 55%, transparent 55%), #f4efe2; }
-.tj-icone--regle-plan { background: repeating-linear-gradient(90deg, #f7f3c6 0 4px, #0a2257 4px 5px); }
-.tj-icone--moto-compteur { background: radial-gradient(circle at 28% 70%, #222 0 5px, transparent 6px), radial-gradient(circle at 72% 70%, #222 0 5px, transparent 6px), linear-gradient(#c0392b, #c0392b) center 40% / 60% 25% no-repeat, #eef3fb; }
-.tj-icone--chrono-trajet { background: radial-gradient(circle, #fff 0 50%, #0a2257 52% 62%, transparent 64%); }
+.fg-icone--plan-quartier { background: linear-gradient(30deg, transparent 45%, #e07b00 45% 55%, transparent 55%), #f4efe2; }
+.fg-icone--regle-plan { background: repeating-linear-gradient(90deg, #f7f3c6 0 4px, #0a2257 4px 5px); }
+.fg-icone--moto-compteur { background: radial-gradient(circle at 28% 70%, #222 0 5px, transparent 6px), radial-gradient(circle at 72% 70%, #222 0 5px, transparent 6px), linear-gradient(#c0392b, #c0392b) center 40% / 60% 25% no-repeat, #eef3fb; }
+.fg-icone--chrono-trajet { background: radial-gradient(circle, #fff 0 50%, #0a2257 52% 62%, transparent 64%); }
+.fg-icone--balance-cadran { background: radial-gradient(ellipse at 50% 20%, #aeb6bd 0 34%, transparent 36%) center top / 100% 60% no-repeat, linear-gradient(35deg, transparent 47%, #c81e1e 47% 53%, transparent 53%) center 74% / 26% 26% no-repeat, radial-gradient(circle at 50% 64%, #fbfbf7 0 25%, #d23a2c 27% 36%, transparent 38%), #eef3fb; }
+.fg-icone--motos-livreurs { background: linear-gradient(#d99a00, #d99a00) 16% 34% / 34% 30% no-repeat, radial-gradient(circle at 28% 74%, #222 0 5px, transparent 6px), radial-gradient(circle at 74% 74%, #222 0 5px, transparent 6px), linear-gradient(#2a86c4, #2a86c4) 62% 56% / 46% 16% no-repeat, #e8edf3; }
+.fg-icone--carafes-bissap { background: linear-gradient(#a0133c, #a0133c) 50% 88% / 44% 52% no-repeat, linear-gradient(90deg, transparent 26%, #7d8fa6 26% 30%, transparent 30% 70%, #7d8fa6 70% 74%, transparent 74%) center / 100% 76% no-repeat, #f7edf0; }
+.tj-plat { width: 100%; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr); gap: 6px; padding: 6px; box-sizing: border-box; }
+.tj-plat svg { min-height: 0; }
+@media (min-width: 1024px) { .tj-plat { padding: 92px 10px 62px 146px; } }
 /* Sauts sur la droite des relatifs (maths 5e, A5) */
 .sr-icone--droite-sauts { background: linear-gradient(90deg, transparent 48%, #c0392b 48% 52%, transparent 52%), repeating-linear-gradient(90deg, #f6e7c1 0 5px, #0a2257 5px 6px); }
 .sr-icone--pion-sauteur { background: radial-gradient(circle at 50% 40%, #c0392b 0 7px, transparent 8px), #eef3fb; }

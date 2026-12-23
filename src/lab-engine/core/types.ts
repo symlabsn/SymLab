@@ -85,7 +85,7 @@ export interface AnalyseMesures {
   colonnes: string[];
   lignes: string[][];
   axes: { x: { nom: string; unite: string }; y: { nom: string; unite: string } };
-  series: { nom: string; points: PointMesure[]; modele?: { pente: number; etiquette: string } }[];
+  series: { nom: string; points: PointMesure[]; modele?: { pente: number; /** ordonnée à l’origine, 0 par défaut */ ordonnee?: number; etiquette: string } }[];
   interpretation: string[];
 }
 
