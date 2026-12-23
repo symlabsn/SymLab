@@ -79,6 +79,15 @@ const GROUPES: GroupeMateriel[] = [
       ['borne-distance', 'Fontaine et lampadaire', 'Fontaine', 'Équipement du quartier à placer au bon endroit.', 'Chercher des points à égale distance.', 'Le sol est supposé plat.', ['Déplace l’équipement jusqu’à ce que les deux cordes aient la même longueur.', 'Note la position, puis cherches-en une autre.']],
     ],
   },
+  {
+    dossier: 'milieux',
+    modele: 'droites-milieux',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['niveau-bulle', 'Niveau à bulle', 'Niveau', 'Règle jaune avec une petite fiole de liquide et une bulle d’air.', 'Vérifier qu’une pièce est horizontale.', 'La bulle est grossie pour être lisible.', ['Déplace le bout de la pièce jusqu’à ce que la bulle soit entre les deux traits.', 'Lis aussi la pente en degrés.']],
+      ['toile-ombrage', 'Voile d’ombrage', 'Voile', 'Grand triangle de tissu imprimé, coupé en quatre pièces.', 'Comparer des triangles en les superposant.', 'Le tissu est supposé plat, sans plis.', ['Fais pivoter chaque coin d’un demi-tour.', 'Déplace les sommets pour changer la forme.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
