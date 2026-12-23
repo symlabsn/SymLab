@@ -12,4 +12,5 @@ export const CHARGEURS_4E = {
   'triangle-rectangle': () => import('./rectangle'),
   'translations-vecteurs': () => import('./translation'),
   'projection-orthogonale': () => import('./projection'),
+  'rotations-polygones': () => import('./rotation'),
 };

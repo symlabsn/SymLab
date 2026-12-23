@@ -130,6 +130,16 @@ const GROUPES: GroupeMateriel[] = [
       ['mur-quadrille', 'Mur quadrillé', 'Mur quadrillé', 'Mur peint avec un repère gradué en mètres.', 'Lire et calculer des coordonnées.', 'Seules les ordonnées positives sont visibles.', ['Projette A et B sur les deux axes, puis calcule le milieu.']],
     ],
   },
+  {
+    dossier: 'rotation',
+    modele: 'rotations-polygones',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['place-ronde', 'Place ronde du quartier', 'Place ronde', 'Dalle de ciment de 4 m de rayon, bordée de briques.', 'Servir de cercle de centre O.', 'Le sol est parfaitement plat.', ['Repère le centre O et le bord.']],
+      ['bras-pochoir', 'Bras tournant à pochoir', 'Bras à pochoir', 'Barre de bois qui pivote autour d’un axe et porte un pochoir en tôle.', 'Appliquer une rotation de centre O à un motif.', 'La peinture sèche tout de suite.', ['Règle l’angle et le sens.', 'Peins, puis compare les distances à O.']],
+      ['corde-tendue', 'Corde tendue', 'Corde', 'Corde tendue entre deux points du bord.', 'Tracer un côté de polygone ou reporter une longueur.', 'Son épaisseur est négligée.', ['Règle sa longueur, puis reporte-la sur le bord.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
