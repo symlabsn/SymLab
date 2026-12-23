@@ -6,10 +6,12 @@
 // Il tourne sur le téléphone Android seulement (l'appareil le plus courant des élèves) :
 // les autres projets n'apporteraient que du temps de CI.
 import { simulationsCurriculum } from '../../src/app/simulations/curriculum.js';
+import { EXPERIENCES_4E } from '../../src/lab-engine/experiences/registre-4e';
 import { LAB_PAGES, expect, test } from './fixtures.js';
 
 const ROUTES = [
   '/',
+  ...EXPERIENCES_4E.flatMap((e) => [`/laboratoire/experiences/${e.id}`, `/laboratoire/experiences/${e.id}/fiche`]),
   '/bibliotheque',
   '/bibliotheque?cycle=lycee&classe=tle-s2&matiere=svt',
   '/bibliotheque?cycle=college&classe=4e&matiere=pc&vue=cours',

@@ -92,6 +92,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `genese-sol-5e` | 5e | SVT 5e, L10 | genese-sol 1.0.0 | brouillon |
 | `roches-sedimentaires-5e` | 5e | SVT L11 Origine des roches sédimentaires | roches-sedimentaires 1.0.0 | brouillon |
 | `carriere-5e` | 5e | SVT 5e L12 | carriere-calcaire 1.0.0 | brouillon |
+| `rationnels-fleuve-4e` | 4e | Maths A1 Nombres rationnels | echelle-rationnels 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
