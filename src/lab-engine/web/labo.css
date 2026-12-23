@@ -1279,8 +1279,10 @@
 .tj-plat svg { min-height: 0; }
 @media (min-width: 1024px) { .tj-plat { padding: 92px 10px 62px 146px; } }
 /* Sauts sur la droite des relatifs (maths 5e, A5) */
-.sr-icone--droite-sauts { background: linear-gradient(90deg, transparent 48%, #c0392b 48% 52%, transparent 52%), repeating-linear-gradient(90deg, #f6e7c1 0 5px, #0a2257 5px 6px); }
-.sr-icone--pion-sauteur { background: radial-gradient(circle at 50% 40%, #c0392b 0 7px, transparent 8px), #eef3fb; }
+.fg-icone--droite-sauts { background: linear-gradient(90deg, transparent 48%, #c0392b 48% 52%, transparent 52%), repeating-linear-gradient(90deg, #f6e7c1 0 5px, #0a2257 5px 6px); }
+.fg-icone--pion-sauteur { background: radial-gradient(circle at 36% 34%, #1b2a44 0 2px, #f4f0c8 2px 4px, transparent 5px), radial-gradient(circle at 64% 34%, #1b2a44 0 2px, #f4f0c8 2px 4px, transparent 5px), radial-gradient(ellipse at 50% 60%, #6f8f3a 0 42%, transparent 44%), #eef3fb; }
+.fg-icone--cabine-altitude { background: radial-gradient(circle at 50% 56%, #9fd4ee 0 4px, #f2b90c 5px 9px, transparent 10px), linear-gradient(90deg, transparent 48%, #333 48% 52%, transparent 52%) top / 100% 40% no-repeat, linear-gradient(#cfe6f5 48%, #2a7fb0 48%); }
+.fg-icone--thermometre-froid { background: radial-gradient(circle at 50% 82%, #d8262a 0 5px, transparent 6px), linear-gradient(#d8262a, #d8262a) 50% 60% / 4px 40% no-repeat, linear-gradient(90deg, transparent 38%, #8fa3bd 38% 41%, #fff 41% 59%, #8fa3bd 59% 62%, transparent 62%), #dcecf8; }
 .sr-saut { flex-wrap: wrap; }
 /* Du tableau au graphique (maths 5e, A6) */
 .gq-icone--plaque-carree { background: linear-gradient(#f6c75a, #f6c75a) left bottom / 60% 60% no-repeat, repeating-linear-gradient(0deg, #fbfdff 0 5px, #c7d3e3 5px 6px); }

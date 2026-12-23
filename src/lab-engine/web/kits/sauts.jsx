@@ -1,74 +1,66 @@
 'use client';
-// Kit « sauts sur la droite des relatifs » (maths 5e, A5) : un pion part d'une abscisse et enchaîne
-// des sauts (ajouter, soustraire, répéter) ; sa position finale est la valeur de l'expression.
+// Kit « sauts des relatifs » (Maths 5e, A5) : une grenouille sur la droite graduée, une cabine entre
+// falaise et fond de mer, un thermomètre de chambre froide. La position finale est la valeur de
+// l'expression écrite.
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { Footprints, LocateFixed, MapPin, RotateCcw, Sigma, ZoomIn, ZoomOut } from 'lucide-react';
+import { Anchor, Footprints, MapPin, Minus, Plus, RotateCcw, Rabbit, Sigma, Thermometer } from 'lucide-react';
 import { moteurSauts } from '@/lab-engine/models/sauts/moteur';
-import { K_MAX, texteNb } from '@/lab-engine/models/sauts/modele';
+import { K_MAX, SCENES, positions, texteNb, texteSaut } from '@/lab-engine/models/sauts/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
 import Vue2D from '../sauts/Vue2D';
 import { creerInteractions } from '../sauts/interactions';
 import { Presentation } from '../circuit/Reglages';
+import { Bouton, Carte, Frise, Materiel, Puces, Separateur } from './commun';
 
-const Scene3D = dynamic(() => import('../sauts/Scene3D'), { ssr: false, loading: () => <div className="lb-chargement">Chargement de la droite en 3D…</div> });
-const MATERIEL = ['droite-sauts', 'pion-sauteur'];
+const Scene3D = dynamic(() => import('../sauts/Scene3D'), { ssr: false, loading: () => <div className="lb-chargement">Chargement de la scène en 3D…</div> });
+const OBJET = { droite: 'pion-sauteur', altitude: 'cabine-altitude', temperature: 'thermometre-froid' };
+const NOM = { droite: 'Position', altitude: 'Altitude', temperature: 'Température' };
+const DEPART = { droite: 'Départ de la grenouille', altitude: 'Altitude de départ (m)', temperature: 'Température de départ (°C)' };
+const avecUnite = (v, scene) => `${texteNb(v)}${SCENES[scene].unite ? ` ${SCENES[scene].unite}` : ''}`;
 
-function Materiel({ store, actions }) {
-  const vus = useStore(store, (s) => s.vus);
+function Outils({ store, actions }) {
+  const scene = useStore(store, (s) => s.montage.scene);
+  const st = (id, label, Icon) => <Bouton id={`scene-${id}`} label={label} Icon={Icon} onClick={() => actions.scene(id)} on={scene === id} />;
+  const u = SCENES[scene].unite;
   return (
-    <div className="lb-boite" role="group" aria-label="Matériel">
-      {MATERIEL.map((m) => (
-        <button key={m} type="button" className={`lb-boite-item${vus.includes(m) ? ' is-vu' : ''}`} data-materiel={m} onClick={() => actions.voir(m)}>
-          <span className={`am-icone sr-icone--${m}`} aria-hidden="true" />
-          <span>{equipement(m)?.nom}</span>
-        </button>
-      ))}
+    <div className="lb-outils am-gestes" role="toolbar" aria-label="Gestes sur la graduation">
+      {st('droite', 'Droite', Rabbit)}
+      {st('altitude', 'Mer', Anchor)}
+      {st('temperature', 'Froid', Thermometer)}
+      <Separateur />
+      <Bouton id="ajouter-plus" label={`Ajouter +1${u && ` ${u}`}`} Icon={Plus} onClick={() => actions.sauter('+', 1)} />
+      <Bouton id="ajouter-moins" label={`Ajouter −1${u && ` ${u}`}`} Icon={Plus} onClick={() => actions.sauter('+', -1)} />
+      <Bouton id="soustraire-plus" label={`Soustraire +1${u && ` ${u}`}`} Icon={Minus} onClick={() => actions.sauter('−', 1)} />
+      <Bouton id="soustraire-moins" label={`Soustraire −1${u && ` ${u}`}`} Icon={Minus} onClick={() => actions.sauter('−', -1)} />
+      <Separateur />
+      <Bouton id="recommencer" label="Effacer les sauts" Icon={RotateCcw} onClick={() => actions.recommencer()} />
     </div>
   );
 }
 
-function Outils({ actions, api }) {
-  const b = (id, label, Icon, onClick) => (
-    <button key={id} type="button" className="lb-outil" onClick={onClick} data-geste={id}>
-      {Icon && <Icon size={17} aria-hidden="true" />}
-      <span>{label}</span>
-    </button>
-  );
-  return (
-    <div className="lb-outils am-gestes" role="toolbar" aria-label="Gestes sur la droite">
-      {b('recommencer', 'Effacer les sauts', RotateCcw, () => actions.recommencer())}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Recentrer', LocateFixed, () => api.current?.recentrer())}
-    </div>
-  );
+function EnCours({ store }) {
+  const x = useStore(store, (s) => s.montage);
+  const r = useStore(store, (s) => s.resultat);
+  const d = x.sauts[x.sauts.length - 1];
+  const p = positions(x);
+  const notes = {
+    '+': 'ajouter un négatif fait aller du côté des négatifs',
+    '−': 'soustraire un nombre, c’est ajouter son opposé',
+    '×': 'même signe : produit positif ; signes contraires : produit négatif',
+  };
+  return <Frise titre={`${r.expression} = ${avecUnite(r.position, x.scene)}`} note={d ? `${texteSaut(d)} : de ${texteNb(p[p.length - 2])} à ${texteNb(p[p.length - 1])} ; ${notes[d.op]}` : 'choisis un saut dans les réglages, ou utilise les boutons'} />;
 }
 
 function MesuresDirectes({ store }) {
   const x = useStore(store, (s) => s.montage);
   const r = useStore(store, (s) => s.resultat);
-  const carte = (id, Icon, titre, source, valeur) => (
-    <div className="md-carte" data-mesure={id} key={id}>
-      <span className="md-icone" aria-hidden="true">
-        <Icon size={18} />
-      </span>
-      <div className="md-texte">
-        <span className="md-titre">{titre}</span>
-        <span className="md-source">{source}</span>
-      </div>
-      <output className="md-valeur" aria-live="polite">
-        {valeur}
-      </output>
-    </div>
-  );
   return (
     <>
-      {carte('position', MapPin, 'Position du pion', r.expression, texteNb(r.position))}
-      {carte('sauts', Footprints, 'Sauts faits', `départ ${texteNb(x.depart)}`, String(x.sauts.length))}
-      {carte('somme', Sigma, 'Somme algébrique', 'chaque saut devient un terme', r.somme)}
+      <Carte id="position" Icon={x.scene === 'temperature' ? Thermometer : MapPin} titre={NOM[x.scene]} source={r.expression} valeur={avecUnite(r.position, x.scene)} />
+      <Carte id="sauts" Icon={Footprints} titre="Sauts faits" source={`départ ${avecUnite(x.depart, x.scene)}`} valeur={String(x.sauts.length)} />
+      <Carte id="somme" Icon={Sigma} titre="Somme algébrique" source="chaque saut devient un terme" valeur={r.somme} />
     </>
   );
 }
@@ -91,13 +83,23 @@ function Reglages({ store, actions }) {
           }}
         >
           <label>
-            <span>Départ du pion</span>
+            <span>{DEPART[x.scene]}</span>
             <input type="text" inputMode="decimal" value={depart} placeholder={texteNb(x.depart)} onChange={(e) => setDepart(e.target.value)} data-reglage="depart" />
           </label>
           <button type="submit" className="lb-outil" data-geste="placer-depart">
             Placer
           </button>
         </form>
+        <Puces
+          options={[
+            ['+', 'ajouter'],
+            ['−', 'soustraire'],
+            ['×', 'répéter k fois'],
+          ]}
+          valeur={op}
+          attribut="operation"
+          onChange={setOp}
+        />
         <form
           className="gf-angle-cible sr-saut"
           onSubmit={(e) => {
@@ -105,14 +107,6 @@ function Reglages({ store, actions }) {
             if (actions.sauter(op, b, k)) setB('');
           }}
         >
-          <label>
-            <span>Saut</span>
-            <select value={op} onChange={(e) => setOp(e.target.value)} data-reglage="operation">
-              <option value="+">ajouter</option>
-              <option value="−">soustraire</option>
-              <option value="×">répéter k fois</option>
-            </select>
-          </label>
           {op === '×' && (
             <label>
               <span>k</span>
@@ -129,7 +123,7 @@ function Reglages({ store, actions }) {
         </form>
         <p className="gd-note">Tape − (ou -) pour un nombre négatif, et une virgule pour les décimaux.</p>
       </div>
-      <Presentation type={sel && equipement(sel) ? sel : 'pion-sauteur'} />
+      <Presentation type={sel && equipement(sel) ? sel : OBJET[x.scene]} />
     </div>
   );
 }
@@ -147,31 +141,28 @@ function Schema() {
         <path d="M74 56 Q129 10 184 56" fill="none" stroke="#2fa24f" strokeWidth="2" />
         <text x="90" y="18" fontSize="9" fill="#0a2257">2 − (−5) = 2 + 5 = 7</text>
       </svg>
-      <p className="gd-note">Ajouter un positif : vers la droite ; ajouter un négatif : vers la gauche. Soustraire un nombre, c’est ajouter son opposé. Le produit de deux nombres de même signe est positif, de signes contraires est négatif.</p>
+      <p className="gd-note">Ajouter un positif : vers la droite, vers le haut. Ajouter un négatif : vers la gauche, vers le bas. Soustraire un nombre, c’est ajouter son opposé. Le produit de deux nombres de même signe est positif, de signes contraires est négatif.</p>
     </>
   );
-}
-
-function apresEnregistrement(store) {
-  return (m) => store.getState().annoncer('info', `Mesure n° ${m.n} : ${m.donnees?.texte ?? ''}.`);
 }
 
 const kitSauts = {
   moteur: moteurSauts,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,
   Outils,
-  EnCours: null,
+  EnCours,
   MesuresDirectes,
   Reglages,
   Schema,
   schemaTitre: 'Soustraire, c’est ajouter l’opposé',
-  apresEnregistrement,
+  apresEnregistrement: (store) => (m) => store.getState().annoncer('info', `Mesure n° ${m.n} : ${m.donnees?.texte ?? ''}.`),
   graphique: false,
   evolution: false,
-  libre: 'Mode libre : choisis un départ et enchaîne tes sauts.',
+  libre: 'Mode libre : choisis un lieu, un départ, et enchaîne tes sauts.',
 };
 
 export default kitSauts;

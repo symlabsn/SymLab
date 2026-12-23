@@ -474,8 +474,9 @@ function pointBas(os) {
   return bas;
 }
 
-/** Grenouille de mare assise (≈ 7 cm) : elle respire et gonfle sa gorge. Le museau vers +x. */
-export function Grenouille({ teinte = '#6f8f3a', saute = false, onModele, ...props }) {
+/** Grenouille de mare assise (≈ 7 cm) : elle respire et gonfle sa gorge. Le museau vers +x.
+ * `cycle` : ref de 0 à 1 qui commande le saut de l'extérieur (0,28 : elle se tasse ; 0,38 : départ ; 0,7 : retombée). */
+export function Grenouille({ teinte = '#6f8f3a', saute = false, cycle = null, onModele, ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useAnimal('grenouille');
   const modele = useMemo(() => (donnees ? grenouilleSculptee(donnees, teinte) : null), [donnees, teinte]);
@@ -490,7 +491,7 @@ export function Grenouille({ teinte = '#6f8f3a', saute = false, onModele, ...pro
     gorge.scale.set(1, 1 + g * 0.45, 1 + g * 0.12);
     c.scale.set(1, 1 + Math.sin(t * 1.6) * 0.03 * (anime ? 1 : 0), 1 + Math.sin(t * 1.6) * 0.02 * (anime ? 1 : 0));
     // Saut : elle se tasse, déplie d'un coup ses pattes arrière, vole, puis retombe sur ses pattes avant.
-    const u = saute ? (anime ? (t % CYCLE_SAUT) / CYCLE_SAUT : 0.5) : 0;
+    const u = cycle ? cycle.current : saute ? (anime ? (t % CYCLE_SAUT) / CYCLE_SAUT : 0.5) : 0;
     const tasse = lisse(0.28, 0.36, u) * lisse(0.4, 0.37, u);
     const detente = lisse(0.37, 0.43, u) * lisse(0.68, 0.56, u);
     const vol = u > 0.38 && u < 0.7 ? Math.sin((Math.PI * (u - 0.38)) / 0.32) : 0;
@@ -498,7 +499,7 @@ export function Grenouille({ teinte = '#6f8f3a', saute = false, onModele, ...pro
     c.position.y = OS_GRENOUILLE.corps[1] - 0.003 * tasse + 0.03 * vol;
     c.rotation.z = 0.5 * lisse(0.36, 0.42, u) * lisse(0.58, 0.46, u) - 0.22 * lisse(0.52, 0.62, u) * lisse(0.74, 0.68, u);
     // Les pattes poussent sur le sol sans le traverser : le corps monte d'autant.
-    if (saute) c.position.y += Math.max(0, 0.0009 - pointBas(modele.os));
+    if (saute || cycle) c.position.y += Math.max(0, 0.0009 - pointBas(modele.os));
   });
   if (erreur) return <GrenouilleProcedurale teinte={teinte} {...props} />;
   return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;

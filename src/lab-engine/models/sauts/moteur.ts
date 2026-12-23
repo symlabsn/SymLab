@@ -1,6 +1,6 @@
 /** Moteur « sauts sur la droite des relatifs » branché sur le Scientific Simulation Engine. */
 import type { MoteurSimulation } from '../../core/session';
-import { VERSION_MODELE_SAUTS, arrivee, expression, sommeAlgebrique, texteNb, type Saut, type Sauts } from './modele';
+import { SCENES, VERSION_MODELE_SAUTS, arrivee, expression, sommeAlgebrique, texteNb, type Saut, type Sauts, type Scene } from './modele';
 
 export interface Diagnostic {
   code: string;
@@ -15,6 +15,7 @@ export interface ResultatSauts {
   diagnostics: Diagnostic[];
 }
 export interface MesureSauts {
+  scene: Scene;
   depart: number;
   sauts: Saut[];
   position: number;
@@ -30,12 +31,13 @@ export const moteurSauts: MoteurSimulation<Sauts, ResultatSauts, MesureSauts> = 
   version: VERSION_MODELE_SAUTS,
   resoudre: (montage) => ({ montage, resultat: resoudreSauts(montage), evenements: [] }),
   mesurer: (x, r) => ({
+    scene: x.scene,
     depart: x.depart,
     sauts: x.sauts.map((s) => ({ ...s })),
     position: r.position,
     expression: r.expression,
     somme: r.somme,
-    texte: `${r.expression} = ${texteNb(r.position)}`,
+    texte: `${r.expression} = ${texteNb(r.position)}${SCENES[x.scene].unite ? ` ${SCENES[x.scene].unite}` : ''}`,
   }),
   echantillon: () => ({}),
   annonce: () => '',
