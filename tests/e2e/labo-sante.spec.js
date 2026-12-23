@@ -129,6 +129,48 @@ test('ascaridiase : soigner ne suffit pas (défi)', async ({ page }, testInfo) =
   await expect(page.locator('#lb-guide')).toContainText('avec le déparasitage seul contre');
 });
 
+test('choléra : eau claire ou potable, chaîne coupée, puis quartier', async ({ page }, testInfo) => {
+  test.slow();
+  await ouvrir(page, 'cholera-quartier-6e');
+  for (const m of ['quartier', 'puits', 'latrine', 'savon', 'vibrion-geant', 'filtre-eau', 'eau-javel', 'microscope-eau']) await page.locator(`[data-materiel="${m}"]`).click();
+  await page.getByRole('button', { name: /2D/ }).first().click();
+  // Puits et robinet, sans traitement : avis, puis microscope.
+  await geste(page, 'station-atelier');
+  await onglet(page, testInfo, 'Réglages');
+  await geste(page, 'source-puits');
+  await page.locator('[data-reglage="avis-oui"]').click();
+  await expect(page.locator('[data-essais="1"]')).toContainText('à revoir');
+  await geste(page, 'source-robinet');
+  await page.locator('[data-reglage="avis-oui"]').click();
+  // Marigot : filtrer ne suffit pas, il faut aussi désinfecter.
+  await geste(page, 'source-marigot');
+  await geste(page, 'eau-filtre');
+  await geste(page, 'eau-examiner');
+  await onglet(page, testInfo, 'Mesures');
+  await expect(page.locator('[data-mesure="eau-aspect"] output')).toHaveText('claire');
+  await expect(page.locator('[data-mesure="eau-vibrions"] output')).toHaveText('36');
+  await geste(page, 'eau-javel');
+  await expect(page.locator('[data-mesure="eau-vibrions"] output')).toHaveText('?');
+  await geste(page, 'eau-examiner');
+  await expect(page.locator('[data-mesure="eau-vibrions"] output')).toHaveText('0');
+  await geste(page, 'station-chaine');
+  for (let i = 0; i < 4; i++) await geste(page, 'etape');
+  await onglet(page, testInfo, 'Réglages');
+  for (const c of ['malade', 'selles', 'eau', 'bouche', 'corps']) await page.locator(`[data-carte="${c}"]`).click();
+  for (const b of ['latrines', 'puits', 'traitee']) {
+    await geste(page, `barriere-${b}`);
+    for (let i = 0; i < 4; i++) await geste(page, 'etape');
+    await geste(page, `barriere-${b}`);
+  }
+  await geste(page, 'station-quartier');
+  const ids = ['eau', 'mains', 'latrines'];
+  const sans = await essai(page, testInfo, ids, [], 14);
+  for (const id of ids) await essai(page, testInfo, ids, [id], 14);
+  expect(await essai(page, testInfo, ids, ids, 14)).toBeLessThan(sans);
+  await onglet(page, testInfo, 'Guide');
+  await expect(page.locator('.lb-progression')).toContainText('8 étape(s) sur 8');
+});
+
 test('choléra : une seule mesure (défi)', async ({ page }, testInfo) => {
   await ouvrir(page, 'cholera-quartier-6e');
   await page.getByRole('radio', { name: 'Mode Défi' }).click();

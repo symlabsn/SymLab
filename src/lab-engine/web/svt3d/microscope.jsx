@@ -41,6 +41,7 @@ export const TEINTE_PREP = {
   bacteries: ['#93a8da', '#93a8da'],
   sang: ['#d98a80', '#d98a80'],
   muscle: ['#d8849f', '#d8849f'],
+  eau: ['#cfe6ef', '#cfe6ef'],
 };
 
 function useEmail() {

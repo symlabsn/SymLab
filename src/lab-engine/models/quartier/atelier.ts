@@ -66,15 +66,15 @@ export const stadeOeuf = (m: number) => (m <= 0 ? 'œuf qui vient d’être dép
 
 // ——— Échantillon d'eau ————————————————————————————————————————————————————————————————————————
 export const SOURCES_EAU = {
-  marigot: { nom: 'marigot', trouble: 0.85, vibrions: 60 },
-  puits: { nom: 'puits ouvert, souillé', trouble: 0.2, vibrions: 40 },
-  robinet: { nom: 'robinet (eau potable)', trouble: 0, vibrions: 0 },
+  marigot: { nom: 'marigot', court: 'marigot', trouble: 0.85, vibrions: 60 },
+  puits: { nom: 'puits ouvert, souillé', court: 'puits', trouble: 0.2, vibrions: 40 },
+  robinet: { nom: 'robinet (eau potable)', court: 'robinet', trouble: 0, vibrions: 0 },
 } as const;
 export type SourceEau = keyof typeof SOURCES_EAU;
 export const TRAITEMENTS = {
-  filtre: { nom: 'Filtrer (tissu, sable, gravier)', court: 'filtrée' },
-  javel: { nom: 'Javelliser et attendre 30 minutes', court: 'javellisée' },
-  ebullition: { nom: 'Faire bouillir', court: 'bouillie' },
+  filtre: { nom: 'Filtrer (tissu, sable, gravier)', geste: 'Filtrer', court: 'filtrée' },
+  javel: { nom: 'Javelliser et attendre 30 minutes', geste: 'Javelliser', court: 'javellisée' },
+  ebullition: { nom: 'Faire bouillir', geste: 'Faire bouillir', court: 'bouillie' },
 } as const;
 export type Traitement = keyof typeof TRAITEMENTS;
 export interface Eau {
@@ -82,7 +82,17 @@ export interface Eau {
   source: SourceEau;
   traitements: Traitement[];
   /** Échantillons déjà examinés : source, traitements, résultat. */
-  essais: { source: SourceEau; traitements: Traitement[]; trouble: number; vibrions: number }[];
+  essais: EssaiEau[];
+  /** L'échantillon tel qu'il est maintenant a été regardé au microscope. */
+  vu: boolean;
+}
+export interface EssaiEau {
+  source: SourceEau;
+  traitements: Traitement[];
+  trouble: number;
+  vibrions: number;
+  /** Avis de l'élève avant de regarder : potable, non potable, ou aucun avis. */
+  avis: boolean | null;
 }
 /**
  * Qualité de l'eau après les traitements, dans l'ordre choisi. Le filtre rend l'eau claire mais
@@ -105,7 +115,7 @@ export function qualiteEau(e: Pick<Eau, 'source' | 'traitements'>) {
 
 export type Atelier = Gite | Sol | Eau;
 export const atelierDepart = (m: Maladie): Atelier =>
-  m === 'paludisme' ? { type: 'gite', jour: 0, eau: 'libre', depuis: 0, essai: 1, parties: [], acquis: [] } : m === 'ascaridiase' ? { type: 'sol', jour: 0, humide: true, chaud: true, ombre: true, essai: 1, parties: [], acquis: [] } : { type: 'eau', source: 'puits', traitements: [], essais: [] };
+  m === 'paludisme' ? { type: 'gite', jour: 0, eau: 'libre', depuis: 0, essai: 1, parties: [], acquis: [] } : m === 'ascaridiase' ? { type: 'sol', jour: 0, humide: true, chaud: true, ombre: true, essai: 1, parties: [], acquis: [] } : { type: 'eau', source: 'puits', traitements: [], essais: [], vu: false };
 
 // ——— Gestes ——————————————————————————————————————————————————————————————————————————————————————
 const ENVOL = STADES_MOUSTIQUE[3].debut;
@@ -127,3 +137,16 @@ export const avancerSol = (s: Sol, n: number): Sol => {
 /** Les conditions du sol se choisissent au départ. */
 export const reglerSol = (s: Sol, x: Partial<Pick<Sol, 'humide' | 'chaud' | 'ombre'>>): Sol => (s.jour > 0 ? s : { ...s, ...x });
 export const recommencerSol = (s: Sol): Sol => ({ ...s, jour: 0, essai: s.essai + 1 });
+
+export const choisirSource = (e: Eau, source: SourceEau): Eau => ({ ...e, source, traitements: [], vu: false });
+/** Un même traitement ne s'applique qu'une fois à un échantillon. */
+export const traiterEau = (e: Eau, t: Traitement): Eau => (e.traitements.includes(t) ? e : { ...e, traitements: [...e.traitements, t], vu: false });
+/** Regarde l'échantillon au microscope et note le résultat (une seule fois par état). */
+export function examinerEau(e: Eau, avis: boolean | null = null): Eau {
+  if (e.vu) return e;
+  const { trouble, vibrions } = qualiteEau(e);
+  return { ...e, vu: true, essais: [...e.essais, { source: e.source, traitements: e.traitements, trouble, vibrions, avis }] };
+}
+/** Eau claire et sans vibrion vivant. */
+export const potable = (x: Pick<EssaiEau, 'trouble' | 'vibrions'>) => x.vibrions === 0 && x.trouble <= 0.2;
+export const nomEau = (e: Pick<Eau, 'source' | 'traitements'>) => [`eau du ${SOURCES_EAU[e.source].court}`, ...e.traitements.map((t) => TRAITEMENTS[t].court)].join(', ');

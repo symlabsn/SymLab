@@ -6,10 +6,10 @@ import * as Q from '@/lab-engine/models/quartier/modele';
 import { NOM_GITE, TYPES_GITE } from '../svt3d/noms-gites';
 
 /** Stations disponibles pour chaque maladie. */
-export const STATIONS = { paludisme: ['quartier', 'chaine', 'atelier'], ascaridiase: ['quartier', 'chaine', 'atelier'], cholera: ['quartier'] };
-const VERS = { moustiquaire: 'quartier', 'gite-larvaire': 'atelier', 'anophele-geant': 'atelier', 'loupe-sang': 'chaine', 'oeuf-ascaris': 'atelier', 'corps-transparent': 'atelier', ascaris: 'atelier' };
+export const STATIONS = { paludisme: ['quartier', 'chaine', 'atelier'], ascaridiase: ['quartier', 'chaine', 'atelier'], cholera: ['quartier', 'chaine', 'atelier'] };
+const VERS = { moustiquaire: 'quartier', 'gite-larvaire': 'atelier', 'anophele-geant': 'atelier', 'loupe-sang': 'chaine', 'oeuf-ascaris': 'atelier', 'corps-transparent': 'atelier', ascaris: 'atelier', 'filtre-eau': 'atelier', 'eau-javel': 'atelier', 'microscope-eau': 'atelier', 'vibrion-geant': 'atelier' };
 /** Ce que montre la caméra de la station « observation de près » pour chaque matériel. */
-const REGARD = { 'anophele-geant': 'moustique', 'gite-larvaire': 'seau', 'oeuf-ascaris': 'oeuf', 'corps-transparent': 'corps', ascaris: 'vers' };
+const REGARD = { 'anophele-geant': 'moustique', 'gite-larvaire': 'seau', 'oeuf-ascaris': 'oeuf', 'corps-transparent': 'corps', ascaris: 'vers', 'filtre-eau': 'filtre', 'eau-javel': 'javel', 'microscope-eau': 'loupe', 'vibrion-geant': 'vibrion' };
 const MATERIEL = Object.fromEntries(Object.entries(REGARD).map(([m, r]) => [r, m]));
 const SANS_CIBLE = { maison: null, gite: null, poste: false, puits: false };
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -256,6 +256,33 @@ export function creerInteractions(store) {
       arreter();
       majAtelier(A.recommencerSol);
       dire('Un nouvel œuf est déposé dans le sol : jour 0. Choisis les conditions.');
+    },
+    // ——— Eau à traiter
+    choisirSource(id) {
+      majAtelier((e) => A.choisirSource(e, id));
+      const x = A.qualiteEau(q().atelier);
+      dire(`Échantillon d’eau du ${A.SOURCES_EAU[id].nom} : elle est ${x.claire ? 'claire' : 'trouble'}. Est-elle potable ?`);
+    },
+    traiterEau(t) {
+      const e = q().atelier;
+      if (e.traitements.includes(t)) {
+        dire('Ce traitement est déjà fait sur cet échantillon.', 'attention');
+        return;
+      }
+      majAtelier((x) => A.traiterEau(x, t));
+      majExtra({ regard: null, vueAtelier: (extra().vueAtelier ?? 0) + 1 });
+      get().voir({ filtre: 'filtre-eau', javel: 'eau-javel' }[t] ?? 'microscope-eau');
+      const x = A.qualiteEau(q().atelier);
+      dire({ filtre: `Le tissu, le sable et le gravier retiennent la terre : l’eau est ${x.claire ? 'claire' : 'plus claire'}.`, javel: 'Eau de Javel ajoutée à la dose indiquée par l’agent de santé, puis 30 minutes d’attente.', ebullition: `L’eau bout à gros bouillons.${x.claire ? '' : ' Elle reste trouble.'}` }[t] + ' Reste-t-il des vibrions ? Regarde au microscope.');
+    },
+    examinerEau(avis = null) {
+      if (station() !== 'atelier') api.allerA('atelier');
+      majAtelier((e) => A.examinerEau(e, avis));
+      api.regarder('loupe');
+      const e = q().atelier;
+      const x = A.qualiteEau(e);
+      const bon = A.potable(x);
+      dire(`${avis === null ? '' : avis === bon ? 'Bien vu. ' : 'Surprise ! '}${x.vibrions ? `${x.vibrions} vibrions vivants dans ce champ : cette eau ${x.claire ? 'est claire, mais elle ' : ''}peut donner le choléra.` : `Aucun vibrion vivant.${x.claire ? ' Eau claire et sans vibrion.' : ' Mais l’eau est encore trouble : filtre-la.'}`}`, x.vibrions ? 'attention' : 'info');
     },
     partie(id) {
       majAtelier((g) => A.nommerPartie(g, id));

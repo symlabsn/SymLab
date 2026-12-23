@@ -38,6 +38,14 @@ Trois réglages choisis au départ : humide ou sec, chaud ou frais, ombre ou sol
 chaud, ombragé) ou 42 jours (sol frais) ; dans un sol sec ou en plein soleil, l'œuf ne mûrit pas et se flétrit.
 Stades montrés : une cellule, divisions, larve enroulée, œuf infestant. Six organes à nommer sur le corps transparent.
 
+## Eau à traiter (`atelier.ts`, L11)
+Trois eaux (marigot trouble, puits ouvert presque clair, robinet), trois traitements, dans l'ordre choisi par l'élève :
+- filtre : trouble × 0,12, vibrions × 0,6 ;
+- javel : tue tous les vibrions si l'eau est assez claire (trouble ≤ 0,4), sinon en laisse 30 % ;
+- ébullition : tue tous les vibrions, sans rendre l'eau claire.
+« Potable » dans l'atelier : claire (trouble ≤ 0,2) et sans vibrion vivant. Le nombre de vibrions ne s'affiche qu'après
+passage au microscope ; l'élève peut donner son avis avant. Coefficients et effectifs illustratifs.
+
 ## Stations 3D
 - **Quartier** : maisons dont le toit s'ouvre, familles sculptées, point d'eau stagnante à vider, poste de santé,
   nuit avec moustiques agrandis. Repère orange : malade ; vert : guéri. Les malades sont montrés au repos.
@@ -46,6 +54,10 @@ Stades montrés : une cellule, divisions, larve enroulée, œuf infestant. Six o
   (intestin, sang, foie, cœur, poumons, gorge, intestin). Représentation sobre : aucune scène de défécation.
 - **Dans le sol** (L10) : bloc de terre très agrandi avec un œuf ouvert, corps transparent, femelle (25 cm) et mâle
   (17 cm) en vraie grandeur devant une règle.
+- **Chaîne** (L11) : malade alité, coin souillé ou latrines, rigole de pluie vers le puits, verre d'eau, corps
+  transparent où l'eau descend vers l'intestin ; loupes avec vibrions vivants (bleus, nageurs) ou morts (gris, immobiles).
+- **Eau à traiter** (L11) : réserves d'eau, filtre à sable, plaque chauffante, eau de Javel et minuteur, microscope,
+  vibrion géant.
 - **Eau stagnante** (L9) : seau en coupe agrandi 50 fois et anophèle femelle dont on touche les parties.
 
 ## Fichiers

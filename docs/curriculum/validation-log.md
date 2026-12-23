@@ -207,3 +207,16 @@ Valeurs utilisées par le modèle `germination` 2.0.0, toutes **à faire vérifi
 - Femelle de 25 cm et mâle de 17 cm : ordres de grandeur, la taille varie. Taille de l'œuf (une quinzaine par
   millimètre) : connaissance courante, à relire.
 - Organes du corps transparent : formes et positions simplifiées, **à relire** par un professeur de SVT.
+
+## 2026-12-23 — Choléra (L11) : traitement de l'eau (recherche web, à vérifier)
+- Eau trouble : la rendre claire d'abord (filtre, tissu propre ou décantation), puis la bouillir ou la désinfecter
+  (OMS, https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks) ; attendre au moins 30 minutes
+  après le chlore (OMS, même page) ; ébullition à gros bouillons (CDC,
+  https://www.cdc.gov/healthywater/emergency/making-water-safe.html). Sources lues dans les résultats de
+  recherche, pas en texte intégral. Aucune dose d'eau de Javel n'est donnée à l'élève : la fiche renvoie à un adulte.
+- **Hypothèses simplifiées de l'atelier, sans source précise** : le filtre retire 88 % du trouble et 40 % des
+  vibrions ; la javel dans une eau trouble laisse 30 % des vibrions ; robinet sans vibrion ; nombres de vibrions
+  par goutte. En réalité, une eau du robinet peut être contaminée et une eau sans vibrion peut porter d'autres microbes.
+- Délai de 2 jours entre l'eau bue et la maladie dans le quartier : hypothèse du modèle, durée non confirmée
+  par la recherche, **à relire**.
+- Mort des vibrions montrée par leur couleur grise et leur immobilité : convention de dessin.

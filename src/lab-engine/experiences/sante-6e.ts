@@ -6,7 +6,7 @@
  */
 import type { DefinitionExperience, EtatSession } from '../core/session';
 import { complete, DUREE, MESURES, NOM_MALADES, quartierDepart, texteMesures, type Maladie, type Quartier } from '../models/quartier/modele';
-import type { Gite, Sol } from '../models/quartier/atelier';
+import { potable, type Eau, type Gite, type Sol } from '../models/quartier/atelier';
 import type { MesureQuartier, ResultatQuartier } from '../models/quartier/moteur';
 
 type Etat = EtatSession<Quartier, ResultatQuartier, MesureQuartier>;
@@ -17,6 +17,7 @@ const actives = (d: MesureQuartier) => Object.keys(d.poses).filter((k) => d.pose
 const completes = (d: MesureQuartier) => actives(d).filter((k) => complete(d, k));
 const gite = (s: Etat) => s.montage.atelier as Gite;
 const sol = (s: Etat) => s.montage.atelier as Sol;
+const eau = (s: Etat) => s.montage.atelier as Eau;
 /** Suivre puis couper la chaîne : les deux mêmes étapes pour les trois maladies. */
 const etapesChaine = (barrieres: number): Def['protocole'] => [
   { id: 'chaine', titre: 'Suis la chaîne', consigne: 'Va à « Chaîne », suis les cinq étapes, puis remets le cycle dans l’ordre.', aide: '« Étape suivante » dans la barre d’outils ; les cartes sont dans « Réglages ».', fait: (s) => s.montage.chaine.vues.length === 5 && s.montage.chaine.ordre === 5 },
@@ -199,21 +200,31 @@ export const cholera6e: Def = {
     { equipement: 'puits', quantite: 1, role: 'Puits du quartier : l’eau peut être souillée.' },
     { equipement: 'savon', quantite: 1, role: 'Lavage des mains au savon.' },
     { equipement: 'latrine', quantite: 12, role: 'Latrines.' },
+    { equipement: 'vibrion-geant', quantite: 1, role: 'Reconnaître la bactérie du choléra.' },
+    { equipement: 'filtre-eau', quantite: 1, role: 'Rendre claire une eau trouble.' },
+    { equipement: 'eau-javel', quantite: 1, role: 'Désinfecter une eau claire (30 minutes).' },
+    { equipement: 'microscope-eau', quantite: 1, role: 'Compter les vibrions vivants.' },
+  ], [
+    { id: 'claire', titre: 'Claire ou potable ?', consigne: 'Va à « Eau à traiter ». Compare l’eau du puits et l’eau du robinet, sans les traiter : donne ton avis, puis regarde au microscope.', aide: '« Potable » et « Pas potable » sont dans « Réglages ».', fait: (s) => ['puits', 'robinet'].every((x) => eau(s).essais.some((d) => d.source === x && !d.traitements.length)) },
+    { id: 'traiter', titre: 'Rends l’eau du marigot potable', consigne: 'Choisis les traitements et leur ordre : l’eau doit être claire et sans vibrion vivant.', aide: 'Regarde l’eau au microscope après chaque traitement. Pour recommencer, reprends de l’eau du marigot.', fait: (s) => eau(s).essais.some((d) => d.source === 'marigot' && potable(d)) },
+    ...etapesChaine(3),
   ]),
   id: 'cholera-quartier-6e',
   chapitre: 'svt-6e:L11',
   chapitreTitre: 'L11 · Le choléra',
   chapitreUrl: '/bibliotheque/6e/svt/l11-le-cholera',
   titre: 'Arrêter une épidémie de choléra',
-  dureeMinutes: 30,
+  dureeMinutes: 50,
   problematique: 'Comment arrêter la propagation du choléra dans un quartier ?',
-  objectifs: ['Relier la transmission par l’eau souillée aux moyens de prévention.', 'Comparer des essais qui ne diffèrent que par une mesure.', 'Préparer un message de prévention.'],
+  objectifs: ['Distinguer une eau claire d’une eau potable.', 'Choisir comment filtrer et désinfecter une eau.', 'Relier la transmission par l’eau souillée aux moyens de prévention.', 'Comparer des essais qui ne diffèrent que par une mesure.', 'Préparer un message de prévention.'],
   competences: ['Comparer', 'Lire un graphique', 'Communiquer'],
   prerequis: ['Transmission du choléra (cours L11)'],
   securite: ['Le choléra est une urgence : centre de santé tout de suite, solution de réhydratation orale en attendant.', 'L’eau de Javel se dose selon les consignes des agents de santé.'],
   hypothese: { question: 'La mesure la plus efficace sera…', propositions: ['boire de l’eau traitée', 'se laver les mains', 'utiliser des latrines'] },
   questions: [
     { id: 'eau', question: 'Par où le vibrion entre-t-il dans le corps ?', type: 'choix', options: ['par la peau', 'par la bouche', 'par une piqûre'], correct: 1, explication: 'Eau, aliments ou mains souillés portés à la bouche.' },
+    { id: 'claire', question: 'Une eau claire est-elle toujours potable ?', type: 'choix', options: ['oui, on verrait les microbes', 'non, elle peut contenir des vibrions invisibles à l’œil nu'], correct: 1, explication: 'L’eau du puits souillé était claire, pourtant le microscope y a montré des vibrions.' },
+    { id: 'ordre', question: 'Pourquoi filtrer l’eau trouble avant de la javelliser ?', type: 'choix', options: ['la javel agit mal dans une eau trouble', 'le filtre tue les vibrions', 'la javel rend l’eau trouble'], correct: 0, explication: 'La terre protège les microbes et consomme la javel. On filtre d’abord, on désinfecte ensuite.' },
     { id: 'vite', question: 'Pourquoi le choléra se propage-t-il si vite dans le quartier sans mesure ?', type: 'choix', options: ['tout le monde boit l’eau du même puits souillé', 'le moustique le transporte'], correct: 0, explication: 'Un seul puits souillé contamine beaucoup de personnes en quelques jours.' },
   ],
   conclusionAttendue: 'Le vibrion cholérique sort avec les selles des malades et souille l’eau et les aliments. Boire une eau potable ou traitée, se laver les mains au savon et utiliser des latrines arrêtent sa propagation.',
@@ -227,8 +238,14 @@ export const cholera6e: Def = {
         return d ? { ok: true, message: `Bravo : ${nom('cholera', actives(d)[0])} : ${d.cas} cas.` } : { ok: false, message: 'Essaie chaque mesure seule jusqu’au jour 28.' };
       },
     },
+    {
+      id: 'filtre-seul',
+      titre: 'Le piège de l’eau claire',
+      enonce: 'Dans « Eau à traiter », obtiens une eau de marigot claire qui contient encore des vibrions.',
+      reussi: (s) => (eau(s).essais.some((d) => d.source === 'marigot' && d.trouble <= 0.2 && d.vibrions > 0) ? { ok: true, message: 'Bravo : l’eau filtrée est claire, mais elle peut encore donner le choléra. Il faut la désinfecter.' } : { ok: false, message: 'Rends l’eau claire sans la désinfecter, puis regarde-la au microscope.' }),
+    },
   ],
-  limites: [LIMITE, 'La gravité (déshydratation) et les soins ne sont pas modélisés.'],
+  limites: [LIMITE, 'Le nombre de vibrions dans l’eau et l’effet de chaque traitement sont simplifiés. Une eau sans vibrion peut contenir d’autres microbes ou des produits dangereux. Une eau du robinet peut aussi être contaminée.', 'Les vibrions sont dessinés très agrandis et colorés en bleu.', 'La gravité (déshydratation) et les soins ne sont pas modélisés.'],
   pistesLibres: ['Lavage des mains seul : l’épidémie s’arrête-t-elle ?', 'Prépare une affiche de trois gestes pour ton quartier.'],
-  exercicesComplementaires: [{ titre: 'Urgence', enonce: 'Que faire en attendant d’arriver au centre de santé ?', reponse: 'Faire boire une solution de réhydratation orale (SRO).' }],
+  exercicesComplementaires: [{ titre: 'Urgence', enonce: 'Que faire en attendant d’arriver au centre de santé ?', reponse: 'Faire boire une solution de réhydratation orale (SRO).' }, { titre: 'Dans le bon ordre', enonce: 'Une famille n’a que l’eau d’un marigot. Range : attendre 30 minutes, filtrer, ajouter la javel à la dose indiquée, boire.', reponse: 'Filtrer, ajouter la javel à la dose indiquée, attendre 30 minutes, boire.' }],
 };

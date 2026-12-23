@@ -4,7 +4,7 @@
 // à couper et cycle à remettre dans l'ordre.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { ArrowRight, CalendarPlus, Droplets, Link2, Microscope, Moon, Pause, Play, RotateCcw, Shield, ShieldCheck, Sun, Thermometer, Umbrella, Users } from 'lucide-react';
+import { ArrowRight, CalendarPlus, Droplets, Filter, Flame, FlaskConical, Link2, Microscope, Moon, Pause, Play, RotateCcw, Shield, ShieldCheck, Sun, Thermometer, Umbrella, Users } from 'lucide-react';
 import { moteurQuartier } from '@/lab-engine/models/quartier/moteur';
 import * as A from '@/lab-engine/models/quartier/atelier';
 import { BARRIERES, ETAPES, ORGANES, PARTIES_ANOPHELE, cartes } from '@/lab-engine/models/quartier/chaine';
@@ -19,7 +19,7 @@ const Scene3D = dynamic(() => import('../quartier/Scene3D'), { ssr: false, loadi
 export const MATERIEL_QUARTIER = {
   paludisme: ['quartier', 'moustiquaire', 'gite-larvaire', 'anophele-geant', 'loupe-sang'],
   ascaridiase: ['quartier', 'latrine', 'savon', 'ascaris', 'oeuf-ascaris', 'corps-transparent'],
-  cholera: ['quartier', 'puits', 'savon', 'latrine'],
+  cholera: ['quartier', 'puits', 'latrine', 'savon', 'vibrion-geant', 'filtre-eau', 'eau-javel', 'microscope-eau'],
 };
 const NOM_STATION = {
   paludisme: { quartier: ['Quartier', Users], chaine: ['Chaîne', Link2], atelier: ['Eau stagnante', Droplets] },
@@ -93,6 +93,14 @@ function Outils({ store, actions }) {
           {b('sol-ombre', atelier.ombre ? 'Ombre' : 'Soleil', atelier.ombre ? Umbrella : Sun, () => actions.reglerSol('ombre'), { on: atelier.ombre, off: atelier.jour > 0 })}
         </>
       )}
+      {station === 'atelier' && atelier.type === 'eau' && (
+        <>
+          {Object.entries(A.SOURCES_EAU).map(([k, x]) => b(`source-${k}`, x.court[0].toUpperCase() + x.court.slice(1), Droplets, () => actions.choisirSource(k), { on: atelier.source === k }))}
+          <span className="am-separateur" aria-hidden="true" />
+          {Object.entries(A.TRAITEMENTS).map(([k, x]) => b(`eau-${k}`, x.geste, { filtre: Filter, javel: FlaskConical, ebullition: Flame }[k], () => actions.traiterEau(k), { on: atelier.traitements.includes(k), off: atelier.traitements.includes(k) }))}
+          {b('eau-examiner', 'Microscope', Microscope, () => actions.examinerEau(null), { off: atelier.vu })}
+        </>
+      )}
     </div>
   );
 }
@@ -131,6 +139,15 @@ function LigneDuTemps({ store, actions }) {
     );
   }
   const type = station === 'atelier' ? q.atelier.type : 'quartier';
+  if (type === 'eau')
+    return (
+      <div className="lb-fil cu-frise">
+        <strong className="cu-frise-texte qs-eau">
+          {A.nomEau(q.atelier)}
+          <small>{q.atelier.vu ? (A.qualiteEau(q.atelier).vibrions ? 'vibrions vivants : non potable' : 'aucun vibrion vivant') : 'pas encore regardée au microscope'}</small>
+        </strong>
+      </div>
+    );
   const jour = type === 'quartier' ? q.jour : q.atelier.jour;
   const max = { gite: A.JOURS_GITE, sol: A.JOURS_SOL, quartier: DUREE[q.maladie] }[type];
   const phases = type === 'gite' ? A.STADES_MOUSTIQUE.map((s) => [s.debut, s.nom]) : type === 'sol' ? phasesSol(q.atelier) : PHASES[q.maladie];
@@ -197,6 +214,16 @@ function MesuresDirectes({ store }) {
         {carte('sol-jour', 'Durée', 'depuis que l’œuf est dans le sol', `jour ${s.jour}`, CalendarPlus)}
         {carte('sol-maturation', 'Maturation', A.stadeOeuf(A.maturation(s)), `${Math.round(A.maturation(s) * 100)} %`, Droplets)}
         {carte('sol-infestant', 'Œuf infestant ?', 'peut-il donner un ver si on l’avale ?', A.maturation(s) >= 1 ? 'oui' : 'non', ShieldCheck)}
+      </>
+    );
+  }
+  if (station === 'atelier' && q.atelier.type === 'eau') {
+    const x = A.qualiteEau(q.atelier);
+    return (
+      <>
+        {carte('eau-aspect', 'Aspect', 'à l’œil nu', x.claire ? 'claire' : 'trouble', Droplets)}
+        {carte('eau-vibrions', 'Vibrions vivants', 'dans le champ du microscope', q.atelier.vu ? String(x.vibrions) : '?', Microscope)}
+        {carte('eau-essais', 'Échantillons regardés', 'notés dans « Réglages »', String(q.atelier.essais.length), ShieldCheck)}
       </>
     );
   }
@@ -344,6 +371,54 @@ function ReglagesSol({ q, extra, actions }) {
   );
 }
 
+function ReglagesEau({ q, actions }) {
+  const e = q.atelier;
+  return (
+    <>
+      <div className="qs-etape">
+        <p className="rg-label">Échantillon : {A.nomEau(e)}</p>
+        <p>À ton avis, cette eau est-elle potable ? Réponds, puis le microscope te montre l’eau de près.</p>
+      </div>
+      <div className="mi-choix" role="group" aria-label="Cette eau est-elle potable ?">
+        <button type="button" className="mi-bouton" disabled={e.vu} data-reglage="avis-oui" onClick={() => actions.examinerEau(true)}>
+          Potable
+        </button>
+        <button type="button" className="mi-bouton" disabled={e.vu} data-reglage="avis-non" onClick={() => actions.examinerEau(false)}>
+          Pas potable
+        </button>
+      </div>
+      <p className="rg-label">Eaux déjà regardées</p>
+      {e.essais.length === 0 ? (
+        <p className="gd-note">Aucune pour l’instant. Compare l’eau brute, filtrée, javellisée et bouillie.</p>
+      ) : (
+        <div className="tm-defile">
+          <table className="qs-table" data-essais={e.essais.length}>
+            <thead>
+              <tr>
+                <th>Eau</th>
+                <th>Aspect</th>
+                <th>Vibrions</th>
+                <th>Ton avis</th>
+              </tr>
+            </thead>
+            <tbody>
+              {e.essais.slice(-8).map((x, i) => (
+                <tr key={i}>
+                  <td>{A.nomEau(x)}</td>
+                  <td>{x.trouble <= 0.2 ? 'claire' : 'trouble'}</td>
+                  <td>{x.vibrions}</td>
+                  <td>{x.avis === null ? '—' : x.avis === A.potable(x) ? 'juste' : 'à revoir'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="gd-note">L’eau de Javel est un produit dangereux : seul un adulte la dose, selon les consignes de l’agent de santé.</p>
+    </>
+  );
+}
+
 function Reglages({ store, actions }) {
   const q = useStore(store, (s) => s.montage);
   const extra = useStore(store, (s) => s.extra) ?? {};
@@ -355,6 +430,7 @@ function Reglages({ store, actions }) {
       {station === 'chaine' && <ReglagesChaine q={q} actions={actions} />}
       {station === 'atelier' && q.atelier.type === 'gite' && <ReglagesGite q={q} extra={extra} actions={actions} />}
       {station === 'atelier' && q.atelier.type === 'sol' && <ReglagesSol q={q} extra={extra} actions={actions} />}
+      {station === 'atelier' && q.atelier.type === 'eau' && <ReglagesEau q={q} actions={actions} />}
       <Presentation type={sel && equipement(sel) ? sel : 'quartier'} />
     </div>
   );

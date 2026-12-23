@@ -177,7 +177,8 @@ export function personne({ nom, H, tete = 1, enfant = false, tenue, coiffe, carr
         f.push(cone(E, M(manche), 0.057 * k * e, (tenue === 'pagne' ? 0.068 : 0.06) * k * e, t1({ os: `bras${c}`, k: 0.025 })));
       }
       const [h, G, K] = [A[`cuisse${c}`], A[`jambe${c}`], A[`pied${c}`]];
-      f.push(cone(h, G, 0.072 * k * e, 0.049 * k * e, b({ os: `cuisse${c}`, k: 0.02 })));
+      // Sous un boubou, la cuisse est cachée : plus fine, elle ne perce pas l'étoffe.
+      f.push(cone(h, G, (tenue === 'caftan' ? 0.042 : 0.072) * k * e, 0.049 * k * e, b({ os: `cuisse${c}`, k: 0.02 })));
       f.push(cone(G, K, 0.047 * k * e, 0.027 * k * e, b({ os: `jambe${c}`, k: 0.012 })));
       f.push(ellipsoide([G[0] - 0.018 * k, 0.215 * H, G[2]], [0.036 * k * e, 0.075 * k, 0.036 * k * e], b({ os: `jambe${c}`, k: 0.02 })));
       f.push(ellipsoide([G[0] + 0.028 * k, G[1], G[2]], [0.022 * k, 0.03 * k, 0.026 * k], b({ os: `jambe${c}`, k: 0.012 })));
@@ -185,7 +186,7 @@ export function personne({ nom, H, tete = 1, enfant = false, tenue, coiffe, carr
       if (tenue === 'short') {
         f.push(cone([h[0], h[1], h[2]], [G[0], G[1] + 0.035 * H, G[2] + 0.006 * s], 0.088 * k * e, 0.08 * k * e, t1({ os: `cuisse${c}`, matiere: 'tissu2', k: 0.02 })));
       }
-      if (tenue === 'caftan') f.push(cone([h[0], 0.42 * H, h[2]], [K[0] + 0.004, 0.075 * H, K[2]], 0.082 * k, 0.062 * k, t1({ os: `jambe${c}`, matiere: 'tissu2', k: 0.012 })));
+      if (tenue === 'caftan') f.push(cone([h[0], 0.345 * H, h[2]], [K[0] + 0.004, 0.075 * H, K[2]], 0.075 * k, 0.062 * k, t1({ os: `jambe${c}`, matiere: 'tissu2', k: 0.012 })));
     }
     if (tenue === 'pagne') {
       // Haut à basque, pagne long à plis (trois tronçons : bassin, cuisses, jambes).
@@ -195,10 +196,10 @@ export function personne({ nom, H, tete = 1, enfant = false, tenue, coiffe, carr
       f.push(etoffe({ y0: 0.29 * H, y1: 0.05 * H, r0: 0.166 * k * g, r1: 0.172 * k * g, plis: 7, amp: 0.017, matiere: 'tissu2', os: 'jupe2', k: 0.006 }));
     }
     if (tenue === 'caftan') {
-      f.push(etoffe({ y0: 0.74 * H, y1: 0.43 * H, r0: 0.1 * k * g, r1: 0.168 * k * g, plis: 9, amp: 0.008, matiere: 'tissu', os: 'bassin', k: 0.03 }));
-      f.push(etoffe({ y0: 0.45 * H, y1: 0.235 * H, r0: 0.165 * k * g, r1: 0.19 * k * g, plis: 9, amp: 0.016, matiere: 'tissu', os: 'jupe', k: 0.006 }));
+      f.push(etoffe({ y0: 0.74 * H, y1: 0.43 * H, r0: 0.1 * k * g, r1: 0.148 * k * g, plis: 9, amp: 0.007, matiere: 'tissu', os: 'bassin', k: 0.02 }));
+      f.push(etoffe({ y0: 0.45 * H, y1: 0.235 * H, r0: 0.148 * k * g, r1: 0.196 * k * g, plis: 9, amp: 0.016, matiere: 'tissu', os: 'jupe', k: 0.006 }));
     }
-    if (tenue === 'short') f.push(etoffe({ y0: 0.74 * H, y1: 0.49 * H, r0: 0.085 * k, r1: 0.132 * k, plis: 7, amp: 0.006, matiere: 'tissu', os: 'bassin', k: 0.015 }));
+    if (tenue === 'short') f.push(etoffe({ y0: 0.74 * H, y1: 0.48 * H, r0: 0.092 * k, r1: 0.172 * k, plat: 0.66, plis: 7, amp: 0.005, matiere: 'tissu', os: 'bassin', k: 0.015 }));
     return f;
   }
   /**
@@ -227,6 +228,7 @@ export function personne({ nom, H, tete = 1, enfant = false, tenue, coiffe, carr
     pas: pas ?? 5,
     triangles: triangles ?? 14000,
     erreur: 0.004,
+    bordsMatieres: 0.02,
     os,
     matieres: ['peau', 'tissu', 'tissu2', 'cheveux', 'cuir', 'levre'],
     occlusion: { pas: 0.02, n: 5, force: 1, etalon: true },
