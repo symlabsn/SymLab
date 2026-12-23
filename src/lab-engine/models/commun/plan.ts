@@ -34,3 +34,14 @@ export const croisement = (a: P, u: P, b: P, v: P): P | null => {
 };
 export const auPas = (v: number, pas = 0.1) => Math.round(Math.round(v / pas) * pas * 1e6) / 1e6;
 export const borner = (p: P, [x0, y0, x1, y1]: number[]): P => ({ x: Math.min(x1, Math.max(x0, p.x)), y: Math.min(y1, Math.max(y0, p.y)) });
+/** Partie de la droite passant par p, de vecteur directeur u, dans le rectangle donné. */
+export function couper(p: P, u: P, [x0, y0, x1, y1]: number[]): [P, P] {
+  let [t0, t1] = [-1e3, 1e3];
+  for (const [o, d, a, b] of [[p.x, u.x, x0, x1], [p.y, u.y, y0, y1]]) {
+    if (Math.abs(d) < 1e-9) continue;
+    const [s, t] = [(a - o) / d, (b - o) / d].sort((m, n) => m - n);
+    t0 = Math.max(t0, s);
+    t1 = Math.min(t1, t);
+  }
+  return [plus(p, fois(t0, u)), plus(p, fois(t1, u))];
+}

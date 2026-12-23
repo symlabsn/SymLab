@@ -195,8 +195,9 @@ function Decor({ m }) {
 }
 
 const auSol = (aspect) => {
-  const d = Math.max(14.6, 14.4 / Math.min(aspect, 1.3));
-  return { position: [0.7, d * 0.68, d * 0.74 + 0.5], cible: [0.7, 0, 0.5] };
+  const d = Math.max(14.6, 16.6 / Math.min(aspect, 1.3));
+  const x = aspect < 1 ? 0 : 0.7;
+  return { position: [x, d * 0.68, d * 0.74 + 0.5], cible: [x, 0, 0.5] };
 };
 const auMur = (aspect) => {
   const d = Math.max(10.6, 10.8 / Math.min(aspect, 1.3));
