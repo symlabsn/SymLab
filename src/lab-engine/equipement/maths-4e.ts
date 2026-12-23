@@ -24,6 +24,17 @@ const GROUPES: GroupeMateriel[] = [
       ['lattes-cotes', 'Lattes de bois', 'Lattes', 'Lattes posées au bord de la terrasse, coupées aux longueurs x et 1.', 'Lire la longueur et la largeur de la terrasse.', 'Une partie hachurée en rouge est retirée.', ['Lis la longueur au-dessus et la largeur à gauche.']],
     ],
   },
+  {
+    dossier: 'balance',
+    modele: 'balance-equations',
+    categorie: 'Équations',
+    lignes: [
+      ['balance-roberval', 'Balance de Roberval', 'Balance', 'Balance à deux plateaux de laiton, posée sur un socle de fonte, avec une aiguille.', 'Comparer deux masses, donc les deux membres d’une équation.', 'Elle dit de quel côté c’est plus lourd, sans donner de nombre.', ['Enlève des sacs ou des poids, d’un côté puis de l’autre.', 'Si l’aiguille est au milieu, les deux membres sont égaux.']],
+      ['sacs-inconnus', 'Sacs identiques', 'Sacs x', 'Sacs de riz fermés qui ont tous la même masse x.', 'Représenter l’inconnue x.', 'Au plus 6 sacs par plateau.', ['Touche un sac pour l’enlever.', 'Tous les sacs ont la même masse : trouver un sac, c’est les connaître tous.']],
+      ['poids-laiton', 'Poids de laiton de 1 kg', 'Poids', 'Petits cylindres de laiton marqués 1 kg.', 'Représenter les nombres connus de l’équation.', 'Au plus 20 poids par plateau.', ['Touche un poids pour l’enlever.']],
+      ['ardoise-equation', 'Ardoise des équations', 'Ardoise', 'Ardoise accrochée derrière le comptoir.', 'Garder la trace des étapes en équilibre.', 'Une étape où la balance penche n’est pas écrite.', ['Lis les étapes de haut en bas.', 'Compare la dernière ligne avec l’équation de départ.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);

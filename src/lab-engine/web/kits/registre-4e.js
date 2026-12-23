@@ -2,4 +2,5 @@
 export const CHARGEURS_4E = {
   'echelle-rationnels': () => import('./rationnels'),
   'carreaux-algebriques': () => import('./tuiles'),
+  'balance-equations': () => import('./balance'),
 };
