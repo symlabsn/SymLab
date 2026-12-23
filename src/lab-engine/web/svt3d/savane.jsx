@@ -146,7 +146,7 @@ function sourisSculptee(donnees) {
   const p = preparerSouris(donnees);
   const oss = new Ossature();
   oss.os('racine', null, [0, 0, 0]);
-  for (const [nom, pos] of Object.entries(OS_SOURIS)) oss.os(nom, nom === 'corps' ? 'racine' : 'corps', pos);
+  for (const [nom, pos] of Object.entries(OS_SOURIS)) oss.os(nom, nom === 'corps' ? 'racine' : nom === 'bec' ? 'tete' : 'corps', pos);
   oss.finir();
   const peau = oss.peau(p.geo, p.pelage);
   const [tx, ty] = OS_SOURIS.tete;
@@ -351,13 +351,14 @@ function construireOsPoule(o) {
   o.os('corps', 'racine', P.corps);
   o.os('cou', 'corps', P.cou);
   o.os('tete', 'cou', P.tete);
+  o.os('bec', 'tete', P.bec);
   o.os('queue', 'corps', P.queue);
   o.os('jambeG', 'racine', P.jambeG);
   o.os('jambeD', 'racine', P.jambeD);
   return o.finir();
 }
 
-function pouleSculptee(donnees) {
+export function pouleSculptee(donnees) {
   const p = preparerPoule(donnees);
   const oss = construireOsPoule(new Ossature());
   const peau = oss.peau(p.geo, p.plumage);
@@ -778,22 +779,24 @@ function preparerEpervier(donnees) {
   return epervierPartage;
 }
 
-function epervierSculpte(donnees) {
+export function epervierSculpte(donnees) {
   const p = preparerEpervier(donnees);
   const oss = new Ossature();
   oss.os('racine', null, [0, 0, 0]);
   for (const [nom, pos] of Object.entries(OS_EPERVIER)) oss.os(nom, nom === 'corps' ? 'racine' : 'corps', pos);
   oss.finir();
   const peau = oss.peau(p.geo, p.plumage);
+  const yeux = [];
   for (const s of [1, -1]) {
     const e = oeilOiseau(0.0053, s, p.oeil);
+    yeux.push(e);
     e.position.set(0.0355 - OS_EPERVIER.tete[0], 0.2235 - OS_EPERVIER.tete[1], 0.0156 * s);
     e.rotation.y = 0.35 * s;
     oss.par.tete.add(e);
   }
   const groupe = new THREE.Group();
   groupe.add(oss.liste[0], peau);
-  return { groupe, os: oss.par };
+  return { groupe, os: oss.par, oss, peaux: [{ mesh: peau, materiau: p.plumage }], yeux };
 }
 
 /** Épervier shikra perché (≈ 30 cm) : dos gris, poitrine barrée de roux, œil rouge orangé, bec crochu, pattes jaunes. */

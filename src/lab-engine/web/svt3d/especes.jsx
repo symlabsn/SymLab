@@ -292,17 +292,20 @@ function preparerCriquet(donnees) {
   return criqPartage;
 }
 
-function criquetSculpte(donnees) {
+export function criquetSculpte(donnees) {
   const p = preparerCriquet(donnees);
   const oss = new Ossature();
   oss.os('racine', null, [0, 0, 0]);
   const parent = { corps: 'racine', tibiaG: 'femurG', tibiaD: 'femurD', antenneG: 'tete', antenneD: 'tete' };
   for (const [nom, pos] of Object.entries(OS_CRIQUET)) oss.os(nom, parent[nom] ?? 'corps', pos);
+  // Mandibules (pièces ajoutées quand on étudie la bouche) : elles s'ouvrent sur le côté.
+  oss.os('mandG', 'tete', [0.0286, 0.0066, 0.0018]);
+  oss.os('mandD', 'tete', [0.0286, 0.0066, -0.0018]);
   oss.finir();
   const peau = oss.peau(p.geo, p.cuticule);
   const groupe = new THREE.Group();
   groupe.add(oss.liste[0], peau);
-  return { groupe, os: oss.par };
+  return { groupe, os: oss.par, oss, peaux: [{ mesh: peau, materiau: p.cuticule }], yeux: [] };
 }
 
 /**

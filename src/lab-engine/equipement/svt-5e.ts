@@ -29,6 +29,18 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['barrieres-pollution', 'Protections de la rivière', 'Protections', 'Bande de roseaux, station d’épuration, bassin et filtre, collecte et tri des ordures.', 'Retenir ou traiter un polluant avant qu’il n’atteigne l’eau ou l’air.', 'Une protection n’agit que sur sa source, et ne retient pas toujours tout.', ['Associe chaque protection à sa source.', 'Attends que l’eau propre arrive avant de prélever.']],
     ],
   },
+  {
+    dossier: 'regimes',
+    modele: 'regimes-alimentaires',
+    categorie: 'SVT · alimentation des animaux',
+    lignes: [
+      ['cranes-animaux', 'Bouches et crânes d’animaux', 'Bouches', 'Vache zébu, lion, Homme, poule, épervier, criquet et moustique, sculptés d’après leur anatomie. La mâchoire s’ouvre et se déplace.', 'Observer les outils de la bouche et leur mouvement.', 'Les petits animaux sont agrandis. Avec la peau transparente, on voit les dents en entier.', ['« Ouvrir la bouche », ou les curseurs de la mâchoire dans les réglages.', '« Voir le crâne » rend la peau transparente.', 'Touche un « ? » pour identifier un outil.']],
+      ['aliments-varies', 'Plateau d’aliments', 'Aliments', 'Touffe d’herbe, morceau de viande, graines de mil, criquet, sang.', 'Tester ce qu’une bouche peut couper, broyer ou aspirer.', 'La taille des morceaux est calculée par une règle simple.', ['Choisis un aliment : il est présenté devant la bouche.', 'Un appui sur « Mâcher » vaut dix coups ; lis la taille des morceaux.']],
+      ['maquettes-digestives', 'Maquettes du tube digestif', 'Digestion', 'Corps transparents avec œsophage, estomac ou poches, gésier, intestins.', 'Suivre une bouchée de la bouche à la sortie.', 'Les organes voisins (foie, reins) ne sont pas montrés.', ['« Avancer la bouchée » passe à l’organe suivant.', 'Touche un organe pour lire son rôle.']],
+      ['piste-graduee', 'Piste graduée', 'Piste', 'Une piste de 50 m, un couloir par animal.', 'Mesurer et comparer la longueur des intestins.', 'Intestin grêle et gros intestin sont mis bout à bout.', ['Touche un animal pour dérouler son intestin.', '« Corps égaux » donne à tous les animaux la même longueur de corps.']],
+      ['tableau-adaptation', 'Tableau d’adaptation', 'Tableau', 'Six animaux à relier à un régime, un outil et un mouvement.', 'Résumer les observations.', 'La couleur d’une case dit si elle est juste.', ['Ouvre les réglages et choisis dans chaque liste.', 'Une ligne juste devient verte.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

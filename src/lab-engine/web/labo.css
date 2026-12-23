@@ -1324,6 +1324,36 @@
 .fg-icone--flacons-prelevement { background: linear-gradient(#2f6aa8, #2f6aa8) 50% 18% / 7px 5px no-repeat, linear-gradient(#8fcdec, #8fcdec) 50% 78% / 13px 13px no-repeat, linear-gradient(#dfeaf2, #dfeaf2) 50% 62% / 13px 19px no-repeat, #f4f8fb; }
 .fg-icone--mallette-analyse { background: linear-gradient(90deg, #fdf0ee 0 20%, #f0b9cc 20% 40%, #dd7fa6 40% 60%, #c94786 60% 80%, #b5195f 80%) 50% 70% / 22px 8px no-repeat, linear-gradient(#10233f, #10233f) 50% 28% / 16px 7px no-repeat, #fbfdff; }
 .fg-icone--barrieres-pollution { background: repeating-linear-gradient(90deg, #4d8a35 0 2px, transparent 2px 5px) 0 30% / 100% 13px no-repeat, linear-gradient(#cbb084 62%, #4f93bd 62%); }
+.fg-icone--cranes-animaux { background: repeating-linear-gradient(90deg, #fffdf5 0 5px, #a9987a 5px 6px) 60% 46% / 24px 6px no-repeat, repeating-linear-gradient(90deg, #fffdf5 0 5px, #a9987a 5px 6px) 60% 64% / 24px 5px no-repeat, linear-gradient(#7d1f1c, #7d1f1c) 55% 55% / 28px 9px no-repeat, radial-gradient(ellipse at 45% 50%, #e8d9b4 0 62%, transparent 63%), #8a6a42; }
+.fg-icone--aliments-varies { background: repeating-linear-gradient(100deg, #6f9a2f 0 2px, #a5c04a 2px 4px) 12% 24% / 14px 17px no-repeat, radial-gradient(circle at 74% 32%, #b3352a 0 8px, transparent 8.5px), radial-gradient(circle at 34% 78%, #e0b23c 0 3px, transparent 3.5px), radial-gradient(circle at 52% 82%, #e0b23c 0 3px, transparent 3.5px), radial-gradient(circle at 44% 68%, #d09a2a 0 3px, transparent 3.5px), #f4ecdc; }
+.fg-icone--maquettes-digestives { background: radial-gradient(ellipse at 34% 38%, #d56f5d 0 9px, transparent 9.5px), radial-gradient(circle at 60% 66%, transparent 0 5px, #e79a86 5.5px 8.5px, transparent 9px), radial-gradient(circle at 76% 62%, transparent 0 3px, #e79a86 3.5px 6.5px, transparent 7px), linear-gradient(#dbe9fb, #b3cdf0); }
+.fg-icone--piste-graduee { background: linear-gradient(#e79a86, #e79a86) 0 34% / 88% 4px no-repeat, linear-gradient(#e79a86, #e79a86) 0 70% / 34% 4px no-repeat, linear-gradient(#fff, #fff) 0 52% / 100% 1px no-repeat, repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 9px), #b5583c; }
+.fg-icone--tableau-adaptation { background: linear-gradient(#2fa84f, #2fa84f) 58% 34% / 9px 6px no-repeat, linear-gradient(#e0b23c, #e0b23c) 88% 34% / 9px 6px no-repeat, linear-gradient(#2fa84f, #2fa84f) 58% 74% / 9px 6px no-repeat, linear-gradient(#0a2257, #0a2257) 0 0 / 100% 8px no-repeat, repeating-linear-gradient(#fff 0 13px, #b9c7de 13px 14px); }
+/* Régimes alimentaires (SVT 5e, L3) */
+.ra-repere { display: grid; place-items: center; min-width: 30px; min-height: 0; height: 30px; padding: 0 8px; border-radius: 15px; border: 2px solid #fff; background: #1450c4; color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(8, 20, 50, 0.4); }
+.ra-repere.is-vu { height: 24px; border-width: 1px; background: rgba(255, 255, 255, 0.94); color: #0a2257; font-size: 11px; font-weight: 700; }
+.ra-repere.is-choisi { background: #ffcf3a; color: #0a2257; }
+.ra-repere:focus-visible { outline: 3px solid #ffcf3a; outline-offset: 2px; }
+.ra-panneau { max-width: 290px; }
+.ra-verdict { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 9px; font-size: 0.74rem; background: #e6ecf6; color: #0a2257; }
+.ra-verdict--bon { background: #dff3e5; color: #14552a; }
+.ra-verdict--moyen { background: #fdeed2; color: #6b4300; }
+.ra-verdict--mauvais { background: #fbdedb; color: #8f1f15; }
+.ra-morceaux { margin: 0; }
+.ra-morceaux svg { display: block; width: 100%; height: auto; }
+.ra-duree { font-size: 0.78rem; }
+.ra-role { display: block; padding: 0 8px 6px 40px; color: #34405a; }
+.ra-tableau { table-layout: fixed; }
+.ra-tableau th:first-child { width: 24%; }
+.ra-tableau select { width: 100%; min-height: 34px; border: 1px solid #b9c7de; border-radius: 7px; background: #fff; color: #0a2257; font-size: 0.76rem; }
+.ra2 svg { max-width: 100%; }
+.ra2-tete, .ra2-corps, .ra2-barres { flex: 1 1 auto; min-height: 0; width: 100%; }
+.ra2-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1 1 auto; min-height: 0; width: 100%; }
+.ra2 .ra-morceaux { width: min(300px, 80%); }
+.ra2-repere, .ra2-ligne { cursor: pointer; }
+.ra2-repere circle { fill: #1450c4; stroke: #fff; stroke-width: 3; }
+.ra2-repere.is-vu circle { fill: #2fa84f; }
+.ra2-repere text { fill: #fff; font-size: 18px; font-weight: 800; }
 .bv-traceurs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8rem; font-weight: 600; }
 .bv-traceurs i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border: 1px solid #55647a; border-radius: 50%; vertical-align: -1px; }
 .bv-tag--source { background: #b3261e !important; color: #fff !important; }

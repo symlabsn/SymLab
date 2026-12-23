@@ -234,3 +234,13 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Ville : Mamelles d'origine volcanique, point le plus haut à 105 m, phare achevé en 1864 (Wikipédia).
 - Agrandissement du campement après le forage, plan des villages et de la ville, nombre d'arbres et d'animaux :
   **illustratifs, sans source**.
+
+## 2026-12-23 : SVT 5e L3, régimes alimentaires (atelier `regimes-alimentaires-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Intestin des bovins : environ 40 à 50 m, soit une vingtaine de fois la longueur du corps (Purdue ; Vittavi) ; mouton
+  24 à 27 fois ; chat environ 3 fois ; chien 5 à 6 fois ; lion, environ 7 m, intestin grêle près de 4 fois le corps
+  (Hunter) ; Homme, intestin grêle 4,5 à 7,5 m ; poule adulte 1,6 à 1,9 m au total.
+- Vache : rumine 35 à 40 % de la journée (8 à 10 h) ; l'herbe reste 1 à 3 jours dans la panse (100 à 200 L).
+- Épervier (0,6 m) et criquet (5 cm) : ordres de grandeur, **sans source directe, à relire**.
+- Taille des morceaux après mastication : **valeurs inventées**, ordre réaliste ; voir `docs/lab/modeles/regimes-alimentaires.md`.

@@ -10,6 +10,9 @@ import pigeonPlis from '../../src/lab-engine/web/svt3d/sculpture/pigeon-plis.js'
 import pigeonAile from '../../src/lab-engine/web/svt3d/sculpture/pigeon-aile.js';
 import tilapia, { osDe } from '../../src/lab-engine/web/svt3d/sculpture/tilapia.js';
 import poule, { OS_POULE } from '../../src/lab-engine/web/svt3d/sculpture/poule.js';
+import vache, * as V from '../../src/lab-engine/web/svt3d/sculpture/vache.js';
+import lion, * as L from '../../src/lab-engine/web/svt3d/sculpture/lion.js';
+import { TRAJETS } from '../../src/lab-engine/web/svt3d/sculpture/anatomie/trajets.js';
 import epervier, { BRANCHE, OS_EPERVIER } from '../../src/lab-engine/web/svt3d/sculpture/epervier.js';
 import souris, { OS_SOURIS } from '../../src/lab-engine/web/svt3d/sculpture/souris.js';
 import vipere, { CHAINE, LONGUEUR, rayon } from '../../src/lab-engine/web/svt3d/sculpture/vipere.js';
@@ -154,6 +157,27 @@ describe('sculpture par champs de distance', () => {
     expect(tete).toBeGreaterThan(0.23);
     expect(tete).toBeLessThan(0.25);
     expect(s.d(-0.044, -0.07, 0)).toBeLessThan(0);
+  });
+  it.each([
+    ['vache', vache, V, 1.3],
+    ['lion', lion, L, 1.0],
+  ] as const)('%s : os dans le corps, pieds au sol, bouche fendue devant la commissure', (nom, def, m, garrot) => {
+    const s = scene(def.formes());
+    for (const j of ['corps', 'cou', 'tete', 'machoire'] as const) expect(s.d(...(m.JOINTS[j] as [number, number, number])), j).toBeLessThan(0);
+    expect(dessus(s, 0.38, 0, 2)).toBeGreaterThan(garrot - 0.25);
+    // Lèvres séparées à l'avant : vide sur la ligne de la bouche, chair au-dessus et en dessous.
+    const u = m.BOUCHE.u0 + 0.05;
+    const v = m.BOUCHE.v(u);
+    const p = (dv: number, z = 0.02) => s.d(...(m.T(u, v + dv, z) as [number, number, number]));
+    expect(p(0), 'fente').toBeGreaterThan(0);
+    expect(p(0.045), 'lèvre du haut').toBeLessThan(0);
+  });
+  it('trajets digestifs : chaque organe suit le précédent, sans saut', () => {
+    const l = Object.entries(TRAJETS as unknown as Record<string, { trajet: { p: number[]; organe: string }[] }>);
+    for (const [nom, { trajet }] of l) {
+      const total = trajet.slice(1).reduce((t, x, i) => t + Math.hypot(...x.p.map((q: number, k: number) => q - trajet[i].p[k])), 0);
+      trajet.slice(1).forEach((x, i) => expect(Math.hypot(...x.p.map((q: number, k: number) => q - trajet[i].p[k])), `${nom} ${x.organe}`).toBeLessThan(total * 0.2));
+    }
   });
   it('souris : os dans le corps, ventre et pieds au ras du sol, longue queue', () => {
     const s = scene(souris.formes());
@@ -346,6 +370,15 @@ describe('sculpture par champs de distance', () => {
 });
 
 describe('fichiers des animaux sculptés', () => {
+  it.each([
+    ['vache', vache],
+    ['lion', lion],
+  ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
+    const h = entete(nom);
+    expect(h.os).toEqual(def.os);
+    expect(h.ni / 3).toBeLessThanOrEqual(def.triangles);
+    expect(readFileSync(`public/modeles/animaux/${nom}.bin`).length).toBeLessThan(560 * 1024);
+  });
   it.each([
     ['cheval', cheval],
     ['mouton', mouton],

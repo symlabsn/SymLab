@@ -98,19 +98,19 @@ let organes = null;
 const Nue = ({ children }) => children;
 /**
  * Corps transparent. `trajet` (0 à 1, ou null) : avancée de la larve ; `vers` : vers adultes dans
- * l'intestin ; `choisi` : organe surligné ; `Partie` : enveloppe un organe pour le toucher.
+ * l'intestin ; `choisi` : région surlignée ; `organe` : un seul organe surligné ; `Partie` : enveloppe un organe pour le toucher.
  */
-export function CorpsTransparent({ trajet = null, vers = 0, choisi = null, Partie = Nue, detail = 'proche', ...props }) {
+export function CorpsTransparent({ trajet = null, vers = 0, choisi = null, organe = null, Partie = Nue, detail = 'proche', ...props }) {
   organes ??= GEOS();
   const g = organes;
   const peau = useMemo(() => materiauVerre({ teinte: '#cfe3f3', opacite: 0.1, bord: 0.72 }), []);
   const mats = useMemo(() => Object.fromEntries(Object.entries(COULEURS).map(([k, c]) => [k, new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.45, clearcoatRoughness: 0.4, transparent: k === 'intestin' || k === 'poumons', opacity: k === 'intestin' ? 0.86 : k === 'poumons' ? 0.8 : 1 })])), []);
   useEffect(() => {
     for (const [k, m] of Object.entries(mats)) {
-      m.emissive.set(choisi && APPARTIENT[k] === choisi ? '#2a6cff' : '#000000');
+      m.emissive.set(organe === k || (choisi && APPARTIENT[k] === choisi) ? '#2a6cff' : '#000000');
       m.emissiveIntensity = 0.5;
     }
-  }, [choisi, mats]);
+  }, [choisi, organe, mats]);
   const larve = useRef();
   const ligne = useMemo(() => new THREE.TubeGeometry(LIGNE, 160, 0.0016, 6, false), []);
   const trait = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ffd23c', toneMapped: false, transparent: true, opacity: 0.95, depthTest: false }), []);
@@ -133,7 +133,7 @@ export function CorpsTransparent({ trajet = null, vers = 0, choisi = null, Parti
   );
   return (
     <group {...props}>
-      <Habitant qui="enfant" matiere={peau} pose="debout" detail={detail} />
+      <Habitant qui="enfant" matiere={peau} pose="debout" detail={detail} fige />
       {m('gros', g.gros)}
       {m('intestin', g.intestin)}
       {m('estomac', g.estomac)}

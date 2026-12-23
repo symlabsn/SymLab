@@ -167,12 +167,22 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Ascaris adultes, œuf ouvert et corps transparent (`corps.jsx`, géométrie calculée sur le site) | SV6-10 `ascaridiase-quartier-6e` | vers en vraie grandeur, œuf très agrandi | aucun |
 | Larve et nymphe d'anophèle | SV6-09 `paludisme-quartier-6e` | modèle × 50 | `larve.bin`, `nymphe.bin` |
 | Femme, homme, enfant (articulés, vêtements teints dans la scène ; versions `-loin` légères) | SV6-09 à 11 | ≈ 1,65 m, 1,75 m, 1,25 m | `femme.bin`, `homme.bin`, `enfant.bin` |
+| Vache zébu Gobra (robe blanche, bosse, fanon, cornes en lyre) | SV5-03 `regimes-alimentaires-5e` | ≈ 1,3 m au garrot ; bouche fendue, mâchoire mobile de haut en bas et de côté | `vache.bin` (56 000 triangles) |
+| Lion mâle (crinière en mèches, moustaches) | SV5-03 `regimes-alimentaires-5e` | ≈ 1,1 m au garrot ; gueule qui s'ouvre | `lion.bin` (80 000 triangles) |
+| Crânes à dents séparées (vache, lion, enfant) et organes digestifs (vache, lion, épervier, criquet) | SV5-03 | pièces nommées, mêmes repères que la peau | `*-crane.bin`, `*-organes.bin` |
 | Mouton « loin » (1 800 triangles, 13 Ko, pour les troupeaux des maquettes) | SV6-12 | ≈ 0,75 m au garrot | `mouton-loin.bin` |
 
 **Versions légères** : `node scripts/sculpture/alleger.mjs` écrit `<nom>-leger.bin` pour les animaux listés dans
 `sculpture/legers.js` (2 200 à 14 000 triangles). À relancer après toute nouvelle génération. Le choix se fait dans
 `animaux-legers.jsx` : maillage léger sur appareil modeste, complet sur ordinateur ou dans `<AnimauxProches>`
 (anatomie, déplacements, spécimen posé sur le plateau).
+
+**Bouches qui s'ouvrent** : la peau est fendue dans la sculpture (`BOUCHE` dans `vache.js` et `lion.js`), puis
+`separerLevres` (`web/regimes/animaux.jsx`) attribue chaque lèvre à un seul os et retire les triangles qui les relient.
+Le bec de la poule et de l'épervier a son propre os (`bec`).
+
+**Planches 2D des régimes** : `node scripts/sculpture/planches-regimes.mjs [animal]` écrit `public/modeles/regimes/`
+(contours, têtes et corps dessinés depuis les mêmes sculptures ; outils communs dans `planche-outils.mjs`).
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le
