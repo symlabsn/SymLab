@@ -1254,3 +1254,7 @@
 .fg-icone--calque-transparent { background: linear-gradient(135deg, transparent 30%, rgba(245, 176, 0, 0.8) 30% 70%, transparent 70%), #3a4658; }
 .fg-icone--objet-reel { background: conic-gradient(from 135deg at 50% 25%, #d2603a 90deg, transparent 0) 0 3px / 100% 11px no-repeat, linear-gradient(#ead9b6, #ead9b6) 5px 14px / 16px 9px no-repeat, #3a4658; }
 @media (max-width: 899px) { .sv-etiquette.fg-mesure, .sv-etiquette.fg-angle, .sv-etiquette.fg-diagonale { font-size: 10.5px; padding: 1px 5px; } }
+.sv-etiquette.an-num { pointer-events: none; }
+.fg-icone--demi-droites { background: linear-gradient(0deg, transparent 47%, #5b93e6 47% 54%, transparent 54%) 12px 6px / 14px 14px no-repeat, linear-gradient(45deg, transparent 47%, #e06a5a 47% 54%, transparent 54%), #3a4658; }
+.fg-icone--droites-secante { background: linear-gradient(#5b93e6, #5b93e6) 0 8px / 100% 2px no-repeat, linear-gradient(#5b93e6, #5b93e6) 0 17px / 100% 2px no-repeat, linear-gradient(115deg, transparent 47%, #e06a5a 47% 54%, transparent 54%), #3a4658; }
+.fg-icone--passage-niveau { background: repeating-linear-gradient(90deg, #c62f22 0 6px, #f5f4ee 6px 12px) 0 9px / 100% 6px no-repeat, linear-gradient(#cfd4d8, #cfd4d8) 0 20px / 100% 2px no-repeat, #3a4658; }

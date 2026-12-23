@@ -26,6 +26,7 @@ const CHARGEURS = {
   'quartier-sante': () => import('./quartier'),
   'maquette-erosion': () => import('./erosion'),
   'figures-mobiles': () => import('./figures'),
+  'angles-droites': () => import('./angles'),
 };
 
 const promesses = new Map();
