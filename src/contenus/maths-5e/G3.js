@@ -134,7 +134,7 @@ Attention : deux côtés opposés parallèles ne suffisent pas (c’est le cas d
     ],
   },
   simulation: null,
-  sansSimulation: 'Le parallélogramme se travaille sur la planche de géométrie de la partie 6, où la figure se déforme en gardant ses propriétés : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Dans un parallélogramme, les diagonales :',

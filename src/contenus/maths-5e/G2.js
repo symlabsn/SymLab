@@ -138,7 +138,7 @@ Ces mots parlent des mesures : les deux angles n’ont pas besoin d’être adja
     ],
   },
   simulation: null,
-  sansSimulation: 'Les angles se travaillent sur la planche de géométrie de la partie 6, avec les droites et la sécante à déplacer : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: 'Deux angles supplémentaires ont des mesures dont la somme vaut :', options: ['90°', '180°', '360°', '45°'], correct: 1, explication: 'Supplémentaires : la somme vaut 180°.' },
     { question: 'Deux angles opposés par le sommet :', options: ['ont la même mesure', 'sont complémentaires', 'sont toujours supplémentaires', 'sont adjacents'], correct: 0, explication: 'Ils sont symétriques par rapport au sommet commun.' },

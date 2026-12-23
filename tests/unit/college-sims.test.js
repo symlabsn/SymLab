@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { REMPLACANTS } from '../../src/components/college/remplacants.js';
 import { EXPERIENCES } from '../../src/lab-engine/experiences/index.ts';
 import { svt6eData as svt6e } from '../../src/app/courses/data/svt6e.js';
+import * as math5e from '../../src/app/courses/data/math5e.js';
 
 
 describe('« Lancer en 3D » en SVT 6e', () => {
@@ -39,10 +40,19 @@ describe('redirections des anciennes activités de SVT 6e', () => {
   });
 });
 
-describe('chaque leçon de SVT 6e a sa simulation 3D visible dans le cours', async () => {
+describe('« Lancer en 3D » en Maths 5e', () => {
+  it('chaque ancienne simulation a son atelier', () => {
+    const ids = [...JSON.stringify(math5e).matchAll(/"simulation":\{"id":"([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(Object.values(EXPERIENCES).some((e) => e.id === REMPLACANTS[id]), id).toBe(true);
+  });
+});
+
+const MATHS_5E = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9'].map((c) => `maths-5e:${c}`);
+describe('chaque chapitre terminé a sa simulation 3D visible dans le cours', async () => {
   const { existsSync } = await import('node:fs');
   const { experiencesDuChapitre } = await import('../../src/lab-engine/experiences/index.ts');
-  it.each(Array.from({ length: 12 }, (_, i) => `svt-6e:L${i + 1}`))('%s', (ref) => {
+  it.each(Array.from({ length: 12 }, (_, i) => `svt-6e:L${i + 1}`).concat(MATHS_5E))('%s', (ref) => {
     const exps = experiencesDuChapitre(ref);
     expect(exps.length).toBeGreaterThan(0);
     for (const e of exps) expect(existsSync(`public/images/labo/apercus/${e.id}.webp`), e.id).toBe(true);

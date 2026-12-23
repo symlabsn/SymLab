@@ -150,7 +150,7 @@ On peut vérifier que 12 × 252 = 3 024 et 84 × 36 = 3 024 : pour deux entiers,
     ],
   },
   simulation: null,
-  sansSimulation: 'Ce chapitre se travaille avec les jetons, les critères expliqués et le crible de la partie 6 : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Lequel de ces nombres est premier ?',

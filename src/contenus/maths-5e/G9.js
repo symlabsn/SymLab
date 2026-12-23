@@ -144,7 +144,7 @@ Exemple : un prisme droit a pour base un triangle rectangle dont les côtés mes
     ],
   },
   simulation: null,
-  sansSimulation: 'Le prisme droit se travaille avec les solides et leurs patrons de la partie 6, qui se manipulent déjà en perspective.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: 'Les faces latérales d’un prisme droit sont des :', options: ['triangles', 'rectangles', 'disques', 'losanges'], correct: 1, explication: 'Elles sont rectangulaires et perpendiculaires aux bases.' },
     {

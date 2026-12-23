@@ -124,7 +124,7 @@ Réciproquement, le centre du cercle circonscrit à un triangle rectangle est le
     ],
   },
   simulation: null,
-  sansSimulation: 'Les triangles se travaillent sur la planche de géométrie de la partie 6 et avec la règle, l’équerre, le compas et le rapporteur : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: 'La somme des angles d’un triangle vaut :', options: ['90°', '180°', '360°', 'cela dépend du triangle'], correct: 1, explication: 'C’est vrai pour tous les triangles.' },
     { question: 'Les trois hauteurs d’un triangle se coupent en :', options: ['l’orthocentre', 'le centre du cercle circonscrit', 'le milieu d’un côté', 'aucun point'], correct: 0, explication: 'Le point de concours des hauteurs s’appelle l’orthocentre.' },

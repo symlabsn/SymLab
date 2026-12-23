@@ -126,7 +126,7 @@ Chaque diagonale est la médiatrice de l’autre.`,
     ],
   },
   simulation: null,
-  sansSimulation: 'Le losange se travaille sur la planche de géométrie de la partie 6 et avec les instruments : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Les diagonales d’un losange :',

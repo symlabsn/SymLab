@@ -147,7 +147,7 @@ On vérifie en remplaçant : −4 + 7 = 3 et 2 × (−5) = −10.`,
     ],
   },
   simulation: null,
-  sansSimulation: 'Les relatifs se travaillent avec la droite graduée et l’arbre de calcul de la partie 6 : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: '(−6) + (+2) est égal à :', options: ['−8', '−4', '+4', '+8'], correct: 1, explication: 'Signes contraires : 6 − 2 = 4, avec le signe de −6, plus éloigné de 0.' },
     { question: '(−5) × (−6) est égal à :', options: ['−30', '+30', '−11', '+11'], correct: 1, explication: 'Deux facteurs de même signe : le produit est positif, 5 × 6 = 30.' },

@@ -150,7 +150,7 @@ Ces règles ne valent pas pour une somme : 2³ + 2² = 8 + 4 = 12, alors que 2�
     ],
   },
   simulation: null,
-  sansSimulation: 'Les puissances se travaillent avec l’arbre de calcul de la partie 6, qui écrit chaque puissance comme un produit de facteurs égaux : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: '2⁴ est égal à :', options: ['8', '16', '6', '24'], correct: 1, explication: '2⁴ = 2 × 2 × 2 × 2 = 16.' },
     { question: '0,1³ est égal à :', options: ['0,3', '0,001', '0,01', '0,0001'], correct: 1, explication: '0,1 × 0,1 × 0,1 = 0,001.' },

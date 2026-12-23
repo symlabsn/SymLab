@@ -125,7 +125,7 @@ Pour un rectangle de longueur L et de largeur l : **périmètre** P = 2 × (L + 
     ],
   },
   simulation: null,
-  sansSimulation: 'Le rectangle se travaille sur la planche de géométrie de la partie 6 et avec les instruments : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: 'Un parallélogramme dont les diagonales ont la même longueur est :', options: ['un losange', 'un rectangle', 'un trapèze', 'quelconque'], correct: 1, explication: 'C’est une propriété caractéristique du rectangle.' },
     { question: 'Le périmètre d’un rectangle de 6 cm sur 2 cm est :', options: ['12 cm', '16 cm', '8 cm', '14 cm'], correct: 1, explication: 'On calcule 2 × (6 + 2) = 16.' },
