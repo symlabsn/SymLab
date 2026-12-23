@@ -3,7 +3,7 @@
 // `cadre` = [xmin, ymin, xmax, ymax]. Les points mobiles se glissent ou se déplacent au clavier.
 import { useRef } from 'react';
 
-export default function Plan2D({ fig, cadre, onDeplacer, label, pas = 0.5, fond = '#f7ecd2', quadrillage = 1, children }) {
+export default function Plan2D({ fig, cadre, onDeplacer, onTouche, label, pas = 0.5, fond = '#f7ecd2', quadrillage = 1, children }) {
   const svg = useRef(null);
   const prise = useRef(null);
   const [x0, y0, x1, y1] = cadre;
@@ -65,6 +65,12 @@ export default function Plan2D({ fig, cadre, onDeplacer, label, pas = 0.5, fond 
         {segments.map((s, i) => (
           <g key={i}>
             {s.genre !== 'nom' && <line x1={s.a.x} y1={-s.a.y} x2={s.b.x} y2={-s.b.y} stroke={haut(s.couleur ?? '#ffffff')} strokeWidth={u * (s.genre === 'corde' ? 0.24 : 0.15) * (s.ep ?? 1)} strokeDasharray={s.genre === 'pointille' ? `${u * 0.6} ${u * 0.4}` : undefined} />}
+            {s.genre === 'fleche' && (() => {
+              const l = Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y) || 1;
+              const [vx, vy, k] = [(s.b.x - s.a.x) / l, (s.b.y - s.a.y) / l, u * 0.9];
+              const q = (r, t) => `${s.b.x - vx * r - vy * t},${-(s.b.y - vy * r + vx * t)}`;
+              return <polygon points={`${s.b.x},${-s.b.y} ${q(k, k * 0.42)} ${q(k, -k * 0.42)}`} fill={haut(s.couleur ?? '#ffffff')} />;
+            })()}
             {s.label && (
               <text x={(s.a.x + s.b.x) / 2 + (s.decale?.[0] ?? 0)} y={-(s.a.y + s.b.y) / 2 - (s.decale?.[1] ?? 0) - u * 0.35} textAnchor="middle" fontSize={u * 0.95} fontWeight="700" fill="#0a2257" stroke="#f7ecd2" strokeWidth={u * 0.25} paintOrder="stroke">
                 {s.label}
@@ -90,7 +96,15 @@ export default function Plan2D({ fig, cadre, onDeplacer, label, pas = 0.5, fond 
           <g
             key={p.id}
             style={{ cursor: p.mobile ? 'grab' : undefined }}
-            {...(p.mobile
+            {...(p.clic
+              ? {
+                  role: 'button',
+                  tabIndex: 0,
+                  'aria-label': `Choisir ${p.nom}`,
+                  onClick: () => onTouche(p.id),
+                  onKeyDown: (e) => e.key === 'Enter' && onTouche(p.id),
+                }
+              : p.mobile
               ? {
                   role: 'button',
                   tabIndex: 0,

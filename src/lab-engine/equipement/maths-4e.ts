@@ -108,6 +108,17 @@ const GROUPES: GroupeMateriel[] = [
       ['corde-noeuds', 'Corde à nœuds', 'Corde', 'Boucle de corde avec un nœud tous les mètres, douze intervalles en tout.', 'Construire un triangle de côtés entiers.', 'Corde bien tendue ; longueurs entières seulement.', ['Répartis les douze intervalles entre les trois côtés.', 'Compare les carrés des longueurs.']],
     ],
   },
+  {
+    dossier: 'translation',
+    modele: 'translations-vecteurs',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['portique-port', 'Portique à conteneurs', 'Portique', 'Grande grue sur pneus qui enjambe la zone de travail.', 'Appliquer une translation à un conteneur.', 'Mouvement accéléré ; aucune rotation.', ['Règle la flèche AB, puis lance le portique.']],
+      ['conteneur-port', 'Conteneur de 20 pieds', 'Conteneur', 'Boîte d’acier ondulé de 6,06 m sur 2,44 m.', 'Représenter une figure qui glisse sans se déformer.', 'Seule sa position au sol compte ici.', ['Observe ses coins : ils se déplacent tous de la même façon.']],
+      ['fleche-vecteur', 'Flèche peinte', 'Flèche', 'Flèche tracée sur le sol, de A vers B.', 'Représenter un vecteur.', 'Direction, sens et longueur comptent ; pas l’endroit où elle est dessinée.', ['Fais glisser le bout B de la flèche.', 'Lis sa longueur et son sens.']],
+      ['chariot-elevateur', 'Chariot élévateur', 'Chariot', 'Petit engin à fourches qui transporte une caisse.', 'Enchaîner deux déplacements.', 'Il suit les deux flèches l’une après l’autre.', ['Déplace le point de passage B et compare avec le trajet direct.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
