@@ -18,7 +18,6 @@ fichiers périmés.
 ```bash
 git clone https://github.com/symlabsn/SymLab.git   # ou git pull dans ton dossier
 cd SymLab
-git checkout claude/project-thread-au10cc          # une fois la branche poussée, après ton accord
 npm ci
 npm run dev -- -p 3000
 ```
