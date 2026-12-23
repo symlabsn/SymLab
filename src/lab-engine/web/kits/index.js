@@ -31,6 +31,7 @@ const CHARGEURS = {
   'trajet-echelle': () => import('./trajet'),
   'sauts-relatifs': () => import('./sauts'),
   'tableau-graphique': () => import('./graphique'),
+  'cadre-de-vie': () => import('./cadre'),
   'puissances-grandeurs': () => import('./puissances'),
   'angles-droites': () => import('./angles'),
   'prisme-droit': () => import('./prisme'),

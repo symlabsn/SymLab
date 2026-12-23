@@ -146,7 +146,7 @@ Les sédiments s’accumulent en **couches** horizontales superposées, les **st
     ],
   },
   simulation: null,
-  sansSimulation: 'La loupe virtuelle et les tests de la partie 6 remplacent une simulation ; le sel se forme en vrai dans la fiche de TP.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : reproduire la formation du sel',

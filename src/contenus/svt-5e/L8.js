@@ -156,7 +156,7 @@ La fougère peut aussi s’étendre grâce à son rhizome : c’est une multipli
     ],
   },
   simulation: null,
-  sansSimulation: 'On observe de vraies fougères et mousses ; le tri et le cycle de la partie 6 remplacent une simulation.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'observation',
     titre: 'Fiche d’observation : fougère et mousse',

@@ -292,8 +292,9 @@ test('6e : chaque leçon de SVT montre sa simulation 3D à lancer', async ({ pag
   expect(liens.length).toBe(12);
   for (const href of liens) {
     await page.goto(href);
-    const lancer = page.locator('#simulation a.chap-labo-apercu');
-    await expect(lancer, href).toHaveCount(1);
+    // Une leçon peut proposer deux ateliers (classification, anatomie des animaux).
+    const lancer = page.locator('#simulation a.chap-labo-apercu').first();
+    await expect(lancer, href).toBeVisible();
     await expect(lancer).toHaveAttribute('href', /^\/laboratoire\/experiences\/[a-z-]+-6e$/);
   }
 });
@@ -302,7 +303,7 @@ test('6e : les pages du niveau ne montrent que des éléments de 6e', async ({ p
   await page.goto('/laboratoire?classe=6e&matiere=svt');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('SVT 6e');
   const exps = page.locator('#labo-experiences ~ .rub-grille article');
-  await expect(exps).toHaveCount(12);
+  await expect(exps).toHaveCount(14);
   await expect(page.locator('.rub').getByText(/SVT [345]e|Physique-chimie [345]e|Mathématiques 6e ·/)).toHaveCount(0);
   await page.goto('/maths?classe=6e');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mathématiques 6e');

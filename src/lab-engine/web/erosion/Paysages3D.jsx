@@ -9,7 +9,7 @@ import { useStore } from 'zustand';
 import { NOM_EPOQUE, PAYSAGES, elementsVisibles, planDe, releveJuste } from '@/lab-engine/models/erosion/paysages';
 import { Etiquette, Halo, Interactif, Particules, TEMPS, useAmbiance } from '../svt3d/Ambiance';
 import { alea } from '../svt3d/bruit';
-import { Barrage, Batiments, BlocTerrain, Bosquets, Circulation, DeuxEpoques, NappeEau, Pirogue, Present, Touffes } from '../svt3d/diorama';
+import { Barrage, Batiments, BlocTerrain, Bosquets, Circulation, DeuxEpoques, Epingle, NappeEau, Pirogue, Present, Touffes } from '../svt3d/diorama';
 import { Mouton } from '../svt3d/ferme';
 import { Habitant } from '../svt3d/habitants';
 import { COULEUR_CATEGORIE } from './CarteObservation';
@@ -287,38 +287,6 @@ export function MaquettePaysage({ lieu, epoque }) {
   );
 }
 
-/** Épingle d'un élément : jaune avant le relevé, puis de la couleur de la catégorie choisie. */
-const OU = new THREE.Vector3();
-function Epingle({ haut, couleur, choisi, ok }) {
-  const ref = useRef();
-  const { anime } = useAmbiance();
-  const e = choisi ? 1.35 : 1;
-  useFrame(({ camera }) => {
-    if (!ref.current) return;
-    // Vue du sol : l'épingle proche rapetisse pour ne pas cacher le paysage.
-    const loin = camera.position.distanceTo(ref.current.getWorldPosition(OU));
-    ref.current.scale.setScalar(e * Math.min(1, Math.max(0.16, loin / 12)));
-    ref.current.position.y = haut + (choisi && anime ? Math.abs(Math.sin(TEMPS.value * 3)) * 0.06 : 0);
-  });
-  return (
-    <group ref={ref} position={[0, haut, 0]}>
-      <mesh castShadow>
-        <sphereGeometry args={[0.135, 24, 18]} />
-        <meshPhysicalMaterial color={couleur} roughness={0.25} clearcoat={0.8} emissive={couleur} emissiveIntensity={0.25} />
-      </mesh>
-      <mesh position={[0, -0.18, 0]} rotation={[Math.PI, 0, 0]}>
-        <coneGeometry args={[0.075, 0.23, 18]} />
-        <meshPhysicalMaterial color={couleur} roughness={0.3} emissive={couleur} emissiveIntensity={0.2} />
-      </mesh>
-      {ok && (
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.175, 0.02, 8, 32]} />
-          <meshBasicMaterial color="#ffffff" toneMapped={false} />
-        </mesh>
-      )}
-    </group>
-  );
-}
 function Repere({ e, lieu, choix, choisi, juste, plan, onSelect }) {
   const y = hauteur(lieu, e.pos[0], e.pos[1], 1);
   return (

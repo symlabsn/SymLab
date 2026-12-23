@@ -157,7 +157,7 @@ La **vache** est **vivipare** : l’embryon, puis le fœtus, se développe dans 
     ],
   },
   simulation: null,
-  sansSimulation: 'On observe un vrai œuf de poule ; le tri et le cycle du criquet de la partie 6 complètent l’observation.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'observation',
     titre: 'Fiche d’observation : l’œuf de poule',

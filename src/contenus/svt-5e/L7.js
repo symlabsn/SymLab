@@ -161,7 +161,7 @@ Semée dans de bonnes conditions, la graine germe et donne une nouvelle plante.`
     ],
   },
   simulation: null,
-  sansSimulation: 'On dissèque une vraie fleur ; le tri et la mise en ordre de la partie 6 complètent l’observation.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'observation',
     titre: 'Fiche d’observation : dissection d’une fleur',

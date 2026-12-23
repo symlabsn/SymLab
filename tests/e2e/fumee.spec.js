@@ -225,6 +225,8 @@ const ROUTES = [
   '/laboratoire/experiences/trajet-echelle-5e/fiche',
   '/laboratoire/experiences/sauts-relatifs-5e',
   '/laboratoire/experiences/sauts-relatifs-5e/fiche',
+  '/laboratoire/experiences/cadre-de-vie-5e',
+  '/laboratoire/experiences/cadre-de-vie-5e/fiche',
   '/laboratoire/experiences/graphique-carre-5e',
   '/laboratoire/experiences/graphique-carre-5e/fiche',
   '/laboratoire/experiences/repere-plan-6e',

@@ -9,6 +9,8 @@
  * Un même instrument est décrit une seule fois et partagé par toutes les expériences.
  */
 
+import { EQUIPEMENTS_SVT_5E } from './svt-5e';
+
 export type Domaine = 'physique' | 'chimie' | 'svt' | 'maths';
 
 export interface Propriete {
@@ -1506,6 +1508,7 @@ export const EQUIPEMENTS: Equipement[] = [
               : A_CONCEVOIR,
     modele: null,
   })),
+  ...EQUIPEMENTS_SVT_5E,
 ];
 
 export const equipement = (id: string) => EQUIPEMENTS.find((e) => e.id === id) ?? null;

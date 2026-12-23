@@ -159,7 +159,7 @@ Chacun peut agir : jeter ses déchets dans une poubelle, ne pas brûler les plas
     ],
   },
   simulation: null,
-  sansSimulation: 'Les pollutions s’étudient sur le terrain, autour de l’école ; le tri de la partie 6 et la fiche d’investigation guident ce travail.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'investigation',
     titre: 'Fiche d’investigation : les pollutions autour de mon école',
