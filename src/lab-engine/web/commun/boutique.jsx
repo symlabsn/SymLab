@@ -99,7 +99,7 @@ const cacheSac = {};
 function geoSac() {
   if (cacheSac.geo) return cacheSac.geo;
   // Profil : fond arrondi, ventre, épaules, col serré par la ficelle, puis toile qui s'ouvre.
-  const profil = [[0, 0], [0.1, 0], [0.142, 0.012], [0.166, 0.05], [0.176, 0.12], [0.172, 0.2], [0.152, 0.275], [0.112, 0.33], [0.062, 0.362], [0.036, 0.38], [0.034, 0.392], [0.052, 0.418], [0.078, 0.445], [0.088, 0.462], [0.08, 0.46], [0.045, 0.43], [0, 0.415]].map(([a, b]) => new THREE.Vector2(a, b));
+  const profil = [[0, 0], [0.1, 0], [0.142, 0.012], [0.166, 0.05], [0.176, 0.12], [0.172, 0.2], [0.152, 0.275], [0.112, 0.33], [0.062, 0.362], [0.043, 0.376], [0.047, 0.387], [0.041, 0.398], [0.052, 0.418], [0.078, 0.445], [0.088, 0.462], [0.08, 0.46], [0.045, 0.43], [0, 0.415]].map(([a, b]) => new THREE.Vector2(a, b));
   const g = new THREE.LatheGeometry(new THREE.SplineCurve(profil).getPoints(64), 56);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
@@ -137,6 +137,11 @@ function toile(texte, couleur, encre) {
     x.ellipse(r() * 1024, r() * 512, 40 + r() * 90, 20 + r() * 50, r() * 3, 0, 7);
     x.fill();
   }
+  // Ficelle enroulée autour du col.
+  for (let k = 0; k < 4; k++) {
+    x.fillStyle = k % 2 ? '#5d3512' : '#8a5a26';
+    x.fillRect(0, 512 * (1 - 10.6 / 17) + k * 8, 1024, 8);
+  }
   if (texte) {
     x.fillStyle = encre;
     x.textAlign = 'center';
@@ -158,10 +163,6 @@ export function SacToile({ texte = 'x', couleur = '#cfae78', encre = '#123f9c', 
     <group {...props}>
       <mesh geometry={geoSac()} castShadow receiveShadow>
         <meshStandardMaterial map={map} bumpMap={map} bumpScale={0.6} roughness={0.95} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh position={[0, 0.386, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1.06, 0.86, 1]} castShadow>
-        <torusGeometry args={[0.04, 0.009, 10, 28]} />
-        <meshStandardMaterial color="#7a4a1c" roughness={0.9} />
       </mesh>
     </group>
   );
