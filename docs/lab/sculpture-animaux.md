@@ -167,6 +167,7 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Ascaris adultes, œuf ouvert et corps transparent (`corps.jsx`, géométrie calculée sur le site) | SV6-10 `ascaridiase-quartier-6e` | vers en vraie grandeur, œuf très agrandi | aucun |
 | Larve et nymphe d'anophèle | SV6-09 `paludisme-quartier-6e` | modèle × 50 | `larve.bin`, `nymphe.bin` |
 | Femme, homme, enfant (articulés, vêtements teints dans la scène ; versions `-loin` légères) | SV6-09 à 11 | ≈ 1,65 m, 1,75 m, 1,25 m | `femme.bin`, `homme.bin`, `enfant.bin` |
+| Mouton « loin » (1 800 triangles, 13 Ko, pour les troupeaux des maquettes) | SV6-12 | ≈ 0,75 m au garrot | `mouton-loin.bin` |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

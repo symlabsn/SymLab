@@ -1,13 +1,34 @@
 'use client';
-// Coupe de la maquette : hauteur de chaque bande (règle en cm), dépôts du bassin, dune.
+// Vue 2D : carte d'observation du paysage (ou des deux paysages comparés), ou coupe du bac à
+// érosion (hauteur de chaque bande, dépôts du bassin, dune).
 import { useStore } from 'zustand';
 import { BANDES, HAUTEUR, texteCm } from '@/lab-engine/models/erosion/modele';
+import CarteObservation from './CarteObservation';
 
 const COULEUR = { dure: '#4b4f58', argile: '#b0653f', sable: '#e2c98f' };
 const SOL = 200;
 const k = 14;
-export default function Vue2D({ store }) {
+export default function Vue2D({ store, actions }) {
   const m = useStore(store, (s) => s.montage);
+  const choisi = useStore(store, (s) => s.extra?.element ?? null);
+  if (m.station === 'paysages')
+    return (
+      <div className="pg-vue">
+        <CarteObservation m={m} lieu={m.lieu} choisi={choisi} onChoisir={actions.choisirElement} />
+      </div>
+    );
+  if (m.station === 'comparer')
+    return (
+      <div className="pg-vue pg-vue--deux">
+        {m.comparaison.map((l) => (
+          <CarteObservation key={l} m={m} lieu={l} />
+        ))}
+      </div>
+    );
+  return <CoupeBac m={m} />;
+}
+
+function CoupeBac({ m }) {
   return (
     <svg viewBox="0 0 420 240" className="am-paillasse" role="img" aria-label={`Maquette d’érosion : ${m.averses} averses, ${m.coupsDeVent} coups de vent`}>
       <rect width="420" height="240" fill="#f7faff" />

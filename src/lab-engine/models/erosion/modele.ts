@@ -1,5 +1,6 @@
 /**
- * Modèle « maquette d'érosion » (SVT 6e, L12 : éléments et diversité des paysages).
+ * Modèle « maquette d'érosion » (SVT 6e, L12 : éléments et diversité des paysages). La version 2
+ * y ajoute l'observation de quatre paysages (paysages.ts), dans le même montage.
  * Un bac incliné contient quatre bandes de 10 cm de haut ; pour chacune l'élève choisit la roche
  * (dure, argile, sable) et la présence de végétation, puis fait tomber des averses (faibles ou
  * fortes) ou souffler le vent, et mesure la hauteur restante des bandes, les dépôts du bassin et
@@ -8,7 +9,9 @@
  * s'usent ; la végétation protège ; le vent déplace le sable. Les épaisseurs enlevées à chaque
  * averse ou coup de vent sont des hypothèses de maquette, à vérifier.
  */
-export const VERSION_MODELE_EROSION = '1.0.0';
+import { observationDepart, type Observation } from './paysages';
+
+export const VERSION_MODELE_EROSION = '2.0.0';
 export const BANDES = ['A', 'B', 'C', 'D'] as const;
 export type NomBande = (typeof BANDES)[number];
 export const HAUTEUR = 10; // cm
@@ -22,7 +25,7 @@ export interface Bande {
   roche: Roche;
   vegetation: boolean;
 }
-export interface Maquette {
+export interface Maquette extends Observation {
   bandes: Record<NomBande, Bande>;
   hauteurs: Record<NomBande, number>;
   averses: number;
@@ -37,14 +40,12 @@ export interface Maquette {
 const r2 = (x: number) => Math.round(x * 100) / 100;
 const tout = <T,>(f: (b: NomBande) => T) => Object.fromEntries(BANDES.map((b) => [b, f(b)])) as Record<NomBande, T>;
 
+const bacDepart = () => ({ hauteurs: tout(() => HAUTEUR), averses: 0, coupsDeVent: 0, bassin: 0, dune: 0 });
 export const maquetteDepart = (): Maquette => ({
-  bandes: { A: { roche: 'dure', vegetation: false }, B: { roche: 'argile', vegetation: false }, C: { roche: 'sable', vegetation: false }, D: { roche: 'sable', vegetation: true } },
-  hauteurs: tout(() => HAUTEUR),
-  averses: 0,
-  coupsDeVent: 0,
+  ...observationDepart(),
+  ...bacDepart(),
   pluieForte: false,
-  bassin: 0,
-  dune: 0,
+  bandes: { A: { roche: 'dure', vegetation: false }, B: { roche: 'argile', vegetation: false }, C: { roche: 'sable', vegetation: false }, D: { roche: 'sable', vegetation: true } },
 });
 export const commencee = (m: Maquette) => m.averses + m.coupsDeVent > 0;
 
@@ -74,6 +75,6 @@ export function vent(m: Maquette): Maquette {
   });
   return { ...m, hauteurs, coupsDeVent: m.coupsDeVent + 1, dune: r2(m.dune + enleve * 0.8) };
 }
-export const recommencer = (m: Maquette): Maquette => ({ ...maquetteDepart(), bandes: m.bandes, pluieForte: m.pluieForte });
+export const recommencer = (m: Maquette): Maquette => ({ ...m, ...bacDepart() });
 export const texteBande = (b: Bande) => `${NOM_ROCHE[b.roche]}${b.vegetation ? ', avec végétation' : ''}`;
 export const texteCm = (x: number) => `${String(Math.round(x * 10) / 10).replace('.', ',')} cm`;

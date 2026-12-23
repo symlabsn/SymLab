@@ -974,9 +974,9 @@ function moutonSculpte(donnees, { embonpoint, robe, cornes, phase }) {
  * queue fine). Tête vers +x. `embonpoint` de 0 (maigre) à 1 (bien engraissé) ; `anim` : 'mange'
  * (tête dans la mangeoire), 'broute' (cherche l'herbe au sol), 'rumine' (debout, mâche).
  */
-export function Mouton({ embonpoint = 0.4, robe = 'touabire', cornes = false, anim = 'rumine', phase = 0, ...props }) {
+export function Mouton({ embonpoint = 0.4, robe = 'touabire', cornes = false, anim = 'rumine', phase = 0, detail = 'proche', ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('mouton');
+  const { donnees, erreur } = useSculpture(detail === 'loin' ? 'mouton-loin' : 'mouton');
   const e = Math.round(Math.max(0, Math.min(1, embonpoint)) * 20) / 20;
   const modele = useMemo(() => (donnees ? moutonSculpte(donnees, { embonpoint: e, robe, cornes, phase }) : null), [donnees, e, robe, cornes, phase]);
   useEffect(

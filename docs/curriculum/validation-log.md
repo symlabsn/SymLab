@@ -220,3 +220,17 @@ Valeurs utilisées par le modèle `germination` 2.0.0, toutes **à faire vérifi
 - Délai de 2 jours entre l'eau bue et la maladie dans le quartier : hypothèse du modèle, durée non confirmée
   par la recherche, **à relire**.
 - Mort des vibrions montrée par leur couleur grise et leur immobilité : convention de dessin.
+
+## 2026-12-23 — Paysages (L12) : quatre paysages, autrefois et aujourd'hui (recherche web, à vérifier)
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Vallée : barrage de Diama (1986), il arrête l'eau salée ; périmètres rizicoles multipliés (documents IRD). Lien entre
+  le barrage et l'extension du typha : connaissance courante, **non confirmée par la recherche, à relire**.
+- Littoral : bande de filaos entre Dakar et Saint-Louis, plantée pour protéger les Niayes des dunes mobiles
+  (WOCAT, https://qcat.wocat.net/en/wocat/technologies/view/permalink/5098/). Recul de la plage : montré sans aucun
+  chiffre, aucune vitesse de recul n'a été trouvée.
+- Savane du Ferlo : forages et sol dégradé en auréole autour d'eux ; sécheresses des années 1970 à 1990 ; la part du
+  pâturage et celle de la sécheresse restent discutées (thèse Ndiaye, HAL ; IRD). La fiche ne donne qu'une cause
+  principale par élément : **simplification à relire**.
+- Ville : Mamelles d'origine volcanique, point le plus haut à 105 m, phare achevé en 1864 (Wikipédia).
+- Agrandissement du campement après le forage, plan des villages et de la ville, nombre d'arbres et d'animaux :
+  **illustratifs, sans source**.
