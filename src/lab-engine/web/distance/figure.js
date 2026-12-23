@@ -60,7 +60,7 @@ export function figure(m, r) {
         { a: O, b: pt(O.x + m.r * 0.94, O.y + m.r * 0.34), genre: 'corde', couleur: OR, label: `r = ${m_(m.r)}`, variante: 'fg-aire' },
       ],
       droits: [{ en: T, u: pt(1, 0), v: pt(0, 1) }],
-      points: [{ id: 'O', ...O, nom: 'O', genre: 'nom' }, { id: 'T', ...T, nom: r.ok ? 'T' : 'H', genre: 'plot', couleur: ROUGE }, ...(dx ? [-1, 1].map((s) => ({ id: `I${s}`, x: O.x + s * dx, y: SENTIER, genre: 'plot', couleur: BLEU })) : [])],
+      points: [{ id: 'O', ...O, nom: 'O', genre: 'nom', cote: -1 }, { id: 'T', ...T, nom: r.ok ? 'T' : 'H', genre: 'plot', couleur: ROUGE }, ...(dx ? [-1, 1].map((s) => ({ id: `I${s}`, x: O.x + s * dx, y: SENTIER, genre: 'plot', couleur: BLEU })) : [])],
     };
   }
   const notes = m.releves.filter((o) => o.poste === m.poste && o.ok).map((o, i) => ({ id: `n${i}`, x: o.x, y: o.y, genre: 'plot', couleur: VERT }));

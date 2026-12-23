@@ -99,6 +99,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `pompe-lineaire-4e` | 4e | Maths A5 Applications linéaires | application-lineaire 1.0.0 | brouillon |
 | `enquete-statistique-4e` | 4e | Maths A6 Statistique | enquete-statistique 1.0.0 | brouillon |
 | `terrain-distances-4e` | 4e | Maths G1 Distance | distances-terrain 1.0.0 | brouillon |
+| `droites-milieux-4e` | 4e | Maths G2 Droites des milieux | droites-milieux 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

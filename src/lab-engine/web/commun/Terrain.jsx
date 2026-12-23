@@ -5,12 +5,14 @@
 //   fig = { points: [{ id, x, y, nom, couleur, mobile, genre: 'piquet' | 'plot' | 'nom' }],
 //           segments: [{ a, b, genre: 'corde' | 'craie' | 'pointille', couleur, label, variante, h }],
 //           cercles: [{ c, r, couleur, plein, epais }], droits: [{ en, u, v }],
-//           polygones: [{ pts, couleur, opacite }], arcs: [{ c, r, de, a, couleur, label }] }
-import { useMemo } from 'react';
+//           polygones: [{ pts, couleur, opacite, motif, h, rot: { c, deg } }], marques: [{ a, b, n }], arcs: [{ c, r, de, a, couleur, label }] }
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Etiquette } from '../svt3d/Ambiance';
 import { bois, repeter } from '../svt3d/textures';
+import { useSuivi } from '../cadre/pieces';
 import { Glisser, planHorizontal } from './Glisser';
+import { matTissu } from './tissus';
 
 const cache = {};
 const mat = (k, f) => (cache[k] ??= f());
@@ -103,14 +105,40 @@ function Droit({ o, ep, y }) {
     </>
   );
 }
+/** Pièce plane ; `rot` la fait tourner autour d'un point, `motif` lui donne un tissu imprimé. */
 function Polygone({ o, y }) {
-  const geo = useMemo(() => new THREE.ShapeGeometry(new THREE.Shape(o.pts.map((p) => new THREE.Vector2(p.x, p.y)))).rotateX(-Math.PI / 2), [o.pts.map((p) => `${p.x},${p.y}`).join()]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <mesh geometry={geo} position={[0, y + 0.012, 0]} material={couleurMat(o.couleur ?? '#1553c1', o.opacite ?? 0.35)} receiveShadow />;
+  const cle = o.pts.map((p) => `${p.x},${p.y}`).join();
+  const geo = useMemo(() => new THREE.ShapeGeometry(new THREE.Shape(o.pts.map((p) => new THREE.Vector2(p.x, p.y)))).rotateX(-Math.PI / 2), [cle]); // eslint-disable-line react-hooks/exhaustive-deps
+  const c = o.rot?.c ?? { x: 0, y: 0 };
+  const ref = useRef();
+  // Un demi-tour se voit : la pièce se soulève, pivote et retombe à sa place.
+  useSuivi(o.rot?.deg ?? 0, (v) => {
+    if (!ref.current) return;
+    ref.current.rotation.y = (v * Math.PI) / 180;
+    ref.current.position.y = y + (o.h ?? 0.012) + Math.abs(Math.sin((v * Math.PI) / 180)) * 0.7;
+  });
+  return (
+    <group ref={ref} position={[c.x, y + (o.h ?? 0.012), -c.y]}>
+      <mesh geometry={geo} position={[-c.x, 0, c.y]} material={o.motif ? matTissu(o.motif) : couleurMat(o.couleur ?? '#1553c1', o.opacite ?? 0.35)} receiveShadow castShadow={!!o.motif} />
+    </group>
+  );
+}
+/** Petits traits de codage au milieu de [ab] : même nombre = même longueur. */
+function Marque({ o, ep, y }) {
+  const l = Math.hypot(o.b.x - o.a.x, o.b.y - o.a.y) || 1;
+  const u = { x: (o.b.x - o.a.x) / l, y: (o.b.y - o.a.y) / l };
+  const k = 0.17 * ep;
+  return Array.from({ length: o.n ?? 1 }, (_, i) => {
+    const d = (i - ((o.n ?? 1) - 1) / 2) * 0.13 * ep;
+    const c = { x: (o.a.x + o.b.x) / 2 + u.x * d, y: (o.a.y + o.b.y) / 2 + u.y * d };
+    const t = { x: (u.x * 0.35 - u.y) * k, y: (u.y * 0.35 + u.x) * k };
+    return <Trait3D key={i} a={{ x: c.x - t.x, y: c.y - t.y }} b={{ x: c.x + t.x, y: c.y + t.y }} genre="corde" couleur={o.couleur ?? '#1f9d4d'} ep={ep * 0.8} h={o.h ?? 0.17} y={y} />;
+  });
 }
 
 export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0 }) {
   const plan = useMemo(() => planHorizontal(y), [y]);
-  const { points = [], segments = [], cercles = [], droits = [], polygones = [], arcs = [] } = fig;
+  const { points = [], segments = [], cercles = [], droits = [], polygones = [], arcs = [], marques = [] } = fig;
   return (
     <group>
       {polygones.map((o, i) => (
@@ -146,7 +174,7 @@ export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0 }) {
       })}
       {segments.map((s, i) => (
         <group key={`s${i}`}>
-          <Trait3D {...s} ep={ep * (s.ep ?? 1)} y={y} />
+          {s.genre !== 'nom' && <Trait3D {...s} ep={ep * (s.ep ?? 1)} y={y} />}
           {s.label && (
             <Etiquette position={[(s.a.x + s.b.x) / 2 + (s.decale?.[0] ?? 0), y + 0.34, -(s.a.y + s.b.y) / 2 - (s.decale?.[1] ?? 0)]} variante={s.variante ?? 'fg-mesure'}>
               {s.label}
@@ -156,6 +184,9 @@ export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0 }) {
       ))}
       {droits.map((o, i) => (
         <Droit key={`d${i}`} o={o} ep={ep} y={y} />
+      ))}
+      {marques.map((o, i) => (
+        <Marque key={`m${i}`} o={o} ep={ep} y={y} />
       ))}
       {points.map((p) =>
         p.mobile ? (
