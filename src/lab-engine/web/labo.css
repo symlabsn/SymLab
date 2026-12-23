@@ -1008,7 +1008,22 @@
 
 /* ---- Quartier et santé (SVT 6e, L9 à L11) ---- */
 .qs-mesure { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: 0.92rem; }
-.qs-mesure input { width: 20px; height: 20px; }
+.qs-mesure input { width: 20px; height: 20px; flex: none; }
+.qs-mesure small { display: block; color: #51607a; font-size: 0.78rem; }
+.qs-ligne { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #e6edf7; }
+.qs-ligne .mi-bouton:disabled { opacity: 0.45; cursor: default; }
+.qs-pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: baseline; }
+.qs-etape { background: #eef4ff; border-left: 4px solid #1553c1; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 0.92rem; }
+.qs-etape p { margin: 0; }
+.qs-etapes .cu-stade { border: 0; cursor: pointer; font-weight: 700; }
+.qs-etapes .cu-stade.is-ici { background: #1553c1; color: #fff; }
+.qs-cartes { display: grid; gap: 5px; }
+.qs-carte { display: flex; gap: 8px; align-items: center; text-align: left; border: 1px solid #9fb6d6; background: #fff; border-radius: 8px; padding: 7px 9px; min-height: 40px; font-size: 0.88rem; cursor: pointer; }
+.qs-carte span { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #dfe9f8; font-weight: 700; }
+.qs-carte.is-juste { background: #e8f6ed; border-color: #2f9e5b; color: #0a2257; }
+.qs-carte.is-juste span { background: #2f9e5b; color: #fff; }
+.qs-icone--anophele-geant { background: linear-gradient(20deg, transparent 46%, #6b5540 46% 54%, transparent 54%), radial-gradient(ellipse 34% 14% at 40% 30%, #dfe5e8 0 95%, transparent 100%), radial-gradient(ellipse 34% 14% at 62% 26%, #dfe5e8 0 95%, transparent 100%), #3a4658; }
+.qs-icone--loupe-sang { background: radial-gradient(circle at 40% 45%, #cf2f27 0 12%, transparent 14%), radial-gradient(circle at 60% 58%, #cf2f27 0 12%, transparent 14%), radial-gradient(circle, #7a1f1c 0 42%, #f4f7fb 44% 52%, transparent 54%); }
 .qs-icone--quartier { background: linear-gradient(0deg, #e9d3ad 0 45%, transparent 45%), linear-gradient(135deg, transparent 50%, #b5653a 50%); }
 .qs-icone--moustiquaire { background: radial-gradient(ellipse 50% 60% at 50% 100%, #eef4ff 0 80%, #8aa3c0 82% 88%, transparent 90%); }
 .qs-icone--gite-larvaire { background: radial-gradient(ellipse 45% 25% at 50% 60%, #4f8fc0 0 90%, transparent 100%); }

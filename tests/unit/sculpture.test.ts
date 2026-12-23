@@ -24,6 +24,15 @@ import tetard from '../../src/lab-engine/web/svt3d/sculpture/tetard.js';
 import tisserin, { OS_TISSERIN } from '../../src/lab-engine/web/svt3d/sculpture/tisserin.js';
 import { SQUELETTE_ROUSSETTE, SQUELETTE_TISSERIN } from '../../src/lab-engine/web/svt3d/sculpture/squelettes-collection.js';
 import roussette, { OS_ROUSSETTE, articulations as doigts } from '../../src/lab-engine/web/svt3d/sculpture/roussette.js';
+import moustique, { OS_MOUSTIQUE } from '../../src/lab-engine/web/svt3d/sculpture/moustique.js';
+import larve, { OS_LARVE } from '../../src/lab-engine/web/svt3d/sculpture/larve.js';
+import nymphe, { OS_NYMPHE } from '../../src/lab-engine/web/svt3d/sculpture/nymphe.js';
+import femme from '../../src/lab-engine/web/svt3d/sculpture/femme.js';
+import femmeLoin from '../../src/lab-engine/web/svt3d/sculpture/femme-loin.js';
+import homme from '../../src/lab-engine/web/svt3d/sculpture/homme.js';
+import hommeLoin from '../../src/lab-engine/web/svt3d/sculpture/homme-loin.js';
+import enfant from '../../src/lab-engine/web/svt3d/sculpture/enfant.js';
+import enfantLoin from '../../src/lab-engine/web/svt3d/sculpture/enfant-loin.js';
 
 type Squelette = { vertebres: [number[][], number, number]; crane: [number[], number[]]; os: [number[][], number][] };
 /** Tous les points d'appui du squelette de radiographie (vertèbres, crâne, os). */
@@ -301,6 +310,27 @@ describe('sculpture par champs de distance', () => {
       expect(Math.abs(a.D3[3][2])).toBeCloseTo(0.37, 6);
     }
   });
+  it.each([
+    ['moustique', moustique, OS_MOUSTIQUE],
+    ['larve', larve, OS_LARVE],
+    ['nymphe', nymphe, OS_NYMPHE],
+  ])('%s d’anophèle : os dans le corps', (_, def, os) => {
+    const s = scene(def.formes());
+    for (const j of Object.values(os) as number[][]) expect(s.d(j[0], j[1], j[2])).toBeLessThan(0);
+  });
+  it.each([
+    ['femme', femme, 1.66],
+    ['homme', homme, 1.75],
+    ['enfant', enfant, 1.25],
+  ])('%s : articulations dans le corps, pieds au sol, taille attendue', (_, def, H) => {
+    const s = scene(def.formes());
+    for (const n of ['bassin', 'torse', 'cou', 'tete', 'avbG', 'avbD', 'jambeG', 'jambeD']) {
+      const j = (def.articulations as Record<string, number[]>)[n];
+      expect(s.d(j[0], j[1], j[2])).toBeLessThan(0);
+    }
+    const t = dessus(s, def.articulations.tete[0], 0, 2);
+    expect(Math.abs(t - H)).toBeLessThan(0.12);
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -352,5 +382,21 @@ describe('fichiers des animaux sculptés', () => {
     expect(h.n).toBeGreaterThan(3000);
     expect(h.ni / 3).toBeLessThanOrEqual(def.triangles);
     expect(readFileSync(`public/modeles/animaux/${nom}.bin`).length).toBeLessThan(300 * 1024);
+  });
+  it.each([
+    ['moustique', moustique, 300],
+    ['larve', larve, 300],
+    ['nymphe', nymphe, 300],
+    ['femme', femme, 300],
+    ['homme', homme, 300],
+    ['enfant', enfant, 300],
+    ['femme-loin', femmeLoin, 60],
+    ['homme-loin', hommeLoin, 60],
+    ['enfant-loin', enfantLoin, 60],
+  ])('%s : os du modèle, assez léger pour un téléphone', (nom, def, ko) => {
+    const h = entete(nom);
+    expect(h.os).toEqual(def.os);
+    expect(h.ni / 3).toBeLessThanOrEqual(def.triangles);
+    expect(readFileSync(`public/modeles/animaux/${nom}.bin`).length).toBeLessThan(ko * 1024);
   });
 });

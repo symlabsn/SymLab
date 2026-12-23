@@ -41,9 +41,9 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `anatomie-animale-6e` | 6e | SVT L6 Déplacement chez les animaux | anatomie-animale 1.0.0 (cheval, poule, pigeon, tilapia, grenouille) | brouillon |
 | `cellules-microscope-6e` | 6e | SVT L7 Cellule et division cellulaire | microscope-optique 1.0.0 | brouillon |
 | `germination-6e` | 6e | SVT L8 Comment obtenir une nouvelle plante | germination 2.0.0 | brouillon |
-| `paludisme-quartier-6e` | 6e | SVT L9 Le paludisme | quartier-sante 1.0.0 | brouillon |
-| `ascaridiase-quartier-6e` | 6e | SVT L10 L’ascaridiase | quartier-sante 1.0.0 | brouillon |
-| `cholera-quartier-6e` | 6e | SVT L11 Le choléra | quartier-sante 1.0.0 | brouillon |
+| `paludisme-quartier-6e` | 6e | SVT L9 Le paludisme | quartier-sante 2.0.0 | brouillon |
+| `ascaridiase-quartier-6e` | 6e | SVT L10 L’ascaridiase | quartier-sante 2.0.0 | brouillon |
+| `cholera-quartier-6e` | 6e | SVT L11 Le choléra | quartier-sante 2.0.0 | brouillon |
 | `erosion-paysage-6e` | 6e | SVT L12 Éléments et diversité des paysages | maquette-erosion 1.0.0 | brouillon |
 | `amidon-feuille-6e` | 6e | SVT L4 Production d’aliments par les végétaux chlorophylliens | amidon-feuille 1.0.0 | brouillon |
 | `cercle-6e` | 6e | Maths G2 Le cercle | constructions-geometriques 1.1.0 | brouillon |

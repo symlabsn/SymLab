@@ -181,7 +181,7 @@ export function occlusion(sdf, positions, normales, { pas = 0.03, n = 5, force =
  * Poids des os et des matières : chaque forme pèse d'autant plus que le sommet est près d'elle
  * (fondu de largeur `douceur`). Renvoie 4 os par sommet et un poids par matière.
  */
-export function influences(elements, positions, osNoms, matieres, { douceur = 0.025 } = {}) {
+export function influences(elements, positions, osNoms, matieres, { douceur = 0.025, douceurMatiere = null } = {}) {
   const N = positions.length / 3;
   const si = new Uint8Array(N * 4);
   const sw = new Uint8Array(N * 4);
@@ -210,7 +210,9 @@ export function influences(elements, positions, osNoms, matieres, { douceur = 0.
       const w = Math.exp(-(d[k] - dmin) / s);
       if (w < 1e-4) continue;
       wOs[iOs[k]] += w * (formes[k].poids ?? 1);
-      wMat[iMat[k]] += w * (formes[k].poidsMatiere ?? 1);
+      // Limite entre matières : aussi douce que celle des os, sauf réglage (bord net d'un vêtement).
+      const wm = douceurMatiere ? Math.exp(-(d[k] - dmin) / (formes[k].douceur ?? douceurMatiere)) : w;
+      wMat[iMat[k]] += wm * (formes[k].poidsMatiere ?? 1);
     }
     // Quatre os les plus lourds.
     const ordre = [...wOs.keys()].sort((a, b) => wOs[b] - wOs[a]).slice(0, 4);
