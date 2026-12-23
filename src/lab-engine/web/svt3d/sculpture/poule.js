@@ -256,7 +256,7 @@ const POULE = {
 };
 export default POULE;
 
-export { formes };
+export { formes, tete, patte as pattePoule, couleur as couleurPoule };
 export function champ() {
   return scene(formes());
 }

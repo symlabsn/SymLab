@@ -20,6 +20,7 @@ import { irise as irisePigeon } from './sculpture/pigeon';
 import { hauteur as hauteurTilapia } from './sculpture/tilapia';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
 import { draper, geoMeches, texMeches } from './poils';
+import { ecorcherSur, ouvrable } from './anatomie';
 import { Ossature } from './ossature';
 
 export const COULEUR_SEGMENT = { 1: '#2f6fe0', 2: '#22a447', 3: '#f08a1c', 0: '#a7b0c2' };
@@ -818,7 +819,7 @@ function chevalSculpte(donnees) {
   };
   grouper(geo, partMembre);
   const M = materiaux();
-  const robe = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.58, sheen: 0.55, sheenRoughness: 0.45, sheenColor: new THREE.Color('#c98a55'), clearcoat: 0.12, clearcoatRoughness: 0.5 });
+  const robe = ouvrable(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.58, sheen: 0.55, sheenRoughness: 0.45, sheenColor: new THREE.Color('#c98a55'), clearcoat: 0.12, clearcoatRoughness: 0.5 }));
   const cache = new THREE.MeshBasicMaterial({ visible: false });
   const groupe = new THREE.Group();
   groupe.add(oss.liste[0]);
@@ -867,7 +868,10 @@ function chevalSculpte(donnees) {
     for (const o of os) o.visible = c === 'squelette';
   };
   groupe.add(peau, peauSeg, crinsM);
-  return { groupe, os: oss.par, oss, materiaux: [robe, crins, oreille, oeilMat, cache], couche };
+  crinsM.userData.piece = 'criniere';
+  oreilles.forEach((o) => (o.userData.piece = 'oreille'));
+  yeux.forEach((o) => (o.userData.piece = 'oeil'));
+  return { groupe, os: oss.par, oss, materiaux: [robe, crins, oreille, oeilMat, cache], couche, peaux: [{ mesh: peau, materiau: [robe, robe] }], habits: [crinsM, ...oreilles], yeux };
 }
 
 /**
@@ -875,7 +879,7 @@ function chevalSculpte(donnees) {
  * 'trot', 'galop' ou 'nage' ; `vitesse` (m/s) et `cadence` (cycles/s) viennent du modèle ;
  * `ralenti` : facteur de temps (1 = temps réel) ; `couche` : 'entier', 'locomoteur', 'squelette'.
  */
-export function Cheval({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, ...props }) {
+export function Cheval({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, onModele, ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useSculpture('cheval');
   const modele = useMemo(() => (donnees ? chevalSculpte(donnees) : erreur ? chevalProcedural() : null), [donnees, erreur]);
@@ -885,6 +889,9 @@ export function Cheval({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, c
   useEffect(() => {
     if (modele) onOs?.(modele.os);
   }, [modele, onOs]);
+  useEffect(() => {
+    onModele?.(modele);
+  }, [modele, onModele]);
   useEffect(
     () => () => {
       modele?.groupe.traverse((o) => {
@@ -1392,7 +1399,7 @@ function pigeonSculpte(corpsD, plisD, aileD) {
     return [irisePigeon(x, y), Math.max(bec, oeil, patte)];
   });
   grouper(geo, partJambe);
-  const plumageM = materiauPlumage({ echelle: 20, force: 0.14, bosse: 0.22, irisation: true });
+  const plumageM = ouvrable(materiauPlumage({ echelle: 20, force: 0.14, bosse: 0.22, irisation: true }));
   const cache = new THREE.MeshBasicMaterial({ visible: false });
   const peau = oss.peau(geo, [plumageM, plumageM]);
   const segGeo = varianteSegments(geo, segmentsPigeon(oss));
@@ -1401,7 +1408,7 @@ function pigeonSculpte(corpsD, plisD, aileD) {
   peauSeg.visible = false;
   // Ailes repliées et queue fermée.
   const plisGeo = attribuerReflet(lierOs(plisD, io));
-  const plisM = materiauPlumage({ echelle: 11, force: 0.25, bosse: 0.3 });
+  const plisM = ouvrable(materiauPlumage({ echelle: 11, force: 0.25, bosse: 0.3 }));
   const plis = oss.peau(plisGeo, plisM);
   // Plumes de vol (séparées), comme le pigeon simple.
   const rem = texRemige();
@@ -1456,7 +1463,14 @@ function pigeonSculpte(corpsD, plisD, aileD) {
     for (const o of os) o.visible = c === 'squelette';
   };
   appliquer();
-  return {
+  yeux.forEach((o) => (o.userData.piece = 'oeil'));
+  aileM.userData.cote = plumesM.userData.cote = THREE.DoubleSide;
+  const modele = {
+    oss,
+    peaux: [{ mesh: peau, materiau: [plumageM, plumageM] }, { mesh: plis, materiau: plisM }, { mesh: membranesM, materiau: aileM }, { mesh: plumesMs, materiau: plumesM }],
+    portee: (m) => (m === plis ? etat.plie : m === membranesM || m === plumesMs ? !etat.plie : true),
+    yeux,
+    ecorcher: ecorcherSur(groupe, oss),
     groupe,
     os: oss.par,
     materiaux: [plumageM, plisM, aileM, plumesM, plumesCM, oeilM, cache],
@@ -1468,8 +1482,10 @@ function pigeonSculpte(corpsD, plisD, aileD) {
       if (plie === etat.plie) return;
       etat = { ...etat, plie };
       appliquer();
+      modele.apres?.();
     },
   };
+  return modele;
 }
 
 /**
@@ -1477,7 +1493,7 @@ function pigeonSculpte(corpsD, plisD, aileD) {
  * 'battu' (vol battu), 'plane' (vol plané) ou 'marche'. Repère : corps à l'origine, sol posé à
  * y = SOL_PIGEON.
  */
-export function Pigeon({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, ...props }) {
+export function Pigeon({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, onModele, ...props }) {
   const { anime } = useAmbiance();
   const corpsS = useSculpture('pigeon');
   const plisS = useSculpture('pigeon-plis');
@@ -1497,6 +1513,9 @@ export function Pigeon({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, c
   useEffect(() => {
     if (modele) onOs?.(modele.os);
   }, [modele, onOs]);
+  useEffect(() => {
+    onModele?.(modele);
+  }, [modele, onModele]);
   useEffect(
     () => () => {
       modele?.groupe.traverse((o) => {
@@ -1772,7 +1791,7 @@ function tilapiaSculpte(donnees) {
     const h = hauteurTilapia(x, y);
     return [0.45 * lisse(0.7, 0.1, h) * lisse(-0.9, -0.3, h) * lisse(0.13, 0.1, x), lisse(0.128, 0.14, x)];
   });
-  const peauM = materiauPlumage({ motif: 'ecailles', echelle: 13, aniso: [1, 1], force: 0.3, bosse: 0.7, irisation: true, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3, sheen: 0 });
+  const peauM = ouvrable(materiauPlumage({ motif: 'ecailles', echelle: 13, aniso: [1, 1], force: 0.3, bosse: 0.7, irisation: true, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3, sheen: 0 }));
   const nag = texNageoire();
   const nageoiresM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, normalMap: nag.normalMap, roughness: 0.45, transparent: true, side: THREE.DoubleSide, depthWrite: false });
   const roleM = new THREE.MeshStandardMaterial({ vertexColors: true, map: nag.map, roughness: 0.45, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
@@ -1805,7 +1824,12 @@ function tilapiaSculpte(donnees) {
     ],
     os: [osM],
   };
+  yeux.forEach((o) => (o.userData.piece = 'oeil'));
   return {
+    oss,
+    peaux: [{ mesh: corpsM, materiau: peauM }],
+    yeux: [...yeux, nageoiresMs],
+    gene: ['pectG'],
     groupe,
     os: oss.par,
     materiaux: [peauM, nageoiresM, roleM, oeilM],
@@ -1820,7 +1844,7 @@ function tilapiaSculpte(donnees) {
  * Tilapia du Nil (≈ 30 cm). `allure` : null (immobile, nageoires qui frémissent), 'lente' ou
  * 'rapide'. Tête vers +x, centré sur l'origine.
  */
-export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couche = 'entier', onOs, ...props }) {
+export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couche = 'entier', onOs, onModele, ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useSculpture('tilapia');
   const modele = useMemo(() => (donnees ? tilapiaSculpte(donnees) : erreur ? tilapiaProcedural() : null), [donnees, erreur]);
@@ -1830,6 +1854,9 @@ export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couch
   useEffect(() => {
     if (modele) onOs?.(modele.os);
   }, [modele, onOs]);
+  useEffect(() => {
+    onModele?.(modele);
+  }, [modele, onModele]);
   useEffect(
     () => () => {
       modele?.groupe.traverse((o) => {

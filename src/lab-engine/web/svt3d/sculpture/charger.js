@@ -21,13 +21,14 @@ export function chargerSculpture(nom) {
   return cache.get(nom);
 }
 
-/** Animal sculpté prêt, ou null pendant le chargement ; `erreur` vaut true s'il est introuvable. */
+/** Animal sculpté prêt, ou null pendant le chargement (ou sans nom) ; `erreur` : introuvable. */
 export function useSculpture(nom) {
   const [etat, setEtat] = useState({ donnees: null, erreur: false });
   useEffect(() => {
+    if (!nom) return undefined;
     let vivant = true;
     chargerSculpture(nom).then(
-      (donnees) => vivant && setEtat({ donnees, erreur: false }),
+      (donnees) => vivant && setEtat({ donnees, erreur: false, nom }),
       () => vivant && setEtat({ donnees: null, erreur: true }),
     );
     return () => {
@@ -91,7 +92,7 @@ async function decoder(buf) {
   geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
   geo.setIndex(new THREE.BufferAttribute(n < 65536 ? Uint16Array.from(idx) : idx, 1));
   geo.computeBoundingSphere();
-  return { geo, si, os: h.os, ao, base: qc };
+  return { geo, si, os: h.os, ao, base: qc, pieces: h.pieces ?? null };
 }
 
 /**

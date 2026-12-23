@@ -161,7 +161,7 @@ const PIGEON = {
 };
 export default PIGEON;
 
-export { formes };
+export { formes, OS as OS_PIGEON, patte as pattePigeon, couleur as couleurPigeon };
 export function champ() {
   return scene(formes());
 }
