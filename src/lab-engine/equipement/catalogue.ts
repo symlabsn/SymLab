@@ -528,7 +528,9 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ SVT : maquette d'érosion (6e, L12)
   ...(
     [
-      ['bac-erosion', 'Bac à érosion', 'Bac', 'Bac incliné en plastique, quatre bandes de roche de 10 cm, bassin au pied.', 'Imiter l’usure d’un relief par la pluie et le vent.', 'Maquette : épaisseurs enlevées supposées.', ['Choisis la roche et la végétation de chaque bande avant de commencer.']],
+      ['diorama-paysages', 'Maquettes de paysages', 'Paysages', 'Quatre paysages du Sénégal en relief : littoral, vallée, savane, ville.', 'Relever les éléments d’un paysage et ce qui a changé.', 'Maquettes simplifiées : les distances et les tailles ne sont pas exactes.', ['Touche une épingle, puis choisis une catégorie.', 'Compare « Autrefois » et « Aujourd’hui ».']],
+      ['carte-observation', 'Carte d’observation', 'Carte', 'Le paysage vu du ciel, avec des numéros et une légende.', 'Garder la trace de ce que tu as relevé.', 'Carte schématique, sans échelle.', ['Passe en 2D pour remplir la carte.']],
+      ['bac-erosion', 'Bac à érosion', 'Bac', 'Bac incliné en plastique, quatre bandes de roche de 10 cm, bassin au pied.', 'Imiter l’usure d’un relief par la pluie et le vent.', 'Maquette : les épaisseurs enlevées sont supposées.', ['Choisis la roche et la végétation de chaque bande avant de commencer.']],
       ['ventilateur', 'Ventilateur', 'Ventilateur', 'Petit ventilateur électrique.', 'Imiter le vent.', 'Un coup de vent : quelques secondes de souffle.', ['Oriente-le le long du bac ; garde-le loin de l’eau.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({

@@ -35,8 +35,12 @@ export function BoutonEnregistrer({ store, apresEnregistrement }) {
 
 export default function TableauMesures({ exp, store }) {
   const mesures = useStore(store, (s) => s.mesures);
-  const analyse = useMemo(() => exp.analyse(store.getState()), [exp, store, mesures]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Certains ateliers ont un tableau par station (paysages, bac à érosion…).
+  const station = useStore(store, (s) => s.montage?.station);
+  const analyse = useMemo(() => exp.analyse(store.getState()), [exp, store, mesures, station]); // eslint-disable-line react-hooks/exhaustive-deps
   if (mesures.length === 0) return <p className="tm-vide">Aucune mesure enregistrée. Fais une mesure, lis-la, puis touche « Enregistrer la mesure ».</p>;
+  // La première colonne porte le numéro de la mesure : une mesure peut remplir deux lignes, ou aucune.
+  const numero = (l, i) => mesures.find((m) => String(m.n) === l[0])?.n ?? mesures[i]?.n;
   return (
     <div className="tm">
       <div className="tm-defile" tabIndex={0} aria-label="Tableau de mesures">
@@ -55,14 +59,14 @@ export default function TableauMesures({ exp, store }) {
           </thead>
           <tbody>
             {analyse.lignes.map((l, i) => (
-              <tr key={mesures[i]?.n ?? i}>
+              <tr key={`${numero(l, i)}-${i}`}>
                 {l.map((v, k) => (
                   <td key={k} className={k === l.length - 1 ? 'tm-remarque' : undefined}>
                     {v}
                   </td>
                 ))}
                 <td>
-                  <button type="button" className="lb-icone" aria-label={`Supprimer la mesure n° ${mesures[i]?.n}`} onClick={() => store.getState().supprimerMesure(mesures[i].n)}>
+                  <button type="button" className="lb-icone" aria-label={`Supprimer la mesure n° ${numero(l, i)}`} onClick={() => store.getState().supprimerMesure(numero(l, i))}>
                     <Trash2 size={15} aria-hidden="true" />
                   </button>
                 </td>

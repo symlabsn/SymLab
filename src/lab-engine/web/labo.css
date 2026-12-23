@@ -1043,6 +1043,48 @@
 .qs-icone--microscope { background: linear-gradient(0deg, #22293a 0 18%, transparent 18%), linear-gradient(90deg, transparent 30%, #9aa4b8 30% 45%, transparent 45%); }
 
 /* ---- Maquette d'érosion (SVT 6e, L12) ---- */
+.er-icone--diorama-paysages { background: linear-gradient(180deg, #a9d3f0 0 40%, transparent 40%), radial-gradient(ellipse at 70% 75%, #6f9440 0 45%, transparent 46%), linear-gradient(90deg, #2f8fd0 0 30%, #e6cf9c 30% 100%); border-radius: 4px; }
+.er-icone--carte-observation { background: radial-gradient(circle at 30% 35%, #b8683a 0 15%, transparent 17%), radial-gradient(circle at 68% 62%, #8a52b8 0 15%, transparent 17%), repeating-linear-gradient(90deg, #f3ead2 0 8px, #dccfa9 8px 9px); border-radius: 3px; }
+.pg-panneau { display: flex; flex-direction: column; align-items: stretch; gap: 6px; pointer-events: auto; }
+.pg-nom { font-size: 0.95rem; color: #0a2257; }
+.pg-nom small { font-weight: 500; color: #46567a; }
+.pg-question { font-size: 0.82rem; color: #2a3a5e; }
+.pg-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-bouton { flex: 1 1 auto; min-height: 40px; padding: 6px 10px; border-radius: 9px; border: 2px solid #c7d3e8; background: #fff; color: #0a2257; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.pg-bouton:hover { background: #eef4ff; }
+.pg-bouton:focus-visible, .pg-ligne:focus-visible { outline: 3px solid #1450c4; outline-offset: 2px; }
+.pg-bouton--relief { border-color: #b8683a; }
+.pg-bouton--eau { border-color: #2f8fd0; }
+.pg-bouton--vegetation { border-color: #4c9a3f; }
+.pg-bouton--humain { border-color: #8a52b8; }
+.pg-bouton.is-juste { background: #1f7a3d; border-color: #1f7a3d; color: #fff; }
+.pg-bouton.is-juste::after { content: ' ✓'; }
+.pg-bouton.is-faux { background: #fdecea; border-color: #c2372b; color: #8f1f15; }
+.pg-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pg-ligne { width: 100%; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; border: 1px solid #dfe7f3; background: #fff; color: #0a2257; text-align: left; font-size: 0.85rem; cursor: pointer; }
+.pg-ligne small { margin-left: auto; color: #46567a; }
+.pg-ligne.is-on { border-color: #1450c4; background: #eef4ff; }
+.pg-ligne:disabled { opacity: 0.6; cursor: default; }
+.pg-pastille { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #0a2257; background: #fff; font-weight: 700; font-size: 0.75rem; }
+.pg-pastille--relief { background: #b8683a; color: #fff; }
+.pg-pastille--eau { background: #2f8fd0; color: #fff; }
+.pg-pastille--vegetation { background: #4c9a3f; color: #fff; }
+.pg-pastille--humain { background: #8a52b8; color: #fff; }
+.pg-carte { margin: 0; width: 100%; }
+.pg-carte svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.pg-carte figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 2px; font-size: 0.82rem; color: #0a2257; }
+.pg-legende { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.pg-legende span { display: inline-flex; align-items: center; gap: 5px; }
+.pg-legende i { width: 12px; height: 12px; border-radius: 50%; }
+.pg-vue { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; padding: 92px 70px 100px 170px; }
+.pg-vue .pg-carte { max-width: 760px; }
+.pg-vue--deux .pg-carte { max-width: 460px; }
+@media (max-width: 899px) {
+  .pg-vue { padding: 62px 8px 96px; }
+  .lb-annonces .lb-annonce--info:not(:last-child) { display: none; }
+  .pg-vue--deux .pg-carte { max-width: 250px; }
+  .pg-bouton { padding: 5px 7px; font-size: 0.78rem; }
+}
 .er-icone--bac-erosion { background: linear-gradient(90deg, #4b4f58 0 25%, #b0653f 25% 50%, #e2c98f 50% 100%); clip-path: polygon(0 40%, 100% 20%, 100% 80%, 0 80%); }
 .er-icone--arrosoir { background: radial-gradient(circle at 50% 60%, #4f8fc0 0 38%, transparent 40%); }
 .er-icone--ventilateur { background: conic-gradient(#9aa4b8 0 20%, transparent 20% 33%, #9aa4b8 33% 53%, transparent 53% 66%, #9aa4b8 66% 86%, transparent 86%); border-radius: 50%; }
