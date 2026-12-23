@@ -1,14 +1,18 @@
 /**
- * Modèle « bandes de fractions » (Maths 5e, A3 : fractions).
- * Deux bandes A et B ; chaque unité est coupée en d parts égales, n parts sont coloriées : la bande
- * montre la fraction n/d. Gestes :
- * - couper chaque part en k : n/d devient (n×k)/(d×k), même longueur coloriée (fraction égale) ;
+ * Modèle « fractions » (Maths 5e, A3). Trois tables, un seul montage :
+ * - pain : deux tartines A et B (une unité = une demi-baguette) coupées en d parts égales, dont n
+ *   sont tartinées ; - gateau : les mêmes fractions montrées par des gâteaux ronds, que l'on peut
+ *   superposer ; - recette : les quantités pour n personnes sont n/12 des quantités de la recette.
+ * Gestes sur les parts :
+ * - couper chaque part en k : n/d devient (n×k)/(d×k), même quantité (fraction égale) ;
  * - regrouper les parts par k : possible seulement si k divise n et d (simplification) ;
  * - mettre bout à bout (somme) ou retirer (différence) : possible seulement quand les parts des deux
  *   bandes ont la même taille (même dénominateur).
  * Tout est calculé avec des entiers ; aucune valeur n'est préprogrammée.
  */
-export const VERSION_MODELE_FRACTIONS = '1.0.0';
+export const VERSION_MODELE_FRACTIONS = '2.0.0';
+
+export type Scene = 'pain' | 'gateau' | 'recette';
 
 export interface Frac {
   n: number;
@@ -16,6 +20,11 @@ export interface Frac {
 }
 export type Nom = 'a' | 'b';
 export interface Fractions {
+  scene: Scene;
+  /** Gâteaux : B posé en transparence sur A. */
+  superposer: boolean;
+  /** Recette : nombre de personnes à servir. */
+  personnes: number;
   a: Frac;
   b: Frac;
   resultat: (Frac & { op: '+' | '−' }) | null;
@@ -34,7 +43,7 @@ export const texteFrac = (f: Frac) => `${f.n}/${f.d}`;
 /** −1, 0 ou 1 : comparaison exacte par produits en croix. */
 export const comparer = (x: Frac, y: Frac) => Math.sign(x.n * y.d - y.n * x.d);
 
-export const fractionsDepart = (a: Frac = { n: 12, d: 18 }, b: Frac = { n: 3, d: 4 }): Fractions => ({ a, b, resultat: null, refus: null, active: 'a' });
+export const fractionsDepart = (a: Frac = { n: 12, d: 18 }, b: Frac = { n: 3, d: 4 }): Fractions => ({ scene: 'pain', superposer: false, personnes: 12, a, b, resultat: null, refus: null, active: 'a' });
 
 export function choisir(f: Fractions, nom: Nom, n: number, d: number): Fractions {
   const dd = Math.min(D_MAX, Math.max(1, Math.round(d) || 1));
@@ -55,9 +64,9 @@ export function regrouper(f: Fractions, nom: Nom, k: number): Fractions {
 }
 
 export function assembler(f: Fractions, op: '+' | '−'): Fractions {
-  if (f.a.d !== f.b.d) return { ...f, refus: 'Les parts des deux bandes n’ont pas la même taille : coupe-les d’abord pour avoir le même dénominateur.' };
+  if (f.a.d !== f.b.d) return { ...f, refus: 'Les parts de A et de B n’ont pas la même taille : coupe-les d’abord pour avoir le même dénominateur.' };
   const n = op === '+' ? f.a.n + f.b.n : f.a.n - f.b.n;
-  if (n < 0) return { ...f, refus: 'La bande B est plus longue que la bande A : on ne peut pas la retirer.' };
+  if (n < 0) return { ...f, refus: 'B est plus grand que A : on ne peut pas le retirer.' };
   if (n > UNITES_MAX * f.a.d * 2) return { ...f, refus: 'Résultat trop long pour la table.' };
   return { ...f, resultat: { n, d: f.a.d, op }, refus: null };
 }
@@ -69,3 +78,22 @@ export const encadrement = (x: Frac) => {
 };
 
 export const activer = (f: Fractions, nom: Nom): Fractions => ({ ...f, active: nom, refus: null });
+
+// ——— Recette ——————————————————————————————————————————————————————————————————————————————————
+
+/** Beignets pour 12 personnes ; quantités choisies pour des calculs exacts. */
+export const RECETTE = { personnes: 12, ingredients: [
+  { id: 'farine', nom: 'Farine', q: 600, unite: 'g' },
+  { id: 'sucre', nom: 'Sucre', q: 180, unite: 'g' },
+  { id: 'beurre', nom: 'Beurre', q: 120, unite: 'g' },
+  { id: 'lait', nom: 'Lait', q: 300, unite: 'mL' },
+] } as const;
+export const PERSONNES = [1, 24] as const;
+export const reglerPersonnes = (f: Fractions, p: number): Fractions => ({ ...f, personnes: Math.min(PERSONNES[1], Math.max(PERSONNES[0], Math.round(p) || 1)) });
+export const simplifier = (x: Frac): Frac => {
+  const g = pgcd(x.n, x.d) || 1;
+  return { n: x.n / g, d: x.d / g };
+};
+/** Fraction de la recette et quantités : (n × Q) : d. */
+export const part = (f: Pick<Fractions, 'personnes'>): Frac => ({ n: f.personnes, d: RECETTE.personnes });
+export const quantites = (f: Pick<Fractions, 'personnes'>) => RECETTE.ingredients.map((i) => ({ ...i, v: (i.q * f.personnes) / RECETTE.personnes }));

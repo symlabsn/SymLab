@@ -1001,8 +1001,10 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ Maths : bandes de fractions (5e, A3)
   ...(
     [
-      ['bandes-fractions', 'Bandes de fractions', 'Bandes', 'Deux réglettes A et B : l’unité est coupée en parts égales, certaines parts sont coloriées.', 'Représenter, comparer et additionner des fractions.', 'Au plus 60 parts par unité et deux unités par bande.', ['Choisis la bande A ou B, puis coupe ou regroupe ses parts. Mets les bandes bout à bout quand leurs parts ont la même taille.']],
-      ['cutter-fractions', 'Cutter à parts', 'Cutter', 'Coupe chaque part d’une bande en 2, 3, 4 ou 5, ou regroupe les parts par paquets.', 'Obtenir une fraction égale (même longueur coloriée) ou la simplifier.', 'Regrouper par k n’est possible que si k divise le numérateur et le dénominateur.', ['« Couper en k » multiplie numérateur et dénominateur par k ; « Regrouper par k » les divise par k.']],
+      ['bandes-fractions', 'Tartines A et B', 'Tartines', 'Deux demi-baguettes : l’unité est coupée en parts égales, certaines parts sont tartinées.', 'Représenter, comparer et additionner des fractions.', 'Au plus 60 parts par unité et deux unités par tartine.', ['Choisis A ou B, puis coupe ou regroupe ses parts. Mets-les bout à bout quand leurs parts ont la même taille.']],
+      ['cutter-fractions', 'Couteau à pain', 'Couteau', 'Coupe chaque part de A ou de B en 2, 3, 4 ou 5, ou regroupe les parts par paquets.', 'Obtenir une fraction égale (même quantité) ou la simplifier.', 'Regrouper par k n’est possible que si k divise le numérateur et le dénominateur.', ['« Couper en k » multiplie numérateur et dénominateur par k ; « Regrouper par k » les divise par k.']],
+      ['gateaux-ronds', 'Gâteaux ronds', 'Gâteaux', 'Les fractions A et B montrées par des parts de gâteau rond.', 'Comparer deux fractions en superposant les disques.', 'Un gâteau entier représente une unité.', ['Appuie sur « Superposer » : ce qui dépasse montre la plus grande fraction.']],
+      ['recette-beignets', 'Recette de beignets', 'Recette', 'Les ingrédients d’une recette prévue pour 12 personnes, pesés ou mesurés.', 'Prendre une fraction d’une quantité.', 'De 1 à 24 personnes ; recette simplifiée.', ['Change le nombre de personnes et regarde la balance et le verre gradué.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
     id,
