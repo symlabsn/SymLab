@@ -1218,3 +1218,39 @@
 @media (prefers-reduced-motion: reduce) { .an2-coeur { animation: none; } }
 .gm-plan-graine { width: 100%; height: 100%; display: grid; place-items: center; background: #34475c; padding: 24px 12px; }
 .gm-plan-graine .gm-graine { max-width: 620px; background: #f7faff; border-radius: 14px; }
+
+/* ——— Figures mobiles (Maths 5e) ——— */
+.sv-etiquette.fg-mesure { background: #0a2257; color: #fff; border-color: transparent; font-size: 12px; }
+.sv-etiquette.fg-angle { background: #fff7df; border-color: #f5b000; font-size: 12px; }
+.sv-etiquette.fg-diagonale { background: #fff; border-color: #c2255c; font-size: 11.5px; }
+.sv-etiquette.fg-point { background: #fff; border-color: #0a2257; font-weight: 800; padding: 1px 6px; }
+.sv-etiquette.fg-aire { background: #17823b; color: #fff; border-color: transparent; }
+.fg-nature .cu-frise-texte { white-space: normal; }
+.fg-table td span { display: inline-block; margin: 0 10px 2px 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fg-champs { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.fg-champs .gf-angle-cible span:first-child { min-width: 62px; }
+.fg-proprietes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fg-proprietes li { display: flex; flex-direction: column; gap: 5px; padding: 7px 9px; border-radius: 10px; background: #fff; border: 1px solid #dbe4f1; font-weight: 600; }
+.fg-proprietes li.is-juste { border-color: #1f9d4c; }
+.fg-proprietes li.is-faux { border-color: #d98900; }
+.fg-proprietes small { display: block; font-weight: 600; color: #51607a; font-size: 0.75rem; }
+.fg2 { width: 100%; height: 100%; display: grid; place-items: center; background: #e9eef5; padding: 4px; box-sizing: border-box; }
+.fg2-svg { width: 100%; height: 100%; touch-action: none; }
+.fg2-poignee { cursor: grab; outline: none; }
+.fg2-poignee:focus-visible circle:first-child, .fg2-poignee.is-on circle:first-child { fill: rgba(245, 176, 0, 0.35); }
+.fg2-lettre { font: 800 0.62px/1 system-ui, sans-serif; fill: #fff; pointer-events: none; }
+.fg2-mesure, .fg2-angle, .fg2-aire, .fg2-point { font: 700 0.56px/1 system-ui, sans-serif; fill: #0a2257; paint-order: stroke; stroke: #fff; stroke-width: 0.16px; pointer-events: none; }
+.fg2-angle { fill: #7a4b00; }
+.fg2-aire { fill: #17823b; font-size: 0.72px; }
+.fg2-cote { stroke: transparent; stroke-width: 0.7; cursor: pointer; }
+.fg2-cote.is-on, .fg2-cote:hover { stroke: rgba(245, 176, 0, 0.45); }
+.fg2-calque { transition: transform 1.8s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .fg2-calque { transition: none; } }
+.fg-icone--planche-aimantee { background: linear-gradient(#cfe0f4 1px, transparent 1px) 0 0 / 6px 6px, linear-gradient(90deg, #cfe0f4 1px, #fff 1px) 0 0 / 6px 6px; border: 2px solid #7a4f2c; box-sizing: border-box; }
+.fg-icone--regle { background: repeating-linear-gradient(90deg, #6b4e00 0 1px, transparent 1px 4px) 0 7px / 100% 5px no-repeat, linear-gradient(#f3d27a, #f3d27a) 0 7px / 100% 13px no-repeat, #3a4658; }
+.fg-icone--rapporteur { background: radial-gradient(circle at 50% 78%, transparent 0 4px, #bfdcf5 5px 12px, transparent 13px), #3a4658; clip-path: inset(0 round 7px); }
+.fg-icone--compas { background: linear-gradient(68deg, transparent 47%, #d8dee6 47% 53%, transparent 53%), linear-gradient(112deg, transparent 47%, #d8dee6 47% 53%, transparent 53%), #3a4658; }
+.fg-icone--fils-laine { background: linear-gradient(45deg, transparent 46%, #e0528d 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #3fbf6b 46% 54%, transparent 54%), #3a4658; }
+.fg-icone--calque-transparent { background: linear-gradient(135deg, transparent 30%, rgba(245, 176, 0, 0.8) 30% 70%, transparent 70%), #3a4658; }
+.fg-icone--objet-reel { background: conic-gradient(from 135deg at 50% 25%, #d2603a 90deg, transparent 0) 0 3px / 100% 11px no-repeat, linear-gradient(#ead9b6, #ead9b6) 5px 14px / 16px 9px no-repeat, #3a4658; }
+@media (max-width: 899px) { .sv-etiquette.fg-mesure, .sv-etiquette.fg-angle, .sv-etiquette.fg-diagonale { font-size: 10.5px; padding: 1px 5px; } }

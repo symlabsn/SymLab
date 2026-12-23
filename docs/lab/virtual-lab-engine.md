@@ -53,6 +53,13 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `alignement-6e` | 6e | Maths G1 Introduction à la géométrie | constructions-geometriques 1.1.0 | brouillon |
 | `pave-droit-6e` | 6e | Maths G8 Géométrie dans l’espace | pave-droit 1.0.0 | brouillon |
 | `aires-6e` | 6e | Maths G7 Aires | aires-quadrillage 1.0.0 | brouillon |
+| `symetrie-centrale-5e` | 5e | Maths G1 Symétrie centrale | figures-mobiles 1.0.0 | brouillon |
+| `parallelogramme-5e` | 5e | Maths G3 Parallélogramme | figures-mobiles 1.0.0 | brouillon |
+| `triangles-5e` | 5e | Maths G4 Triangles | figures-mobiles 1.0.0 | brouillon |
+| `trapeze-5e` | 5e | Maths G5 Trapèze | figures-mobiles 1.0.0 | brouillon |
+| `rectangle-5e` | 5e | Maths G6 Rectangle | figures-mobiles 1.0.0 | brouillon |
+| `losange-5e` | 5e | Maths G7 Losange | figures-mobiles 1.0.0 | brouillon |
+| `carre-5e` | 5e | Maths G8 Carré | figures-mobiles 1.0.0 | brouillon |
 | `globe-6e` | 6e | Maths G9 Repérage sur la sphère | globe-terrestre 1.0.0 | brouillon |
 | `decimaux-6e` | 6e | Maths A1 Nombres décimaux | blocs-decimaux 1.0.0 | brouillon |
 | `addition-decimaux-6e` | 6e | Maths A2 Addition | blocs-decimaux 1.0.0 | brouillon |

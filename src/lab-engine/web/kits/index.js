@@ -25,6 +25,7 @@ const CHARGEURS = {
   germination: () => import('./germination'),
   'quartier-sante': () => import('./quartier'),
   'maquette-erosion': () => import('./erosion'),
+  'figures-mobiles': () => import('./figures'),
 };
 
 const promesses = new Map();

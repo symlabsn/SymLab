@@ -481,6 +481,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: null, vue2d: GEO_2D },
     modele: 'constructions-geometriques',
   },
+  // ------------------------------------------------------------------ Maths : figures mobiles (5e)
+  ...(
+    [
+      ['planche-aimantee', 'Planche aimantée quadrillée', 'Planche', 'Tableau blanc quadrillé en centimètres, aimants à lettre et élastiques.', 'Déplacer les sommets d’une figure et voir ce qui change.', 'Planche de 22 cm sur 14 cm ; aimants calés tous les demi-centimètres.', ['Fais glisser un aimant : les autres sommets suivent pour que la figure garde sa nature.', 'Touche un côté pour poser la règle, un aimant pour poser le rapporteur.']],
+      ['fils-laine', 'Fils de laine', 'Fils', 'Deux fils de couleur tendus entre les sommets opposés.', 'Matérialiser les diagonales et leur point de rencontre.', 'Les fils sont supposés parfaitement tendus.', ['Compare les longueurs des deux fils et la position de leur point de rencontre.']],
+      ['calque-transparent', 'Calque transparent', 'Calque', 'Feuille transparente qui porte la figure et pivote autour d’une pointe.', 'Faire faire un demi-tour à la figure.', 'Le calque tourne exactement de 180°.', ['Place A′, trace l’image, puis touche « Demi-tour ».']],
+      ['objet-reel', 'Objet réel de même forme', 'Objet réel', 'Balançoire, digue, enclos, cric, carrelage, charpente ou tissu, aux dimensions de ta figure.', 'Reconnaître la figure dans la vie courante.', 'Objets simplifiés, à l’échelle indiquée.', ['Change la figure sur la planche, puis reviens voir l’objet.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Géométrie · figures mobiles',
+    description,
+    fonction,
+    proprietes: [],
+    unites: ['cm', '°'],
+    limites,
+    interactions: ['déplacer', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « figures mobiles » (src/lab-engine/models/figures).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/figures/Scene3D.jsx', vue2d: 'src/lab-engine/web/figures/Vue2D.jsx' },
+    modele: 'figures-mobiles',
+  })),
   // ------------------------------------------------------------------ Maths : solides (6e)
   ...(
     [
