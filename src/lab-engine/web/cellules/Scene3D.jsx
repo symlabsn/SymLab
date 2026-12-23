@@ -1,133 +1,173 @@
 'use client';
-// Microscope optique en 3D : pied, potence, platine qui monte avec la vis de mise au point,
-// revolver à trois objectifs (l'objectif choisi est dans l'axe), lampe, lame posée ; à côté, ce
-// que l'on voit dans l'oculaire.
-import { Canvas, useThree } from '@react-three/fiber';
-import { Html, OrbitControls } from '@react-three/drei';
-import { useEffect } from 'react';
-import * as THREE from 'three';
+// Paillasse du microscope en 3D : microscope d'école (platine qui monte avec la vis, revolver qui
+// tourne), boîte de lames, flacon de bleu de méthylène, et maquette de cellule sur son socle
+// (végétale ou animale entaillée, à annoter ; ou cellule de racine qui se divise étape par
+// étape). À droite : le panneau d'observation (ce que l'on voit dans l'oculaire, en direct).
+import { Html } from '@react-three/drei';
+import { useMemo } from 'react';
 import { useStore } from 'zustand';
-import { OBJECTIFS } from '@/lab-engine/models/cellules/modele';
-import Champ from './Champ';
+import * as C from '@/lab-engine/models/cellules/modele';
+import { Etiquette, Interactif, Laboratoire, SceneSVT } from '../svt3d/Ambiance';
+import { ANCRES, MaquetteAnimale, MaquetteDivision, MaquetteVegetale } from '../svt3d/cellule';
+import { BoiteLames, Microscope } from '../svt3d/microscope';
+import { Geranium } from '../svt3d/plantes';
+import { Becher, FlaconCompteGouttes, TubeEssai } from '../svt3d/verrerie';
+import Observation from './Observation';
 
-const DIRECTION = new THREE.Vector3(0.6, 0.35, 1).normalize();
-const GRIS = '#dfe4ee';
-const NOIR = '#22293a';
+const POS_MICRO = [-0.15, 0, 0.0];
+const POS_MAQUETTE = [1.35, 0, 0.05];
 
-function Microscope({ m }) {
-  const yPlatine = 1.05 + m.vis * 0.004;
-  const rot = { 4: 0, 10: (2 * Math.PI) / 3, 40: (4 * Math.PI) / 3 }[m.objectif];
+/** Repère numéroté d'une structure de maquette, avec la palette d'étiquettes quand il est ouvert. */
+function Repere({ q, structure, numero, m, ouvert, actions }) {
+  const e = m.annotations[q][structure];
+  const juste = C.annotationJuste(m, q, structure);
   return (
-    <group position={[-0.7, 0, 0]}>
-      <mesh position={[0, 0.08, 0]}>
-        <boxGeometry args={[1.3, 0.16, 1]} />
-        <meshStandardMaterial color={GRIS} />
-      </mesh>
-      <mesh position={[0, 0.45, 0]}>
-        <cylinderGeometry args={[0.12, 0.14, 0.12, 20]} />
-        <meshStandardMaterial color="#fff6c2" emissive="#ffe680" emissiveIntensity={m.prep ? 0.9 : 0.3} />
-      </mesh>
-      <mesh position={[-0.45, 1.05, 0]}>
-        <boxGeometry args={[0.22, 1.8, 0.3]} />
-        <meshStandardMaterial color={GRIS} />
-      </mesh>
-      {[-1, 1].map((q) => (
-        <mesh key={q} position={[-0.45, 0.75, q * 0.2]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.13, 0.13, 0.08, 20]} />
-          <meshStandardMaterial color={NOIR} />
-        </mesh>
-      ))}
-      <mesh position={[0.05, yPlatine, 0]}>
-        <boxGeometry args={[0.9, 0.06, 0.8]} />
-        <meshStandardMaterial color={NOIR} />
-      </mesh>
-      {m.prep && (
-        <mesh position={[0.05, yPlatine + 0.04, 0]}>
-          <boxGeometry args={[0.7, 0.015, 0.24]} />
-          <meshStandardMaterial color={m.colorant ? '#9db7e8' : '#e9f3f7'} transparent opacity={0.85} />
-        </mesh>
-      )}
-      <mesh position={[-0.2, 2.05, 0]} rotation={[0, 0, -0.5]}>
-        <boxGeometry args={[0.3, 0.7, 0.3]} />
-        <meshStandardMaterial color={GRIS} />
-      </mesh>
-      <group position={[0.05, 1.7, 0]} rotation={[0, rot, 0]}>
-        <mesh>
-          <cylinderGeometry args={[0.28, 0.32, 0.1, 24]} />
-          <meshStandardMaterial color={GRIS} />
-        </mesh>
-        {OBJECTIFS.map((o, i) => {
-          const a = (i * 2 * Math.PI) / 3;
-          const L = 0.18 + i * 0.07;
-          return (
-            <mesh key={o} position={[Math.sin(a) * 0.16, -0.05 - L / 2, Math.cos(a) * 0.16]}>
-              <cylinderGeometry args={[0.05, 0.06, L, 14]} />
-              <meshStandardMaterial color={o === m.objectif ? '#1d4fa8' : '#9aa4b8'} />
-            </mesh>
-          );
-        })}
+    <Html position={ANCRES[q][structure]} center zIndexRange={[30, 0]} className="cm-repere-ancre">
+      <div className={`cm-repere${juste === true ? ' is-juste' : juste === false ? ' is-faux' : ''}${ouvert ? ' is-ouvert' : ''}`}>
+        <button type="button" className="cm-repere-num" data-repere={`${q}-${structure}`} onClick={() => actions.ouvrirRepere(ouvert ? null : `${q}-${structure}`)} aria-label={`Structure ${numero}${e ? ` : ${C.NOM_ETIQUETTE[e]}` : ''}`}>
+          {numero}
+        </button>
+        {e && <span className="cm-repere-nom">{C.NOM_ETIQUETTE[e]}</span>}
+        {ouvert && (
+          <div className="cm-palette" role="group" aria-label={`Étiquette de la structure ${numero}`}>
+            {C.ETIQUETTES.map((x) => (
+              <button key={x} type="button" className={e === x ? 'is-on' : ''} onClick={() => actions.annoter(q, structure, x)}>
+                {C.NOM_ETIQUETTE[x]}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </Html>
+  );
+}
+
+function Reperes({ q, m, actions, ouvert }) {
+  return C.STRUCTURES[q].map((s, i) => <Repere key={s} q={q} structure={s} numero={i + 1} m={m} ouvert={ouvert === `${q}-${s}`} actions={actions} />);
+}
+
+/** Maquette posée sur la paillasse selon le choix (végétale, animale, division). */
+function Maquette({ m, actions, ouvert, surligne }) {
+  if (m.maquette === 'division') {
+    const e = C.ETAPES_DIVISION[m.etape];
+    return (
+      <group position={POS_MAQUETTE}>
+        <Interactif onSelect={() => actions.voir('maquette-cellule')} nom="Maquette : division" rayon={0.16} halo={false}>
+          <MaquetteDivision etape={m.etape} />
+        </Interactif>
+        <Etiquette position={[0, 0.46, 0]} variante="cm-etape3d">
+          Étape {m.etape + 1} / {C.ETAPES_DIVISION.length} · {e.nom}
+        </Etiquette>
+        {m.etape >= 1 && m.etape <= 3 && (
+          <Etiquette position={[0.12, 0.31, 0.06]} variante="cm-tag">
+            chromosome
+          </Etiquette>
+        )}
+        {m.etape >= 4 && (
+          <Etiquette position={[0.0, 0.16, 0.1]} variante="cm-tag">
+            nouvelle paroi
+          </Etiquette>
+        )}
       </group>
-      <mesh position={[0.05, 2.15, 0]}>
-        <cylinderGeometry args={[0.1, 0.1, 0.8, 20]} />
-        <meshStandardMaterial color={GRIS} />
-      </mesh>
-      <mesh position={[0.05, 2.62, 0]}>
-        <cylinderGeometry args={[0.08, 0.08, 0.18, 20]} />
-        <meshStandardMaterial color={NOIR} />
-      </mesh>
+    );
+  }
+  const Comp = m.maquette === 'vegetale' ? MaquetteVegetale : MaquetteAnimale;
+  return (
+    <group position={POS_MAQUETTE} rotation={[0, m.maquette === 'vegetale' ? -0.35 : -0.2, 0]}>
+      <Interactif onSelect={() => actions.voir('maquette-cellule')} nom={C.NOM_MAQUETTE[m.maquette]} rayon={0.17} halo={false}>
+        <Comp surligne={surligne}>
+          <Reperes q={m.maquette} m={m} actions={actions} ouvert={ouvert} />
+        </Comp>
+      </Interactif>
     </group>
   );
 }
 
-function Contenu({ store, api }) {
-  const m = useStore(store, (s) => s.montage);
-  const { camera, controls, invalidate, size } = useThree();
-  useEffect(() => {
-    const aspect = size.width / Math.max(1, size.height);
-    const recentrer = () => {
-      const t = Math.tan((20 * Math.PI) / 180);
-      const d = Math.max(6, 2.2 / (t * aspect), 1.8 / t);
-      camera.position.copy(DIRECTION.clone().multiplyScalar(d).add(new THREE.Vector3(0.3, 1.4, 0)));
-      controls?.target.set(0.3, 1.4, 0);
-      controls?.update();
-      invalidate();
-    };
-    if (api)
-      api.current = {
-        zoom: (q) => {
-          const t = controls?.target ?? new THREE.Vector3();
-          const d = camera.position.clone().sub(t).multiplyScalar(q);
-          camera.position.copy(t.clone().add(d.setLength(Math.min(30, Math.max(1.5, d.length())))));
-          controls?.update();
-          invalidate();
-        },
-        recentrer,
-      };
-    recentrer();
-  }, [api, camera, controls, invalidate, size.width, size.height]);
-  useEffect(() => invalidate(), [m, invalidate]);
+/** Verrerie et plante autour du microscope : un vrai plan de travail. */
+function Decor() {
   return (
-    <>
-      <hemisphereLight args={['#ffffff', '#c9b48a', 1.05]} />
-      <directionalLight position={[3, 8, 5]} intensity={0.8} />
-      <mesh position={[0, -0.03, 0]}>
-        <boxGeometry args={[4.4, 0.06, 2.2]} />
-        <meshStandardMaterial color="#e6dcc4" />
-      </mesh>
-      <Microscope m={m} />
-      <Html position={[1.35, 1.75, 0]} center zIndexRange={[20, 0]} className="cm-oculaire3d">
-        <Champ m={m} className="cm-champ cm-champ--petit" reticule={false} />
-        <span>Dans l’oculaire</span>
-      </Html>
-      <OrbitControls makeDefault enableDamping={false} minDistance={1.5} maxDistance={30} maxPolarAngle={1.5} />
-    </>
+    <group>
+      <group position={[-0.56, 0, -0.34]} scale={1.15}>
+        <Geranium turgescence={1} />
+      </group>
+      <Becher position={[0.62, 0, -0.26]} remplissage={0.5} couleur="#8fd06a" opaciteLiquide={0.55} />
+      <Becher position={[0.74, 0, -0.16]} rayon={0.028} hauteur={0.075} remplissage={0.62} couleur="#3f8fe6" opaciteLiquide={0.6} />
+      <group position={[0.56, 0, -0.42]}>
+        {['#e2574c', '#f0a63c', '#4fb3a5', '#5b7be0'].map((c, i) => (
+          <TubeEssai key={c} position={[i * 0.032, 0.012, 0]} couleur={c} remplissage={0.35 + ((i * 7) % 4) * 0.1} opaciteLiquide={0.7} />
+        ))}
+        <mesh position={[0.048, 0.062, 0]} castShadow>
+          <boxGeometry args={[0.14, 0.006, 0.04]} />
+          <meshStandardMaterial color="#f2f5f9" roughness={0.4} />
+        </mesh>
+        <mesh position={[0.048, 0.006, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.14, 0.012, 0.05]} />
+          <meshStandardMaterial color="#f2f5f9" roughness={0.4} />
+        </mesh>
+        {[-0.022, 0.118].map((x) => (
+          <mesh key={x} position={[x, 0.034, 0]} castShadow>
+            <boxGeometry args={[0.006, 0.062, 0.04]} />
+            <meshStandardMaterial color="#f2f5f9" roughness={0.4} />
+          </mesh>
+        ))}
+      </group>
+    </group>
   );
 }
 
-export default function Scene3D({ store, api }) {
+export default function Scene3D({ store, actions, api }) {
+  const m = useStore(store, (s) => s.montage);
+  const ouvert = useStore(store, (s) => s.extra?.repere ?? null);
+  const station = useStore(store, (s) => s.extra?.station ?? 'microscope');
+  // Vue d'ensemble : le microscope au premier plan, dans la partie laissée libre par le panneau
+  // d'observation ; ou la maquette seule.
+  const cadrage = useMemo(
+    () => (aspect) => {
+      const large = aspect > 1.05;
+      if (station === 'maquette') {
+        const d = Math.max(0.66, 0.6 / aspect);
+        return { position: [POS_MAQUETTE[0] + 0.06, 0.26 + d * 0.42, POS_MAQUETTE[2] + d], cible: [POS_MAQUETTE[0], 0.24, POS_MAQUETTE[2]] };
+      }
+      const d = large ? 0.92 : Math.max(0.86, 0.52 / aspect);
+      const cx = large ? POS_MICRO[0] + 0.1 * aspect : POS_MICRO[0] + 0.03;
+      return { position: [cx, 0.2 + d * 0.22, d], cible: [cx, large ? 0.205 : 0.2, 0] };
+    },
+    [station],
+  );
+  const surligne = ouvert ? ouvert.split('-')[1] : null;
   return (
-    <Canvas frameloop="demand" dpr={[1, 1.75]} camera={{ position: [2, 3, 6], fov: 40, near: 0.05, far: 100 }} gl={{ antialias: true, alpha: true }} aria-label="Microscope optique en 3D">
-      <Contenu store={store} api={api} />
-    </Canvas>
+    <div className="cm-paillasse" data-station={station}>
+      <SceneSVT api={api} cadrage={cadrage} label="Laboratoire en 3D : microscope optique, lames et maquette de cellule" fov={34} controles={{ min: 0.18, max: 2.4, polaire: 1.5 }} distanceVise={0.6}>
+        <Laboratoire table={[3.8, 1.3]} plateau="verre" moderne etendueOmbres={1.1} soleil={[-0.5, 0.85, 0.5]} />
+        <group position={POS_MICRO} rotation={[0, 0.85, 0]}>
+          <Interactif onSelect={() => actions.voir('microscope')} nom="Microscope optique" rayon={0.16} halo={false} hauteurNom={0.42}>
+            <Microscope vis={m.vis} objectif={m.objectif} prep={m.prep} nomPrep={m.prep ? C.COURT_PREPARATION[m.prep] : ''} colorant={m.colorant} huile={m.huile} lampe={m.lumiere} centre={[m.cx / 1000, m.cy / 1000]} onObjectif={(g) => actions.objectif(g)} onOculaire={() => actions.oculaire(true)} />
+          </Interactif>
+        </group>
+        <group position={[-0.37, 0, 0.0]} rotation={[0, 0.5, 0]}>
+          <Interactif onSelect={() => actions.voir('lames')} nom="Boîte de lames" rayon={0.08} halo={false} hauteurNom={0.08}>
+            <BoiteLames preps={C.PREPARATIONS} prep={m.prep} noms={C.COURT_PREPARATION} onChoisir={(p) => actions.placer(p)} />
+          </Interactif>
+        </group>
+        <group position={[0.03, 0, 0.06]}>
+          <Interactif onSelect={() => actions.colorer()} nom="Bleu de méthylène" rayon={0.04} halo={false} hauteurNom={0.14}>
+            <FlaconCompteGouttes etiquette="Bleu de méthylène" teinte="#1d3f9c" />
+          </Interactif>
+        </group>
+        <Decor />
+        <Maquette m={m} actions={actions} ouvert={ouvert} surligne={surligne} />
+      </SceneSVT>
+      <div className="cm-stations" role="radiogroup" aria-label="Poste de travail">
+        {[
+          ['microscope', 'Microscope'],
+          ['maquette', 'Maquettes'],
+        ].map(([id, label]) => (
+          <button key={id} type="button" role="radio" aria-checked={station === id} className={station === id ? 'is-on' : ''} data-station-choix={id} onClick={() => actions.station(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <Observation store={store} actions={actions} />
+    </div>
   );
 }

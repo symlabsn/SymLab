@@ -234,7 +234,7 @@ describe('sculpture par champs de distance', () => {
     let z = 0.004;
     while (s.d(-0.0016, 0.0058, z) > 0 && z > 0) z -= 0.0001;
     expect(z).toBeLessThan(0.0015);
-    for (const [c, r] of YEUX) for (const sg of [1, -1]) expect(s.d(c[0], c[1], c[2] * sg)).toBeLessThan(-r * 0.5);
+    for (const [c, r] of YEUX as [number[], number][]) for (const sg of [1, -1]) expect(s.d(c[0], c[1], c[2] * sg)).toBeLessThan(-r * 0.5);
     for (const p of PATTES)
       for (const sg of [1, -1]) {
         const a = articulations(p, sg);

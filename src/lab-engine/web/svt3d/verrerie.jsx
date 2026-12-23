@@ -206,9 +206,12 @@ export function FlaconCompteGouttes({ etiquette = 'Eau iodée', teinte = '#5a2d0
     g.lineWidth = 6;
     g.strokeRect(6, 6, 244, 116);
     g.fillStyle = '#10233f';
-    g.font = 'bold 34px system-ui, sans-serif';
     g.textAlign = 'center';
-    g.fillText(etiquette, 128, 74);
+    // Une étiquette longue s'écrit sur deux lignes.
+    const mots = etiquette.split(' ');
+    const lignes = etiquette.length > 12 ? [mots.slice(0, -1).join(' '), mots.at(-1)] : [etiquette];
+    g.font = `bold ${lignes.length > 1 ? 32 : 34}px system-ui, sans-serif`;
+    lignes.forEach((l, i) => g.fillText(l, 128, lignes.length > 1 ? 58 + i * 36 : 74, 215));
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;

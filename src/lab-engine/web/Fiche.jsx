@@ -2,6 +2,7 @@
 // Laboratory Report Generator (vue) : la fiche de TP remplie par l'élève, en 20 rubriques,
 // imprimable (« Enregistrer en PDF » du navigateur), enregistrée dans « Mes rapports » sur
 // l'appareil. L'envoi à l'enseignant attend le serveur de SymLab (en préparation).
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Check, Printer, Save, Send } from 'lucide-react';
@@ -14,6 +15,7 @@ import useMonte from '@/components/useMonte';
 import './labo.css';
 import './fiche-tp.css';
 
+const PhotosRapport = dynamic(() => import('./cellules/Photo').then((m) => m.PhotosRapport), { ssr: false });
 const ETATS = { juste: 'Juste', fausse: 'À revoir', 'en-attente': 'Mesures insuffisantes', 'sans-reponse': 'Sans réponse' };
 
 function Rubrique({ n, titre, children }) {
@@ -195,6 +197,7 @@ export function FicheRapport({ r }) {
       </Rubrique>
       <Rubrique n={12} titre="Observations">
         {r.observations.length ? <Liste items={r.observations} /> : <p className="ft-vide">Aucune observation notée.</p>}
+        {r.photos?.length > 0 && <PhotosRapport captures={r.photos} />}
       </Rubrique>
       <Rubrique n={13} titre="Tableau de mesures">
         {m.lignes.length ? (
