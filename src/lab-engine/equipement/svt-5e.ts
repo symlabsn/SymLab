@@ -41,6 +41,18 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['tableau-adaptation', 'Tableau d’adaptation', 'Tableau', 'Six animaux à relier à un régime, un outil et un mouvement.', 'Résumer les observations.', 'La couleur d’une case dit si elle est juste.', ['Ouvre les réglages et choisis dans chaque liste.', 'Une ligne juste devient verte.']],
     ],
   },
+  {
+    dossier: 'nutrition',
+    modele: 'nutrition',
+    categorie: 'SVT · besoins de l’organisme',
+    lignes: [
+      ['coffret-reactifs', 'Coffret de réactifs', 'Réactifs', 'Eau iodée, liqueur de Fehling, réactif du biuret, nitrate d’argent, papier filtre, plaque chauffante et neuf échantillons.', 'Reconnaître l’amidon, les sucres réducteurs, les protides, les chlorures et les lipides.', 'Un test dit si un constituant est présent, pas combien il y en a.', ['Choisis un échantillon, puis touche un flacon ou le papier.', 'Observe, compare avec l’eau distillée, puis note + ou −.']],
+      ['repas-du-jour', 'Natte du repas', 'Repas', 'Dix-huit aliments courants rangés par famille, à servir dans un plat commun, pour quatre repas.', 'Composer une ration et lire ses apports.', 'Portions et compositions arrondies ; quatre portions au plus du même aliment par repas.', ['Touche un aliment pour ajouter une portion.', 'Touche ce qui est servi pour retirer une portion.']],
+      ['personnages-fictifs', 'Personnages fictifs', 'Personnages', 'Modou, 12 ans ; Ibra, maçon de 32 ans ; Mame Coumba, 70 ans. Chacun a trois niveaux d’activité.', 'Comparer les besoins selon l’âge et l’activité.', 'Personnages inventés ; leurs besoins ne servent pas à juger une vraie personne.', ['Choisis un personnage et son activité.', 'Regarde les jauges changer pour le même menu.']],
+      ['tableau-nutrition', 'Tableau nutritionnel', 'Tableau', 'Glucides, lipides, protides, calcium, fer, vitamines A et C pour 100 g de chaque aliment.', 'Chercher l’aliment riche en un nutriment qui manque.', 'Valeurs moyennes arrondies : elles changent avec la variété et la cuisson.', ['Ouvre les réglages du poste « Repas », puis « Tableau nutritionnel ».', 'Cherche la plus grande valeur dans la colonne du nutriment qui manque.']],
+      ['loupe-organes', 'Corps transparent et loupe', 'Loupe', 'Un corps transparent et une grande loupe sur le sang, un os, la thyroïde, l’œil, les gencives, un muscle, une dent, une artère.', 'Voir ce qu’un manque ou un excès durable change dans un organe.', 'Effets accélérés et simplifiés ; ces maladies ont aussi d’autres causes.', ['Choisis un manque ou un excès, puis « Le temps passe ».', 'Choisis ensuite ce qu’il faut changer dans les repas.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

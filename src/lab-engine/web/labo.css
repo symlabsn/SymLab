@@ -1327,6 +1327,11 @@
 .fg-icone--cranes-animaux { background: repeating-linear-gradient(90deg, #fffdf5 0 5px, #a9987a 5px 6px) 60% 46% / 24px 6px no-repeat, repeating-linear-gradient(90deg, #fffdf5 0 5px, #a9987a 5px 6px) 60% 64% / 24px 5px no-repeat, linear-gradient(#7d1f1c, #7d1f1c) 55% 55% / 28px 9px no-repeat, radial-gradient(ellipse at 45% 50%, #e8d9b4 0 62%, transparent 63%), #8a6a42; }
 .fg-icone--aliments-varies { background: repeating-linear-gradient(100deg, #6f9a2f 0 2px, #a5c04a 2px 4px) 12% 24% / 14px 17px no-repeat, radial-gradient(circle at 74% 32%, #b3352a 0 8px, transparent 8.5px), radial-gradient(circle at 34% 78%, #e0b23c 0 3px, transparent 3.5px), radial-gradient(circle at 52% 82%, #e0b23c 0 3px, transparent 3.5px), radial-gradient(circle at 44% 68%, #d09a2a 0 3px, transparent 3.5px), #f4ecdc; }
 .fg-icone--maquettes-digestives { background: radial-gradient(ellipse at 34% 38%, #d56f5d 0 9px, transparent 9.5px), radial-gradient(circle at 60% 66%, transparent 0 5px, #e79a86 5.5px 8.5px, transparent 9px), radial-gradient(circle at 76% 62%, transparent 0 3px, #e79a86 3.5px 6.5px, transparent 7px), linear-gradient(#dbe9fb, #b3cdf0); }
+.fg-icone--coffret-reactifs { background: linear-gradient(#1c1a45, #1c1a45) 20% 78% / 7px 17px no-repeat, linear-gradient(#b4452a, #b4452a) 50% 78% / 7px 17px no-repeat, linear-gradient(#7b3fa3, #7b3fa3) 80% 78% / 7px 17px no-repeat, repeating-linear-gradient(90deg, transparent 0 5px, #9db4c7 5px 6px, transparent 6px 12px), #eef5fa; }
+.fg-icone--repas-du-jour { background: radial-gradient(circle at 36% 42%, #fdfaf0 0 6px, transparent 6.5px), radial-gradient(circle at 63% 40%, #d5271c 0 4.5px, transparent 5px), radial-gradient(ellipse at 52% 64%, #c98a4e 0 6px, transparent 6.5px), radial-gradient(circle at 50% 50%, #f4f5f2 0 14px, #1f55a5 14.5px 16px, transparent 16.5px), #d8b67a; }
+.fg-icone--personnages-fictifs { background: radial-gradient(circle at 26% 40%, #6b432c 0 4px, transparent 4.5px), radial-gradient(circle at 52% 28%, #5a3622 0 5px, transparent 5.5px), radial-gradient(circle at 79% 38%, #7a4d33 0 4.5px, transparent 5px), linear-gradient(#2f7fe0, #2f7fe0) 18% 92% / 10px 15px no-repeat, linear-gradient(#e0a21c, #e0a21c) 51% 100% / 12px 20px no-repeat, linear-gradient(#a8327a, #a8327a) 86% 96% / 11px 17px no-repeat, #eef3ea; }
+.fg-icone--tableau-nutrition { background: linear-gradient(#0a2257, #0a2257) 0 0 / 100% 7px no-repeat, repeating-linear-gradient(90deg, transparent 0 11px, #b9c7de 11px 12px), repeating-linear-gradient(#fff 0 6px, #dfe7f3 6px 7px); }
+.fg-icone--loupe-organes { background: radial-gradient(circle at 62% 42%, #c92f27 0 4px, transparent 4.5px), radial-gradient(circle at 50% 54%, #c92f27 0 3px, transparent 3.5px), radial-gradient(circle at 58% 46%, #f6d9d2 0 11px, #0a2257 11.5px 13.5px, transparent 14px), linear-gradient(135deg, transparent 62%, #0a2257 62% 70%, transparent 70%), linear-gradient(#dbe9fb, #b3cdf0); }
 .fg-icone--piste-graduee { background: linear-gradient(#e79a86, #e79a86) 0 34% / 88% 4px no-repeat, linear-gradient(#e79a86, #e79a86) 0 70% / 34% 4px no-repeat, linear-gradient(#fff, #fff) 0 52% / 100% 1px no-repeat, repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 9px), #b5583c; }
 .fg-icone--tableau-adaptation { background: linear-gradient(#2fa84f, #2fa84f) 58% 34% / 9px 6px no-repeat, linear-gradient(#e0b23c, #e0b23c) 88% 34% / 9px 6px no-repeat, linear-gradient(#2fa84f, #2fa84f) 58% 74% / 9px 6px no-repeat, linear-gradient(#0a2257, #0a2257) 0 0 / 100% 8px no-repeat, repeating-linear-gradient(#fff 0 13px, #b9c7de 13px 14px); }
 /* Régimes alimentaires (SVT 5e, L3) */
@@ -1372,3 +1377,53 @@
 .cv-note--bon { background: #dff3e5; }
 .cv-note--moyen { background: #fdeed2; }
 .cv-note--mauvais { background: #fbdedb; }
+
+/* Atelier « besoins de l'organisme » (SVT 5e, L4). */
+.nu-famille { font-size: 0.72rem; }
+.nu-famille--energetique { background: #7a5200 !important; color: #fff !important; }
+.nu-famille--batisseur { background: #96281a !important; color: #fff !important; }
+.nu-famille--protecteur { background: #22672a !important; color: #fff !important; }
+.nu-note { min-width: 26px; padding: 1px 8px; font-size: 1rem; font-weight: 800; text-align: center; }
+.nu-note--juste { background: #1f7a43 !important; color: #fff !important; }
+.nu-note--faux { background: #b3261e !important; color: #fff !important; }
+.nu-stade--2 { background: #8a4a08 !important; color: #fff !important; }
+.nu-stade--3 { background: #b3261e !important; color: #fff !important; }
+.nu-jauges { position: relative; list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 4px 14px; margin: 0; padding: 0; }
+.nu-jauges li { display: grid; grid-template-columns: 62px minmax(24px, 1fr) 38px 12px; align-items: center; gap: 4px; font-size: 0.74rem; color: #0a2257; }
+.nu-jauges b { text-align: right; font-variant-numeric: tabular-nums; }
+.nu-jauges small { font-weight: 700; font-size: 0.7rem; white-space: nowrap; }
+.nu-barre { position: relative; height: 9px; border-radius: 5px; background: #e3eaf5; overflow: hidden; }
+.nu-barre i { display: block; height: 100%; border-radius: 5px; transition: width 0.35s; }
+.nu-barre::after { content: ''; position: absolute; left: 66.6%; top: 0; width: 2px; height: 100%; background: #0a2257; }
+.nu-jauges--detail { display: grid; grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; margin: 8px 0; gap: 7px; }
+.nu-jauges--detail li { grid-template-columns: 88px 1fr auto; row-gap: 1px; }
+.nu-jauges--detail b { grid-column: 1 / 3; grid-row: 2; text-align: left; font-weight: 500; }
+.nu-jauges--detail small { grid-column: 3; grid-row: 1; }
+.nu-panneau { gap: 5px; }
+.nu-choix { gap: 4px; }
+.nu-choix .pg-bouton { min-height: 36px; padding: 3px 7px; font-size: 0.76rem; }
+.nu-tests td { text-align: center; font-weight: 800; }
+.nu-tests td.is-juste { background: #dff3e5; color: #14552a; }
+.nu-tests td.is-faux { background: #fbdedb; color: #8f1f15; }
+.nu-tests th { font-size: 0.72rem; }
+.nu-composition { font-size: 0.76rem; }
+.nu-composition caption { text-align: left; padding: 4px 0; color: #46567a; }
+.nu-ligne { display: grid; grid-template-columns: 1fr auto 26px auto; align-items: center; gap: 4px; padding: 3px 0; border-bottom: 1px solid #e6ecf6; font-size: 0.84rem; color: #0a2257; }
+.nu-ligne small { display: block; color: #46567a; font-size: 0.72rem; }
+.nu-ligne output { text-align: center; font-weight: 800; }
+.nu-ligne button { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid #c7d3e8; border-radius: 9px; background: #fff; color: #0a2257; }
+.nu-ligne button:disabled { opacity: 0.4; }
+.nu-ligne button:focus-visible, .nu-etal button:focus-visible { outline: 3px solid #1450c4; outline-offset: 2px; }
+.nu-details { margin: 10px 0; }
+.nu-details summary { display: flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 700; color: #0a2257; cursor: pointer; }
+.nu-vue { align-items: stretch; }
+.nu-puces { display: flex; flex-wrap: wrap; gap: 5px; }
+.nu-portoir { width: min(560px, 100%); height: auto; margin: 0 auto; }
+.nu-organe { width: min(300px, 70%); height: auto; margin: 0 auto; }
+.nu-menu { display: grid; gap: 7px; padding: 10px 12px; border-radius: 14px; background: #fff; color: #0a2257; }
+.nu-etal { display: flex; flex-wrap: wrap; gap: 5px; }
+.nu-etal button { min-height: 34px; padding: 4px 9px; border: 2px solid #c7d3e8; border-radius: 9px; background: #fff; color: #0a2257; font-size: 0.78rem; font-weight: 600; }
+.nu-etal button.is-on { background: #fff5d6; }
+@media (max-width: 640px) {
+  .nu-etal button { min-height: 32px; padding: 3px 7px; font-size: 0.72rem; }
+}
