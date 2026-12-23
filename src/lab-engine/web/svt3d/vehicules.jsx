@@ -195,3 +195,139 @@ export function Chaussee({ longueur = 60, largeur = 7, centrale = true, ...props
     </group>
   );
 }
+
+// ——— Moto ————————————————————————————————————————————————————————————————————————————————————
+
+const RM = 0.29;
+const roueMoto = () =>
+  unique('roue-moto', () => {
+    const p = [
+      [new THREE.TorusGeometry(RM - 0.035, 0.036, 12, 40), '#19191b'],
+      [new THREE.TorusGeometry(RM - 0.072, 0.012, 8, 40), '#cfd4d8', [0, 0, 0], [0, 0, 0], [1, 1, 2]],
+      [cy(0.045, 0.045, 0.1, 18), '#aab0b5', [0, 0, 0], [Math.PI / 2, 0, 0]],
+      [cy(0.075, 0.075, 0.03, 20), '#8a9095', [0, 0, 0.03], [Math.PI / 2, 0, 0]],
+    ];
+    // Rayons croisés.
+    for (let k = 0; k < 28; k++) {
+      const a = (k / 28) * Math.PI * 2;
+      p.push([cy(0.0022, 0.0022, RM - 0.11, 5), '#e2e6e9', [Math.cos(a) * 0.128, Math.sin(a) * 0.128, (k % 2 ? 1 : -1) * 0.018], [(k % 2 ? 1 : -1) * 0.1, 0, a - Math.PI / 2 + (k % 4 < 2 ? 0.22 : -0.22)]]);
+    }
+    return fondre(p);
+  });
+/** Tube courbe passant par des points. */
+const tube = (points, r, n = 24) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((q) => new THREE.Vector3(...q))), n, r, 10);
+/** Barre droite entre deux points. */
+const barre = (a, b, r) => tube([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], b], r, 2);
+/** Garde-boue : portion de tore aplatie autour d'une roue. */
+const gardeBoue = (debut, ouverture) => new THREE.TorusGeometry(RM + 0.035, 0.055, 8, 24, ouverture).rotateZ(debut).scale(1, 1, 1.05);
+
+/**
+ * Moto de livraison (petite cylindrée à cadre bas), 1,9 m, avant vers +x. `couleur` des carénages ;
+ * `caisse` : lettre peinte sur le caisson, ou null ; `avance` : ref en mètres.
+ */
+export function Moto({ couleur = '#c0392b', caisse = null, avance, children, ...props }) {
+  const geo = unique(`moto-${couleur}`, () =>
+    fondre([
+      // Tablier, carénage du cadre bas, garde-boue, flancs sous la selle.
+      [coque([[0.3, 0.42], [0.4, 0.42], [0.47, 0.66], [0.42, 0.9], [0.33, 0.93], [0.29, 0.7]], 0.36, 0.03), couleur],
+      [coque([[-0.12, 0.44], [0.32, 0.42], [0.36, 0.62], [0.1, 0.57], [-0.12, 0.66]], 0.16, 0.03), couleur],
+      [coque([[-0.78, 0.68], [-0.42, 0.5], [-0.08, 0.5], [-0.05, 0.7], [-0.5, 0.74], [-0.82, 0.8]], 0.2, 0.035), couleur],
+      [gardeBoue(0.5, 1.9), couleur, [0.62, RM, 0]],
+      [gardeBoue(0.75, 1.7), '#2b2d31', [-0.6, RM, 0]],
+      [coque([[0.3, 0.92], [0.46, 0.9], [0.44, 1.02], [0.32, 1.05]], 0.22, 0.04), couleur],
+    ]),
+  );
+  const noir = unique('moto-noir', () => {
+    const p = [
+      // Selle biplace, poignées, moteur, repose-pieds, feu arrière, bavette.
+      [coque([[-0.74, 0.8], [-0.02, 0.75], [0.02, 0.79], [-0.1, 0.83], [-0.4, 0.82], [-0.55, 0.88], [-0.76, 0.89]], 0.23, 0.045), '#17181a'],
+      [cy(0.017, 0.017, 0.12, 12), '#17181a', [0.27, 1.05, 0.31], [Math.PI / 2, 0, 0]],
+      [cy(0.017, 0.017, 0.12, 12), '#17181a', [0.27, 1.05, -0.31], [Math.PI / 2, 0, 0]],
+      [bx(0.09, 0.022, 0.09), '#17181a', [0.02, 0.29, 0.25]],
+      [bx(0.09, 0.022, 0.09), '#17181a', [0.02, 0.29, -0.25]],
+      [bx(0.03, 0.07, 0.13), '#c8221c', [-0.85, 0.76, 0]],
+      [bx(0.02, 0.13, 0.19), '#f2f3f0', [-0.88, 0.62, 0], [0, 0, 0.2]],
+      [cy(0.012, 0.012, 0.1, 10), '#e8862a', [-0.84, 0.72, 0.11], [Math.PI / 2, 0, 0]],
+      [cy(0.012, 0.012, 0.1, 10), '#e8862a', [-0.84, 0.72, -0.11], [Math.PI / 2, 0, 0]],
+      // Rétroviseurs.
+      [new THREE.SphereGeometry(0.055, 16, 10), '#17181a', [0.24, 1.24, 0.27], [0, 0, 0], [0.35, 0.7, 1]],
+      [new THREE.SphereGeometry(0.055, 16, 10), '#17181a', [0.24, 1.24, -0.27], [0, 0, 0], [0.35, 0.7, 1]],
+      [barre([0.27, 1.06, 0.2], [0.24, 1.22, 0.26], 0.006), '#17181a'],
+      [barre([0.27, 1.06, -0.2], [0.24, 1.22, -0.26], 0.006), '#17181a'],
+      // Carter de chaîne et porte-bagages.
+      [coque([[-0.62, 0.23], [0.02, 0.27], [0.02, 0.35], [-0.62, 0.34]], 0.03, 0.008), '#33363b', [0, 0, 0.09]],
+    ];
+    return fondre(p);
+  });
+  const metal = unique('moto-metal', () => {
+    const p = [
+      // Bloc-moteur couché, ailettes, carters ronds.
+      [bx(0.26, 0.17, 0.2), '#9aa0a5', [0.02, 0.34, 0]],
+      [cy(0.085, 0.085, 0.26, 22), '#a9afb4', [0.03, 0.33, 0], [Math.PI / 2, 0, 0]],
+      [cy(0.055, 0.055, 0.18, 18), '#7f858a', [0.22, 0.38, 0], [0, 0, -1.35]],
+      ...Array.from({ length: 6 }, (_, i) => [cy(0.08, 0.08, 0.008, 18), '#c2c7cb', [0.17 + i * 0.025, 0.37 + i * 0.0055, 0], [0, 0, -1.35]]),
+      // Fourche, guidon, amortisseurs, bras oscillant, béquille, échappement.
+      ...[0.085, -0.085].flatMap((z) => [
+        [barre([0.62, RM, z], [0.4, 0.88, z], 0.019), '#d5dade'],
+        [barre([0.6, 0.34, z], [0.52, 0.56, z], 0.026), '#9aa0a5'],
+        [barre([-0.6, RM, z * 1.1], [0.0, 0.33, z * 1.1], 0.018), '#6d7378'],
+        [barre([-0.58, 0.32, z * 1.35], [-0.42, 0.62, z * 1.35], 0.012), '#d5dade'],
+        ...Array.from({ length: 7 }, (_, i) => [new THREE.TorusGeometry(0.026, 0.006, 6, 14), '#e9ecee', [-0.555 + i * 0.019, 0.37 + i * 0.036, z * 1.35], [Math.PI / 2 - 0.4, 0.45, 0]]),
+      ]),
+      [tube([[0.27, 1.05, 0.35], [0.31, 1.04, 0.16], [0.36, 0.98, 0], [0.31, 1.04, -0.16], [0.27, 1.05, -0.35]], 0.012), '#d5dade'],
+      [tube([[0.26, 0.34, -0.06], [0.24, 0.22, -0.12], [0.0, 0.2, -0.15], [-0.25, 0.24, -0.16]], 0.017), '#c9ced3'],
+      [barre([-0.24, 0.24, -0.16], [-0.82, 0.36, -0.17], 0.04), '#c9ced3'],
+      [barre([-0.1, 0.25, 0.12], [-0.2, 0.02, 0.24], 0.011), '#6d7378'],
+      [barre([-0.02, 0.29, -0.27], [-0.02, 0.29, 0.27], 0.011), '#6d7378'],
+      // Porte-bagages.
+      ...[0.1, -0.1].map((z) => [barre([-0.5, 0.9, z], [-0.98, 0.93, z], 0.009), '#c9ced3']),
+      [barre([-0.98, 0.93, 0.1], [-0.98, 0.93, -0.1], 0.009), '#c9ced3'],
+      [new THREE.TorusGeometry(0.075, 0.012, 8, 28), '#d5dade', [0.475, 0.97, 0], [0, Math.PI / 2, 0]],
+    ];
+    return fondre(p);
+  });
+  const matMetal = unique('mat-moto-metal', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.82 }));
+  const matRoue = unique('mat-roue-moto', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.25 }));
+  const phare = unique('moto-phare', () => new THREE.MeshPhysicalMaterial({ color: '#fff9e6', emissive: '#ffe9a8', emissiveIntensity: 0.3, roughness: 0.08, clearcoat: 1 }));
+  const lettre = useMemo(() => {
+    if (!caisse) return null;
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const x = c.getContext('2d');
+    x.fillStyle = couleur;
+    x.fillRect(0, 0, 256, 256);
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = 8;
+    x.strokeRect(14, 14, 228, 228);
+    x.fillStyle = '#ffffff';
+    x.font = '900 170px system-ui, sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText(caisse, 128, 140);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.45, clearcoat: 0.4 });
+  }, [caisse, couleur]);
+  const roues = useRef([]);
+  useAnime(() => avance && roues.current.forEach((r) => r && (r.rotation.z = -avance.current / RM)));
+  return (
+    <group {...props}>
+      <mesh geometry={geo} material={peinture()} castShadow receiveShadow />
+      <mesh geometry={noir} material={unique('mat-moto-noir', () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.25 }))} castShadow receiveShadow />
+      <mesh geometry={metal} material={matMetal} castShadow receiveShadow />
+      <mesh position={[0.47, 0.97, 0]} rotation={[0, 0, -Math.PI / 2]} material={phare}>
+        <sphereGeometry args={[0.072, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      </mesh>
+      {[0.62, -0.6].map((x, i) => (
+        <mesh key={x} ref={(r) => (roues.current[i] = r)} position={[x, RM, 0]} geometry={roueMoto()} material={matRoue} castShadow />
+      ))}
+      {lettre && (
+        <mesh position={[-0.86, 1.16, 0]} material={lettre} castShadow receiveShadow>
+          <boxGeometry args={[0.42, 0.42, 0.44]} />
+        </mesh>
+      )}
+      {children}
+    </group>
+  );
+}
