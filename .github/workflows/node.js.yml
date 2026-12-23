@@ -66,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     # Les ateliers 3D sont dessinés sans carte graphique ici : la suite est partagée entre
     # plusieurs machines, sinon elle dépasse la durée permise.
-    timeout-minutes: 40
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
