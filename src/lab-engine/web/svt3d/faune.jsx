@@ -512,7 +512,7 @@ export function Tetards({ centre = [0, 0, 0], rayon = 0.4, nombre = 5, echelle =
   const geo = donnees?.geo;
   const liste = useMemo(() => {
     const r = alea(graine);
-    return Array.from({ length: nombre }, () => ({ a: r() * Math.PI * 2, r: rayon * (0.3 + r() * 0.7), v: 0.25 + r() * 0.3, s: r() < 0.5 ? 1 : -1, p: r() * 6 }));
+    return Array.from({ length: nombre }, (_, i) => ({ a: ((i + r() * 0.5) / nombre) * Math.PI * 2, r: rayon * (0.35 + 0.65 * ((i * 0.38) % 1)), v: 0.25 + r() * 0.3, s: r() < 0.5 ? 1 : -1, p: r() * 6 }));
   }, [nombre, rayon, graine]);
   const mats = useMemo(() => liste.map((x) => onduler(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.15 }), { debut: -0.004, fin: -0.03, amplitude: 0.006, frequence: 140, vitesse: 16, phase: x.p, puissance: 1.2 })), [liste]);
   const refs = useRef([]);
