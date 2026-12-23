@@ -319,9 +319,9 @@ function PouleProcedurale({ anim = null, ...props }) {
 }
 
 // Modèle sculpté (sculpture/poule.js) : géométrie et matériaux partagés par toutes les poules.
-let poulePartagee = null;
+const poulesPartagees = new Map();
 function preparerPoule(donnees) {
-  if (poulePartagee?.donnees === donnees) return poulePartagee;
+  if (poulesPartagees.has(donnees)) return poulesPartagees.get(donnees);
   const modele = new Ossature();
   construireOsPoule(modele);
   const geo = lierOs(donnees, (n) => modele.i(n));
@@ -336,13 +336,14 @@ function preparerPoule(donnees) {
     const queue = lisse(-0.112, -0.125, x) * lisse(0.28, 0.3, y) * lisse(0.14, 0.08, r + g);
     return [queue, Math.max(rouge, bec, patte)];
   });
-  poulePartagee = {
+  const p = {
     donnees,
     geo,
     plumage: ouvrable(materiauPlumage({ echelle: 4.5, force: 0.32, bosse: 0.5, irisation: true, roughness: 0.9 })),
     oeil: materiauOeil('#d5821e', { anneau: '#e9b347', rayonIris: 0.24 }),
   };
-  return poulePartagee;
+  poulesPartagees.set(donnees, p);
+  return p;
 }
 
 function construireOsPoule(o) {
@@ -380,11 +381,11 @@ export function pouleSculptee(donnees) {
  * Poule de race locale (≈ 40 cm) : plumage roux, camail doré, queue noire à reflets verts, crête
  * et barbillons rouges. `anim` (objet modifié par le parent) : { picore: 0..1, pas: phase des
  * pattes, phase }. Picorer : le corps bascule aux hanches, le cou s'allonge et plonge, le bec
- * touche le sol par petits coups.
+ * touche le sol par petits coups. `nom` : 'poule' ou 'coq' (mêmes os).
  */
-export function Poule({ anim = null, onModele, ...props }) {
+export function Poule({ nom = 'poule', anim = null, onModele, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useAnimal('poule');
+  const { donnees, erreur } = useAnimal(nom);
   const modele = useMemo(() => (donnees ? pouleSculptee(donnees) : null), [donnees]);
   useEffect(() => {
     onModele?.(modele);

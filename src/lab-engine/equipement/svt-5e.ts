@@ -65,6 +65,19 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['enceinte-respiration', 'Enceinte de mesure', 'Enceinte', 'Bocal ou aquarium fermé avec une sonde à dioxygène et une sonde à dioxyde de carbone ; à côté, un témoin sans animal.', 'Prouver que les animaux prennent du dioxygène et rejettent du dioxyde de carbone.', 'L’aquarium est aéré avant que le dioxygène ne manque au poisson.', ['Choisis les animaux, puis laisse passer le temps.', 'Compare toujours avec le témoin.']],
     ],
   },
+  {
+    dossier: 'reproduction',
+    modele: 'reproduction-animale',
+    categorie: 'SVT · reproduction des animaux',
+    lignes: [
+      ['couples-animaux', 'Couples d’animaux adultes', 'Couples', 'Coq et poule, taureau et vache zébu gobra, criquets pèlerins mâle et femelle, sculptés d’après leur anatomie.', 'Reconnaître le mâle et la femelle à leurs caractères sexuels.', 'Le criquet est très agrandi. Le plumage et la robe changent selon les races.', ['Touche un caractère pour lire à quoi il sert.', 'Choisis le sexe des deux animaux quand tu as assez d’indices.']],
+      ['gametes-geants', 'Gamètes géants', 'Gamètes', 'Ovule et spermatozoïdes de chaque espèce, dans le corps de la femelle.', 'Voir la fécondation, la cellule-œuf et ses premières divisions.', 'Très agrandi, et l’ovule n’est pas à la même échelle que les spermatozoïdes : le jaune de la poule est des centaines de fois plus grand.', ['Reconnais d’abord les deux sortes de cellules.', '« Laisser nager » : un seul spermatozoïde entre.', '« La cellule se divise » : 2, 4, puis 8 cellules.']],
+      ['couveuse-mirage', 'Couveuse et lampes à mirer', 'Couveuse', 'Couveuse réglable de 20 à 42 °C, deux œufs et deux lampes à mirer.', 'Suivre l’embryon de poulet et repérer un œuf non fécondé.', 'La fenêtre ouverte dans la coquille est une coupe : on n’ouvre pas un œuf couvé pour regarder.', ['Avance jour par jour, ou avec le curseur.', '« Mirer » éclaire l’œuf par-dessous : les vaisseaux apparaissent vers le 4e jour.', 'La température doit rester vers 37,5 °C.']],
+      ['vache-gestante', 'Vache gestante transparente', 'Vache', 'Vache zébu dont la peau devient transparente : utérus, boutons du placenta, cordon, poche de liquide et fœtus.', 'Suivre le développement du veau dans l’utérus.', 'Le fœtus est à l’échelle de la vache à partir du 2e mois environ ; avant, il est agrandi.', ['« Voir l’utérus » rend la peau transparente.', 'Touche une légende pour lire le rôle de la structure.']],
+      ['terrarium-criquets', 'Terrarium à criquets', 'Terrarium', 'Grand terrarium dont la vitre montre le sol en coupe, avec une lampe chauffante et une sonde.', 'Observer la ponte, les œufs, les mues et l’adulte.', 'Un criquet à la fois est suivi de près ; en réalité, une ponte donne des dizaines de larves.', ['Règle la température du sol et avance dans les jours.', 'Les anciennes cuticules restent accrochées à la branche.']],
+      ['cycles-maquettes', 'Roue des cycles', 'Cycles', 'Six maquettes par animal, une roue à six places, puis trois bandes de temps.', 'Ordonner les étapes et comparer les durées.', 'La roue ne montre pas les durées ; « Même échelle » le fait.', ['Touche les maquettes dans l’ordre du cycle.', 'La roue tourne quand le cycle est complet.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

@@ -18,4 +18,6 @@ export const LEGERS = {
   ver: 5000,
   tisserin: 8000,
   roussette: 9000,
+  coq: 7000,
+  taureau: 9000,
 };

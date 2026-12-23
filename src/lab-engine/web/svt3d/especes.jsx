@@ -4,7 +4,7 @@
 // dimensions réelles en mètres, museau ou tête vers +x, posés sur y = 0. Chaque vertébré a un
 // squelette simplifié (colonne vertébrale, crâne, membres) que montre la radiographie.
 import { useFrame } from '@react-three/fiber';
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { TEMPS, onduler, useAmbiance } from './Ambiance';
 import { corps, degrade, feuille, profil, placer as placerGeo } from './geometrie';
@@ -275,21 +275,22 @@ function geometrieCloporte() {
 
 // ——— Criquet ————————————————————————————————————————————————————————————————————————————
 
-let criqPartage = null;
+const criquetsPartages = new Map();
 function preparerCriquet(donnees) {
-  if (criqPartage?.donnees === donnees) return criqPartage;
+  if (criquetsPartages.has(donnees)) return criquetsPartages.get(donnees);
   const geo = lierOs(donnees, (n) => Object.keys(OS_CRIQUET).indexOf(n) + 1);
   // Yeux composés : lisses et brillants.
   attribuerReflet(geo, (x, y, z) => {
     const d = Math.hypot((x - OEIL_CRIQUET[0]) / 0.0024, (y - OEIL_CRIQUET[1]) / 0.0032, (Math.abs(z) - OEIL_CRIQUET[2]) / 0.0018);
     return [0, lisse(1.15, 0.9, d)];
   });
-  criqPartage = {
+  const p = {
     donnees,
     geo,
     cuticule: materiauPlumage({ motif: 'chitine', echelle: 70, force: 0.22, bosse: 0.35, roughness: 0.6, sheen: 0.1, sheenColor: new THREE.Color('#d8c89a'), clearcoat: 0.18, clearcoatRoughness: 0.5 }),
   };
-  return criqPartage;
+  criquetsPartages.set(donnees, p);
+  return p;
 }
 
 export function criquetSculpte(donnees) {
@@ -310,12 +311,15 @@ export function criquetSculpte(donnees) {
 
 /**
  * Criquet (≈ 6 cm) sculpté. `etat` (objet modifié par la scène) : `saut` de 0 à 1 pendant un
- * bond ; les pattes sauteuses se détendent d'un coup, restent tendues en vol, puis se replient.
+ * bond (`nom` : autre criquet sculpté sur les mêmes os, femelle ou larve) ; les pattes sauteuses se détendent d'un coup, restent tendues en vol, puis se replient.
  */
-export function Criquet({ etat = null, ...props }) {
+export function Criquet({ nom = 'criquet', etat = null, onModele, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useAnimal('criquet');
+  const { donnees, erreur } = useAnimal(nom);
   const modele = useMemo(() => (donnees ? criquetSculpte(donnees) : null), [donnees]);
+  useEffect(() => {
+    onModele?.(modele);
+  }, [modele, onModele]);
   const graine = useMemo(() => Math.random() * 10, []);
   useFrame(() => {
     if (!modele) return;

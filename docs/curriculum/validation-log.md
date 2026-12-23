@@ -270,3 +270,19 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Grenouille : ventilations pulmonaires isolées entre 10 à 50 mouvements de gorge ; l'atelier ne compte que la gorge.
 - Rythmes de l'enfant, du pigeon, de la grenouille et du criquet, consommation des criquets et des vers, dix paires de
   stigmates, part restante hors du milieu normal : ordres de grandeur, **sans source directe, à relire**.
+
+## 2026-12-23 : SVT 5e L6, reproduction des animaux (atelier `reproduction-animaux-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Poule : incubation 20 à 21 jours à 37-38 °C ; cœur au 2e jour, membres au 3e, duvet au 10e, bêchage au 20e (Alabama
+  Cooperative Extension ; Mississippi State University Extension). Masse de l'embryon : 0,15 à 0,34 g au jour 6, 1,9 à 2,5 g
+  au jour 10, 5,5 à 6,1 g au jour 13 (Research Square rs-1714768), 22,9 à 24,1 g au jour 18 (PMC10692732).
+- Vache : cœur vers les jours 20 à 22, placenta vers le jour 25 ; longueurs de 14 cm (3 mois) à 95 cm (9 mois) ; gestation
+  de 280 à 285 jours (Teagasc ; Université de Floride). Zébu Gobra : 289 ± 6 jours (étude de Thiès) ; femelles mises à la
+  reproduction dès 24 mois à Dahra (CIRAD, REMVT).
+- Criquet pèlerin : pontes à 10-15 cm de profondeur, 95 à 158 œufs (solitaire), moins de 80 (grégaire) ; éclosion en 10 à 65
+  jours, aucune sous 15 °C ; 5 à 6 stades en 30 à 40 jours (FAO, *Locusts FAQ*). Larves d'environ 1 cm à l'éclosion, mâles de
+  4,5 à 5 cm, femelles de 5 à 6 cm.
+- Somme de températures du criquet (200 degrés-jours au-dessus de 15 °C), seuils de la couveuse, taille des ovules et des
+  spermatozoïdes, durée de chaque stade larvaire, âge de la première ponte (175 jours) : **valeurs choisies ou ordres de
+  grandeur, à relire**.

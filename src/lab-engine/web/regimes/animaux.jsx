@@ -95,7 +95,7 @@ const enTete = (oss, m, p) => {
 const courbe3 = (pts, n = 7) => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))).getPoints(n);
 const matPoils = (reste) => new THREE.MeshStandardMaterial({ map: texMeches(11), alphaTest: 0.36, side: THREE.DoubleSide, roughness: 0.88, ...reste });
 
-function vacheSculptee(donnees) {
+export function vacheSculptee(donnees) {
   const oss = ossature(V.JOINTS, { cou: 'corps', tete: 'cou', machoire: 'tete', q1: 'corps', q2: 'q1' });
   const geo = lierOs(donnees, (n) => oss.i(n));
   separerLevres(geo, V, oss.i('tete'), oss.i('machoire'));

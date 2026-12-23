@@ -31,6 +31,18 @@ import moustique, { OS_MOUSTIQUE } from '../../src/lab-engine/web/svt3d/sculptur
 import larve, { OS_LARVE } from '../../src/lab-engine/web/svt3d/sculpture/larve.js';
 import nymphe, { OS_NYMPHE } from '../../src/lab-engine/web/svt3d/sculpture/nymphe.js';
 import femme from '../../src/lab-engine/web/svt3d/sculpture/femme.js';
+import coq from '../../src/lab-engine/web/svt3d/sculpture/coq.js';
+import taureau from '../../src/lab-engine/web/svt3d/sculpture/taureau.js';
+import veau from '../../src/lab-engine/web/svt3d/sculpture/veau.js';
+import foetusVeau from '../../src/lab-engine/web/svt3d/sculpture/foetus-veau.js';
+import poussin from '../../src/lab-engine/web/svt3d/sculpture/poussin.js';
+import poussinReplie from '../../src/lab-engine/web/svt3d/sculpture/poussin-replie.js';
+import embryonPoulet from '../../src/lab-engine/web/svt3d/sculpture/embryon-poulet.js';
+import embryon from '../../src/lab-engine/web/svt3d/sculpture/embryon.js';
+import criquetFemelle from '../../src/lab-engine/web/svt3d/sculpture/criquet-femelle.js';
+import criquetPonte from '../../src/lab-engine/web/svt3d/sculpture/criquet-ponte.js';
+import criquetLarve1 from '../../src/lab-engine/web/svt3d/sculpture/criquet-larve1.js';
+import criquetLarve5 from '../../src/lab-engine/web/svt3d/sculpture/criquet-larve5.js';
 import { LEGERS } from '../../src/lab-engine/web/svt3d/sculpture/legers.js';
 import femmeLoin from '../../src/lab-engine/web/svt3d/sculpture/femme-loin.js';
 import homme from '../../src/lab-engine/web/svt3d/sculpture/homme.js';
@@ -418,6 +430,18 @@ describe('fichiers des animaux sculptés', () => {
     expect(readFileSync(`public/modeles/animaux/${nom}.bin`).length).toBeLessThan(300 * 1024);
   });
   it.each([
+    ['coq', coq, 400],
+    ['taureau', taureau, 560],
+    ['veau', veau, 400],
+    ['foetus-veau', foetusVeau, 400],
+    ['poussin', poussin, 400],
+    ['poussin-replie', poussinReplie, 400],
+    ['embryon-poulet', embryonPoulet, 400],
+    ['embryon', embryon, 400],
+    ['criquet-femelle', criquetFemelle, 400],
+    ['criquet-ponte', criquetPonte, 400],
+    ['criquet-larve1', criquetLarve1, 400],
+    ['criquet-larve5', criquetLarve5, 400],
     ['moustique', moustique, 300],
     ['larve', larve, 300],
     ['nymphe', nymphe, 300],

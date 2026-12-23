@@ -48,7 +48,7 @@ function couche(s, t, c, r, rot, meta) {
   return groupe([groupe(tronc(), { decalage: t }), region, avant], { os: 'corps', k: 0.001, ...meta });
 }
 
-function aile(s) {
+export function aile(s) {
   return [
     // Rémiges primaires repliées : seules leurs pointes dépassent, derrière les secondaires.
     couche(s, 0.0032, [-0.09, 0.2285], [0.054, 0.0165], 0.05, { matiere: 'primaire' }),
@@ -117,7 +117,7 @@ function patte(s, c) {
   return formes;
 }
 
-function tete() {
+export function tete({ coq = false } = {}) {
   const t = (e) => ({ os: 'tete', ...e });
   const nu = (e) => t({ douceur: 0.0012, ...e });
   const formes = [
@@ -135,10 +135,23 @@ function tete() {
     ellipsoide([0.177, 0.3622, 0], [0.0135, 0.0006, 0.014], t({ rot: [0, 0, -0.27], op: '-', k: 0.0005 })),
     COTES.map(([s]) => ellipsoide([0.1685, 0.3712, 0.0052 * s], [0.0021, 0.0011, 0.0015], t({ op: '-', k: 0.0006 }))),
     // Barbillons charnus sous le bec.
-    COTES.map(([s]) => ellipsoide([0.1645, 0.3455, 0.0043 * s], [0.0074, 0.0118, 0.0031], nu({ matiere: 'crete', rot: [0, 0, 0.2], k: 0.003 }))),
-    // Crête simple : lame charnue et cinq dents.
-    ellipsoide([0.146, 0.398, 0], [0.025, 0.0105, 0.0034], nu({ matiere: 'crete', rot: [0, 0, 0.06], k: 0.004 })),
+    COTES.map(([s]) =>
+      coq
+        ? ellipsoide([0.1655, 0.3335, 0.0052 * s], [0.0112, 0.0235, 0.0036], nu({ matiere: 'crete', rot: [0, 0, 0.12], k: 0.004 }))
+        : ellipsoide([0.1645, 0.3455, 0.0043 * s], [0.0074, 0.0118, 0.0031], nu({ matiere: 'crete', rot: [0, 0, 0.2], k: 0.003 })),
+    ),
+    // Crête simple : lame charnue et cinq dents (haute et profondément dentelée chez le coq).
+    coq
+      ? [ellipsoide([0.144, 0.405, 0], [0.034, 0.017, 0.0046], nu({ matiere: 'crete', rot: [0, 0, 0.04], k: 0.005 })), ellipsoide([0.116, 0.403, 0], [0.016, 0.011, 0.004], nu({ matiere: 'crete', rot: [0, 0, 0.5], k: 0.005 }))]
+      : ellipsoide([0.146, 0.398, 0], [0.025, 0.0105, 0.0034], nu({ matiere: 'crete', rot: [0, 0, 0.06], k: 0.004 })),
   ];
+  if (coq) {
+    for (const [x, h] of [[0.171, 0.017], [0.158, 0.026], [0.144, 0.03], [0.129, 0.027], [0.115, 0.018]]) {
+      const b = [x, 0.412 - Math.abs(x - 0.144) * 0.18, 0];
+      formes.push(cone(b, [x - 0.006, b[1] + h, 0], 0.0072, 0.0018, nu({ matiere: 'crete', aplat: [Z, 0.55], k: 0.003 })));
+    }
+    return formes;
+  }
   const DENTS = [
     [0.163, 0.009],
     [0.154, 0.0125],
@@ -191,15 +204,13 @@ export const TEINTES = {
   ecaille: hex('#a68f4e'),
   griffe: hex('#8e7d5c'),
 };
-const T = TEINTES;
-
 /** Axe du cou (base → nuque) : position 0..1 le long du camail. */
 export function camail(x, y) {
   const u = ((x - 0.065) * 0.065 + (y - 0.26) * 0.1) / (0.065 * 0.065 + 0.1 * 0.1);
   return lisse(-0.15, 0.1, u) * (1 - lisse(0.95, 1.1, u));
 }
 
-function couleur([x, y, z], mat, n) {
+export const teinter = (T) => function couleur([x, y, z], mat, n) {
   // Plumage : roux, dos et selle plus vifs, ventre terne, camail doré à mèches sombres.
   let c = T.roux;
   c = mix(c, T.dos, lisse(0.255, 0.29, y) * lisse(0.06, 0.0, x));
@@ -241,7 +252,8 @@ function couleur([x, y, z], mat, n) {
   }
   if (mat.griffe) c = mix(c, T.griffe, mat.griffe);
   return c;
-}
+};
+const couleur = teinter(TEINTES);
 
 const POULE = {
   nom: 'poule',
@@ -257,7 +269,7 @@ const POULE = {
 };
 export default POULE;
 
-export { formes, tete, patte as pattePoule, couleur as couleurPoule };
+export { formes, patte as pattePoule, couleur as couleurPoule };
 export function champ() {
   return scene(formes());
 }
