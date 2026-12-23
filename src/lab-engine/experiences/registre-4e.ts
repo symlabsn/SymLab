@@ -10,5 +10,6 @@ import { milieux4e } from './milieux-4e';
 import { remarquables4e } from './remarquables-4e';
 import { rectangle4e } from './rectangle-4e';
 import { translation4e } from './translation-4e';
+import { projection4e } from './projection-4e';
 
-export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e];
+export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e];
