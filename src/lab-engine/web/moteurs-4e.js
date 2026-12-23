@@ -5,5 +5,6 @@ import { moteurBalance } from '@/lab-engine/models/balance/moteur';
 import { moteurInequations } from '@/lab-engine/models/inequations/moteur';
 import { moteurLineaire } from '@/lab-engine/models/lineaire/moteur';
 import { moteurEnquete } from '@/lab-engine/models/enquete/moteur';
+import { moteurDistance } from '@/lab-engine/models/distance/moteur';
 
-export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete];
+export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance];

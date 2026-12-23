@@ -68,6 +68,17 @@ const GROUPES: GroupeMateriel[] = [
       ['corde-secteurs', 'Cordes du cercle', 'Cercle', 'Cordes tendues du centre au bord d’un grand cercle.', 'Former un diagramme circulaire.', 'Le tour complet mesure 360° pour toute la population.', ['Forme le cercle, puis calcule l’angle de chaque secteur.']],
     ],
   },
+  {
+    dossier: 'distance',
+    modele: 'distances-terrain',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['corde-arpenteur', 'Corde d’arpenteur', 'Corde', 'Corde de couleur que l’on tend entre deux piquets.', 'Mesurer une distance en ligne droite.', 'Elle doit être bien tendue ; longueurs affichées au centimètre.', ['Tends la corde, lis sa longueur, puis compare.']],
+      ['piquet-terrain', 'Piquet de terrain', 'Piquet', 'Piquet de bois à tête colorée planté dans le sol.', 'Marquer un point.', 'Un seul piquet se déplace dans chaque situation : celui qui est entouré d’orange.', ['Fais glisser le piquet entouré d’orange.', 'En 2D, tu peux aussi le déplacer avec les flèches du clavier.']],
+      ['arroseur-rotatif', 'Arroseur rotatif', 'Arroseur', 'Arroseur sur trépied dont la tête tourne.', 'Représenter un cercle et son rayon.', 'Portée de 1,5 m à 5,5 m, sans vent.', ['Allonge ou raccourcis le jet et regarde s’il touche le sentier.']],
+      ['borne-distance', 'Fontaine et lampadaire', 'Fontaine', 'Équipement du quartier à placer au bon endroit.', 'Chercher des points à égale distance.', 'Le sol est supposé plat.', ['Déplace l’équipement jusqu’à ce que les deux cordes aient la même longueur.', 'Note la position, puis cherches-en une autre.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
