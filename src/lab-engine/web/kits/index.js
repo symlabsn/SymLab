@@ -31,6 +31,7 @@ const CHARGEURS = {
   'trajet-echelle': () => import('./trajet'),
   'sauts-relatifs': () => import('./sauts'),
   'tableau-graphique': () => import('./graphique'),
+  'carriere-calcaire': () => import('./carriere'),
   'roches-sedimentaires': () => import('./sediments'),
   'genese-sol': () => import('./genese'),
   'diversite-sols': () => import('./sols'),

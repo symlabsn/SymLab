@@ -136,6 +136,17 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['cinq-roches', 'Cinq roches et leurs tests', 'Roches', 'Grès, argile, calcaire coquillier, craie et sel gemme, avec une loupe, de l’acide dilué, une pointe en acier et de l’eau.', 'Reconnaître une roche sédimentaire et trouver son origine.', 'En classe, seul le professeur utilise l’acide.', ['Touche une roche du fond pour la poser sur l’assiette.', 'Fais les quatre tests, puis cherche l’origine.']],
     ],
   },
+  {
+    dossier: 'carriere',
+    modele: 'carriere-calcaire',
+    categorie: 'Roches sédimentaires',
+    lignes: [
+      ['roches-usages', 'Cinq roches et cinq objets', 'Usages', 'Calcaire, argile, phosphate, sable et sel, devant un sac de ciment, des briques, un sac d’engrais, un poteau en béton et du poisson séché.', 'Relier chaque roche à ce qu’elle sert à fabriquer.', 'Chaque roche a d’autres usages : un seul est montré.', ['Touche une roche, puis un objet.', 'Un ruban apparaît quand la réponse est juste.']],
+      ['carte-sites', 'Maquette du pays et trois sites', 'Carte', 'Un village, son puits, des champs de mil, un marigot et un plateau, avec trois sites possibles pour la carrière.', 'Comparer trois emplacements pour un même plan.', 'Le pays est inventé. Les maisons et les arbres sont dessinés plus grands que l’échelle.', ['Touche une épingle A, B ou C.', 'Le cadre rouge montre la surface creusée en 20 ans.']],
+      ['carriere-coupe', 'Carrière en coupe', 'Carrière', 'La même maquette, coupée au milieu de la carrière : terre fertile, couche stérile, calcaire et nappe d’eau.', 'Suivre 20 ans d’exploitation et leurs effets.', 'Les hauteurs sont agrandies quatre fois. Les effets viennent de formules simples.', ['Règle la quantité et la profondeur, puis avance dans le temps.', 'Ajoute des précautions et compare.', 'Touche une couche pour lire son nom.']],
+      ['carriere-apres', 'Ancienne carrière', 'Après', 'Le terrain pendant les 20 ans qui suivent la fermeture : trou abandonné, forêt, bassin d’eau ou champs.', 'Choisir une remise en état et noter le plan.', 'Le retour des plantes dépend aussi des pluies et des soins, qui ne sont pas réglables ici.', ['Choisis un avenir, puis avance dans le temps.', 'Ouvre « Noter mon plan » pour lire les six critères.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>
