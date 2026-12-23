@@ -1500,6 +1500,10 @@
 .fg-icone--vitrine-grains { background: radial-gradient(ellipse at 42% 34%, #fffdf2 0 7%, transparent 9%), radial-gradient(circle at 50% 50%, #ecd3a0 0 26%, #a07c3c 27% 29%, transparent 30%), radial-gradient(circle at 50% 50%, #1c2430 0 42%, #8b98a8 43% 48%, transparent 49%), #eef4fb; }
 .fg-icone--bassin-coupe { background: linear-gradient(#8cc9e6 0 18%, #f2e4c4 18% 36%, #8a9197 36% 56%, #e3b965 56% 78%, #a98b69 78%) 50% 55% / 70% 66% no-repeat, #e6f1fb; }
 .fg-icone--cinq-roches { background: radial-gradient(ellipse at 28% 62%, #d99a5b 0 16%, transparent 17%), radial-gradient(ellipse at 56% 44%, #858d94 0 16%, transparent 17%), radial-gradient(ellipse at 74% 68%, #f7f3e6 0 15%, #b9ac8c 16% 17%, transparent 18%), linear-gradient(#c5d2e2, #c5d2e2) 50% 86% / 78% 5% no-repeat, #eef4fb; }
+.fg-icone--roches-usages { background: radial-gradient(ellipse at 26% 32%, #eadbb6 0 14%, transparent 15%), radial-gradient(ellipse at 72% 32%, #858d94 0 14%, transparent 15%), linear-gradient(#d42a1c, #d42a1c) 25% 55% / 5% 20% no-repeat, linear-gradient(#8c4f33, #8c4f33) 75% 55% / 5% 20% no-repeat, linear-gradient(#c9b089 0 30%, #b5392a 30% 55%, #c9b089 55%) 22% 88% / 26% 30% no-repeat, linear-gradient(#b5532f 0 46%, #eef4fb 46% 54%, #a84a2a 54%) 80% 86% / 30% 24% no-repeat, #eef4fb; }
+.fg-icone--carte-sites { background: radial-gradient(circle at 26% 58%, #1b5fc1 0 8%, transparent 9%), radial-gradient(circle at 52% 58%, #1b5fc1 0 8%, transparent 9%), radial-gradient(circle at 78% 58%, #d42a1c 0 9%, transparent 10%), linear-gradient(#7dbfdd, #7dbfdd) 50% 22% / 84% 9% no-repeat, linear-gradient(90deg, #d9d5a0 0 38%, #c79a55 38% 66%, #cfd19a 66%) 50% 52% / 84% 74% no-repeat, #eef4fb; }
+.fg-icone--carriere-coupe { background: linear-gradient(#f0b323, #f0b323) 50% 58% / 16% 9% no-repeat, linear-gradient(#e6f1fb, #e6f1fb) 50% 49% / 26% 34% no-repeat, linear-gradient(#e6f1fb, #e6f1fb) 50% 39% / 44% 20% no-repeat, linear-gradient(#5e4122 0 8%, #b17f50 8% 20%, #efe3c6 20% 74%, #7fb9d8 74%) 50% 62% / 86% 60% no-repeat, #e6f1fb; }
+.fg-icone--carriere-apres { background: radial-gradient(circle at 34% 38%, #4f8a2c 0 10%, transparent 11%), radial-gradient(circle at 66% 38%, #5f9f2c 0 10%, transparent 11%), radial-gradient(ellipse at 50% 56%, #3f9cd0 0 15%, transparent 16%), radial-gradient(ellipse at 50% 46%, #7a9a48 0 32%, transparent 33%), linear-gradient(#5e4122 0 8%, #efe3c6 8% 74%, #7fb9d8 74%) 50% 66% / 86% 56% no-repeat, #e6f1fb; }
 .fl-apport { flex: 1 1 130px; min-width: 0; min-height: 34px; padding: 3px 6px; border: 1.5px solid #b9c7e0; border-radius: 10px; background: #fff; color: #0a2257; font: inherit; font-size: 0.79rem; font-weight: 600; }
 .rp-sexes { display: grid; gap: 5px; }
 .rp-sexes .pg-choix { flex-wrap: nowrap; align-items: center; padding: 1px 2px; border-radius: 9px; }
@@ -1537,3 +1541,11 @@
   /* Sur ordinateur, on touche les maquettes elles-mêmes ; les mêmes choix sont dans les réglages. */
   .rp-panneau[data-ordre] .rs-lieux { display: none; }
 }
+/* Tableau multicritère de la carrière (SVT 5e, L12) */
+.cq-notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 3px 16px; width: 100%; font-size: .82rem; }
+.cq-notes li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cq-note { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; color: #1d7a3f; }
+.cq-note--bas { color: #b3200f; }
+.cq-barre { width: 54px; height: 7px; border-radius: 4px; background: #dbe4ef; overflow: hidden; }
+.cq-barre > span { display: block; height: 100%; background: #2f9e58; }
+.cq-note--bas .cq-barre > span { background: #d9482f; }

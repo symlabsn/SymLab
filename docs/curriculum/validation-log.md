@@ -342,3 +342,16 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   correspond à près de 1 500 à 2 000 m : d'où le repère de 2 000 m, **valeur choisie**.
 - Vitesses de dépôt, distances d'usure, épaisseurs des couches, durées : **valeurs choisies, à relire**. Aucune source trouvée pour les
   chiffrer ; seul l'ordre (galets, graviers, sable, limon, argile) est établi.
+
+## 2026-12-23 : SVT 5e L12, une carrière de calcaire (atelier `carriere-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Mesures de protection : des dossiers de carrières françaises (Géorisques, avis de l'ARS) citent l'arrosage des pistes, les merlons
+  de terre (3 m dans un dossier) et les boisements contre le bruit et la poussière, la collecte des eaux de ruissellement, puis le
+  remblai et la remise de la terre végétale. Aucun ne donne de chiffre d'efficacité généralisable.
+- Sénégal : un arrêté de 2021 autorise une carrière de calcaire de 276 ha à Pout (région de Thiès), avec obligation de réhabiliter
+  (vie-publique.sn). À Bandia, des habitants signalent poussière et fissures ; l'entreprise conteste ces effets (AFP, Seneweb).
+  L'atelier utilise donc un pays **inventé** et ne nomme aucune entreprise.
+- Bruit (112 dB à 1 m, moins 20 × log de la distance), poussière, baisse du puits, coûts, notes, rythme du retour des plantes, part des
+  gravats : **valeurs choisies, à relire**. Elles respectent le sens des effets, pas une mesure de terrain.
+- Densité du calcaire en place : 2,4 t/m³, dans la fourchette courante des calcaires (environ 2,0 à 2,7).

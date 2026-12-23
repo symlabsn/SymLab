@@ -51,7 +51,7 @@ function geoRoche(id) {
   g.scale(0.92, 1, 0.8);
   return g;
 }
-function Roche({ id }) {
+export function Roche({ id }) {
   const g = useMemo(() => ({ r: geoRoche(id), c: geoCoquille() }), [id]);
   useLiberer(g);
   const m = useMemo(() => new THREE.MeshPhysicalMaterial({ ...repeter(matiere(MAT[id]), id === 'gres' ? 0.9 : 0.6), color: TEINTE[id], roughness: 1, clearcoat: id === 'sel-gemme' ? 0.8 : 0, transparent: id === 'sel-gemme', opacity: id === 'sel-gemme' ? 0.93 : 1 }), [id]);
