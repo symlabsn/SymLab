@@ -5,5 +5,6 @@ import { balance4e } from './balance-4e';
 import { inequations4e } from './inequations-4e';
 import { lineaire4e } from './lineaire-4e';
 import { enquete4e } from './enquete-4e';
+import { distance4e } from './distance-4e';
 
-export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e];
+export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e];

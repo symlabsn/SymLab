@@ -6,4 +6,5 @@ export const CHARGEURS_4E = {
   'inequations-chargement': () => import('./inequations'),
   'application-lineaire': () => import('./lineaire'),
   'enquete-statistique': () => import('./enquete'),
+  'distances-terrain': () => import('./distance'),
 };
