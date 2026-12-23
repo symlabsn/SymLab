@@ -9,4 +9,5 @@ export const CHARGEURS_4E = {
   'distances-terrain': () => import('./distance'),
   'droites-milieux': () => import('./milieux'),
   'droites-remarquables': () => import('./remarquables'),
+  'triangle-rectangle': () => import('./rectangle'),
 };

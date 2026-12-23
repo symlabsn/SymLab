@@ -59,16 +59,10 @@ function Marigot({ B, C }) {
   );
 }
 
-/** Charpente : la ferme de devant est celle qu'on assemble, les autres sont déjà posées. */
-function Charpente({ m, r, actions, sel }) {
-  const { A, B, C } = m.pts;
+/** Maison en chantier : deux murs, la ferme ABC devant, deux autres derrière et un toit commencé. */
+export function Chantier({ pts: { A, B, C } }) {
   const I = milieu(A, B);
-  const J = { x: A.x + m.tj * (C.x - A.x), y: A.y + m.tj * (C.y - A.y) };
-  const plan = useMemo(() => planVertical(0.1), []);
   const v = (p, z = 0) => [p.x, p.y, z];
-  const c = milieu(I, J);
-  const pente = (r.pente * Math.PI) / 180;
-  const ok = r.milieux;
   const pan = (P, Q) => {
     const l = dist(P, Q) + 0.35;
     const t = Math.atan2(Q.y - P.y, Q.x - P.x);
@@ -103,13 +97,39 @@ function Charpente({ m, r, actions, sel }) {
       <Poutre a={[B.x - 0.25, B.y, 0]} b={[C.x + 0.25, C.y, 0]} l={0.15} h={0.12} mat={chevron()} />
       <Poutre a={v(B)} b={v(A)} l={0.15} h={0.12} mat={chevron()} />
       <Poutre a={v(C)} b={v(A)} l={0.15} h={0.12} mat={chevron()} />
-      <Poutre a={v(I, 0.11)} b={v(J, 0.11)} l={0.13} h={0.09} mat={mat(`bar${ok}`, () => new THREE.MeshStandardMaterial({ ...repeter(bois('clair'), 0.4, 2), color: ok ? '#a9e0a4' : '#ffd98a', roughness: 0.7 }))} />
       {[A, B, C].map((p, i) => (
         <mesh key={i} position={v(p, 0.075)} rotation={[Math.PI / 2, 0, 0]} castShadow>
           <cylinderGeometry args={[0.13, 0.13, 0.02, 20]} />
           <meshStandardMaterial color="#8f979d" metalness={0.8} roughness={0.4} />
         </mesh>
       ))}
+      {[-1, 1].map((k) => (
+        <Poutre key={k} a={[1.5 + k * 0.2, 0, 1]} b={[1.5 + k * 0.2, 2.75, 0.1]} l={0.06} h={0.05} mat={chevron('gris')} />
+      ))}
+      {Array.from({ length: 8 }, (_, i) => (
+        <Poutre key={`e${i}`} a={[1.3, 0.3 + i * 0.31, 0.9 - i * 0.1]} b={[1.7, 0.3 + i * 0.31, 0.9 - i * 0.1]} l={0.035} h={0.035} mat={chevron('gris')} />
+      ))}
+      {[0, 1, 2, 3].map((i) => (
+        <Poutre key={`p${i}`} a={[-4.6 - (i % 2) * 0.16, 0.06 + Math.floor(i / 2) * 0.1, 1.6]} b={[-4.6 - (i % 2) * 0.16, 0.06 + Math.floor(i / 2) * 0.1, -2.2]} l={0.13} h={0.09} mat={chevron()} />
+      ))}
+    </>
+  );
+}
+
+/** Charpente : la ferme de devant est celle qu'on assemble, les autres sont déjà posées. */
+function Charpente({ m, r, actions, sel }) {
+  const { A, B, C } = m.pts;
+  const I = milieu(A, B);
+  const J = { x: A.x + m.tj * (C.x - A.x), y: A.y + m.tj * (C.y - A.y) };
+  const plan = useMemo(() => planVertical(0.1), []);
+  const v = (p, z = 0) => [p.x, p.y, z];
+  const c = milieu(I, J);
+  const pente = (r.pente * Math.PI) / 180;
+  const ok = r.milieux;
+  return (
+    <>
+      <Chantier pts={m.pts} />
+      <Poutre a={v(I, 0.11)} b={v(J, 0.11)} l={0.13} h={0.09} mat={mat(`bar${ok}`, () => new THREE.MeshStandardMaterial({ ...repeter(bois('clair'), 0.4, 2), color: ok ? '#a9e0a4' : '#ffd98a', roughness: 0.7 }))} />
       <Interactif position={[c.x, c.y, 0.12]} nom="Niveau à bulle" hauteurNom={0.7} rayon={0.4} halo={false} actif={sel === 'niveau-bulle'} onSelect={() => actions.voir('niveau-bulle')}>
         <group rotation={[0, 0, pente]}>
           <mesh position={[0, 0.15, 0]} castShadow>
@@ -159,15 +179,6 @@ function Charpente({ m, r, actions, sel }) {
         <Etiquette key={n} position={[p.x + dx, p.y + dy, 0.2]} variante={n === 'J' ? 'fg-aire' : 'fg-mesure'}>
           {n}
         </Etiquette>
-      ))}
-      {[-1, 1].map((k) => (
-        <Poutre key={k} a={[1.5 + k * 0.2, 0, 1]} b={[1.5 + k * 0.2, 2.75, 0.1]} l={0.06} h={0.05} mat={chevron('gris')} />
-      ))}
-      {Array.from({ length: 8 }, (_, i) => (
-        <Poutre key={`e${i}`} a={[1.3, 0.3 + i * 0.31, 0.9 - i * 0.1]} b={[1.7, 0.3 + i * 0.31, 0.9 - i * 0.1]} l={0.035} h={0.035} mat={chevron('gris')} />
-      ))}
-      {[0, 1, 2, 3].map((i) => (
-        <Poutre key={`p${i}`} a={[-4.6 - (i % 2) * 0.16, 0.06 + Math.floor(i / 2) * 0.1, 1.6]} b={[-4.6 - (i % 2) * 0.16, 0.06 + Math.floor(i / 2) * 0.1, -2.2]} l={0.13} h={0.09} mat={chevron()} />
       ))}
       <Habitant qui="homme" allure={2} pose="montrer" position={[-1.6, 0, 0.9]} rotation={[0, 0.9, 0]} />
       <Habitant qui="homme" allure={4} position={[3.9, 0, 0.9]} rotation={[0, 2.4, 0]} />

@@ -98,6 +98,16 @@ const GROUPES: GroupeMateriel[] = [
       ['bassin-jardin', 'Bassin rond', 'Bassin', 'Bassin en ciment dont le bord touche le côté le plus proche.', 'Chercher le plus grand cercle contenu dans un triangle.', 'Bord supposé parfaitement circulaire.', ['Déplace son centre et regarde quels côtés il touche.']],
     ],
   },
+  {
+    dossier: 'rectangle',
+    modele: 'triangle-rectangle',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['cuves-pythagore', 'Cuves de Pythagore', 'Cuves', 'Roue transparente qui porte trois cuves carrées, une sur chaque côté d’un triangle.', 'Comparer les aires des trois carrés avec de l’eau.', 'Cuves de 1 dm d’épaisseur ; écoulement accéléré.', ['Règle l’angle A.', 'Retourne la machine et regarde si les petites cuves sont pleines.']],
+      ['echelle-chantier', 'Échelle de chantier', 'Échelle', 'Échelle à barreaux posée contre une façade.', 'Représenter l’hypoténuse d’un triangle rectangle.', 'Mur vertical, sol horizontal ; l’échelle ne plie pas.', ['Fais glisser son pied.', 'Lis la distance au mur et la hauteur atteinte.'], ['Dans la réalité, ne monte jamais sur une échelle sans un adulte.']],
+      ['corde-noeuds', 'Corde à nœuds', 'Corde', 'Boucle de corde avec un nœud tous les mètres, douze intervalles en tout.', 'Construire un triangle de côtés entiers.', 'Corde bien tendue ; longueurs entières seulement.', ['Répartis les douze intervalles entre les trois côtés.', 'Compare les carrés des longueurs.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
