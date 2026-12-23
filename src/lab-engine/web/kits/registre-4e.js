@@ -4,4 +4,6 @@ export const CHARGEURS_4E = {
   'carreaux-algebriques': () => import('./tuiles'),
   'balance-equations': () => import('./balance'),
   'inequations-chargement': () => import('./inequations'),
+  'application-lineaire': () => import('./lineaire'),
+  'enquete-statistique': () => import('./enquete'),
 };
