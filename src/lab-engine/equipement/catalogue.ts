@@ -655,6 +655,32 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/membres/Scene3D.jsx', vue2d: 'src/lab-engine/web/membres/Vue2D.jsx' },
     modele: 'membres-animaux',
   })),
+  // ------------------------------------------------------------------ SVT : atelier d'anatomie (6e, L6)
+  ...(
+    [
+      ['modeles-anatomie', 'Modèles anatomiques 3D', 'Modèles', 'Cinq vertébrés sculptés et articulés : cheval, poule, pigeon, tilapia et grenouille, avec leur squelette, leurs muscles et leurs organes.', 'Observer l’extérieur et l’intérieur d’un animal sans dissection.', 'Organes simplifiés, couleurs renforcées ; les petits animaux sont agrandis (agrandissement affiché).', ['Tourne autour du modèle, zoome, touche une partie pour lire sa fiche.', 'Le bouton de mouvement fait galoper, voler, nager ou sauter l’animal, même quand on voit ses os.']],
+      ['stethoscope', 'Stéthoscope et chronomètre', 'Stéthoscope', 'Écoute le cœur pendant une durée choisie et affiche le nombre de battements.', 'Mesurer une fréquence cardiaque.', 'Durées de 15, 30 ou 60 s ; fréquences moyennes publiées.', ['Choisis la durée, compte, puis calcule les battements par minute.']],
+      ['quiz-anatomie', 'Quiz d’identification', 'Quiz', 'Une partie du modèle s’éclaire en bleu ; il faut trouver son nom parmi quatre.', 'Vérifier que l’on sait reconnaître les parties du corps.', 'Questions sur les parties principales de la couche affichée.', ['Choisis un animal et une couche, puis lance le quiz.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'svt' as const,
+    categorie: 'SVT · anatomie animale',
+    description,
+    fonction,
+    proprietes: [],
+    unites: id === 'stethoscope' ? ['s'] : [],
+    limites,
+    interactions: id === 'modeles-anatomie' ? ['tourner', 'isoler', 'animer'] : ['observer', 'mesurer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « anatomie animale » (src/lab-engine/models/anatomie).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/anatomie/Scene3D.jsx', vue2d: 'src/lab-engine/web/anatomie/Vue2D.jsx' },
+    modele: 'anatomie-animale',
+  })),
   // ------------------------------------------------------------------ SVT : mini-ferme (6e, L5)
   ...(
     [

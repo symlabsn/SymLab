@@ -4,17 +4,18 @@
 // « pompes », les fourmis suivent leur piste, la grenouille respire, les têtards nagent).
 // Échelle : 1 unité = 1 m ; les petits animaux sont agrandis (paramètre echelle) pour être vus.
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { TEMPS, onduler, useAmbiance } from './Ambiance';
 import { corps, degrade, profil } from './geometrie';
 import { chitine, ecailles, peauTachetee, repeter } from './textures';
 import { alea, lisse } from './bruit';
+import { ouvrable } from './anatomie';
 import { Ossature } from './ossature';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau, texOeilPupille } from './peaux';
 import { lierOs, recolorer, useSculpture } from './sculpture/charger';
 import { OS_LEZARD } from './sculpture/lezard';
-import { OS_GRENOUILLE, partDos } from './sculpture/grenouille';
+import { OS_GRENOUILLE, PARENT_GRENOUILLE, articulationsArriere, articulationsAvant, partDos } from './sculpture/grenouille';
 
 /** Tube effilé passant par des points (pattes, doigts, antennes). */
 export function tube(points, r0, r1 = r0 * 0.6, radial = 8, segments = 10) {
@@ -400,7 +401,7 @@ function preparerGrenouille(donnees, teinte) {
   const part = {
     donnees,
     geo,
-    peau: materiauPlumage({ motif: 'peau', echelle: 22, force: 0.35, bosse: 0.45, roughness: 0.46, sheen: 0, clearcoat: 0.32, clearcoatRoughness: 0.3 }),
+    peau: ouvrable(materiauPlumage({ motif: 'peau', echelle: 22, force: 0.35, bosse: 0.45, roughness: 0.46, sheen: 0, clearcoat: 0.32, clearcoatRoughness: 0.3 })),
     oeil: new THREE.MeshPhysicalMaterial({ map: texOeilPupille('#e0be5a', { axe: 'h', rayonIris: 0.92 }), roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02 }),
   };
   grenouillesPartagees.set(teinte, part);
@@ -411,26 +412,75 @@ function grenouilleSculptee(donnees, teinte) {
   const p = preparerGrenouille(donnees, teinte);
   const oss = new Ossature();
   oss.os('racine', null, [0, 0, 0]);
-  oss.os('corps', 'racine', OS_GRENOUILLE.corps);
-  oss.os('gorge', 'corps', OS_GRENOUILLE.gorge);
+  for (const [n, p0] of Object.entries(OS_GRENOUILLE)) oss.os(n, PARENT_GRENOUILLE[n], p0);
   oss.finir();
   const peau = oss.peau(p.geo, p.peau);
+  const yeux = [];
   for (const s of [1, -1]) {
     const e = oeilOiseau(0.0052, s, p.oeil);
+    e.userData.piece = 'oeil';
+    yeux.push(e);
     e.position.set(0.0224, 0.0262 - OS_GRENOUILLE.corps[1], 0.0104 * s);
     e.rotation.x = -0.55 * s;
     oss.par.corps.add(e);
   }
   const groupe = new THREE.Group();
   groupe.add(oss.liste[0], peau);
-  return { groupe, os: oss.par };
+  return { groupe, os: oss.par, oss, peaux: [{ mesh: peau, materiau: p.peau }], yeux };
+}
+
+// Saut : direction de chaque segment au repos et patte dépliée (côté gauche), dans le repère du corps.
+const SEGMENTS_SAUT = (() => {
+  const u = (a, b) => new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+  const cible = { cuisse: [-0.86, -0.3, 0.42], jambe: [-0.97, -0.2, 0.12], pied: [-0.95, -0.12, 0.28], bras: [-0.55, -0.62, 0.55], avantBras: [-0.45, -0.85, 0.2] };
+  const l = [];
+  for (const [s, c] of [[1, 'G'], [-1, 'D']]) {
+    const r = articulationsArriere(s);
+    const v = articulationsAvant(s);
+    const repos = { cuisse: u(r.hanche, r.genou), jambe: u(r.genou, r.cheville), pied: u(r.talon, r.pied), bras: u(v.epaule, v.coude), avantBras: u(v.coude, v.main) };
+    const parent = { jambe: 'cuisse', pied: 'jambe', avantBras: 'bras' };
+    for (const n of Object.keys(repos)) l.push({ os: n + c, parent: parent[n] ? parent[n] + c : null, avant: n.toLowerCase().includes('bras'), q: new THREE.Quaternion().setFromUnitVectors(repos[n], new THREE.Vector3(cible[n][0], cible[n][1], cible[n][2] * s).normalize()) });
+  }
+  return l;
+})();
+const NEUTRE = new THREE.Quaternion();
+/** Pose de saut : `arriere` et `avant` (0 : pliées, 1 : dépliées) ; chaque segment suit sa direction. */
+function poserSaut(os, arriere, avant) {
+  const monde = {};
+  for (const x of SEGMENTS_SAUT) {
+    const q = (monde[x.os] ??= new THREE.Quaternion()).slerpQuaternions(NEUTRE, x.q, x.avant ? avant : arriere);
+    os[x.os].quaternion.copy(q);
+    if (x.parent) os[x.os].quaternion.premultiply(monde[x.parent].clone().invert());
+  }
+}
+const CYCLE_SAUT = 2.4;
+// Points qui peuvent toucher le sol, par segment, dans le repère de l'os (doigts, talon, coude…).
+const APPUIS = [[1, 'G'], [-1, 'D']].flatMap(([s, c]) => {
+  const r = articulationsArriere(s);
+  const v = articulationsAvant(s);
+  const de = (os, l) => l.map((p) => [os + c, new THREE.Vector3(...p).sub(new THREE.Vector3(...OS_GRENOUILLE[os + c]))]);
+  return [...de('jambe', [r.cheville]), ...de('pied', [r.talon, r.pied, ...r.bouts]), ...de('avantBras', [v.main, ...v.bouts])];
+});
+const _pt = new THREE.Vector3();
+/** Hauteur du point le plus bas des pattes dans la pose courante. */
+function pointBas(os) {
+  let bas = Infinity;
+  for (const [n, p] of APPUIS) {
+    _pt.copy(p);
+    for (let b = os[n]; b; b = b === os.corps ? null : b.parent) _pt.applyQuaternion(b.quaternion).add(b.position);
+    bas = Math.min(bas, _pt.y);
+  }
+  return bas;
 }
 
 /** Grenouille de mare assise (≈ 7 cm) : elle respire et gonfle sa gorge. Le museau vers +x. */
-export function Grenouille({ teinte = '#6f8f3a', ...props }) {
+export function Grenouille({ teinte = '#6f8f3a', saute = false, onModele, ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useSculpture('grenouille');
   const modele = useMemo(() => (donnees ? grenouilleSculptee(donnees, teinte) : null), [donnees, teinte]);
+  useEffect(() => {
+    onModele?.(modele);
+  }, [modele, onModele]);
   useFrame(() => {
     if (!modele) return;
     const { corps: c, gorge } = modele.os;
@@ -438,6 +488,16 @@ export function Grenouille({ teinte = '#6f8f3a', ...props }) {
     const g = anime ? Math.max(0, Math.sin(t * 7)) : 0;
     gorge.scale.set(1, 1 + g * 0.45, 1 + g * 0.12);
     c.scale.set(1, 1 + Math.sin(t * 1.6) * 0.03 * (anime ? 1 : 0), 1 + Math.sin(t * 1.6) * 0.02 * (anime ? 1 : 0));
+    // Saut : elle se tasse, déplie d'un coup ses pattes arrière, vole, puis retombe sur ses pattes avant.
+    const u = saute ? (anime ? (t % CYCLE_SAUT) / CYCLE_SAUT : 0.5) : 0;
+    const tasse = lisse(0.28, 0.36, u) * lisse(0.4, 0.37, u);
+    const detente = lisse(0.37, 0.43, u) * lisse(0.68, 0.56, u);
+    const vol = u > 0.38 && u < 0.7 ? Math.sin((Math.PI * (u - 0.38)) / 0.32) : 0;
+    poserSaut(modele.os, detente, lisse(0.38, 0.45, u) * lisse(0.6, 0.52, u));
+    c.position.y = OS_GRENOUILLE.corps[1] - 0.003 * tasse + 0.03 * vol;
+    c.rotation.z = 0.5 * lisse(0.36, 0.42, u) * lisse(0.58, 0.46, u) - 0.22 * lisse(0.52, 0.62, u) * lisse(0.74, 0.68, u);
+    // Les pattes poussent sur le sol sans le traverser : le corps monte d'autant.
+    if (saute) c.position.y += Math.max(0, 0.0009 - pointBas(modele.os));
   });
   if (erreur) return <GrenouilleProcedurale teinte={teinte} {...props} />;
   return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;

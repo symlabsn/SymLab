@@ -148,3 +148,27 @@ de SVT :
   https://scielo.br/j/babt/a/PSxKsmNGnyKmr54ctxxNVqt/?lang=en
 - Masses et tailles (cheval 450 kg, pigeon 350 g, tilapia 500 g et 30 cm) et longueurs des segments du
   membre antérieur : ordres de grandeur, sans source unique.
+
+## 2026-12-23 — Atelier d'anatomie animale (L6) : fréquences cardiaques et respiratoires (recherche web, à vérifier)
+Valeurs utilisées par le modèle `anatomie-animale` 1.0.0, toutes **à faire vérifier** par un professeur
+de SVT :
+- Cœur au repos : cheval 28 à 40/min, poule adulte 250 à 300/min → 36 et 275. Source :
+  https://www.merckvetmanual.com/multimedia/table/resting-heart-rates
+- Respiration au repos : cheval 10 à 14/min → 12. Source :
+  https://www.merckvetmanual.com/multimedia/table/resting-respiratory-rates
+- Cheval au galop : 184 ± 23/min (étude de 1977). Source :
+  https://madbarn.com/research/effect-of-exercise-on-systemic-blood-pressure-and-heart-rate-in-horses
+- Pigeon en vol (soufflerie, 1977) : 670/min, 6 fois le repos → 112 au repos ; respiration 411/min, 20
+  fois le repos → 20 au repos. Source : doi 10.1242/jeb.71.1.7,
+  https://scilit.net/publications/fb7de0d93d7589f5a9ad02261c4c17c2
+- Tilapia du Nil : 97,2/min à 40 °C, 2,9 fois la valeur à 25 °C → 33 à 25 °C (valeur déduite). Source :
+  https://www.sciencedirect.com/science/article/abs/pii/S0306456599001096 ; âge maximal 9 ans :
+  https://www.fishbase.se/summary/2
+- Grenouille : 35 à 48/min à 25 °C, mesuré sur la grenouille taureau et non sur l'espèce montrée → 40.
+  Source : https://dialnet.unirioja.es/descarga/articulo/4040727.pdf ; taille et masse de
+  *Hoplobatrachus occipitalis* : https://amphibiaweb.org/species/4713
+- Poule : respiration 15 à 30/min → 22, température 41,7 °C, vie jusqu'à 8 à 10 ans. Source :
+  https://extension.illinois.edu/sites/default/files/embryology_poultry_fun_facts.pdf
+- Masse des animaux, durée de vie du cheval et du pigeon : ordres de grandeur, sans source unique.
+- Rôle des organes, os et muscles (fiches) : connaissances courantes d'anatomie, sans source unique,
+  **à relire en priorité**.

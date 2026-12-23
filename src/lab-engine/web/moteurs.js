@@ -19,9 +19,10 @@ import { moteurClassification } from '@/lab-engine/models/classification/moteur'
 import { moteurReseau } from '@/lab-engine/models/reseau/moteur';
 import { moteurCulture } from '@/lab-engine/models/culture/moteur';
 import { moteurMembres } from '@/lab-engine/models/membres/moteur';
+import { moteurAnatomie } from '@/lab-engine/models/anatomie/moteur';
 import { moteurCellules } from '@/lab-engine/models/cellules/moteur';
 import { moteurGermination } from '@/lab-engine/models/germination/moteur';
 import { moteurQuartier } from '@/lab-engine/models/quartier/moteur';
 import { moteurErosion } from '@/lab-engine/models/erosion/moteur';
 
-export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite, [moteurProduit.id]: moteurProduit, [moteurPartage.id]: moteurPartage, [moteurRemplissage.id]: moteurRemplissage, [moteurCalcul.id]: moteurCalcul, [moteurRepere.id]: moteurRepere, [moteurMilieu.id]: moteurMilieu, [moteurChoix.id]: moteurChoix, [moteurClassification.id]: moteurClassification, [moteurReseau.id]: moteurReseau, [moteurCulture.id]: moteurCulture, [moteurMembres.id]: moteurMembres, [moteurCellules.id]: moteurCellules, [moteurGermination.id]: moteurGermination, [moteurQuartier.id]: moteurQuartier, [moteurErosion.id]: moteurErosion };
+export const MOTEURS = { [moteurCircuit.id]: moteurCircuit, [moteurGeometrie.id]: moteurGeometrie, [moteurAmidon.id]: moteurAmidon, [moteurPave.id]: moteurPave, [moteurGlobe.id]: moteurGlobe, [moteurAires.id]: moteurAires, [moteurBlocs.id]: moteurBlocs, [moteurDroite.id]: moteurDroite, [moteurProduit.id]: moteurProduit, [moteurPartage.id]: moteurPartage, [moteurRemplissage.id]: moteurRemplissage, [moteurCalcul.id]: moteurCalcul, [moteurRepere.id]: moteurRepere, [moteurMilieu.id]: moteurMilieu, [moteurChoix.id]: moteurChoix, [moteurClassification.id]: moteurClassification, [moteurReseau.id]: moteurReseau, [moteurCulture.id]: moteurCulture, [moteurMembres.id]: moteurMembres, [moteurAnatomie.id]: moteurAnatomie, [moteurCellules.id]: moteurCellules, [moteurGermination.id]: moteurGermination, [moteurQuartier.id]: moteurQuartier, [moteurErosion.id]: moteurErosion };

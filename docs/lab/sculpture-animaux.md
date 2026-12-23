@@ -90,6 +90,28 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
 - Option `poidsCouleur` d'un animal : la simplification tient compte des couleurs du maillage
   dense (marbrures, bords clairs), sinon les petites taches deviennent des triangles.
 
+## Anatomie (squelette, muscles, organes)
+
+Atelier `anatomie-animale-6e` (cheval, poule, pigeon, tilapia, grenouille).
+- Os et organes : pièces sculptées à part (`sculpture/anatomie/<animal>-squelette.js` et
+  `-organes.js`), une pièce rigide par os d'animation, réunies dans un seul fichier
+  (`public/modeles/animaux/<animal>-squelette.bin`, `-organes.bin`). `poserPieces`
+  (`svt3d/anatomie.jsx`) les accroche aux os : le squelette galope, vole, nage ou saute.
+- Muscles : capsules nommées dans `sculpture/anatomie/plans.js` ; un shader dessine fibres, tendons et
+  sillons sur la peau de l'animal, ou sur un corps sculpté sans plumes (`poule-corps`, `pigeon-corps`).
+- Organes en place : fenêtre découpée dans la peau par le shader (`fenetre`, ou `fenetreHaut` pour la
+  grenouille, vue de dessus).
+- Chaque animal expose un objet `modele` (`onModele`) : os, maillages de peau, poils ou plumes, yeux ;
+  `useCouches` s'en sert pour toutes les couches et pour placer les légendes (`ancre`).
+- Planches 2D : silhouettes de chaque pièce projetées et simplifiées, dans
+  `public/modeles/anatomie/<animal>.json` et `.webp`.
+- La grenouille a maintenant des os (cuisse, jambe, pied, bras, avant-bras, gorge) : elle saute.
+
+```
+node scripts/sculpture/anatomie.mjs cheval-squelette   # de même : cheval-organes, poule-squelette…
+node scripts/sculpture/planches.mjs cheval             # planche 2D, après les pièces
+```
+
 ## Régénérer un animal
 
 ```

@@ -4,13 +4,14 @@
 // cathédrale, bois mort, arbre sec. Corps modelés d'une seule pièce, dimensions réelles en mètres,
 // tête vers +x, posés sur y = 0. Tout est animé (sauf si l'élève demande moins de mouvement).
 import { useFrame } from '@react-three/fiber';
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { TEMPS, avecVent, onduler, useAmbiance } from './Ambiance';
 import { alea, fbm3, lisse } from './bruit';
 import { bosseler, corps, degrade, feuille, profil, revolution } from './geometrie';
 import { ecailles, ecorce, pelage, plumage, repeter, sol } from './textures';
 import { mergeSimple, tube } from './faune';
+import { ecorcherSur, ouvrable } from './anatomie';
 import { Ossature } from './ossature';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau, texOeilPupille } from './peaux';
 import { lierOs, useSculpture } from './sculpture/charger';
@@ -337,7 +338,7 @@ function preparerPoule(donnees) {
   poulePartagee = {
     donnees,
     geo,
-    plumage: materiauPlumage({ echelle: 4.5, force: 0.32, bosse: 0.5, irisation: true, roughness: 0.9 }),
+    plumage: ouvrable(materiauPlumage({ echelle: 4.5, force: 0.32, bosse: 0.5, irisation: true, roughness: 0.9 })),
     oeil: materiauOeil('#d5821e', { anneau: '#e9b347', rayonIris: 0.24 }),
   };
   return poulePartagee;
@@ -359,15 +360,18 @@ function pouleSculptee(donnees) {
   const p = preparerPoule(donnees);
   const oss = construireOsPoule(new Ossature());
   const peau = oss.peau(p.geo, p.plumage);
+  const yeux = [];
   for (const s of [1, -1]) {
     const e = oeilOiseau(0.0052, s, p.oeil);
     e.position.set(0.151 - OS_POULE.tete[0], 0.3772 - OS_POULE.tete[1], 0.0163 * s);
+    e.userData.piece = 'oeil';
+    yeux.push(e);
     oss.par.tete.add(e);
   }
   const groupe = new THREE.Group();
   groupe.add(oss.liste[0], peau);
   const cou0 = oss.par.tete.position.clone();
-  return { groupe, os: oss.par, cou0 };
+  return { groupe, os: oss.par, cou0, oss, peaux: [{ mesh: peau, materiau: p.plumage }], yeux, ecorcher: ecorcherSur(groupe, oss) };
 }
 
 /**
@@ -376,10 +380,13 @@ function pouleSculptee(donnees) {
  * pattes, phase }. Picorer : le corps bascule aux hanches, le cou s'allonge et plonge, le bec
  * touche le sol par petits coups.
  */
-export function Poule({ anim = null, ...props }) {
+export function Poule({ anim = null, onModele, ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useSculpture('poule');
   const modele = useMemo(() => (donnees ? pouleSculptee(donnees) : null), [donnees]);
+  useEffect(() => {
+    onModele?.(modele);
+  }, [modele, onModele]);
   useFrame(() => {
     if (!modele) return;
     const { corps: c, cou, tete, queue, jambeG, jambeD } = modele.os;

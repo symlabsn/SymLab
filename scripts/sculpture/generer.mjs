@@ -1,14 +1,10 @@
 // Génère le maillage d'un animal sculpté : node scripts/sculpture/generer.mjs cheval [pas_mm]
 // Lit src/lab-engine/web/svt3d/sculpture/<animal>.js, écrit public/modeles/animaux/<animal>.bin.
-// Format (petit-boutiste) : « SYMA », version (u32), longueur de l'en-tête JSON (u32), JSON,
-// puis des flux compressés par meshoptimizer, chacun précédé de sa longueur (u32) et aligné sur 4 :
-// positions (u16 × 4, quantifiées dans la boîte), normales (i8 × 4), couleur sRGB + occlusion
-// (u8 × 4), os (u8 × 4), poids (u8 × 4), indices.
-import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { scene } from '../../src/lab-engine/web/svt3d/sculpture/sdf.js';
+import { ecrire } from './ecrire.mjs';
 import { grille, surfaceNets, projeter, occlusion, influences } from './maillage.mjs';
 
 const ici = dirname(fileURLToPath(import.meta.url));
@@ -84,43 +80,5 @@ for (let i = 0; i < n; i++) {
   couleurs[i * 4 + 3] = Math.round(ao[i] * 255);
 }
 
-// Quantification.
-const min = [Infinity, Infinity, Infinity];
-const max = [-Infinity, -Infinity, -Infinity];
-for (let i = 0; i < n; i++)
-  for (let q = 0; q < 3; q++) {
-    min[q] = Math.min(min[q], positions[i * 3 + q]);
-    max[q] = Math.max(max[q], positions[i * 3 + q]);
-  }
-const qpos = new Uint16Array(n * 4);
-const qnor = new Int8Array(n * 4);
-for (let i = 0; i < n; i++)
-  for (let q = 0; q < 3; q++) {
-    qpos[i * 4 + q] = Math.round(((positions[i * 3 + q] - min[q]) / (max[q] - min[q])) * 65535);
-    qnor[i * 4 + q] = Math.round(normales[i * 3 + q] * 127);
-  }
-const flux = [
-  MeshoptEncoder.encodeVertexBuffer(new Uint8Array(qpos.buffer), n, 8),
-  MeshoptEncoder.encodeVertexBuffer(new Uint8Array(qnor.buffer), n, 4),
-  MeshoptEncoder.encodeVertexBuffer(couleurs, n, 4),
-  MeshoptEncoder.encodeVertexBuffer(si, n, 4),
-  MeshoptEncoder.encodeVertexBuffer(sw, n, 4),
-  MeshoptEncoder.encodeIndexBuffer(new Uint8Array(indices.buffer), indices.length, 4),
-];
-const entete = Buffer.from(JSON.stringify({ n, ni: indices.length, min, max, os: def.os }));
-const morceaux = [Buffer.from('SYMA'), u32(1), u32(entete.length), entete, pad(entete.length)];
-for (const f of flux) morceaux.push(u32(f.length), Buffer.from(f), pad(f.length));
-const sortie = resolve(racine, `public/modeles/animaux/${nom}.bin`);
-mkdirSync(dirname(sortie), { recursive: true });
-const tout = Buffer.concat(morceaux);
-writeFileSync(sortie, tout);
-console.log(`${nom}.bin : ${n} sommets, ${indices.length / 3} triangles, ${(tout.length / 1024).toFixed(0)} Ko, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-
-function u32(v) {
-  const b = Buffer.alloc(4);
-  b.writeUInt32LE(v);
-  return b;
-}
-function pad(l) {
-  return Buffer.alloc((4 - (l % 4)) % 4);
-}
+const taille = ecrire(resolve(racine, `public/modeles/animaux/${nom}.bin`), { positions, normales, couleurs, si, sw, indices, os: def.os });
+console.log(`${nom}.bin : ${n} sommets, ${indices.length / 3} triangles, ${(taille / 1024).toFixed(0)} Ko, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
