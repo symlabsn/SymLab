@@ -62,6 +62,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `carre-5e` | 5e | Maths G8 Carré | figures-mobiles 1.0.0 | brouillon |
 | `angles-5e` | 5e | Maths G2 Angles | angles-droites 1.0.0 | brouillon |
 | `prisme-droit-5e` | 5e | Maths G9 Géométrie dans l’espace | prisme-droit 1.0.0 | brouillon |
+| `puissances-grandeurs-5e` | 5e | Maths A1 Puissances dans D | puissances-grandeurs 1.0.0 | brouillon |
 | `globe-6e` | 6e | Maths G9 Repérage sur la sphère | globe-terrestre 1.0.0 | brouillon |
 | `decimaux-6e` | 6e | Maths A1 Nombres décimaux | blocs-decimaux 1.0.0 | brouillon |
 | `addition-decimaux-6e` | 6e | Maths A2 Addition | blocs-decimaux 1.0.0 | brouillon |

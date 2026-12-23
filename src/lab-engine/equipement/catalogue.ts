@@ -561,6 +561,32 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/prisme/Scene3D.jsx', vue2d: 'src/lab-engine/web/prisme/Vue2D.jsx' },
     modele: 'prisme-droit',
   })),
+  // ------------------------------------------------------------------ Maths : puissances (5e)
+  ...(
+    [
+      ['arbre-puissances', 'Arbre de multiplication', 'Arbre', 'Arbre dont chaque branche se divise en a branches, à chaque étage.', 'Voir une puissance : aⁿ est le nombre de bouts après n divisions.', 'Au plus 1 024 bouts de branches.', ['Choisis la base a et l’exposant n.', 'Compte les bouts étage par étage.'], []],
+      ['dalle-cuve', 'Dalle carrée et cuve cubique', 'Dalle, cuve', 'Dalle carrelée et cuve d’eau dont le côté est un nombre décimal de mètres.', 'Donner un sens à a² et a³.', 'Côté de 0,1 m à 2,5 m ; petits carreaux de 10 cm.', ['Règle le côté, puis compare avec l’unité dessinée en blanc.'], ['m', 'm²', 'm³']],
+      ['papier-plie', 'Feuille de papier à plier', 'Papier plié', 'Feuille de 0,1 mm d’épaisseur, pliée en deux autant de fois qu’on veut.', 'Comparer des ordres de grandeur.', 'Pliage imaginé au-delà de 7 ou 8 plis.', ['Plie et observe quand la pile dépasse un repère.'], ['mm', 'm', 'km']],
+    ] as [string, string, string, string, string, string, string[], string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation, unites]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Nombres · puissances',
+    description,
+    fonction,
+    proprietes: [],
+    unites,
+    limites,
+    interactions: ['régler', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « puissances-grandeurs ».',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/puissances/Scene3D.jsx', vue2d: 'src/lab-engine/web/puissances/Vue2D.jsx' },
+    modele: 'puissances-grandeurs',
+  })),
   // ------------------------------------------------------------------ Maths : solides (6e)
   ...(
     [

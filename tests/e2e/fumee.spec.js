@@ -213,6 +213,8 @@ const ROUTES = [
   '/laboratoire/experiences/proportionnalite-6e/fiche',
   '/laboratoire/experiences/organisation-calcul-6e',
   '/laboratoire/experiences/organisation-calcul-6e/fiche',
+  '/laboratoire/experiences/puissances-grandeurs-5e',
+  '/laboratoire/experiences/puissances-grandeurs-5e/fiche',
   '/laboratoire/experiences/puissances-5e',
   '/laboratoire/experiences/puissances-5e/fiche',
   '/laboratoire/experiences/diviseurs-5e',
