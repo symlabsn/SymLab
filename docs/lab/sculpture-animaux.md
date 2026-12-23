@@ -85,6 +85,17 @@ sans cassure. Nageoires à rayons et squelette restent des pièces fines posées
   replient avant de retomber.
 - Araignée-loup (SV6-02 collection) : huit yeux en trois rangées, chélicères, pédipalpes, pattes
   à genoux hauts ; bande claire au milieu du céphalothorax, abdomen marqué ; il respire.
+- Escargot achatine, ver de terre, tisserin, roussette (SV6-02 collection) et têtards (mare de SV6-01) :
+  - Escargot : coquille en spirale logarithmique calculée (`spirale(t)`), noyée dans un cône plein
+    pour des sutures peu profondes ; flammes brunes ; les tentacules s'étirent et se rétractent.
+  - Ver : une centaine d'anneaux et un clitellum ; une chaîne de 22 os fait courir les ondes de
+    contraction (il s'allonge, puis se raccourcit).
+  - Tisserin : couches de plumes comme le pigeon ; tête et queue mobiles.
+  - Roussette : le corps et les doigts sont sculptés ; la membrane des ailes est tendue sur le site
+    entre les articulations exportées par `articulations(s)`.
+  - Têtard : maillage sans os, queue ondulée par le shader ; tous les têtards partagent la géométrie.
+  - Squelettes de radiographie du tisserin et de la roussette : `sculpture/squelettes-collection.js`.
+    Le tilapia et la grenouille montrent leur squelette sculpté de l'atelier d'anatomie.
 - Couleurs selon les matières : les poids des matières ne sont jamais exactement nuls (fondu des
   influences) ; mélanger avec le poids (`mix(c, x, mat.patte)`) plutôt que tester `!mat.patte`.
 - Option `poidsCouleur` d'un animal : la simplification tient compte des couleurs du maillage
@@ -121,6 +132,7 @@ node scripts/sculpture/generer.mjs pigeon      # environ 20 s (puis pigeon-plis,
 node scripts/sculpture/generer.mjs tilapia     # environ 20 s
 node scripts/sculpture/generer.mjs poule       # environ 80 s (epervier 65 s, souris 25 s, vipere 25 s)
 node scripts/sculpture/generer.mjs lezard      # environ 60 s (grenouille 45 s, cloporte 17 s, criquet 35 s, araignee 20 s)
+node scripts/sculpture/generer.mjs escargot    # environ 80 s (de même : ver, tisserin, roussette, tetard)
 ```
 
 Le pas de la grille (mm), le nombre de triangles visé et l'occlusion sont réglés dans le fichier de
@@ -145,6 +157,11 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Cloporte des jardins (type Porcellio, gris ardoise marbré) | SV6-02 `boite-choix-6e`, `collection-naturaliste-6e` | ≈ 13 mm ; marche, antennes | `cloporte.bin` (14 000 triangles) |
 | Criquet (type criquet pèlerin, phase solitaire) | SV6-03 `reseau-alimentaire-6e`, SV6-02 `collection-naturaliste-6e` | ≈ 6 cm ailes comprises ; bonds | `criquet.bin` (20 000 triangles) |
 | Araignée-loup (céphalothorax à bande claire, pattes annelées) | SV6-02 `collection-naturaliste-6e` | corps ≈ 2,3 cm, envergure ≈ 5 cm | `araignee.bin` (20 000 triangles) |
+| Escargot achatine (coquille à flammes brunes, tentacules à yeux) | SV6-02 `collection-naturaliste-6e` | pied ≈ 14 cm, coquille ≈ 9 cm | `escargot.bin` (26 000 triangles) |
+| Ver de terre (anneaux, clitellum) | SV6-02 `collection-naturaliste-6e` | 15 cm | `ver.bin` (26 000 triangles) |
+| Tisserin gendarme (mâle nuptial, masque noir) | SV6-02 `collection-naturaliste-6e` | ≈ 16 cm | `tisserin.bin` |
+| Roussette paillée (ailes ouvertes) | SV6-02 `collection-naturaliste-6e` | corps ≈ 19 cm, envergure ≈ 74 cm | `roussette.bin` |
+| Têtard | SV6-01 `inventaire-milieu-6e` | ≈ 4,5 cm | `tetard.bin` (7 000 triangles) |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

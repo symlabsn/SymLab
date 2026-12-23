@@ -9,14 +9,21 @@ import * as THREE from 'three';
 import { TEMPS, onduler, useAmbiance } from './Ambiance';
 import { corps, degrade, feuille, profil, placer as placerGeo } from './geometrie';
 import { chitine, ecailles, pelage, peauTachetee, plumage, repeter } from './textures';
-import { lisse } from './bruit';
+import { alea, lisse } from './bruit';
 import { mergeSimple, tube } from './faune';
 import { Ossature } from './ossature';
-import { attribuerReflet, materiauPlumage } from './peaux';
+import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
 import { lierOs, useSculpture } from './sculpture/charger';
 import { OS_CLOPORTE } from './sculpture/cloporte';
 import { OEIL as OEIL_CRIQUET, OS_CRIQUET } from './sculpture/criquet';
 import { OS_ARAIGNEE, YEUX as YEUX_ARAIGNEE } from './sculpture/araignee';
+import { OS_ESCARGOT, estCoquille } from './sculpture/escargot';
+import { CHAINE_VER, Y_VER } from './sculpture/ver';
+import { OS_TISSERIN } from './sculpture/tisserin';
+import { OS_ROUSSETTE, articulations as articulationsRoussette } from './sculpture/roussette';
+import { TilapiaNageur } from './locomotion';
+
+export { SQUELETTE_ROUSSETTE, SQUELETTE_TISSERIN } from './sculpture/squelettes-collection';
 
 const oeil = (r, couleur = '#0b0b0b') => (
   <>
@@ -94,7 +101,15 @@ export function useRadiographie(ref, actif) {
 }
 
 /** Squelette : os en tubes (listes de points) et crâne (ellipsoïde). */
-export function Squelette({ os = [], crane = null, vertebres = null }) {
+export function Squelette({ sculpture = null, position, ...plan }) {
+  return sculpture ? <SqueletteSculpte nom={sculpture} position={position} /> : <SqueletteTrace {...plan} />;
+}
+const MATERIAU_OS_SCULPTE = new THREE.MeshBasicMaterial({ vertexColors: true, color: '#e9f1ff', toneMapped: false });
+function SqueletteSculpte({ nom, position }) {
+  const { donnees } = useSculpture(nom);
+  return donnees ? <mesh geometry={donnees.geo} material={MATERIAU_OS_SCULPTE} position={position} userData={{ squelette: true }} /> : null;
+}
+function SqueletteTrace({ os = [], crane = null, vertebres = null }) {
   const geos = useMemo(() => {
     const g = os.map(([pts, r]) => tube(pts, r, r * 0.8, 8, Math.max(6, pts.length * 4)));
     if (vertebres) {
@@ -534,8 +549,62 @@ function coquille({ tours = 5.2, expansion = 1.58, rho = 0.0026, tau = 3.4, seg 
   return geo;
 }
 
-/** Escargot achatine (≈ 12 cm) : coquille spiralée, pied musclé, 4 tentacules. */
+let escaPartage = null;
+function preparerEscargot(donnees) {
+  if (escaPartage?.donnees === donnees) return escaPartage;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_ESCARGOT).indexOf(n) + 1);
+  // Coquille lisse et vernie (pas de grain de peau) ; peau granuleuse et mouillée.
+  attribuerReflet(geo, (x, y, z) => [0, estCoquille(x, y, z) ? 1 : 0]);
+  escaPartage = {
+    donnees,
+    geo,
+    peau: materiauPlumage({ motif: 'peau', echelle: 70, force: 0.3, bosse: 0.9, roughness: 0.42, sheen: 0, clearcoat: 0.75, clearcoatRoughness: 0.22 }),
+  };
+  return escaPartage;
+}
+
+/**
+ * Escargot achatine sculpté (pied ≈ 14 cm) : coquille en spirale dextre à flammes brunes, pied à
+ * peau granuleuse et luisante ; il balance la tête et ses tentacules oculaires tâtent l'air.
+ */
 export function Escargot({ actif = true, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('escargot');
+  const modele = useMemo(() => {
+    if (!donnees) return null;
+    const p = preparerEscargot(donnees);
+    const oss = new Ossature();
+    oss.os('racine', null, [0, 0, 0]);
+    oss.os('corps', 'racine', OS_ESCARGOT.corps);
+    oss.os('tete', 'corps', OS_ESCARGOT.tete);
+    oss.os('tentG', 'tete', OS_ESCARGOT.tentG);
+    oss.os('tentD', 'tete', OS_ESCARGOT.tentD);
+    oss.finir();
+    const groupe = new THREE.Group();
+    groupe.add(oss.liste[0], oss.peau(p.geo, p.peau));
+    return { groupe, os: oss.par };
+  }, [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const t = anime && actif ? TEMPS.value : 0;
+    const o = modele.os;
+    o.tete.rotation.y = Math.sin(t * 0.8) * 0.12;
+    o.tete.rotation.z = Math.sin(t * 0.55 + 1) * 0.05;
+    // Les tentacules oculaires tâtent l'air chacun à son rythme et se rétractent un peu de temps
+    // en temps.
+    for (const [b, ph] of [[o.tentG, 0], [o.tentD, 2.1]]) {
+      b.rotation.z = Math.sin(t * 1.3 + ph) * 0.12;
+      b.rotation.x = Math.sin(t * 0.9 + ph * 1.7) * 0.1;
+      const r = 1 - 0.35 * lisse(0.75, 1, Math.sin(t * 0.37 + ph));
+      b.scale.set(1, r, 1);
+    }
+  });
+  if (erreur) return <EscargotProcedural actif={actif} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
+/** Escargot en primitives, affiché si le modèle sculpté ne se charge pas. */
+function EscargotProcedural({ actif = true, ...props }) {
   const { anime } = useAmbiance();
   const tete = useRef();
   const geos = useMemo(() => {
@@ -584,8 +653,83 @@ export function Escargot({ actif = true, ...props }) {
 
 // ——— Ver de terre ———————————————————————————————————————————————————————————————————————
 
-/** Ver de terre (≈ 15 cm) : corps annelé, clitellum, peau humide ; il ondule en rampant. */
+let verPartage = null;
+function preparerVer(donnees) {
+  if (verPartage?.donnees === donnees) return verPartage;
+  const geo = lierChaine(donnees, CHAINE_VER);
+  attribuerReflet(geo);
+  verPartage = { donnees, geo, peau: materiauPlumage({ motif: 'peau', echelle: 120, force: 0.12, bosse: 0.25, roughness: 0.3, sheen: 0, clearcoat: 0.9, clearcoatRoughness: 0.16 }) };
+  return verPartage;
+}
+
+/** Géométrie allongée selon x : chaque sommet suit les deux os de la chaîne qui l'encadrent. */
+function lierChaine(donnees, { x0, pas, n }) {
+  const geo = new THREE.BufferGeometry();
+  for (const k of Object.keys(donnees.geo.attributes)) geo.setAttribute(k, donnees.geo.attributes[k]);
+  geo.setIndex(donnees.geo.index);
+  const P = geo.attributes.position;
+  const si = new Uint16Array(P.count * 4);
+  const sw = new Float32Array(P.count * 4);
+  for (let i = 0; i < P.count; i++) {
+    const f = Math.min(n - 1, Math.max(0, (x0 - P.getX(i)) / pas));
+    const k = Math.min(n - 2, Math.floor(f));
+    si.set([k + 1, k + 2], i * 4);
+    sw.set([1 - (f - k), f - k], i * 4);
+  }
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+  return geo;
+}
+
+/**
+ * Ver de terre sculpté (≈ 15 cm) : une centaine d'anneaux, clitellum, vaisseau du dos. Il rampe sur
+ * place : des ondes de contraction courent de la tête à la queue (l'anneau contracté est court et
+ * épais, l'anneau détendu long et mince), et la tête tâte le sol.
+ */
 export function VerDeTerre({ actif = true, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('ver');
+  const modele = useMemo(() => {
+    if (!donnees) return null;
+    const p = preparerVer(donnees);
+    const oss = new Ossature();
+    oss.os('racine', null, [0, 0, 0]);
+    const chaine = Array.from({ length: CHAINE_VER.n }, (_, k) => oss.os(`v${k}`, 'racine', [CHAINE_VER.x0 - k * CHAINE_VER.pas, Y_VER, 0]));
+    oss.finir();
+    const groupe = new THREE.Group();
+    groupe.add(oss.liste[0], oss.peau(p.geo, p.peau));
+    return { groupe, chaine };
+  }, [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const t = anime && actif ? TEMPS.value : 0;
+    const { x0, pas, n } = CHAINE_VER;
+    // Longueur de chaque anneau selon l'onde, cumulée depuis le milieu du corps.
+    const l = Array.from({ length: n }, (_, k) => 1 + 0.2 * Math.sin(k * 0.62 - t * 1.9));
+    const cumul = [0];
+    for (let k = 1; k < n; k++) cumul[k] = cumul[k - 1] + (pas * (l[k - 1] + l[k])) / 2;
+    const total = cumul[n - 1];
+    const ligne = (s) => {
+      const u = s / total;
+      const tete = lisse(0.28, 0, u);
+      return [x0 - s * 0.93 - 0.002, Y_VER + tete * tete * (0.0035 + 0.0035 * Math.sin(t * 0.9)), Math.sin(u * 5.6 + 0.4 + t * 0.12) * 0.013 * (0.35 + 0.65 * u) + tete * 0.006 * Math.sin(t * 0.7)];
+    };
+    modele.chaine.forEach((b, k) => {
+      const c = ligne(cumul[k]);
+      const a = ligne(Math.max(0, cumul[k] - 0.002));
+      const z = ligne(cumul[k] + 0.002);
+      b.position.set(...c);
+      b.rotation.set(0, Math.atan2(-(a[2] - z[2]), a[0] - z[0]), Math.atan2(a[1] - z[1], Math.hypot(a[0] - z[0], a[2] - z[2])), 'YZX');
+      const e = 1 / Math.sqrt(l[k]);
+      b.scale.set(l[k], e, e);
+    });
+  });
+  if (erreur) return <VerProcedural actif={actif} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
+/** Ver en primitives, affiché si le modèle sculpté ne se charge pas. */
+function VerProcedural({ actif = true, ...props }) {
   const geos = useMemo(() => {
     const pts = [];
     for (let i = 0; i <= 16; i++) {
@@ -625,155 +769,77 @@ export function VerDeTerre({ actif = true, ...props }) {
 
 // ——— Tilapia ————————————————————————————————————————————————————————————————————————————
 
-const PROFIL_TILAPIA = profil([[0, 0.004, 0.007], [0.06, 0.012, 0.024], [0.2, 0.021, 0.047], [0.42, 0.023, 0.052], [0.68, 0.016, 0.033], [0.86, 0.007, 0.015], [1, 0.005, 0.013]]);
-const X0_TILAPIA = 0.125;
-const LONG_TILAPIA = 0.215;
-const Y_TILAPIA = 0.07;
-
-/** Texture des nageoires : rayons sombres sur une membrane translucide. */
-function texNageoire() {
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 64;
-  const g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 0, 64);
-  grad.addColorStop(0, 'rgba(70,80,72,0.55)');
-  grad.addColorStop(1, 'rgba(90,100,90,0.95)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 256, 64);
-  g.strokeStyle = 'rgba(40,44,40,0.9)';
-  g.lineWidth = 2;
-  for (let x = 4; x < 256; x += 9) {
-    g.beginPath();
-    g.moveTo(x, 64);
-    g.lineTo(x + 2, 0);
-    g.stroke();
-  }
-  g.fillStyle = 'rgba(160,60,50,0.35)';
-  g.fillRect(0, 0, 256, 6);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
-/** Nageoire : surface entre une base (sur le corps) et un bord libre, uv u le long de la base. */
-function nageoire(base, bord, seg = 24) {
-  const cb = new THREE.CatmullRomCurve3(base.map((p) => new THREE.Vector3(...p)));
-  const cf = new THREE.CatmullRomCurve3(bord.map((p) => new THREE.Vector3(...p)));
-  const pos = [];
-  const uv = [];
-  const idx = [];
-  for (let i = 0; i <= seg; i++) {
-    const u = i / seg;
-    const a = cb.getPointAt(u);
-    const b = cf.getPointAt(u);
-    pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
-    uv.push(u, 1, u, 0);
-    if (i < seg) {
-      const k = i * 2;
-      idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
-
-/** Tilapia (≈ 25 cm) : corps comprimé à écailles, nageoires rayonnées, opercule, gros œil. */
-export function Tilapia({ nage = false, ...props }) {
-  const { anime } = useAmbiance();
-  const ref = useRef();
-  const geos = useMemo(() => {
-    const couleur = (t, a) => {
-      const barre = 0.5 + 0.5 * Math.sin(t * 22);
-      const dos = new THREE.Color('#3a4538');
-      const flanc = new THREE.Color('#6c7766');
-      const ventre = new THREE.Color('#c9cbbf');
-      const s = Math.sin(a);
-      const c = flanc.clone().lerp(dos, lisse(0.2, 0.9, s)).lerp(ventre, lisse(-0.3, -0.9, s));
-      c.lerp(dos, lisse(0.6, 1, barre) * 0.12 * lisse(0.15, 0.3, t) * lisse(0.85, 0.7, t));
-      return [c.r, c.g, c.b];
-    };
-    const c = corps({
-      points: [[X0_TILAPIA, Y_TILAPIA - 0.002, 0], [0.09, Y_TILAPIA + 0.004, 0], [0.03, Y_TILAPIA + 0.004, 0], [-0.04, Y_TILAPIA, 0], [-0.09, Y_TILAPIA - 0.001, 0]],
-      rayons: PROFIL_TILAPIA,
-      segments: 80,
-      radial: 28,
-      couleur,
-    });
-    // Hauteur du dos et du ventre en fonction de x (le corps est presque droit).
-    const t = (x) => Math.min(1, Math.max(0, (X0_TILAPIA - x) / LONG_TILAPIA));
-    const yDos = (x) => Y_TILAPIA + 0.003 + PROFIL_TILAPIA(t(x))[1] * 0.97;
-    const yVentre = (x) => Y_TILAPIA + 0.002 - PROFIL_TILAPIA(t(x))[1] * 0.95;
-    const xs = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
-    const dorsaleBase = xs(0.07, -0.075, 9).map((x) => [x, yDos(x) - 0.002, 0]);
-    const dorsaleBord = xs(0.07, -0.075, 9).map((x, i) => [x - 0.006, yDos(x) + (i < 6 ? 0.02 + (i % 2) * 0.003 : 0.026 - (i - 6) * 0.002), 0]);
-    const anale = nageoire(xs(-0.02, -0.075, 6).map((x) => [x, yVentre(x) + 0.002, 0]), xs(-0.02, -0.075, 6).map((x, i) => [x - 0.008, yVentre(x) - 0.016 - i * 0.0015, 0]), 16);
-    const caudale = nageoire([[-0.088, Y_TILAPIA + 0.012, 0], [-0.092, Y_TILAPIA, 0], [-0.088, Y_TILAPIA - 0.012, 0]], [[-0.135, Y_TILAPIA + 0.035, 0], [-0.142, Y_TILAPIA, 0], [-0.135, Y_TILAPIA - 0.034, 0]], 20);
-    const pairs = [];
-    for (const s of [1, -1]) {
-      pairs.push(nageoire([[0.072, Y_TILAPIA - 0.006, 0.02 * s], [0.066, Y_TILAPIA - 0.016, 0.019 * s]], [[0.04, Y_TILAPIA - 0.002, 0.034 * s], [0.035, Y_TILAPIA - 0.022, 0.03 * s]], 10));
-      pairs.push(nageoire([[0.062, yVentre(0.062) + 0.003, 0.008 * s], [0.052, yVentre(0.052) + 0.003, 0.009 * s]], [[0.03, yVentre(0.03) - 0.016, 0.016 * s], [0.022, yVentre(0.022) - 0.008, 0.014 * s]], 10));
-    }
-    const opercules = [1, -1].map((s) => {
-      const g = new THREE.TorusGeometry(0.03, 0.0009, 6, 24, 1.6);
-      g.rotateZ(-0.8);
-      g.translate(0.05, Y_TILAPIA, 0.0);
-      g.scale(1, 1, 1);
-      return placerGeo(g, { position: [0, 0, 0.0205 * s] });
-    });
-    return { c, dorsale: nageoire(dorsaleBase, dorsaleBord, 30), anale, caudale, pairs: mergeSimple(pairs), opercules: mergeSimple(opercules) };
-  }, []);
-  const mats = useMemo(() => {
-    const e = repeter(ecailles(22), 4, 2.5);
-    const tex = texNageoire();
-    return {
-      corps: new THREE.MeshPhysicalMaterial({ vertexColors: true, normalMap: e.normalMap, normalScale: new THREE.Vector2(0.25, 0.25), roughness: 0.36, metalness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.2, iridescence: 0.25 }),
-      nageoire: new THREE.MeshStandardMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, roughness: 0.5, depthWrite: false }),
-      ligne: new THREE.MeshStandardMaterial({ color: '#3d453b', roughness: 0.5 }),
-    };
-  }, []);
-  useFrame(() => {
-    if (!nage || !anime || !ref.current) return;
-    ref.current.rotation.y = Math.sin(TEMPS.value * 3) * 0.05;
-  });
+/** Tilapia sculpté (le même que dans les ateliers « Courir, voler, nager » et « Anatomie »). */
+export function Tilapia({ nage = true, ...props }) {
   return (
     <group {...props}>
-      <group ref={ref}>
-        <mesh geometry={geos.c} material={mats.corps} castShadow receiveShadow />
-        <mesh geometry={geos.dorsale} material={mats.nageoire} castShadow />
-        <mesh geometry={geos.anale} material={mats.nageoire} />
-        <mesh geometry={geos.caudale} material={mats.nageoire} castShadow />
-        <mesh geometry={geos.pairs} material={mats.nageoire} />
-        <mesh geometry={geos.opercules} material={mats.ligne} />
-        {[1, -1].map((s) => (
-          <group key={s} position={[0.1, Y_TILAPIA + 0.008, 0.0145 * s]}>
-            <mesh>{oeil(0.0072, '#b8913a')}</mesh>
-            <mesh position={[0, 0, 0.0035 * s]}>{oeil(0.0045, '#050505')}</mesh>
-          </group>
-        ))}
+      <group position={[0, Y_TILAPIA, 0]}>
+        <TilapiaNageur allure={nage ? 'lente' : null} cadence={0.7} />
       </group>
     </group>
   );
 }
-export const SQUELETTE_TILAPIA = {
-  vertebres: [[[0.07, Y_TILAPIA + 0.006, 0], [0.0, Y_TILAPIA + 0.004, 0], [-0.088, Y_TILAPIA, 0]], 26, 0.0034],
-  crane: [[0.098, Y_TILAPIA + 0.004, 0], [0.026, 0.024, 0.013]],
-  os: [
-    ...[0.05, 0.035, 0.02, 0.005, -0.01, -0.025, -0.04].flatMap((x) => [
-      [[[x, Y_TILAPIA + 0.005, 0], [x - 0.006, Y_TILAPIA + 0.034, 0]], 0.0008],
-      [[[x, Y_TILAPIA + 0.003, 0], [x - 0.004, Y_TILAPIA - 0.028, 0.004]], 0.0008],
-    ]),
-  ],
-};
+const Y_TILAPIA = 0.075;
+/** Vrai squelette sculpté (atelier d'anatomie), au repos. */
+export const SQUELETTE_TILAPIA = { sculpture: 'tilapia-squelette', position: [0, Y_TILAPIA, 0] };
 
 // ——— Tisserin gendarme ——————————————————————————————————————————————————————————————————
 
-/** Tisserin gendarme mâle (≈ 15 cm) : masque noir, corps jaune, ailes et queue en plumes. */
+let tisserinPartage = null;
+function preparerTisserin(donnees) {
+  if (tisserinPartage?.donnees === donnees) return tisserinPartage;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_TISSERIN).indexOf(n) + 1);
+  // Bec et pattes : cornés, sans motif de plumes.
+  attribuerReflet(geo, (x, y) => [0, Math.max(lisse(0.0545, 0.0565, x) * lisse(0.0915, 0.09, y), lisse(0.031, 0.029, y))]);
+  tisserinPartage = {
+    donnees,
+    geo,
+    plumage: materiauPlumage({ echelle: 12, force: 0.24, bosse: 0.45, roughness: 0.85 }),
+    oeil: materiauOeil('#a31c16', { anneau: '#c9382a', rayonIris: 0.24 }),
+  };
+  return tisserinPartage;
+}
+
+/** Tisserin gendarme mâle sculpté (≈ 16 cm) : il tourne la tête par à-coups et hoche la queue. */
 export function Tisserin({ actif = true, ...props }) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('tisserin');
+  const modele = useMemo(() => {
+    if (!donnees) return null;
+    const p = preparerTisserin(donnees);
+    const oss = new Ossature();
+    oss.os('racine', null, [0, 0, 0]);
+    oss.os('corps', 'racine', OS_TISSERIN.corps);
+    oss.os('tete', 'corps', OS_TISSERIN.tete);
+    oss.os('queue', 'corps', OS_TISSERIN.queue);
+    oss.finir();
+    for (const s of [1, -1]) {
+      const e = oeilOiseau(0.0026, s, p.oeil);
+      e.position.set(0.0484 - OS_TISSERIN.tete[0], 0.0903 - OS_TISSERIN.tete[1], 0.0086 * s);
+      oss.par.tete.add(e);
+    }
+    const groupe = new THREE.Group();
+    groupe.add(oss.liste[0], oss.peau(p.geo, p.plumage));
+    return { groupe, os: oss.par };
+  }, [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const t = anime && actif ? TEMPS.value : 0;
+    const { tete, queue } = modele.os;
+    // Regard d'oiseau : la tête saute d'une direction à l'autre et s'y tient.
+    const k = Math.floor(t / 1.1);
+    const dir = (i) => Math.sin(i * 12.9898) * 0.5;
+    const f = lisse(0, 0.14, t / 1.1 - k);
+    tete.rotation.y = dir(k - 1) + (dir(k) - dir(k - 1)) * f;
+    tete.rotation.x = Math.sin(k * 7.1) * 0.12;
+    queue.rotation.z = Math.max(0, Math.sin(t * 2.3)) ** 6 * -0.18;
+  });
+  if (erreur) return <TisserinProcedural actif={actif} {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
+/** Tisserin en primitives, affiché si le modèle sculpté ne se charge pas. */
+function TisserinProcedural({ actif = true, ...props }) {
   const { anime } = useAmbiance();
   const tete = useRef();
   const geos = useMemo(() => {
@@ -852,18 +918,6 @@ export function Tisserin({ actif = true, ...props }) {
     </group>
   );
 }
-export const SQUELETTE_TISSERIN = {
-  vertebres: [[[0.036, 0.08, 0], [0.018, 0.072, 0], [0.0, 0.065, 0], [-0.03, 0.057, 0], [-0.046, 0.054, 0]], 18, 0.0025],
-  crane: [[0.042, 0.083, 0], [0.012, 0.0105, 0.0105]],
-  os: [
-    [[[0.055, 0.0795, 0], [0.068, 0.079, 0]], 0.002],
-    ...[1, -1].flatMap((s) => [
-      [[[0.004, 0.068, 0.012 * s], [0.002, 0.046, 0.009 * s], [0.0, 0.028, 0.009 * s], [0.004, 0.006, 0.01 * s]], 0.0011],
-      [[[0.012, 0.072, 0.014 * s], [-0.005, 0.07, 0.019 * s], [-0.03, 0.066, 0.017 * s], [-0.045, 0.062, 0.016 * s]], 0.0011],
-    ]),
-    [[[0.012, 0.064, 0.012], [0.006, 0.062, 0], [0.012, 0.064, -0.012]], 0.0012],
-  ],
-};
 
 // ——— Roussette (chauve-souris frugivore) ————————————————————————————————————————————————
 
@@ -884,8 +938,159 @@ function membrane(points, centre) {
   return g;
 }
 
-/** Roussette paillée (Eidolon) ailes déployées (≈ 18 cm de corps, 70 cm d'envergure). */
+// Membrane sculptée à part : une nappe tendue entre les doigts, le bras, le flanc et la patte.
+const versV = (l) => l.map((p) => new THREE.Vector3(...p));
+/** Point d'une ligne brisée, à la fraction u de sa longueur. */
+function lePoint(l, u) {
+  const d = l.slice(1).map((p, i) => p.distanceTo(l[i]));
+  let r = u * d.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < d.length; i++) {
+    if (r <= d[i] || i === d.length - 1) return l[i].clone().lerp(l[i + 1], Math.min(1, r / d[i]));
+    r -= d[i];
+  }
+  return l[0].clone();
+}
+/** Nappe entre deux lignes ; `feston` : recul du bord libre au milieu, `creux` : la peau pend. */
+function nappe(a, b, { nu = 14, nv = 14, feston = 0.12, creux = 0.006, bord = (v) => Math.sin(Math.PI * v) } = {}) {
+  const [A, B] = [versV(a), versV(b)];
+  const pos = [];
+  const uv = [];
+  const idx = [];
+  for (let j = 0; j <= nv; j++) {
+    const v = j / nv;
+    for (let i = 0; i <= nu; i++) {
+      const u = i / nu;
+      const w = u * (1 - feston * bord(v) * u);
+      const p = lePoint(A, w).lerp(lePoint(B, w), v);
+      p.y -= creux * Math.sin(Math.PI * v) * Math.sin(Math.PI * Math.min(1, u * 0.75 + 0.1));
+      pos.push(p.x, p.y, p.z);
+      uv.push(p.x * 5, p.z * 5);
+    }
+  }
+  for (let j = 0; j < nv; j++)
+    for (let i = 0; i < nu; i++) {
+      const k = j * (nu + 1) + i;
+      idx.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+function geometrieMembranes(s) {
+  const a = articulationsRoussette(s);
+  const mi = (p, q, u) => p.map((v, i) => v + (q[i] - v) * u);
+  return [
+    nappe(a.D2, a.D3, { feston: 0.07, creux: 0.003 }),
+    nappe(a.D3, a.D4, { feston: 0.13 }),
+    nappe(a.D4, a.D5, { feston: 0.13 }),
+    // Grande nappe du bras : du 5e doigt au flanc et à la patte, bord libre festonné.
+    nappe([a.W, a.E, a.S], [a.D5[3], mi(a.D5[3], a.A, 0.5).map((v, i) => (i === 0 ? v + 0.016 : v)), a.A, a.H], { nu: 22, nv: 14, feston: 0, creux: 0.009 }),
+    nappe([a.W, a.D5[1], a.D5[2], a.D5[3]], [a.W, mi(a.W, a.D5[3], 0.35), mi(a.W, a.D5[3], 0.7), a.D5[3]], { nu: 10, nv: 2, feston: 0, creux: 0 }),
+    // Devant le bras, entre l'épaule et le poignet.
+    nappe([a.S, a.E, a.W], [[0.052, 0.037, 0.016 * s], [0.056, 0.0425, 0.105 * s], a.W], { nu: 16, nv: 5, feston: 0, creux: 0.001 }),
+  ];
+}
+/** Peau de l'aile : brun noir, plus claire entre les nervures, fines fibres élastiques. */
+let texMembrane = null;
+function textureMembrane() {
+  if (texMembrane) return texMembrane;
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#5a3d2c';
+  g.fillRect(0, 0, 512, 512);
+  const r = alea(7);
+  for (let k = 0; k < 220; k++) {
+    g.strokeStyle = `rgba(${k % 3 ? '34,20,14' : '150,104,76'},${0.12 + r() * 0.2})`;
+    g.lineWidth = 0.6 + r() * 1.6;
+    let [x, y, a] = [r() * 512, r() * 512, r() < 0.7 ? 1.2 + r() * 0.5 : r() * 6.28];
+    g.beginPath();
+    g.moveTo(x, y);
+    for (let i = 0; i < 16; i++) {
+      a += (r() - 0.5) * 0.5;
+      x += Math.cos(a) * 14;
+      y += Math.sin(a) * 14;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  texMembrane = new THREE.CanvasTexture(c);
+  texMembrane.colorSpace = THREE.SRGBColorSpace;
+  texMembrane.wrapS = texMembrane.wrapT = THREE.RepeatWrapping;
+  texMembrane.anisotropy = 4;
+  return texMembrane;
+}
+
+let roussettePartagee = null;
+function preparerRoussette(donnees) {
+  if (roussettePartagee?.donnees === donnees) return roussettePartagee;
+  const geo = lierOs(donnees, (n) => Object.keys(OS_ROUSSETTE).indexOf(n) + 1);
+  // Doigts, avant-bras, truffe : peau nue et lisse.
+  attribuerReflet(geo, (x, y, z) => [0, Math.max(lisse(0.07, 0.1, Math.abs(z)), lisse(0.117, 0.121, x))]);
+  const tex = textureMembrane();
+  roussettePartagee = {
+    donnees,
+    geo,
+    membranes: { G: geometrieMembranes(1), D: geometrieMembranes(-1) },
+    peau: materiauPlumage({ motif: 'poils', echelle: 16, force: 0.4, bosse: 0.6, roughness: 0.82, sheen: 0.35 }),
+    // La lumière traverse un peu la membrane : lueur brun rouge.
+    membrane: new THREE.MeshPhysicalMaterial({ map: tex, bumpMap: tex, bumpScale: 0.6, roughness: 0.58, side: THREE.DoubleSide, emissive: '#5c2a18', emissiveMap: tex, emissiveIntensity: 0.35, clearcoat: 0.15, clearcoatRoughness: 0.6 }),
+    oeil: materiauOeil('#5b2d12', { anneau: '#7d4420', rayonIris: 0.36 }),
+  };
+  return roussettePartagee;
+}
+
+/**
+ * Roussette paillée africaine sculptée (corps ≈ 19 cm, envergure ≈ 74 cm), ailes ouvertes : quatre
+ * longs doigts tendent la membrane. Ses ailes se soulèvent doucement, ses oreilles et sa tête bougent.
+ */
 export function Roussette(props) {
+  const { anime } = useAmbiance();
+  const { donnees, erreur } = useSculpture('roussette');
+  const modele = useMemo(() => {
+    if (!donnees) return null;
+    const p = preparerRoussette(donnees);
+    const oss = new Ossature();
+    oss.os('racine', null, [0, 0, 0]);
+    for (const n of Object.keys(OS_ROUSSETTE)) oss.os(n, n === 'corps' ? 'racine' : 'corps', OS_ROUSSETTE[n]);
+    oss.finir();
+    for (const [s, c] of [[1, 'G'], [-1, 'D']]) {
+      const e = oeilOiseau(0.0042, s, p.oeil);
+      e.position.set(0.099 - OS_ROUSSETTE.tete[0], 0.0427 - OS_ROUSSETTE.tete[1], 0.0079 * s);
+      e.rotation.y = 0.45 * s;
+      oss.par.tete.add(e);
+      const o = OS_ROUSSETTE[`aile${c}`];
+      for (const g of p.membranes[c]) {
+        const m = new THREE.Mesh(g, p.membrane);
+        m.position.set(-o[0], -o[1], -o[2]);
+        m.castShadow = m.receiveShadow = true;
+        oss.par[`aile${c}`].add(m);
+      }
+    }
+    const groupe = new THREE.Group();
+    groupe.add(oss.liste[0], oss.peau(p.geo, p.peau));
+    return { groupe, os: oss.par };
+  }, [donnees]);
+  useFrame(() => {
+    if (!modele) return;
+    const t = anime ? TEMPS.value : 0;
+    const { tete, aileG, aileD, corps: c } = modele.os;
+    const b = 0.05 + 0.05 * Math.sin(t * 1.5);
+    aileG.rotation.x = -b;
+    aileD.rotation.x = b;
+    c.scale.set(1, 1 + Math.sin(t * 3.1) * 0.025, 1 + Math.sin(t * 3.1) * 0.012);
+    tete.rotation.y = Math.sin(t * 0.7) * 0.16;
+    tete.rotation.z = Math.sin(t * 0.43 + 1) * 0.08;
+  });
+  if (erreur) return <RoussetteProcedurale {...props} />;
+  return <group {...props}>{modele && <primitive object={modele.groupe} />}</group>;
+}
+
+/** Roussette en primitives, affichée si le modèle sculpté ne se charge pas. */
+function RoussetteProcedurale(props) {
   const geos = useMemo(() => {
     const paille = new THREE.Color('#c79a55');
     const brun = new THREE.Color('#5c3f29');
@@ -952,23 +1157,7 @@ export function Roussette(props) {
     </group>
   );
 }
-export const SQUELETTE_ROUSSETTE = {
-  vertebres: [[[0.06, 0.034, 0], [0.02, 0.031, 0], [-0.02, 0.027, 0], [-0.068, 0.023, 0]], 22, 0.0032],
-  crane: [[0.078, 0.034, 0], [0.024, 0.011, 0.012]],
-  os: [
-    ...[1, -1].flatMap((s) => [
-      [[[0.03, 0.034, 0.022 * s], [0.01, 0.04, 0.11 * s], [0.05, 0.042, 0.19 * s]], 0.0022],
-      [[[0.05, 0.042, 0.19 * s], [0.13, 0.036, 0.27 * s]], 0.0011],
-      [[[0.05, 0.042, 0.19 * s], [0.085, 0.03, 0.36 * s]], 0.0011],
-      [[[0.05, 0.042, 0.19 * s], [-0.02, 0.024, 0.335 * s]], 0.0011],
-      [[[0.05, 0.042, 0.19 * s], [-0.065, 0.022, 0.22 * s]], 0.0011],
-      [[[-0.04, 0.026, 0.02 * s], [-0.07, 0.024, 0.05 * s]], 0.0016],
-    ]),
-    ...[0.03, 0.02, 0.01, 0.0].map((x) => [[[x, 0.03, 0.016], [x - 0.004, 0.018, 0], [x, 0.03, -0.016]], 0.001]),
-  ],
-};
 
-/** Squelettes des deux animaux de la bibliothèque déjà existants (mêmes repères que leurs corps). */
 /** Le margouillat sculpté porte son propre squelette, sur les mêmes articulations que sa peau. */
 export { SQUELETTE_MARGOUILLAT } from './sculpture/lezard';
 /** La grenouille sculptée porte son propre squelette, sur les mêmes articulations que sa peau. */
