@@ -13,7 +13,8 @@ const CHROMIUM_ONLY = [/hors-ligne/, /performance/];
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  timeout: 90_000,
+  // Les machines de la CI dessinent la 3D sans carte graphique : un atelier y prend plus de temps.
+  timeout: CI ? 240_000 : 90_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: CI,
