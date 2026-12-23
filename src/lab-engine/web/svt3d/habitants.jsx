@@ -189,10 +189,11 @@ const DOS = 0.115;
  * Un habitant. `qui` : femme, homme ou enfant ; `allure` : numéro de tenue et de teint ; `pose` :
  * nom d'attitude ou 'marche' ; `taille` : échelle ; `detail` : 'proche', 'loin' ou 'auto' ;
  * `matiere` : matériau de remplacement (corps transparent d'une maquette) ;
+* `fige` : ni respiration ni regard qui bouge (des organes sont posés dedans) ;
  * `manches` : vêtements longs qui couvrent bras et jambes ;
  * `suivre(groupe, temps)` : déplacement, renvoie la vitesse de marche (m/s) s'il y en a une.
  */
-export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'debout', taille = 1, detail = 'auto', manches = false, matiere = null, phase = 0, suivre = null, children = null, ...props }) {
+export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'debout', taille = 1, detail = 'auto', manches = false, matiere = null, fige = false, phase = 0, suivre = null, children = null, ...props }) {
   const { anime, qualite } = useAmbiance();
   const { invalidate } = useThree();
   const loin = detail === 'loin' || (detail === 'auto' && qualite === 'basse');
@@ -264,8 +265,8 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
     os.jupe.rotation.x += s * 0.04;
     os.jupe2.rotation.z += Math.abs(s) * 0.05;
     // Respiration, regard.
-    os.torse.rotation.z += Math.sin(t * 1.5) * 0.008;
-    os.tete.rotation.y += Math.sin(t * 0.37 + phase * 3) * 0.18 * (att.couche ? 0.2 : 1);
+    if (!fige) os.torse.rotation.z += Math.sin(t * 1.5) * 0.008;
+    if (!fige) os.tete.rotation.y += Math.sin(t * 0.37 + phase * 3) * 0.18 * (att.couche ? 0.2 : 1);
     e.bas = (e.bas ?? att.bas ?? 0) + ((att.bas ?? 0) - (e.bas ?? 0)) * k;
     e.couche = (e.couche ?? (att.couche ? 1 : 0)) + ((att.couche ? 1 : 0) - (e.couche ?? 0)) * k;
     const r = os.racine;

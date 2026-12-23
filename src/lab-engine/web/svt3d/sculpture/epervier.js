@@ -14,6 +14,7 @@ export const COTES = [
 export const OS_EPERVIER = {
   corps: [0, 0.1, 0],
   tete: [0.02, 0.198, 0],
+  bec: [0.0445, 0.2176, 0],
   queue: [-0.02, 0.055, 0],
 };
 /** Inclinaison du corps sur la verticale (rad) et axes du corps (haut, avant). */
@@ -115,7 +116,7 @@ function tete() {
     ellipsoide([0.0475, 0.2245, 0], [0.0056, 0.0058, 0.0056], nu({ matiere: 'cire', k: 0.003 })),
     cone([0.049, 0.225, 0], [0.0575, 0.2215, 0], 0.0052, 0.0034, nu({ matiere: 'bec', aplat: [Z, 0.78], k: 0.0018 })),
     cone([0.0575, 0.2215, 0], [0.0602, 0.2135, 0], 0.0034, 0.0007, nu({ matiere: 'bec', aplat: [Z, 0.72], k: 0.0012 })),
-    cone([0.0462, 0.2172, 0], [0.0532, 0.2168, 0], 0.0034, 0.0013, nu({ matiere: 'bec', aplat: [Z, 0.78], k: 0.0014 })),
+    cone([0.0462, 0.2172, 0], [0.0532, 0.2168, 0], 0.0034, 0.0013, nu({ os: 'bec', matiere: 'bec', aplat: [Z, 0.78], k: 0.0014 })),
     ellipsoide([0.0548, 0.2186, 0], [0.0058, 0.00045, 0.0062], t({ rot: [0, 0, -0.08], op: '-', k: 0.0004 })),
     COTES.map(([s]) => ellipsoide([0.0488, 0.2262, 0.0042 * s], [0.0013, 0.0012, 0.0012], t({ op: '-', k: 0.0004 }))),
   ];

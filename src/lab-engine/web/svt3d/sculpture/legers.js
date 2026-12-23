@@ -2,6 +2,8 @@
 // leur nombre de triangles. Elle sert sur les appareils modestes, sauf quand l'animal est étudié de près.
 export const LEGERS = {
   cheval: 14000,
+  vache: 9000,
+  lion: 13000,
   mouton: 5000,
   poule: 6000,
   epervier: 6000,

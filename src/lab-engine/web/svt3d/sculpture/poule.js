@@ -16,6 +16,7 @@ export const OS_POULE = {
   corps: [0, 0.17, 0],
   cou: [0.085, 0.27, 0],
   tete: [0.135, 0.362, 0],
+  bec: [0.1615, 0.3625, 0],
   queue: [-0.112, 0.288, 0],
   jambeG: [0, 0.16, 0.046],
   jambeD: [0, 0.16, -0.046],
@@ -130,7 +131,7 @@ function tete() {
     // Bec corné court et fort, pointe recourbée, mandibule ; fente du bec, narines.
     cone([0.162, 0.373, 0], [0.19, 0.3598, 0], 0.0086, 0.0013, nu({ matiere: 'bec', aplat: [Z, 0.74], k: 0.003 })),
     ellipsoide([0.1893, 0.3588, 0], [0.0024, 0.0028, 0.0016], nu({ matiere: 'bec', k: 0.0012 })),
-    cone([0.161, 0.3625, 0], [0.1835, 0.3572, 0], 0.0066, 0.0012, nu({ matiere: 'bec', aplat: [Z, 0.8], k: 0.0022 })),
+    cone([0.161, 0.3625, 0], [0.1835, 0.3572, 0], 0.0066, 0.0012, nu({ os: 'bec', matiere: 'bec', aplat: [Z, 0.8], k: 0.0022 })),
     ellipsoide([0.177, 0.3622, 0], [0.0135, 0.0006, 0.014], t({ rot: [0, 0, -0.27], op: '-', k: 0.0005 })),
     COTES.map(([s]) => ellipsoide([0.1685, 0.3712, 0.0052 * s], [0.0021, 0.0011, 0.0015], t({ op: '-', k: 0.0006 }))),
     // Barbillons charnus sous le bec.

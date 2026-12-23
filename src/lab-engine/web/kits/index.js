@@ -31,6 +31,7 @@ const CHARGEURS = {
   'trajet-echelle': () => import('./trajet'),
   'sauts-relatifs': () => import('./sauts'),
   'tableau-graphique': () => import('./graphique'),
+  'regimes-alimentaires': () => import('./regimes'),
   'bassin-versant': () => import('./bassin'),
   'cadre-de-vie': () => import('./cadre'),
   'puissances-grandeurs': () => import('./puissances'),
