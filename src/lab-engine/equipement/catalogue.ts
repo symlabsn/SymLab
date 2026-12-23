@@ -534,6 +534,33 @@ export const EQUIPEMENTS: Equipement[] = [
     visuel: { vue3d: 'src/lab-engine/web/angles/Scene3D.jsx', vue2d: 'src/lab-engine/web/angles/Vue2D.jsx' },
     modele: 'angles-droites',
   })),
+  // ------------------------------------------------------------------ Maths : prisme droit (5e)
+  ...(
+    [
+      ['prisme-carton', 'Prisme droit en carton', 'Prisme', 'Solide en carton : deux bases superposables et des faces latérales rectangulaires.', 'Reconnaître les bases, les faces latérales et la hauteur.', 'Base de 3 à 10 cm, hauteur de 3 à 14 cm.', ['Touche une face pour dire si c’est une base ou une face latérale.', 'Pose le solide sur une base ou sur une face latérale.']],
+      ['patron-carton', 'Patron du prisme', 'Patron', 'Le même carton, ouvert le long des arêtes et mis à plat.', 'Voir toutes les faces et calculer l’aire de carton.', 'Sans languettes de collage ; feuille de 40 cm sur 28 cm.', ['Déplie le solide et compare le grand rectangle avec le périmètre de la base.']],
+      ['couches-cm3', 'Couches de 1 cm', 'Couches', 'Plaques de 1 cm d’épaisseur, à la forme de la base, quadrillées au centimètre.', 'Comprendre le volume : aire de la base × nombre de couches.', 'On ne range que des couches entières.', ['Ajoute des couches jusqu’en haut et compte les cm³.']],
+      ['etal-arachides', 'Étal de la vendeuse', 'Étal', 'Étal de marché où les boîtes d’arachides ont les dimensions de ton prisme.', 'Voir l’emballage terminé et la masse qu’il contient.', 'Masse estimée avec 0,6 g par cm³ en vrac.', ['Change les dimensions sur l’établi, puis reviens voir l’étal.']],
+    ] as [string, string, string, string, string, string, string[]][]
+  ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
+    id,
+    nom,
+    nomCourt,
+    domaine: 'maths' as const,
+    categorie: 'Géométrie · prisme droit',
+    description,
+    fonction,
+    proprietes: [],
+    unites: ['cm', 'cm²', 'cm³'],
+    limites,
+    interactions: ['tourner', 'déplier', 'remplir', 'observer'],
+    etats: [],
+    comportement: 'Calculé par le modèle « prisme droit » (src/lab-engine/models/prisme).',
+    utilisation,
+    securite: [],
+    visuel: { vue3d: 'src/lab-engine/web/prisme/Scene3D.jsx', vue2d: 'src/lab-engine/web/prisme/Vue2D.jsx' },
+    modele: 'prisme-droit',
+  })),
   // ------------------------------------------------------------------ Maths : solides (6e)
   ...(
     [
