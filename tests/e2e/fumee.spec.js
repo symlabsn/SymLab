@@ -241,6 +241,8 @@ const ROUTES = [
   '/laboratoire/experiences/reproduction-fleurs-5e/fiche',
   '/laboratoire/experiences/cycle-fougere-5e',
   '/laboratoire/experiences/cycle-fougere-5e/fiche',
+  '/laboratoire/experiences/sols-5e',
+  '/laboratoire/experiences/sols-5e/fiche',
   '/laboratoire/experiences/graphique-carre-5e',
   '/laboratoire/experiences/graphique-carre-5e/fiche',
   '/laboratoire/experiences/repere-plan-6e',

@@ -308,3 +308,14 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   scène s'en inspire sans la nommer.
 - 64 spores par sporange, 40 sporanges par sore, humidité d'ouverture, durées, tailles et effet de l'humidité du sol :
   **valeurs choisies, sans source directe, à relire**.
+
+## 2026-12-23 : SVT 5e L9, les sols (atelier `sols-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Hollaldé : cuvettes de décantation de la vallée du fleuve, 50 à 75 % d'argile selon une étude sur Guédé-Village (memoireonline),
+  45 % et plus selon Boivin (IRD), plus de 70 % selon une autre étude ; percolation très faible, riziculture. L'atelier prend 58 %.
+- Dior : sol ferrugineux tropical peu ou non lessivé, sableux et pauvre en matière organique (IRD, bassin arachidier). La part
+  d'argile (4 %) et d'humus (1 %) est choisie, à relire.
+- Niayes : dunes sableuses pauvres en humus, cuvettes riches en humus où la nappe affleure par endroits (AJOL, CORE). La même
+  recherche donne une nappe entre 10 et 30 m ailleurs : l'atelier montre une cuvette, avec une nappe à 1 m choisie pour la leçon.
+- Couleurs, épaisseurs et teneurs des couches, seuils du toucher, formules d'infiltration : **valeurs choisies, à relire**.
