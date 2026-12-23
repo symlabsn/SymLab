@@ -330,3 +330,15 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   champs (IRD). L'atelier prend × 0,45. Au Sénégal, un aménagement par cordons et haies a réduit les sédiments de 80 à 90 % (IRD).
 - Pertes d'un champ nu (0,3 cm par an sur 8 % de pente), effets de la paille, des arbres et du compost, vitesses de décomposition des
   feuilles et effet de l'humidité : **valeurs choisies, à relire**.
+
+## 2026-12-23 : SVT 5e L11, l'origine des roches sédimentaires (atelier `roches-sedimentaires-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Trois familles de grains de quartz (Cailleux) : non usés, anguleux, peu transportés ; émoussés-luisants, polis par un long
+  transport dans l'eau ; ronds-mats, façonnés par le vent (franco.wiki « Morphoscopie », Espace des sciences). Une même forme peut avoir
+  plusieurs origines : l'atelier ne garde que les cas nets.
+- Enfouissement : la pression et la température augmentent, la porosité diminue ; les boues se tassent bien plus que les sables ; le
+  ciment de quartz devient efficace au-dessus de 60 à 80 °C (Walderhaug 1996, cité). Avec environ 30 °C de plus par kilomètre, cela
+  correspond à près de 1 500 à 2 000 m : d'où le repère de 2 000 m, **valeur choisie**.
+- Vitesses de dépôt, distances d'usure, épaisseurs des couches, durées : **valeurs choisies, à relire**. Aucune source trouvée pour les
+  chiffrer ; seul l'ordre (galets, graviers, sable, limon, argile) est établi.

@@ -125,6 +125,17 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['champ-pente', 'Champ de mil en pente', 'Champ', 'Un champ sur une pente de 8 %, coupé pour montrer la terre, avec un piquet gradué.', 'Mesurer la terre perdue et choisir des protections.', 'La profondeur est agrandie par rapport au champ.', ['Le trait rouge marque la surface de départ.', 'Ajoute de la paille, des cordons, des arbres ou du compost, puis avance dans le temps.']],
     ],
   },
+  {
+    dossier: 'sediments',
+    modele: 'roches-sedimentaires',
+    categorie: 'Roches sédimentaires',
+    lignes: [
+      ['riviere-coupee', 'Rivière coupée, de la montagne à la mer', 'Rivière', 'Un paysage coupé en long : torrent, rivière, embouchure et large, avec la vitesse de l’eau dans chaque zone.', 'Voir où se déposent les galets, le sable et l’argile.', 'Les distances sont très raccourcies et les grains très agrandis.', ['Règle le débit et la pente.', 'Lâche les grains, puis touche un dépôt pour lire sa taille.']],
+      ['vitrine-grains', 'Vitrine du grain et trois loupes', 'Grains', 'Un grain de quartz très agrandi, usé par l’eau ou par le vent, et trois sables à reconnaître.', 'Relier la forme et l’éclat d’un grain à son voyage.', 'La distance nécessaire change selon la taille du grain et la rivière.', ['Choisis l’eau ou le vent, puis avance le trajet.', 'Touche une loupe et nomme ses grains.']],
+      ['bassin-coupe', 'Bassin en coupe', 'Bassin', 'Un bassin dont on voit la tranche : jusqu’à 7 couches, puis un enfouissement de 0 à 3 000 m.', 'Superposer des couches et les transformer en roches.', 'Les épaisseurs et la profondeur de 2 000 m sont des repères choisis.', ['Chaque bouton est une situation qui produit un dépôt.', 'Touche une couche pour lire son nom et son origine.', 'Augmente la profondeur : l’eau est chassée et les couches se tassent.']],
+      ['cinq-roches', 'Cinq roches et leurs tests', 'Roches', 'Grès, argile, calcaire coquillier, craie et sel gemme, avec une loupe, de l’acide dilué, une pointe en acier et de l’eau.', 'Reconnaître une roche sédimentaire et trouver son origine.', 'En classe, seul le professeur utilise l’acide.', ['Touche une roche du fond pour la poser sur l’assiette.', 'Fais les quatre tests, puis cherche l’origine.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

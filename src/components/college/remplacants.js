@@ -24,6 +24,7 @@ export const REMPLACANTS = {
   FlowerReproduction: 'reproduction-fleurs-5e',
   SporeReproduction: 'cycle-fougere-5e',
   SoilScience: 'sols-5e',
+  SedimentaryRocks: 'roches-sedimentaires-5e',
   // Maths 6e
   'angles-measurement': 'angles-6e',
   // Maths 5e (src/app/courses/data/math5e.js)
