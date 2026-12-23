@@ -1843,9 +1843,9 @@ function tilapiaSculpte(donnees) {
 
 /**
  * Tilapia du Nil (≈ 30 cm). `allure` : null (immobile, nageoires qui frémissent), 'lente' ou
- * 'rapide'. Tête vers +x, centré sur l'origine.
+ * 'rapide'. Tête vers +x, centré sur l'origine. `fige` : aucun mouvement (poisson cuit).
  */
-export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couche = 'entier', onOs, onModele, ...props }) {
+export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couche = 'entier', fige = false, onOs, onModele, ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useSculpture('tilapia');
   const modele = useMemo(() => (donnees ? tilapiaSculpte(donnees) : erreur ? tilapiaProcedural() : null), [donnees, erreur]);
@@ -1869,7 +1869,7 @@ export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couch
   );
   const cycle = useRef(0);
   useFrame((_, dt) => {
-    if (!modele) return;
+    if (!modele || fige) return;
     const d = Math.min(dt, 0.05);
     const f = allure ? cadence : 0.6;
     if (anime) cycle.current = frac(cycle.current + d * rythme() * f * ralenti);

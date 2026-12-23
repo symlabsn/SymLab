@@ -244,3 +244,15 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Vache : rumine 35 à 40 % de la journée (8 à 10 h) ; l'herbe reste 1 à 3 jours dans la panse (100 à 200 L).
 - Épervier (0,6 m) et criquet (5 cm) : ordres de grandeur, **sans source directe, à relire**.
 - Taille des morceaux après mastication : **valeurs inventées**, ordre réaliste ; voir `docs/lab/modeles/regimes-alimentaires.md`.
+
+## 2026-12-23 : SVT 5e L4, besoins de l'organisme (atelier `besoins-organisme-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Calcium : 1 300 mg par jour de 10 à 18 ans ; fer : 12 mg (10 à 14 ans) et 16 mg (15 à 18 ans) pour les garçons, à 12 %
+  d'absorption (FAO/OMS, *Vitamin and mineral requirements*, annexe). Le modèle prend 12 mg de fer pour Modou, 12 ans.
+- Feuilles de nébéday (moringa) cuites, pour 100 g : calcium 151 mg, fer 2,3 mg, vitamine C 31 mg (MyFoodData, d'après
+  USDA) ; la table des Philippines (FNRI) donne 96 mg, 1,7 mg et 53 mg. **Les tables ne sont pas d'accord entre elles.**
+- Autres compositions, dépense au repos (5 500, 7 000 et 5 000 kJ), facteurs d'activité (1,5 ; 1,8 ; 2,1), protides, vitamines
+  et eau : ordres de grandeur connus, arrondis, **sans source directe, à relire**.
+- Tests des aliments : résultats classiques ; riz, niébé et arachide ne montrent que leurs constituants principaux.
+- Stades et vitesse des effets : **simplifiés, à relire par un professeur de SVT ou un soignant**.

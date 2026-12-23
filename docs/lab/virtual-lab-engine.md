@@ -83,6 +83,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `cadre-de-vie-5e` | 5e | SVT L1 Le cadre de vie | cadre-de-vie 1.0.0 | brouillon |
 | `bassin-versant-5e` | 5e | SVT L2 | bassin-versant 1.0.0 | brouillon |
 | `regimes-alimentaires-5e` | 5e | SVT L3 | regimes-alimentaires 1.0.0 | brouillon |
+| `besoins-organisme-5e` | 5e | SVT L4 | nutrition 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

@@ -50,7 +50,7 @@ export function Bulle({ rayon = 0.6, fond = '#7a1f1c', bord = '#f4f7fb', childre
 
 let globulePartage = null;
 /** Globule rouge : disque creusé des deux côtés (rayon 1). */
-function globule() {
+export function globule() {
   if (globulePartage) return globulePartage;
   const pts = [];
   for (let i = 0; i <= 14; i++) {
@@ -71,7 +71,7 @@ function globule() {
   return g;
 }
 let matsSang = null;
-const materiauxSang = () =>
+export const materiauxSang = () =>
   (matsSang ??= {
     globule: new THREE.MeshPhysicalMaterial({ color: '#cf2f27', roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.4 }),
     infecte: new THREE.MeshPhysicalMaterial({ color: '#e2665a', roughness: 0.35, transparent: true, opacity: 0.5, clearcoat: 0.6, depthWrite: false }),
@@ -104,12 +104,14 @@ function Plasmodium({ mur = false }) {
 
 /**
  * Goutte de sang : globules rouges qui dérivent ; `infectes` (0 à 1) : part des globules où
- * vivent des plasmodiums ; quelques-uns éclatent et libèrent de jeunes parasites.
+ * vivent des plasmodiums ; quelques-uns éclatent et libèrent de jeunes parasites. `paleur` (0 à 1) :
+ * anémie, globules moins nombreux, plus petits et plus pâles.
  */
-export function Sang({ infectes = 0, nombre = 24, graine = 3 }) {
+export function Sang({ infectes = 0, nombre = 24, graine = 3, paleur = 0 }) {
   const ref = useRef();
   const { anime } = useAmbiance();
   const m = materiauxSang();
+  const pale = useMemo(() => (paleur > 0 ? new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#cf2f27').lerp(new THREE.Color('#eea79c'), paleur * 0.85), roughness: 0.42, clearcoat: 0.4 }) : null), [paleur]);
   const l = useMemo(() => {
     const r = alea(graine);
     // Rangées décalées : les globules ne se traversent pas.
@@ -121,11 +123,11 @@ export function Sang({ infectes = 0, nombre = 24, graine = 3 }) {
       const p = l[i];
       const x = (((p.x + t * 0.02 + (Math.floor(i / 6) % 2) * 0.08) % 1) - 0.5) * 2.5;
       const d = Math.hypot(x, p.y);
-      g.visible = d < 0.98;
+      g.visible = d < 0.98 && ((i * 7) % 24) / 24 >= paleur * 0.5;
       g.position.set(x, p.y + Math.sin(t * 0.5 + p.a) * 0.025, p.z);
       g.rotation.set(p.b + Math.sin(t * 0.3 + p.a) * 0.3, Math.sin(t * 0.23 + p.a) * 0.5, p.a);
       // Près du bord, le globule passe derrière le cadre : il s'efface en rapetissant.
-      g.scale.setScalar(p.e * Math.min(1, Math.max(0.02, (0.98 - d) / 0.14)));
+      g.scale.setScalar(p.e * (1 - paleur * 0.2) * Math.min(1, Math.max(0.02, (0.98 - d) / 0.14)));
     });
   });
   return (
@@ -134,7 +136,7 @@ export function Sang({ infectes = 0, nombre = 24, graine = 3 }) {
         const inf = p.rang < infectes;
         return (
           <group key={i}>
-            <mesh geometry={globule()} material={inf ? m.infecte : m.globule} renderOrder={inf ? 4 : 0} />
+            <mesh geometry={globule()} material={inf ? m.infecte : (pale ?? m.globule)} renderOrder={inf ? 4 : 0} />
             {inf && (
               <group scale={1.45}>
                 <Plasmodium mur={i % 3 === 0} />

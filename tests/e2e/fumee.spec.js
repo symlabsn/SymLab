@@ -231,6 +231,8 @@ const ROUTES = [
   '/laboratoire/experiences/bassin-versant-5e/fiche',
   '/laboratoire/experiences/regimes-alimentaires-5e',
   '/laboratoire/experiences/regimes-alimentaires-5e/fiche',
+  '/laboratoire/experiences/besoins-organisme-5e',
+  '/laboratoire/experiences/besoins-organisme-5e/fiche',
   '/laboratoire/experiences/graphique-carre-5e',
   '/laboratoire/experiences/graphique-carre-5e/fiche',
   '/laboratoire/experiences/repere-plan-6e',
