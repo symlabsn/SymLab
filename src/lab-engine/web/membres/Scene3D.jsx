@@ -9,6 +9,7 @@ import { createPortal, useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { useStore } from 'zustand';
 import * as M from '@/lab-engine/models/membres/modele';
+import { AnimauxProches } from '../svt3d/animaux-legers';
 import { Etiquette, Exterieur, Interactif, SceneSVT, useAmbiance } from '../svt3d/Ambiance';
 import { BergeFleuve, Echelle, PERCHOIR, Y_EAU } from '../svt3d/berge';
 import { Baobab, Neem } from '../svt3d/flore';
@@ -210,9 +211,11 @@ export default function Scene3D({ store, actions, api }) {
         <Neem position={[6.4, 0, -7.5]} scale={0.9} />
         <Baobab position={[-3.4, 0, -12]} graine={8} scale={0.8} />
       </BergeFleuve>
-      {M.ANIMAUX_IDS.map((id) =>
-        etat[id].visible ? <Animal key={id} id={id} e={etat[id]} choisi={id === s.animal} couche={s.couche} angle={angle} ralenti={ralenti} actions={actions} fiche={comparer} /> : null,
-      )}
+      <AnimauxProches>
+        {M.ANIMAUX_IDS.map((id) =>
+          etat[id].visible ? <Animal key={id} id={id} e={etat[id]} choisi={id === s.animal} couche={s.couche} angle={angle} ralenti={ralenti} actions={actions} fiche={comparer} /> : null,
+        )}
+      </AnimauxProches>
       <Echelle longueur={echelle[0]} texte={echelle[1]} position={posEchelle} />
     </SceneSVT>
   );

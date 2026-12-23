@@ -15,6 +15,7 @@ import { corps, feuille, profil } from './geometrie';
 import { ecailles, fabriquer, pelage, plumage, repeter } from './textures';
 import { fbm3, lisse, perlin2 } from './bruit';
 import { AV, AR, PATTES, PIVOT, champ as champCheval } from './sculpture/cheval';
+import { useAnimal } from './animaux-legers';
 import { grouper, lierOs, useSculpture } from './sculpture/charger';
 import { irise as irisePigeon } from './sculpture/pigeon';
 import { hauteur as hauteurTilapia } from './sculpture/tilapia';
@@ -881,7 +882,7 @@ function chevalSculpte(donnees) {
  */
 export function Cheval({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, couche = 'entier', onOs, onModele, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('cheval');
+  const { donnees, erreur } = useAnimal('cheval');
   const modele = useMemo(() => (donnees ? chevalSculpte(donnees) : erreur ? chevalProcedural() : null), [donnees, erreur]);
   useEffect(() => {
     modele?.couche(couche);

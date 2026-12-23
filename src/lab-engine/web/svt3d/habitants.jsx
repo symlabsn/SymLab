@@ -7,7 +7,6 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { TEMPS, useAmbiance } from './Ambiance';
-import { alea } from './bruit';
 import { Ossature } from './ossature';
 import { lierOs, useSculpture } from './sculpture/charger';
 import ENFANT from './sculpture/enfant';
@@ -279,11 +278,4 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
       </group>
     </group>
   );
-}
-
-/** Tire au sort (graine fixe) une famille de cinq personnes. */
-export function famille(graine) {
-  const r = alea(900 + graine * 17);
-  const pick = (n) => Math.floor(r() * n);
-  return ['femme', 'homme', 'enfant', 'enfant', graine % 3 === 0 ? 'homme' : graine % 3 === 1 ? 'femme' : 'enfant'].map((qui) => ({ qui, allure: pick(6), teint: pick(5), taille: qui === 'enfant' ? 0.82 + r() * 0.3 : 0.96 + r() * 0.08, phase: r() * 6 }));
 }

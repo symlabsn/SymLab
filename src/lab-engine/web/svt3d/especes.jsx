@@ -13,6 +13,7 @@ import { alea, lisse } from './bruit';
 import { mergeSimple, tube } from './faune';
 import { Ossature } from './ossature';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau } from './peaux';
+import { useAnimal } from './animaux-legers';
 import { lierOs, useSculpture } from './sculpture/charger';
 import { OS_CLOPORTE } from './sculpture/cloporte';
 import { OEIL as OEIL_CRIQUET, OS_CRIQUET } from './sculpture/criquet';
@@ -204,7 +205,7 @@ function cloporteSculpte(donnees) {
  */
 export function Cloporte({ marche = false, phase = 0, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('cloporte');
+  const { donnees, erreur } = useAnimal('cloporte');
   const modele = useMemo(() => (donnees ? cloporteSculpte(donnees) : null), [donnees]);
   useFrame(() => {
     if (!modele) return;
@@ -310,7 +311,7 @@ function criquetSculpte(donnees) {
  */
 export function Criquet({ etat = null, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('criquet');
+  const { donnees, erreur } = useAnimal('criquet');
   const modele = useMemo(() => (donnees ? criquetSculpte(donnees) : null), [donnees]);
   const graine = useMemo(() => Math.random() * 10, []);
   useFrame(() => {
@@ -412,7 +413,7 @@ function preparerAraignee(donnees) {
 /** Araignée-loup (corps ≈ 2,3 cm) sculptée : huit yeux, pattes annelées, abdomen marqué ; elle respire. */
 export function Araignee(props) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('araignee');
+  const { donnees, erreur } = useAnimal('araignee');
   const modele = useMemo(() => {
     if (!donnees) return null;
     const p = preparerAraignee(donnees);
@@ -569,7 +570,7 @@ function preparerEscargot(donnees) {
  */
 export function Escargot({ actif = true, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('escargot');
+  const { donnees, erreur } = useAnimal('escargot');
   const modele = useMemo(() => {
     if (!donnees) return null;
     const p = preparerEscargot(donnees);
@@ -688,7 +689,7 @@ function lierChaine(donnees, { x0, pas, n }) {
  */
 export function VerDeTerre({ actif = true, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('ver');
+  const { donnees, erreur } = useAnimal('ver');
   const modele = useMemo(() => {
     if (!donnees) return null;
     const p = preparerVer(donnees);
@@ -803,7 +804,7 @@ function preparerTisserin(donnees) {
 /** Tisserin gendarme mâle sculpté (≈ 16 cm) : il tourne la tête par à-coups et hoche la queue. */
 export function Tisserin({ actif = true, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('tisserin');
+  const { donnees, erreur } = useAnimal('tisserin');
   const modele = useMemo(() => {
     if (!donnees) return null;
     const p = preparerTisserin(donnees);
@@ -1049,7 +1050,7 @@ function preparerRoussette(donnees) {
  */
 export function Roussette(props) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('roussette');
+  const { donnees, erreur } = useAnimal('roussette');
   const modele = useMemo(() => {
     if (!donnees) return null;
     const p = preparerRoussette(donnees);

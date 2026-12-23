@@ -14,7 +14,8 @@ import { mergeSimple, tube } from './faune';
 import { ecorcherSur, ouvrable } from './anatomie';
 import { Ossature } from './ossature';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau, texOeilPupille } from './peaux';
-import { lierOs, useSculpture } from './sculpture/charger';
+import { useAnimal } from './animaux-legers';
+import { lierOs } from './sculpture/charger';
 import { OS_POULE } from './sculpture/poule';
 import { HAUT as HAUT_EPERVIER, OS_EPERVIER } from './sculpture/epervier';
 import { OS_SOURIS } from './sculpture/souris';
@@ -174,7 +175,7 @@ function sourisSculptee(donnees) {
 /** Souris des champs (≈ 8 cm sans la queue) : pelage brun, ventre clair, oreilles roses. */
 export function Souris(props) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('souris');
+  const { donnees, erreur } = useAnimal('souris');
   const modele = useMemo(() => (donnees ? sourisSculptee(donnees) : null), [donnees]);
   const graine = useMemo(() => Math.random() * 10, []);
   useFrame(() => {
@@ -382,7 +383,7 @@ function pouleSculptee(donnees) {
  */
 export function Poule({ anim = null, onModele, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('poule');
+  const { donnees, erreur } = useAnimal('poule');
   const modele = useMemo(() => (donnees ? pouleSculptee(donnees) : null), [donnees]);
   useEffect(() => {
     onModele?.(modele);
@@ -618,7 +619,7 @@ function vipereSculptee(donnees) {
  */
 export function Serpent({ chemin, longueur = 0.95, rayon = 0.03, vitesse = 0.09, depart = 0, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('vipere');
+  const { donnees, erreur } = useAnimal('vipere');
   const modele = useMemo(() => (donnees ? vipereSculptee(donnees) : null), [donnees]);
   const L = useMemo(() => chemin.getLength(), [chemin]);
   const tmp = useMemo(() => ({ P: new THREE.Vector3(), T: new THREE.Vector3() }), []);
@@ -798,7 +799,7 @@ function epervierSculpte(donnees) {
 /** Épervier shikra perché (≈ 30 cm) : dos gris, poitrine barrée de roux, œil rouge orangé, bec crochu, pattes jaunes. */
 export function Epervier(props) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('epervier');
+  const { donnees, erreur } = useAnimal('epervier');
   const modele = useMemo(() => (donnees ? epervierSculpte(donnees) : null), [donnees]);
   useFrame(() => {
     if (!modele) return;

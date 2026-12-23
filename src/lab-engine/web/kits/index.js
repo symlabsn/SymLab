@@ -1,27 +1,43 @@
-// Kits d'interface du laboratoire, un par moteur de simulation.
-import kitCircuit from './circuit';
-import kitGeometrie from './geometrie';
-import kitAmidon from './amidon';
-import kitPave from './pave';
-import kitGlobe from './globe';
-import kitAires from './aires';
-import kitBlocs from './blocs';
-import kitDroite from './droite';
-import kitProduit from './produit';
-import kitPartage from './partage';
-import kitRemplissage from './remplissage';
-import kitCalcul from './calcul';
-import kitRepere from './repere';
-import kitMilieu from './milieu';
-import kitChoix from './choix';
-import kitClassification from './classification';
-import kitReseau from './reseau';
-import kitCulture from './culture';
-import kitMembres from './membres';
-import kitAnatomie from './anatomie';
-import kitCellules from './cellules';
-import kitGermination from './germination';
-import kitQuartier from './quartier';
-import kitErosion from './erosion';
+// Kits d'interface du laboratoire, un par moteur de simulation. Chaque kit n'est chargé que pour
+// son atelier : l'élève ne télécharge pas le code des autres.
+const CHARGEURS = {
+  'circuit-electrique': () => import('./circuit'),
+  'constructions-geometriques': () => import('./geometrie'),
+  'amidon-feuille': () => import('./amidon'),
+  'pave-droit': () => import('./pave'),
+  'globe-terrestre': () => import('./globe'),
+  'aires-quadrillage': () => import('./aires'),
+  'blocs-decimaux': () => import('./blocs'),
+  'droite-graduee': () => import('./droite'),
+  'rectangle-produit': () => import('./produit'),
+  'partage-decimal': () => import('./partage'),
+  'remplissage-bidon': () => import('./remplissage'),
+  'arbre-calcul': () => import('./calcul'),
+  'repere-plan': () => import('./repere'),
+  'inventaire-milieu': () => import('./milieu'),
+  'boite-choix': () => import('./choix'),
+  'cle-determination': () => import('./classification'),
+  'reseau-alimentaire': () => import('./reseau'),
+  'bacs-culture': () => import('./culture'),
+  'membres-animaux': () => import('./membres'),
+  'anatomie-animale': () => import('./anatomie'),
+  'microscope-optique': () => import('./cellules'),
+  germination: () => import('./germination'),
+  'quartier-sante': () => import('./quartier'),
+  'maquette-erosion': () => import('./erosion'),
+};
 
-export const KITS = { [kitCircuit.moteur.id]: kitCircuit, [kitGeometrie.moteur.id]: kitGeometrie, [kitAmidon.moteur.id]: kitAmidon, [kitPave.moteur.id]: kitPave, [kitGlobe.moteur.id]: kitGlobe, [kitAires.moteur.id]: kitAires, [kitBlocs.moteur.id]: kitBlocs, [kitDroite.moteur.id]: kitDroite, [kitProduit.moteur.id]: kitProduit, [kitPartage.moteur.id]: kitPartage, [kitRemplissage.moteur.id]: kitRemplissage, [kitCalcul.moteur.id]: kitCalcul, [kitRepere.moteur.id]: kitRepere, [kitMilieu.moteur.id]: kitMilieu, [kitChoix.moteur.id]: kitChoix, [kitClassification.moteur.id]: kitClassification, [kitReseau.moteur.id]: kitReseau, [kitCulture.moteur.id]: kitCulture, [kitMembres.moteur.id]: kitMembres, [kitAnatomie.moteur.id]: kitAnatomie, [kitCellules.moteur.id]: kitCellules, [kitGermination.moteur.id]: kitGermination, [kitQuartier.moteur.id]: kitQuartier, [kitErosion.moteur.id]: kitErosion };
+const promesses = new Map();
+
+/** Promesse du kit d'un moteur, partagée ; un échec (réseau coupé) pourra être retenté. */
+export function chargerKit(moteur) {
+  if (!promesses.has(moteur)) {
+    const charger = CHARGEURS[moteur];
+    const p = charger ? charger().then((m) => m.default) : Promise.reject(new Error(`kit inconnu : ${moteur}`));
+    p.catch(() => promesses.delete(moteur));
+    promesses.set(moteur, p);
+  }
+  return promesses.get(moteur);
+}
+
+export const MOTEURS_AVEC_KIT = Object.keys(CHARGEURS);

@@ -19,11 +19,11 @@ function souplesse(geo, longueur) {
   return geo;
 }
 
-/** Feuille composée palmée (baobab) : 5 folioles en éventail. */
-function feuillePalmee(taille = 0.15) {
+/** Feuille composée palmée (baobab) : 5 folioles en éventail. `leger` : appareils modestes. */
+function feuillePalmee(taille = 0.15, leger = false) {
   const fol = [];
   for (let k = 0; k < 5; k++) {
-    const g = feuille({ longueur: taille * (1 - Math.abs(k - 2) * 0.14), largeur: taille * 0.34, forme: 'lanceolee', courbure: 0.18, pli: 0.25, segL: 6, segW: 4 });
+    const g = feuille({ longueur: taille * (1 - Math.abs(k - 2) * 0.14), largeur: taille * 0.34, forme: 'lanceolee', courbure: 0.18, pli: 0.25, segL: leger ? 3 : 6, segW: leger ? 1 : 4 });
     g.rotateY((k - 2) * 0.42);
     fol.push(g);
   }
@@ -32,15 +32,16 @@ function feuillePalmee(taille = 0.15) {
   return souplesse(g, taille);
 }
 
-/** Rameau de feuilles pennées (neem) : folioles en arête de poisson. */
-function feuillesPennees(taille = 0.3) {
+/** Rameau de feuilles pennées (neem) : folioles en arête de poisson, moins nombreuses et plus larges si `leger`. */
+function feuillesPennees(taille = 0.3, leger = false) {
   const fol = [];
-  for (let k = 0; k < 9; k++) {
+  const bout = leger ? 4 : 8;
+  for (let k = 0; k <= bout; k++) {
     for (const s of [1, -1]) {
-      if (k === 8 && s < 0) continue;
-      const g = feuille({ longueur: taille * 0.26, largeur: taille * 0.08, forme: 'lanceolee', courbure: 0.15, pli: 0.2, segL: 4, segW: 2 });
-      g.rotateY(k === 8 ? 0 : s * 1.0);
-      g.translate(0, -k * 0.004, (k / 8) * taille);
+      if (k === bout && s < 0) continue;
+      const g = feuille({ longueur: taille * (leger ? 0.32 : 0.26), largeur: taille * (leger ? 0.135 : 0.08), forme: 'lanceolee', courbure: 0.15, pli: 0.2, segL: leger ? 2 : 4, segW: leger ? 1 : 2 });
+      g.rotateY(k === bout ? 0 : s * 1.0);
+      g.translate(0, -k * (leger ? 0.008 : 0.004), (k / bout) * taille);
       fol.push(g);
     }
   }
@@ -156,7 +157,7 @@ export function Baobab({ graine = 4, fruits = 7, densite = 1, espece = 'baobab',
       fruit: new THREE.MeshPhysicalMaterial({ color: '#8e9473', roughness: 0.95, sheen: 1, sheenColor: new THREE.Color('#d9dcc6'), sheenRoughness: 0.6 }),
     };
   }, [espece]);
-  const geoFeuille = useMemo(() => (espece === 'neem' ? feuillesPennees(0.5) : feuillePalmee(0.22)), [espece]);
+  const geoFeuille = useMemo(() => (espece === 'neem' ? feuillesPennees(0.5, qualite === 'basse') : feuillePalmee(0.22, qualite === 'basse')), [espece, qualite]);
   const inst = useRef();
   const remplir = (m) => {
     if (!m || m.userData.rempli === data.feuilles.length) return;

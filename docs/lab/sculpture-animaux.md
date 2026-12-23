@@ -169,6 +169,11 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Femme, homme, enfant (articulés, vêtements teints dans la scène ; versions `-loin` légères) | SV6-09 à 11 | ≈ 1,65 m, 1,75 m, 1,25 m | `femme.bin`, `homme.bin`, `enfant.bin` |
 | Mouton « loin » (1 800 triangles, 13 Ko, pour les troupeaux des maquettes) | SV6-12 | ≈ 0,75 m au garrot | `mouton-loin.bin` |
 
+**Versions légères** : `node scripts/sculpture/alleger.mjs` écrit `<nom>-leger.bin` pour les animaux listés dans
+`sculpture/legers.js` (2 200 à 14 000 triangles). À relancer après toute nouvelle génération. Le choix se fait dans
+`animaux-legers.jsx` : maillage léger sur appareil modeste, complet sur ordinateur ou dans `<AnimauxProches>`
+(anatomie, déplacements, spécimen posé sur le plateau).
+
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le
 corps) ; squelette de la couche « squelette » encore schématique.

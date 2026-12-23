@@ -13,6 +13,7 @@ import { alea, lisse } from './bruit';
 import { ouvrable } from './anatomie';
 import { Ossature } from './ossature';
 import { attribuerReflet, materiauOeil, materiauPlumage, oeilOiseau, texOeilPupille } from './peaux';
+import { useAnimal } from './animaux-legers';
 import { lierOs, recolorer, useSculpture } from './sculpture/charger';
 import { OS_LEZARD } from './sculpture/lezard';
 import { OS_GRENOUILLE, PARENT_GRENOUILLE, articulationsArriere, articulationsAvant, partDos } from './sculpture/grenouille';
@@ -155,7 +156,7 @@ function lezardSculpte(donnees, male) {
 export function Lezard({ male = true, actif = true, ...props }) {
   const { anime } = useAmbiance();
   const racine = useRef();
-  const { donnees, erreur } = useSculpture('lezard');
+  const { donnees, erreur } = useAnimal('lezard');
   const modele = useMemo(() => (donnees ? lezardSculpte(donnees, male) : null), [donnees, male]);
   useFrame(() => {
     if (!racine.current || !modele) return;
@@ -476,7 +477,7 @@ function pointBas(os) {
 /** Grenouille de mare assise (≈ 7 cm) : elle respire et gonfle sa gorge. Le museau vers +x. */
 export function Grenouille({ teinte = '#6f8f3a', saute = false, onModele, ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture('grenouille');
+  const { donnees, erreur } = useAnimal('grenouille');
   const modele = useMemo(() => (donnees ? grenouilleSculptee(donnees, teinte) : null), [donnees, teinte]);
   useEffect(() => {
     onModele?.(modele);
