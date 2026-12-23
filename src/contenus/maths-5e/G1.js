@@ -147,7 +147,7 @@ Dans un repère, le symétrique du point M(x ; y) par rapport à l’origine est
     ],
   },
   simulation: null,
-  sansSimulation: 'La symétrie centrale se travaille sur la planche de géométrie de la partie 6, où l’on déplace le centre et la figure : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Si A′ est le symétrique de A par rapport à O, alors :',

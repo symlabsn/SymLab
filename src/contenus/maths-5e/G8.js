@@ -128,7 +128,7 @@ Rappels : périmètre P = 4 × c et aire A = c × c, où c est la longueur du c�
     ],
   },
   simulation: null,
-  sansSimulation: 'Le carré se travaille sur la planche de géométrie de la partie 6 et avec les instruments : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: 'Un losange qui a un angle droit est :', options: ['seulement un rectangle', 'un carré', 'un trapèze', 'un parallélogramme quelconque'], correct: 1, explication: 'Il a quatre côtés égaux et, avec un angle droit, quatre angles droits.' },
     {

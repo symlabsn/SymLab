@@ -139,7 +139,7 @@ Le graphique permet de voir comment une grandeur évolue quand l’autre change.
     ],
   },
   simulation: null,
-  sansSimulation: 'Ce chapitre se travaille avec le repère et le tableau de la partie 6 : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: 'Dans le point K(−1 ; 4), l’ordonnée est :', options: ['−1', '4', '3', '−4'], correct: 1, explication: 'L’ordonnée est la seconde coordonnée.' },
     { question: 'Le point (0 ; −3) est situé :', options: ['sur l’axe des abscisses', 'sur l’axe des ordonnées', 'à l’origine', 'en haut à droite'], correct: 1, explication: 'Son abscisse est 0 : il est sur l’axe des ordonnées, sous l’origine.' },

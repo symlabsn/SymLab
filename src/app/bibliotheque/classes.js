@@ -25,6 +25,7 @@ export const TP_COLLEGE = [
   },
   {
     id: 'fractions', classe: '5e', matiere: 'ma', titre: 'Des fractions égales',
+    experience: 'fractions-5e',
     chapitre: chapitre('maths-5e:A3', 'A3', 'Fractions', '/bibliotheque/5e/mathematiques/a3-fractions'),
   },
   {

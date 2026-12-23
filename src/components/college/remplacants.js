@@ -16,6 +16,10 @@ export const REMPLACANTS = {
   LandscapeBuilder: 'erosion-paysage-6e',
   // Maths 6e
   'angles-measurement': 'angles-6e',
+  // Maths 5e (src/app/courses/data/math5e.js)
+  'fraction-visualizer': 'fractions-5e',
+  'geometric-shapes': 'symetrie-centrale-5e',
+  'triangles-properties': 'triangles-5e',
 };
 
 /** Anciennes activités de SVT 6e (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */

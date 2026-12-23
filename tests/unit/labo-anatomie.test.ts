@@ -28,7 +28,6 @@ import { PLANS } from '../../src/lab-engine/web/svt3d/sculpture/anatomie/plans';
 
 const COUCHES_FICHES: CoucheFiche[] = ['entier', 'squelette', 'muscles', 'organes'];
 const mesurer = (s: Atelier) => moteurAnatomie.mesurer(s, resoudreAnatomie(s));
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const etat = (montage: Atelier, mesures: MesureAnatomie[] = [], x: object = {}) => ({ montage, mesures: mesures.map((donnees, i) => ({ n: i + 1, donnees })), vus: [], reponseDefi: null, ...x }) as any;
 const etape = (id: string) => anatomie6e.protocole.find((p) => p.id === id)!;
 const defi = (id: string) => anatomie6e.defis.find((d) => d.id === id)!;

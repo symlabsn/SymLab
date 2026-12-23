@@ -136,7 +136,7 @@ Si les points ne sont pas alignés, ou s’ils sont alignés sur une droite qui 
     ],
   },
   simulation: null,
-  sansSimulation: 'La proportionnalité se travaille avec le tableau et son graphique de la partie 6 : une scène 3D n’aiderait pas davantage.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     { question: '15 % de 200 valent :', options: ['15', '30', '20', '185'], correct: 1, explication: 'On calcule 200 × 15 : 100 = 30.' },
     { question: 'Un tableau de proportionnalité a pour coefficient 4. Quand la première grandeur vaut 2,5, la seconde vaut :', options: ['6,5', '10', '1,6', '0,625'], correct: 1, explication: 'On calcule 2,5 × 4 = 10.' },
