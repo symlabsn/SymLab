@@ -1000,6 +1000,11 @@
 .gm-icone--graines-niebe { background: radial-gradient(ellipse 40% 28% at 50% 50%, #e9d6b0 0 90%, transparent 100%); }
 .gm-icone--refrigerateur { background: linear-gradient(0deg, transparent 10%, #cfe9ff 10% 90%, transparent 90%), linear-gradient(90deg, transparent 22%, #cfe9ff 22% 78%, transparent 78%); }
 .gm-icone--scalpel { background: linear-gradient(135deg, transparent 40%, #9aa4b8 40% 52%, transparent 52%), linear-gradient(135deg, transparent 52%, #22293a 52% 60%, transparent 60%); }
+.gm-icone--bacs-vitres { background: linear-gradient(180deg, transparent 34%, #7a4d2b 34% 88%, transparent 88%), radial-gradient(ellipse 30% 18% at 38% 20%, #57b04a 0 95%, transparent 100%), radial-gradient(ellipse 30% 18% at 62% 24%, #3f8f3a 0 95%, transparent 100%), #3a4658; }
+.gm-icone--bouture-manioc { background: linear-gradient(100deg, transparent 40%, #a58d70 40% 60%, transparent 60%), radial-gradient(circle at 70% 26%, #57b04a 0 16%, transparent 18%), #3a4658; }
+.gm-icone--arrosoir { background: linear-gradient(35deg, transparent 58%, #b9c2c9 58% 66%, transparent 66%), radial-gradient(ellipse 30% 34% at 40% 62%, #b9c2c9 0 96%, transparent 100%), #3a4658; }
+.gm-icone--carnet-observation { background: linear-gradient(90deg, transparent 18%, #2c5d8f 18% 26%, #fbf8ee 26% 82%, transparent 82%), #3a4658; }
+.gm-journal { display: grid; gap: 6px; }
 
 /* ---- Quartier et santé (SVT 6e, L9 à L11) ---- */
 .qs-mesure { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-size: 0.92rem; }
@@ -1144,3 +1149,5 @@
   .lb-vue:has(.an-legendes) .lb-bulle { max-width: calc(100% - 170px); }
 }
 @media (prefers-reduced-motion: reduce) { .an2-coeur { animation: none; } }
+.gm-plan-graine { width: 100%; height: 100%; display: grid; place-items: center; background: #34475c; padding: 24px 12px; }
+.gm-plan-graine .gm-graine { max-width: 620px; background: #f7faff; border-radius: 14px; }

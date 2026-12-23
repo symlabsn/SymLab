@@ -7,11 +7,12 @@
  * Règle qualitative du cours : une graine vivante germe avec eau + air + température convenable ;
  * la lumière n'est pas nécessaire (plantule étiolée à l'obscurité). Les nombres (taux de 90 %,
  * jour de sortie de la radicule, vitesses d'allongement) sont des hypothèses d'ordre de grandeur,
- * à vérifier.
+ * à vérifier. Le jardin (graine ou bouture, jusqu'au 70e jour) est dans jardin.ts.
  */
 import { alea } from '../choix/modele';
+import { jardinDepart, type Jardin } from './jardin';
 
-export const VERSION_MODELE_GERMINATION = '1.0.0';
+export const VERSION_MODELE_GERMINATION = '2.0.0';
 export const BOITES = ['A', 'B', 'C', 'D'] as const;
 export type NomBoite = (typeof BOITES)[number];
 export const GRAINES = 10;
@@ -49,14 +50,19 @@ export interface Germoir {
   graine: number;
   grainOuverte: boolean;
   partiesVues: Partie[];
+  jardin: Jardin;
 }
 
 const TEMOIN: Boite = { eau: 'humide', temperature: 'piece', lumiere: 'lumiere', etat: 'vivantes' };
-export const germoirDepart = (): Germoir => ({ boites: { A: { ...TEMOIN }, B: { ...TEMOIN }, C: { ...TEMOIN }, D: { ...TEMOIN } }, jour: 0, graine: 1, grainOuverte: false, partiesVues: [] });
+export const germoirDepart = (): Germoir => ({ boites: { A: { ...TEMOIN }, B: { ...TEMOIN }, C: { ...TEMOIN }, D: { ...TEMOIN } }, jour: 0, graine: 1, grainOuverte: false, partiesVues: [], jardin: jardinDepart() });
 
 export const conditionsReunies = (b: Boite) => b.eau === 'humide' && b.temperature === 'piece' && b.etat === 'vivantes';
 
 export interface Graine {
+  viable: boolean;
+  /** Jour de sortie de la radicule. */
+  depart: number;
+  vitesse: number;
   gonflee: boolean;
   germee: boolean;
   /** Longueur de la plantule (radicule + tigelle), cm. */
@@ -75,7 +81,7 @@ export function graines(g: Germoir, nom: NomBoite): Graine[] {
     const gonflee = g.jour >= 1 && b.eau !== 'sec';
     const germee = conditionsReunies(b) && viable && g.jour >= depart;
     const longueur = germee ? Math.round((g.jour - depart + 0.4) * vitesse * 10) / 10 : 0;
-    return { gonflee, germee, longueur, verte: germee && b.lumiere === 'lumiere' && g.jour - depart >= 3 };
+    return { viable, depart, vitesse, gonflee, germee, longueur, verte: germee && b.lumiere === 'lumiere' && g.jour - depart >= 3 };
   });
 }
 export const germees = (g: Germoir, nom: NomBoite) => graines(g, nom).filter((x) => x.germee).length;
@@ -89,7 +95,7 @@ export function regler(g: Germoir, nom: NomBoite, r: Partial<Boite>): Germoir {
   return { ...g, boites: { ...g.boites, [nom]: { ...g.boites[nom], ...r } } };
 }
 export const avancer = (g: Germoir, n: number): Germoir => ({ ...g, jour: Math.min(JOURS_MAX, g.jour + n) });
-export const recommencer = (g: Germoir): Germoir => ({ ...germoirDepart(), graine: g.graine + 1, grainOuverte: g.grainOuverte, partiesVues: g.partiesVues });
+export const recommencer = (g: Germoir): Germoir => ({ ...germoirDepart(), graine: g.graine + 1, grainOuverte: g.grainOuverte, partiesVues: g.partiesVues, jardin: g.jardin });
 export const ouvrir = (g: Germoir): Germoir => ({ ...g, grainOuverte: !g.grainOuverte });
 export const voirPartie = (g: Germoir, p: Partie): Germoir => (g.grainOuverte && !g.partiesVues.includes(p) ? { ...g, partiesVues: [...g.partiesVues, p] } : g);
 export const texteBoite = (b: Boite) => [NOM_EAU[b.eau], b.temperature === 'frigo' ? 'au froid' : null, b.lumiere === 'obscurite' ? 'à l’obscurité' : null, b.etat === 'bouillies' ? 'graines bouillies' : null].filter(Boolean).join(', ');
