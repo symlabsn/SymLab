@@ -49,7 +49,7 @@ export interface Rotation {
   verdict: { juste: boolean; choix: string } | null;
   resolues: string[];
 }
-export const rotationDepart = (poste: PosteR = 'image', p: Partial<Rotation> = {}): Rotation => ({ poste, consigne: 0, mp: { r: 1.8, deg: 60 }, alpha: 50, k: 1, n: poste === 'polygone' ? 5 : 6, corde: 3, reports: 0, arc: 135, o: pt(1, 1), releves: [], verdict: null, resolues: [], ...p });
+export const rotationDepart = (poste: PosteR = 'image', p: Partial<Rotation> = {}): Rotation => ({ poste, consigne: 0, mp: { r: 1.8, deg: 60 }, alpha: 50, k: 1, n: poste === 'polygone' ? 5 : 6, corde: 3, reports: 0, arc: 135, o: pt(-2, 1), releves: [], verdict: null, resolues: [], ...p });
 export const changer = (m: Rotation, poste: PosteR): Rotation => rotationDepart(poste, { resolues: m.resolues });
 const ajouter = (m: Rotation, ...ids: string[]) => [...m.resolues, ...ids.filter((x) => !m.resolues.includes(x))];
 export const polaire = (r: number, deg: number): P => tourner(pt(r, 0), O, deg);

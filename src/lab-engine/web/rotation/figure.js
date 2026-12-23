@@ -23,7 +23,7 @@ export function figure(m, r) {
     return {
       motifs: [{ deg: DEPART_M, r: OM, teinte: TEINTES[0] }, ...(ok ? [{ deg: DEPART_M + c, r: OM, teinte: TEINTES[1] }] : [])],
       bras: ok ? DEPART_M + c : DEPART_M,
-      segments: [trait(O, M, BLEU, { label: `OM = ${m_(OM)}` }), trait(O, P, ok ? VERT : OR, { label: `OM′ = ${m_(m.mp.r)}`, variante: 'fg-aire' })],
+      segments: [trait(O, M, BLEU, { label: `OM = ${m_(OM)}`, decale: [0.35, -0.45] }), trait(O, P, ok ? VERT : OR, { label: `OM′ = ${m_(m.mp.r)}`, variante: 'fg-aire', decale: [-0.75, 0.35] })],
       arcs: r.angle > 0 ? [arcEntre(de, de + r.angle, 0.95, ROUGE, `${fr(r.angle)}°`)] : [],
       points: [centre, plot('M', M, 'M', BLEU), mobile('M′', P, 'M′', ok ? { couleur: VERT } : {})],
     };
@@ -71,7 +71,7 @@ export function figure(m, r) {
       bras: m.arc,
       guirlande: m.arc,
       segments: [trait(O, surCercle(0), BLEU, { label: `R = ${m_(RAYON)}` }), trait(O, B, BLEU)],
-      arcs: [arcEntre(0, m.arc, 1, ROUGE, `${m.arc}°`), arcEntre(0, m.arc, RAYON, ok ? VERT : OR, ok ? `ℓ ≈ ${m_(r.arc)}` : 'ℓ = ?', { variante: 'fg-aire' })],
+      arcs: [arcEntre(0, m.arc, 1, ROUGE, `${m.arc}°`), arcEntre(0, m.arc, RAYON, ok ? VERT : OR, ok ? `ℓ ≈ ${m_(r.arc)}` : 'ℓ = ?', { variante: 'fg-aire', decale: [-0.75, 0.35] })],
       points: [centre, plot('A', surCercle(0), 'A', BLEU), mobile('B', B, 'B')],
     };
   }
