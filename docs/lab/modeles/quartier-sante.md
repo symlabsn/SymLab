@@ -33,10 +33,19 @@ s'arrête dès qu'une barrière coupe l'étape où l'on est ou la suivante. Le c
 comme dans le cours) ; pertes naturelles : 12 adultes. Couvert ou vidé avant le jour 10 : aucun envol. Effectifs
 illustratifs.
 
+## Œuf d'ascaris dans le sol (`atelier.ts`, L10)
+Trois réglages choisis au départ : humide ou sec, chaud ou frais, ombre ou soleil. Maturation en 21 jours (sol humide,
+chaud, ombragé) ou 42 jours (sol frais) ; dans un sol sec ou en plein soleil, l'œuf ne mûrit pas et se flétrit.
+Stades montrés : une cellule, divisions, larve enroulée, œuf infestant. Six organes à nommer sur le corps transparent.
+
 ## Stations 3D
 - **Quartier** : maisons dont le toit s'ouvre, familles sculptées, point d'eau stagnante à vider, poste de santé,
   nuit avec moustiques agrandis. Repère orange : malade ; vert : guéri. Les malades sont montrés au repos.
 - **Chaîne** (L9) : personne malade, anophèle agrandi, personne saine ; loupes sur le sang et le foie.
+- **Chaîne** (L10) : coin souillé ou latrines, potager, repas, corps transparent où la larve suit son trajet
+  (intestin, sang, foie, cœur, poumons, gorge, intestin). Représentation sobre : aucune scène de défécation.
+- **Dans le sol** (L10) : bloc de terre très agrandi avec un œuf ouvert, corps transparent, femelle (25 cm) et mâle
+  (17 cm) en vraie grandeur devant une règle.
 - **Eau stagnante** (L9) : seau en coupe agrandi 50 fois et anophèle femelle dont on touche les parties.
 
 ## Fichiers

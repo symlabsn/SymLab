@@ -196,3 +196,14 @@ Valeurs utilisées par le modèle `germination` 2.0.0, toutes **à faire vérifi
   repos, larves parallèles à la surface, œufs à flotteurs pondus un par un) : connaissances courantes,
   **à relire** par un professeur de SVT.
 - Effets des mesures et nombres de cas : illustratifs, inchangés depuis la version 1.
+
+## 2026-12-23 — Ascaridiase (L10) : œuf dans le sol et trajet de la larve (recherche web, à vérifier)
+- Œuf infestant après 18 jours à plusieurs semaines, au mieux dans un sol humide, chaud et ombragé ; larve 10 à
+  14 jours dans les poumons ; ponte 2 à 3 mois après l'ingestion (CDC, https://www.cdc.gov/dpdx/ascariasis/)
+  → 21 jours dans le modèle, « une dizaine de jours » et « deux à trois mois » dans les textes. Source lue dans
+  les résultats de recherche, pas en texte intégral.
+- Sol frais : 42 jours. Sol sec ou plein soleil : l'œuf ne mûrit pas du tout. **Hypothèses simplifiées de
+  l'atelier, sans source précise** : en réalité l'effet est progressif et les œufs résistent longtemps.
+- Femelle de 25 cm et mâle de 17 cm : ordres de grandeur, la taille varie. Taille de l'œuf (une quinzaine par
+  millimètre) : connaissance courante, à relire.
+- Organes du corps transparent : formes et positions simplifiées, **à relire** par un professeur de SVT.

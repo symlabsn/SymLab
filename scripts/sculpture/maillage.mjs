@@ -179,9 +179,10 @@ export function occlusion(sdf, positions, normales, { pas = 0.03, n = 5, force =
 
 /**
  * Poids des os et des matières : chaque forme pèse d'autant plus que le sommet est près d'elle
- * (fondu de largeur `douceur`). Renvoie 4 os par sommet et un poids par matière.
+ * (fondu de largeur `douceur`). `separer` : deux listes d'os qui ne se mélangent jamais (une main
+ * proche d'un vêtement ne doit pas l'entraîner). Renvoie 4 os par sommet et un poids par matière.
  */
-export function influences(elements, positions, osNoms, matieres, { douceur = 0.025, douceurMatiere = null } = {}) {
+export function influences(elements, positions, osNoms, matieres, { douceur = 0.025, douceurMatiere = null, separer = null } = {}) {
   const N = positions.length / 3;
   const si = new Uint8Array(N * 4);
   const sw = new Uint8Array(N * 4);
@@ -193,22 +194,27 @@ export function influences(elements, positions, osNoms, matieres, { douceur = 0.
     if (iOs[k] < 0) throw new Error(`os inconnu : ${e.os}`);
     if (iMat[k] < 0) throw new Error(`matière inconnue : ${e.matiere}`);
   });
+  const camp = formes.map((e) => (separer ? separer.findIndex((l) => l.includes(e.os)) : -1));
   const d = new Float32Array(formes.length);
   const wOs = new Float32Array(osNoms.length);
   const wMat = new Float32Array(matieres.length);
   for (let i = 0; i < N; i++) {
     const [x, y, z] = [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]];
     let dmin = Infinity;
+    let ici = -1;
     for (let k = 0; k < formes.length; k++) {
       d[k] = formes[k].d(x, y, z);
-      if (d[k] < dmin) dmin = d[k];
+      if (d[k] < dmin) {
+        dmin = d[k];
+        ici = camp[k];
+      }
     }
     wOs.fill(0);
     wMat.fill(0);
     for (let k = 0; k < formes.length; k++) {
       const s = formes[k].douceur ?? douceur;
       const w = Math.exp(-(d[k] - dmin) / s);
-      if (w < 1e-4) continue;
+      if (w < 1e-4 || (ici >= 0 && camp[k] >= 0 && camp[k] !== ici)) continue;
       wOs[iOs[k]] += w * (formes[k].poids ?? 1);
       // Limite entre matières : aussi douce que celle des os, sauf réglage (bord net d'un vêtement).
       const wm = douceurMatiere ? Math.exp(-(d[k] - dmin) / (formes[k].douceur ?? douceurMatiere)) : w;

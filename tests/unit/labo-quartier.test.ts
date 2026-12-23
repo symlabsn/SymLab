@@ -118,6 +118,19 @@ describe('seau d’eau oublié', () => {
 });
 
 describe('sol et eau (L10, L11)', () => {
+  it('œuf d’ascaris : conditions réglées au départ, acquis mûr puis bloqué, organes nommés', () => {
+    let s = A.atelierDepart('ascaridiase') as A.Sol;
+    s = A.avancerSol(s, 14);
+    expect(A.reglerSol(s, { humide: false }).humide).toBe(true);
+    s = A.avancerSol(s, 7);
+    expect([s.jour, A.maturation(s), s.acquis]).toEqual([21, 1, ['mur']]);
+    s = A.reglerSol(A.recommencerSol(s), { ombre: false });
+    s = A.avancerSol(s, 14);
+    expect(s.acquis).toEqual(['mur']);
+    s = A.avancerSol(s, 100);
+    expect([s.jour, s.acquis, s.essai]).toEqual([A.JOURS_SOL, ['mur', 'bloque'], 2]);
+    expect(A.nommerPartie(A.nommerPartie(s, 'foie'), 'foie').parties).toEqual(['foie']);
+  });
   const sol = (x: Partial<A.Sol>) => ({ ...(A.atelierDepart('ascaridiase') as A.Sol), ...x });
   it('l’œuf mûrit en trois semaines dans un sol chaud, humide et ombragé ; pas dans un sol sec', () => {
     expect(A.maturation(sol({ jour: 21 }))).toBe(1);

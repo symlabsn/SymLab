@@ -13,6 +13,7 @@ import { Bulle, Foie, Sang } from '../svt3d/loupe';
 import { Anophele } from '../svt3d/moustiques';
 import { MurEnceinte } from '../svt3d/objets';
 import { EauStagnante, Moustiquaire, Natte, fondre } from '../svt3d/village';
+import { useAvance, useDepuis } from './commun3d';
 
 const XA = -1.75;
 const XC = 1.75;
@@ -34,27 +35,6 @@ function Lit(props) {
   const geo = useMemo(() => fondre(LIT()), []);
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), []);
   return <mesh geometry={geo} material={mat} castShadow receiveShadow {...props} />;
-}
-
-/** Durée écoulée (secondes d'animation) depuis le dernier changement de `cle`. */
-function useDepuis(cle) {
-  const debut = useRef({ cle, t: null });
-  if (debut.current.cle !== cle) debut.current = { cle, t: null };
-  return () => {
-    debut.current.t ??= TEMPS.value;
-    return TEMPS.value - debut.current.t;
-  };
-}
-/** Renseigne un état React quand l'animation avance (par pas), pour les rares choses qui en dépendent. */
-function useAvance(cle, duree, pas = 24) {
-  const depuis = useDepuis(cle);
-  const { anime } = useAmbiance();
-  const [v, setV] = useState({ cle, k: 0 });
-  useFrame(() => {
-    const k = anime ? Math.round(Math.min(1, depuis() / duree) * pas) / pas : 1;
-    if (v.cle !== cle || v.k !== k) setV({ cle, k });
-  });
-  return v.cle === cle ? v.k : 0;
 }
 
 // Où se tient le moustique (agrandi) à chaque étape : position, orientation, échelle.

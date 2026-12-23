@@ -171,6 +171,8 @@ export const ATTITUDES = {
   // Malade au repos : assis, tête basse, une main sur le front ou le ventre.
   las: { bas: 0.225, ...assis, torse: [0, 0, -0.22], cou: [0, 0, -0.2], tete: [0, 0, -0.18], ...bras([[0.15, 0, 0.5], [0.5, 0, 1.1]], [[-0.15, 0, 0.45], [-0.5, 0, 1.2]]) },
   sol: { bas: 0.47, cuisseG: [0.16, 0, 1.42], cuisseD: [-0.16, 0, 1.42], jambeG: [0, 0, -0.12], jambeD: [0, 0, -0.12], jupe: [0, 0, 1.4], jupe2: [0, 0, -0.04], piedG: [0, 0, 0.15], piedD: [0, 0, 0.15], ...bras([[0.1, 0, 0.5], [0, 0, 0.6]], [[-0.1, 0, 0.5], [0, 0, 0.6]]) },
+  // Assis par terre, une main à la bouche.
+  manger: { bas: 0.47, cuisseG: [0.2, 0, 1.42], cuisseD: [-0.2, 0, 1.42], jambeG: [0, 0, -0.35], jambeD: [0, 0, -0.35], jupe: [0, 0, 1.4], jupe2: [0, 0, -0.1], piedG: [0, 0, 0.15], piedD: [0, 0, 0.15], tete: [0, 0, -0.1], torse: [0, 0, -0.08], ...bras([[0.1, 0, 0.55], [0, 0, 0.6]], [[0.15, 0, 0.8], [0.35, 0, 1.9]]) },
   couche: { couche: true, ...bras([[-0.03, 0, 0.05], [0, 0, 0.25]]), piedG: [0.2, 0, -0.3], piedD: [-0.2, 0, -0.3] },
   accroupi: { bas: 0.36, cuisseG: [0.2, 0, 2.05], cuisseD: [-0.2, 0, 2.05], jambeG: [0, 0, -2.35], jambeD: [0, 0, -2.35], piedG: [0, 0, 0.35], piedD: [0, 0, 0.35], jupe: [0, 0, 1.75], jupe2: [0, 0, -1.75], torse: [0, 0, -0.35], ...bras([[0.05, 0, 0.9], [0, 0, 0.35]], [[-0.05, 0, 0.9], [0, 0, 0.35]]) },
   laver: { torse: [0, 0, -0.2], tete: [0, 0, -0.25], ...bras([[-0.2, 0, 0.75], [-0.35, 0, 0.75]], [[0.2, 0, 0.75], [0.35, 0, 0.75]]) },
@@ -185,10 +187,11 @@ const DOS = 0.115;
 /**
  * Un habitant. `qui` : femme, homme ou enfant ; `allure` : numéro de tenue et de teint ; `pose` :
  * nom d'attitude ou 'marche' ; `taille` : échelle ; `detail` : 'proche', 'loin' ou 'auto' ;
+ * `matiere` : matériau de remplacement (corps transparent d'une maquette) ;
  * `manches` : vêtements longs qui couvrent bras et jambes ;
  * `suivre(groupe, temps)` : déplacement, renvoie la vitesse de marche (m/s) s'il y en a une.
  */
-export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'debout', taille = 1, detail = 'auto', manches = false, phase = 0, suivre = null, children = null, ...props }) {
+export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'debout', taille = 1, detail = 'auto', manches = false, matiere = null, phase = 0, suivre = null, children = null, ...props }) {
   const { anime, qualite } = useAmbiance();
   const { invalidate } = useThree();
   const loin = detail === 'loin' || (detail === 'auto' && qualite === 'basse');
@@ -213,12 +216,13 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
     o.liste = ['racine', ...def.os].map((n) => o.par[n]);
     o.finir();
     const g = new THREE.Group();
-    const peau = o.peau(habiller(donnees, nom, allure, teint, manches), materiauHabitant());
+    const peau = o.peau(habiller(donnees, nom, allure, teint, manches), matiere ?? materiauHabitant());
+    if (matiere) peau.renderOrder = 7;
     g.add(o.liste[0], peau);
     // Yeux : globes texturés entre les paupières, sur l'os de la tête.
     const { centre, rayon } = def.yeux;
     // De loin, les yeux ne se voient pas : deux objets de moins par personne.
-    for (const s of loin ? [] : [1, -1]) {
+    for (const s of loin || matiere ? [] : [1, -1]) {
       const m = new THREE.Mesh(oeil().geo, oeil().mat);
       m.scale.setScalar(rayon);
       m.position.set(centre[0] - o.abs.tete[0], centre[1] - o.abs.tete[1], centre[2] * s);
@@ -226,7 +230,7 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
       o.par.tete.add(m);
     }
     return { groupe: g, os: o.par, base: def.articulations.bassin[1] };
-  }, [donnees, nom, allure, teint, manches, def, loin]);
+  }, [donnees, nom, allure, teint, manches, matiere, def, loin]);
   useEffect(() => invalidate(), [pose, modele, invalidate]);
   useFrame((_, dt) => {
     if (!modele || !ref.current) return;

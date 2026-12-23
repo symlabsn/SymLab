@@ -54,6 +54,10 @@ export interface Sol {
   chaud: boolean;
   ombre: boolean;
   essai: number;
+  /** Organes déjà nommés sur la maquette du corps. */
+  parties: string[];
+  /** Œuf vu jusqu'à maturité ('mur') ; œuf resté bloqué au moins trois semaines ('bloque'). */
+  acquis: ('mur' | 'bloque')[];
 }
 /** Durée de maturation (jours) selon le sol ; Infinity : l'œuf ne mûrit pas. Trois semaines dans un sol chaud, humide et à l'ombre. */
 export const dureeMaturation = (s: Pick<Sol, 'humide' | 'chaud' | 'ombre'>) => (!s.humide || !s.ombre ? Infinity : s.chaud ? 21 : 42);
@@ -101,7 +105,7 @@ export function qualiteEau(e: Pick<Eau, 'source' | 'traitements'>) {
 
 export type Atelier = Gite | Sol | Eau;
 export const atelierDepart = (m: Maladie): Atelier =>
-  m === 'paludisme' ? { type: 'gite', jour: 0, eau: 'libre', depuis: 0, essai: 1, parties: [], acquis: [] } : m === 'ascaridiase' ? { type: 'sol', jour: 0, humide: true, chaud: true, ombre: true, essai: 1 } : { type: 'eau', source: 'puits', traitements: [], essais: [] };
+  m === 'paludisme' ? { type: 'gite', jour: 0, eau: 'libre', depuis: 0, essai: 1, parties: [], acquis: [] } : m === 'ascaridiase' ? { type: 'sol', jour: 0, humide: true, chaud: true, ombre: true, essai: 1, parties: [], acquis: [] } : { type: 'eau', source: 'puits', traitements: [], essais: [] };
 
 // ——— Gestes ——————————————————————————————————————————————————————————————————————————————————————
 const ENVOL = STADES_MOUSTIQUE[3].debut;
@@ -113,4 +117,13 @@ export const avancerGite = (g: Gite, n: number): Gite => {
 /** Couvrir ou vider le seau : on ne revient en arrière qu'en recommençant. */
 export const agirGite = (g: Gite, eau: Exclude<EtatEau, 'libre'>): Gite => (g.eau === 'videe' || g.eau === eau ? g : { ...g, eau, depuis: g.jour });
 export const recommencerGite = (g: Gite): Gite => ({ ...g, jour: 0, eau: 'libre', depuis: 0, essai: g.essai + 1 });
-export const nommerPartie = (g: Gite, id: string): Gite => (g.parties.includes(id) ? g : { ...g, parties: [...g.parties, id] });
+export const nommerPartie = <T extends Gite | Sol>(g: T, id: string): T => (g.parties.includes(id) ? g : { ...g, parties: [...g.parties, id] });
+
+export const avancerSol = (s: Sol, n: number): Sol => {
+  const t: Sol = { ...s, jour: Math.min(JOURS_SOL, s.jour + n) };
+  const a = maturation(t) >= 1 ? 'mur' : t.jour >= 21 && dureeMaturation(t) === Infinity ? 'bloque' : null;
+  return a && !t.acquis.includes(a) ? { ...t, acquis: [...t.acquis, a] } : t;
+};
+/** Les conditions du sol se choisissent au départ. */
+export const reglerSol = (s: Sol, x: Partial<Pick<Sol, 'humide' | 'chaud' | 'ombre'>>): Sol => (s.jour > 0 ? s : { ...s, ...x });
+export const recommencerSol = (s: Sol): Sol => ({ ...s, jour: 0, essai: s.essai + 1 });

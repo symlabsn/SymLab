@@ -3,59 +3,27 @@
 // adultes se succèdent en une dizaine de jours ; on peut couvrir ou vider le seau. À côté, une
 // femelle anophèle géante dont on touche les parties.
 import { useFrame } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useStore } from 'zustand';
 import { OEUFS_GITE, peuplement, stadeMoustique } from '@/lab-engine/models/quartier/atelier';
 import { Etiquette, Exterieur, Interactif, useAmbiance } from '../svt3d/Ambiance';
 import { alea } from '../svt3d/bruit';
-import { rythme, useCommandes } from '../svt3d/commandes';
+import { useCommandes } from '../svt3d/commandes';
 import { Neem } from '../svt3d/flore';
 import { ANCRES_ANOPHELE, Anophele, Larve, Nymphe, Oeufs, PARTIES_ANOPHELE } from '../svt3d/moustiques';
 import { MurEnceinte } from '../svt3d/objets';
-import { bois, repeter, sol, vaguelettes } from '../svt3d/textures';
+import { repeter, sol, vaguelettes } from '../svt3d/textures';
 import { Nuee, fondre } from '../svt3d/village';
 import { materiauVerre } from '../svt3d/verrerie';
+import { T, Table, usePaliers } from './commun3d';
 
-const T = 0.75;
 const BLOC = { x: -0.92, l: 2.1, h: 0.62, p: 1.15 };
 const GEANT = { x: 1.08, z: 0.12, e: 2.05 };
 export const cadrageGite = (aspect) => {
   const d = Math.max(4.4, 6 / Math.max(0.55, aspect));
   return { position: [-0.1, T + 0.35 + d * 0.34, d * 0.94], cible: [-0.1, T + 0.32, 0] };
 };
-
-/** Valeur affichée qui rejoint `cible` à `vitesse` unités par seconde, par paliers de `pas`. */
-function usePaliers(cible, vitesse, pas) {
-  const { anime } = useAmbiance();
-  const v = useRef(cible);
-  const [vu, setVu] = useState(cible);
-  useFrame((_, dt) => {
-    if (v.current === cible) return;
-    const d = Math.min(dt, 0.05) * vitesse * rythme();
-    v.current = !anime || Math.abs(cible - v.current) <= d || (pas > 0.1 && cible < v.current) ? cible : v.current + Math.sign(cible - v.current) * d;
-    const q = v.current === cible ? cible : Math.round(v.current / pas) * pas;
-    if (q !== vu) setVu(q);
-  });
-  return vu;
-}
-
-function Table() {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ ...repeter(bois('gris'), 5, 2.4), roughness: 0.85 }), []);
-  const pied = useMemo(() => new THREE.MeshStandardMaterial({ ...repeter(bois('fonce'), 0.3, 1) }), []);
-  return (
-    <>
-      <mesh position={[0.1, T - 0.04, 0]} material={mat} castShadow receiveShadow>
-        <boxGeometry args={[4.3, 0.08, 1.8]} />
-      </mesh>
-      {[-1.9, 2.1].flatMap((x) => [-0.8, 0.8].map((z) => (
-        <mesh key={`${x}${z}`} position={[x, (T - 0.08) / 2, z]} material={pied} castShadow>
-          <boxGeometry args={[0.1, T - 0.08, 0.1]} />
-        </mesh>
-      )))}
-    </>
-  );
-}
 
 /** Eau du seau en coupe : volume transparent, surface ridée, dépôt de terre et de feuilles au fond. */
 function EauCoupe({ niveau }) {
