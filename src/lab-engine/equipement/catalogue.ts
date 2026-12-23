@@ -973,9 +973,11 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ Maths : jetons et carrelage (5e, A2)
   ...(
     [
-      ['jetons', 'Jetons', 'Jetons', 'Jetons ronds identiques que l’on range en lignes de même longueur.', 'Faire une division euclidienne et chercher les diviseurs d’un nombre.', 'De 1 à 60 jetons.', ['Choisis le nombre de jetons et le nombre de jetons par ligne. Les jetons qui ne remplissent pas une ligne restent en orange : c’est le reste.']],
-      ['sol-carrelage', 'Sol à carreler', 'Sol', 'Sol rectangulaire dont on règle la longueur et la largeur en centimètres.', 'Chercher des carreaux carrés qui recouvrent le sol sans coupe.', 'Côtés entiers de 6 à 120 cm.', ['Les parties hachurées en rouge sont la chute : il faudrait y couper des carreaux.']],
-      ['carreaux-carres', 'Carreaux carrés', 'Carreaux', 'Carreaux carrés dont on règle le côté, en centimètres entiers.', 'Recouvrir le sol ; ils tombent juste quand leur côté divise la longueur et la largeur.', 'Côté entier de 1 à 120 cm.', ['Augmente ou diminue le côté avec les boutons, ou écris-le dans les réglages.']],
+      ['jetons', 'Oranges sur la natte', 'Oranges', 'Des oranges posées sur une natte au marché, que l’on range en lignes de même longueur.', 'Faire une division euclidienne et chercher les diviseurs d’un nombre.', 'De 1 à 60 oranges.', ['Choisis le nombre d’oranges et le nombre d’oranges par ligne. Celles qui ne remplissent pas une ligne vont dans la bassine : c’est le reste.']],
+      ['grille-nombres', 'Grille des 100 nombres', 'Grille', 'Cent cubes de bois numérotés de 1 à 100.', 'Marquer les multiples de plusieurs nombres ou barrer les multiples comme Ératosthène.', 'Nombres de 1 à 100 ; trois tables marquées au plus.', ['Touche un cube pour voir ses critères de divisibilité.', 'En mode crible, les nombres barrés s’enfoncent ; ceux qui restent sont premiers.']],
+      ['arbre-facteurs', 'Arbre de facteurs', 'Facteurs', 'Un nombre écrit au tableau, que l’on coupe en produits de deux nombres.', 'Décomposer un nombre en produit de facteurs premiers.', 'Nombres de 2 à 400.', ['Touche un nombre, puis un diviseur premier. Quand tous les bouts sont verts, l’arbre est fini.']],
+      ['sol-carrelage', 'Banc à carreler', 'Banc', 'Un banc ou une table en ciment dont on règle la longueur et la largeur en centimètres.', 'Chercher des carreaux carrés qui recouvrent le plateau sans coupe.', 'Côtés entiers de 6 à 120 cm ; carreaux de côté entier.', ['Le ciment qui reste visible au bord est la chute : il faudrait y couper des carreaux.']],
+      ['cars-rapides', 'Cars de la gare routière', 'Cars', 'Deux lignes de cars rapides qui partent à intervalles réguliers.', 'Chercher quand deux événements réguliers tombent en même temps (PPCM).', 'Intervalles de 4 à 30 minutes ; cars toujours à l’heure.', ['Avance l’heure de départ en départ et guette le moment où les deux cars partent ensemble.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
     id,
@@ -990,7 +992,7 @@ export const EQUIPEMENTS: Equipement[] = [
     limites,
     interactions: ['regler'],
     etats: [],
-    comportement: 'Calculé par le modèle « jetons et carrelage » (src/lab-engine/models/diviseurs).',
+    comportement: 'Calculé par le modèle « multiples et diviseurs » (src/lab-engine/models/diviseurs).',
     utilisation,
     securite: [],
     visuel: { vue3d: 'src/lab-engine/web/diviseurs/Scene3D.jsx', vue2d: 'src/lab-engine/web/diviseurs/Vue2D.jsx' },

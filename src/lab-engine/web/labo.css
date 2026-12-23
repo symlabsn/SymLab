@@ -1266,9 +1266,6 @@
 .fg-icone--couches-cm3 { background: repeating-linear-gradient(0deg, #2fb6a3 0 4px, #8fe3d6 4px 8px) 6px 5px / 17px 20px no-repeat, #3a4658; }
 .fg-icone--etal-arachides { background: repeating-linear-gradient(90deg, #d8a31c 0 5px, #1f5fa8 5px 10px, #f3ead2 10px 15px, #b3261e 15px 20px) 0 5px / 100% 8px no-repeat, linear-gradient(#a5562c, #a5562c) 5px 18px / 19px 6px no-repeat, #3a4658; }
 /* Jetons et carrelage (maths 5e, A2) */
-.dv-icone--jetons { background: radial-gradient(circle at 30% 35%, #1d5fd1 0 5px, transparent 6px), radial-gradient(circle at 70% 35%, #1d5fd1 0 5px, transparent 6px), radial-gradient(circle at 30% 72%, #f08a24 0 5px, transparent 6px), #eef3fb; }
-.dv-icone--sol-carrelage { background: repeating-linear-gradient(45deg, #fde8e6 0 3px, #c0392b 3px 4px); }
-.dv-icone--carreaux-carres { background: conic-gradient(#7fb0f0 0 25%, #d8e7fb 0 50%, #7fb0f0 0 75%, #d8e7fb 0) 0 0 / 14px 14px; }
 /* Bandes de fractions (maths 5e, A3) */
 .fr-icone--bandes-fractions { background: linear-gradient(90deg, #3d7be0 0 66%, #fff 66%) top / 100% 45% no-repeat, linear-gradient(90deg, #2fa24f 0 75%, #fff 75%) bottom / 100% 45% no-repeat, #0a2257; }
 .fr-icone--cutter-fractions { background: repeating-linear-gradient(90deg, #f5f7fb 0 5px, #0a2257 5px 6px); }
@@ -1284,6 +1281,17 @@
 /* Du tableau au graphique (maths 5e, A6) */
 .gq-icone--plaque-carree { background: linear-gradient(#f6c75a, #f6c75a) left bottom / 60% 60% no-repeat, repeating-linear-gradient(0deg, #fbfdff 0 5px, #c7d3e3 5px 6px); }
 .gq-icone--repere-gradue { background: linear-gradient(#0a2257, #0a2257) left / 2px 100% no-repeat, linear-gradient(#0a2257, #0a2257) bottom / 100% 2px no-repeat, radial-gradient(circle at 40% 60%, #1553c1 0 3px, transparent 4px), radial-gradient(circle at 70% 25%, #1553c1 0 3px, transparent 4px), #f7f9fc; }
+.fg-icone--jetons { background: radial-gradient(circle at 30% 32%, #f39a1f 0 5px, transparent 5.6px), radial-gradient(circle at 70% 32%, #f39a1f 0 5px, transparent 5.6px), radial-gradient(circle at 30% 72%, #f39a1f 0 5px, transparent 5.6px), radial-gradient(circle at 70% 72%, #f39a1f 0 5px, transparent 5.6px), #e9d9ae; }
+.fg-icone--grille-nombres { background: conic-gradient(#d9b27a 0 25%, #1553c1 0 50%, #d9b27a 0 75%, #f0a020 0) 0 0 / 12px 12px; }
+.fg-icone--arbre-facteurs { background: radial-gradient(circle at 50% 22%, #f7f0dc 0 4px, transparent 4.5px), radial-gradient(circle at 26% 74%, #2fa84f 0 4px, transparent 4.5px), radial-gradient(circle at 74% 74%, #f6c75a 0 4px, transparent 4.5px), #1d4234; }
+.fg-icone--sol-carrelage { background: conic-gradient(#7fb0f0 0 25%, #f3f6fa 0 50%, #7fb0f0 0 75%, #f3f6fa 0) 0 0 / 14px 14px; }
+.fg-icone--cars-rapides { background: linear-gradient(#f0c02c 0 42%, #2b62a8 42% 78%, transparent 78%) 50% 45% / 24px 16px no-repeat, #e6dcc6; }
 .fg-icone--arbre-puissances { background: radial-gradient(circle at 50% 32%, #4d8a35 0 7px, transparent 7.5px), linear-gradient(#7a4f2c, #7a4f2c) 50% 100% / 3px 12px no-repeat, #dcebf5; }
 .fg-icone--dalle-cuve { background: repeating-conic-gradient(#5b99c7 0 25%, #dbe6f0 0 50%) 0 0 / 10px 10px; }
 .fg-icone--papier-plie { background: repeating-linear-gradient(0deg, #fbfaf4 0 3px, #cfc9b8 3px 4px) 5px 6px / 19px 18px no-repeat, #3a4658; }
+.dv-criteres { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dv-criteres li { display: grid; grid-template-columns: 28px 34px 1fr; align-items: baseline; gap: 6px; padding: 4px 8px; border-radius: 8px; background: #f1f4f9; font-size: 0.85rem; }
+.dv-criteres li[data-ok='oui'] { background: #e2f5e7; }
+.dv-criteres small { color: #44546f; }
+.dv-case { cursor: pointer; }
+.dv-case text { font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
