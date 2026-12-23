@@ -284,3 +284,13 @@ Les heures sont celles de Dakar (UTC).
   numéro, sommaire illustré, encadré « Méthode », étapes en pastilles, « À retenir », boutons
   « Fiche TP » et « Continuer vers le quiz ».
 - Ateliers de Maths 5e déjà faits gardés sur la branche locale `maths-5e-ateliers` (non poussée).
+
+## 2026-12-23 — 5e complète (mathématiques et SVT)
+- SVT de 6e refaite : animaux sculptés, anatomie, microscope virtuel, commandes communes à toutes les scènes, version allégée pour
+  les téléphones modestes.
+- Un atelier 3D pour chacun des 15 chapitres de mathématiques et des 12 leçons de SVT de 5e, avec vue 2D, fiche de TP, défis,
+  questions et limites écrites. Modèles documentés dans `docs/lab/modeles/`, valeurs et sources dans
+  `docs/curriculum/validation-log.md`.
+- Compléments de cours et d'exercices pour les 27 chapitres (`src/contenus/complements/maths-5e-*.js`, `svt-5e-*.js`).
+- Ancien module de cours, TP guidé et activités de 5e redirigés vers les nouvelles pages (`NIVEAUX_COMPLETS`,
+  `ACTIVITES_REMPLACEES`).

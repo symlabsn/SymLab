@@ -18,9 +18,22 @@ Documentation pour les mainteneurs : [docs/LABO_INVESTIGATION.md](docs/LABO_INVE
 
 ## Lancer en local
 
+Il faut [Node.js](https://nodejs.org) 22 ou plus récent, et Internet pour la première installation. Dans un terminal ouvert
+dans le dossier SymLab :
+
 ```
 npm install
 npm run dev
+```
+
+Puis ouvrir http://localhost:3000. Aucun compte, aucune clé et aucune base de données ne sont nécessaires. La première
+ouverture d'une page prend quelques secondes, car elle est préparée à ce moment-là.
+
+Pour un site plus rapide (version de production, avec le mode hors connexion) :
+
+```
+npm run build
+npm start
 ```
 
 ## Tester

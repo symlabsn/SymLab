@@ -1,12 +1,13 @@
 # Prochaine étape
 
-**Règle du 10 décembre 2026 (porteur du projet)** : un niveau doit être complet avant de passer
-au suivant, puis il est poussé vers `main`. La 6e est complète (cours et exercices détaillés,
-un atelier du laboratoire virtuel par chapitre, TP guidés reliés à leur chapitre).
+**Règle du 10 décembre 2026 (porteur du projet)** : un niveau doit être complet avant de passer au suivant.
 
-Suite : **5e** (mathématiques puis SVT). Reprendre les 6 ateliers de maths déjà faits sur la
-branche locale `maths-5e-ateliers`, puis les chapitres restants, détailler les cours et
-exercices (`src/contenus/complements/`), relier le TP « Des fractions égales » (chapitre A3).
+La **6e** et la **5e** sont complètes : chaque chapitre de mathématiques et de SVT a son cours détaillé, ses exercices corrigés,
+sa fiche de TP et son atelier 3D. La mise en ligne de la 5e a été demandée le 23 décembre 2026. Toute autre mise en ligne demande
+un nouvel accord du porteur du projet.
+
+Suite, dans l'ordre des directives : **4e** (mathématiques, physique-chimie, SVT), puis **3e**. Même recette pour chaque leçon :
+modèle et tests, scène 3D, vue 2D, fiche, défis, image d'aperçu, puis compléments de cours.
 
 ---
 
