@@ -1267,8 +1267,6 @@
 .fg-icone--etal-arachides { background: repeating-linear-gradient(90deg, #d8a31c 0 5px, #1f5fa8 5px 10px, #f3ead2 10px 15px, #b3261e 15px 20px) 0 5px / 100% 8px no-repeat, linear-gradient(#a5562c, #a5562c) 5px 18px / 19px 6px no-repeat, #3a4658; }
 /* Jetons et carrelage (maths 5e, A2) */
 /* Bandes de fractions (maths 5e, A3) */
-.fr-icone--bandes-fractions { background: linear-gradient(90deg, #3d7be0 0 66%, #fff 66%) top / 100% 45% no-repeat, linear-gradient(90deg, #2fa24f 0 75%, #fff 75%) bottom / 100% 45% no-repeat, #0a2257; }
-.fr-icone--cutter-fractions { background: repeating-linear-gradient(90deg, #f5f7fb 0 5px, #0a2257 5px 6px); }
 /* Plan à l'échelle et moto (maths 5e, A4) */
 .tj-icone--plan-quartier { background: linear-gradient(30deg, transparent 45%, #e07b00 45% 55%, transparent 55%), #f4efe2; }
 .tj-icone--regle-plan { background: repeating-linear-gradient(90deg, #f7f3c6 0 4px, #0a2257 4px 5px); }
@@ -1286,6 +1284,10 @@
 .fg-icone--arbre-facteurs { background: radial-gradient(circle at 50% 22%, #f7f0dc 0 4px, transparent 4.5px), radial-gradient(circle at 26% 74%, #2fa84f 0 4px, transparent 4.5px), radial-gradient(circle at 74% 74%, #f6c75a 0 4px, transparent 4.5px), #1d4234; }
 .fg-icone--sol-carrelage { background: conic-gradient(#7fb0f0 0 25%, #f3f6fa 0 50%, #7fb0f0 0 75%, #f3f6fa 0) 0 0 / 14px 14px; }
 .fg-icone--cars-rapides { background: linear-gradient(#f0c02c 0 42%, #2b62a8 42% 78%, transparent 78%) 50% 45% / 24px 16px no-repeat, #e6dcc6; }
+.fg-icone--bandes-fractions { background: linear-gradient(90deg, #5a3018 0 66%, #f1dcae 66%) 50% 22% / 24px 9px no-repeat, linear-gradient(90deg, #b3264a 0 75%, #f1dcae 75%) 50% 78% / 24px 9px no-repeat, #d9b27a; }
+.fg-icone--cutter-fractions { background: linear-gradient(#dfe5ea, #dfe5ea) 30% 45% / 20px 6px no-repeat, linear-gradient(#5a3018, #5a3018) 92% 47% / 9px 7px no-repeat, #eaf1fb; }
+.fg-icone--gateaux-ronds { background: radial-gradient(circle, transparent 0 12px, #eaf1fb 12.5px), conic-gradient(#5a3018 0 240deg, #f3f0e8 240deg); }
+.fg-icone--recette-beignets { background: radial-gradient(circle at 32% 62%, #c98436 0 6px, transparent 6.5px), radial-gradient(circle at 66% 64%, #c98436 0 6px, transparent 6.5px), radial-gradient(circle at 50% 38%, #d79a4a 0 6px, transparent 6.5px), #f3f0e8; }
 .fg-icone--arbre-puissances { background: radial-gradient(circle at 50% 32%, #4d8a35 0 7px, transparent 7.5px), linear-gradient(#7a4f2c, #7a4f2c) 50% 100% / 3px 12px no-repeat, #dcebf5; }
 .fg-icone--dalle-cuve { background: repeating-conic-gradient(#5b99c7 0 25%, #dbe6f0 0 50%) 0 0 / 10px 10px; }
 .fg-icone--papier-plie { background: repeating-linear-gradient(0deg, #fbfaf4 0 3px, #cfc9b8 3px 4px) 5px 6px / 19px 18px no-repeat, #3a4658; }

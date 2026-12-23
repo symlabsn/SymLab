@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { assembler, choisir, comparer, couper, encadrement, fractionsDepart, irreductible, regrouper, activer } from '../../src/lab-engine/models/fractions/modele';
+import { assembler, choisir, comparer, couper, encadrement, fractionsDepart, irreductible, regrouper, activer, quantites, reglerPersonnes, simplifier, part } from '../../src/lab-engine/models/fractions/modele';
 import { moteurFractions, resoudreFractions } from '../../src/lab-engine/models/fractions/moteur';
 
-describe('modèle bandes de fractions', () => {
+describe('modèle fractions', () => {
   it('simplifier en regroupant', () => {
     let f = fractionsDepart();
     f = regrouper(f, 'a', 5);
@@ -38,6 +38,15 @@ describe('modèle bandes de fractions', () => {
     f = activer(f, 'b');
     expect(couper(f, 'b', 2).refus).toMatch(/trop petites/);
     f = choisir(fractionsDepart(), 'a', 1, 2);
-    expect(assembler({ ...f, b: { n: 2, d: 2 } }, '−').refus).toMatch(/plus longue/);
+    expect(assembler({ ...f, b: { n: 2, d: 2 } }, '−').refus).toMatch(/plus grand que A/);
+  });
+  it('recette : fraction d’une quantité', () => {
+    const f = { ...reglerPersonnes(fractionsDepart(), 8), scene: 'recette' as const };
+    expect(simplifier(part(f))).toEqual({ n: 2, d: 3 });
+    expect(quantites(f).map((x) => x.v)).toEqual([400, 120, 80, 200]);
+    expect(moteurFractions.mesurer(f, resoudreFractions(f)).texte).toBe('recette pour 8 : 8/12 = 2/3 des quantités, soit 400 g de farine, 120 g de sucre, 80 g de beurre, 200 mL de lait');
+    for (let p = 1; p <= 24; p++) expect(quantites({ personnes: p }).every((x) => Number.isInteger(x.v))).toBe(true);
+    expect(quantites({ personnes: 15 })[0].v).toBe(750);
+    expect(reglerPersonnes(f, 99).personnes).toBe(24);
   });
 });

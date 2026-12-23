@@ -1155,7 +1155,8 @@ export function Cloture({ largeur = 2, profondeur = 1.9, hauteur = 0.85, plein =
 
 // ——— Pesées ———————————————————————————————————————————————————————————————————————————————
 
-function useAfficheur(texte, { largeur = 256, hauteur = 96, couleur = '#7dff9a' } = {}) {
+/** Texture d'un petit écran à chiffres lumineux. */
+export function useAfficheur(texte, { largeur = 256, hauteur = 96, couleur = '#7dff9a' } = {}) {
   const tex = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas');

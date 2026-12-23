@@ -1,47 +1,47 @@
-// Gestes de l'élève sur les bandes de fractions : choisir la bande, couper ses parts, les
-// regrouper, mettre les bandes bout à bout ou retirer B de A.
+// Gestes de l'élève : couper et regrouper les parts, superposer les gâteaux, mettre bout à bout ou
+// retirer, adapter la recette.
 import * as F from '@/lab-engine/models/fractions/modele';
+
+const SCENE = { 'bandes-fractions': 'pain', 'cutter-fractions': 'pain', 'gateaux-ronds': 'gateau', 'recette-beignets': 'recette' };
+const OBJET = { pain: 'bandes-fractions', gateau: 'gateaux-ronds', recette: 'recette-beignets' };
 
 export function creerInteractions(store) {
   const get = () => store.getState();
   const f = () => get().montage;
   const dire = (t, n = 'info') => get().annoncer(n, t);
-  const apres = (avant) => {
+  const changer = (g) => get().modifier(g);
+  const refuse = () => {
     const x = f();
     if (x.refus) dire(x.refus, 'attention');
-    return x !== avant && !x.refus;
+    return !!x.refus;
   };
-  return {
+  const api = {
     voir(id) {
       get().voir(id);
       get().ui({ selection: id });
+      if (SCENE[id]) changer((m) => ({ ...m, scene: SCENE[id], refus: null }));
     },
-    activer(nom) {
-      get().voir('bandes-fractions');
-      get().modifier((m) => F.activer(m, nom));
-    },
-    choisir(nom, n, d) {
-      get().voir('bandes-fractions');
-      get().modifier((m) => F.choisir(m, nom, n, d));
-    },
+    scene: (s) => api.voir(OBJET[s]),
+    activer: (nom) => changer((m) => F.activer(m, nom)),
+    choisir: (nom, n, d) => changer((m) => F.choisir(m, nom, n, d)),
     couper(k) {
       get().voir('cutter-fractions');
       const nom = f().active;
-      get().modifier((m) => F.couper(m, nom, k));
-      if (apres()) dire(`Bande ${nom.toUpperCase()} : chaque part coupée en ${k}, ${F.texteFrac(f()[nom])}. La longueur coloriée n’a pas changé.`);
+      changer((m) => F.couper(m, nom, k));
+      if (!refuse()) dire(`${nom.toUpperCase()} : chaque part coupée en ${k}, ${F.texteFrac(f()[nom])}. La quantité n’a pas changé.`);
     },
     regrouper(k) {
       get().voir('cutter-fractions');
       const nom = f().active;
-      get().modifier((m) => F.regrouper(m, nom, k));
-      if (apres()) dire(`Bande ${nom.toUpperCase()} : parts regroupées par ${k}, ${F.texteFrac(f()[nom])}${F.irreductible(f()[nom]) ? ', fraction irréductible' : ''}.`, F.irreductible(f()[nom]) ? 'succes' : 'info');
+      changer((m) => F.regrouper(m, nom, k));
+      if (!refuse()) dire(`${nom.toUpperCase()} : parts regroupées par ${k}, ${F.texteFrac(f()[nom])}${F.irreductible(f()[nom]) ? ', fraction irréductible' : ''}.`, F.irreductible(f()[nom]) ? 'succes' : 'info');
     },
     assembler(op) {
-      get().voir('bandes-fractions');
-      get().modifier((m) => F.assembler(m, op));
-      const r = f().resultat;
-      if (r && !f().refus) dire(`A ${op} B = ${F.texteFrac(r)}.`, 'succes');
-      else apres();
+      changer((m) => F.assembler({ ...m, superposer: false }, op));
+      if (!refuse()) dire(`A ${op} B = ${F.texteFrac(f().resultat)}.`, 'succes');
     },
+    superposer: () => changer((m) => ({ ...m, superposer: !m.superposer, resultat: null })),
+    personnes: (p) => changer((m) => F.reglerPersonnes(m, p)),
   };
+  return api;
 }
