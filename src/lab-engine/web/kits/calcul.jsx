@@ -4,7 +4,7 @@
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { useStore } from 'zustand';
-import { Calculator, ListOrdered, LocateFixed, RotateCcw, TriangleAlert, ZoomIn, ZoomOut } from 'lucide-react';
+import { Calculator, ListOrdered, RotateCcw, TriangleAlert } from 'lucide-react';
 import { moteurCalcul } from '@/lab-engine/models/calcul/moteur';
 import { EXPRESSIONS, texteNb } from '@/lab-engine/models/calcul/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -31,7 +31,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const c = useStore(store, (s) => s.montage);
   const b = (id, label, Icon, onClick) => (
     <button key={id} type="button" className="lb-outil" onClick={onClick} data-geste={id}>
@@ -56,9 +56,6 @@ function Outils({ store, actions, api }) {
       </span>
       <span className="am-separateur" aria-hidden="true" />
       {b('recommencer', 'Recommencer', RotateCcw, () => actions.recommencer())}
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Recentrer', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -164,6 +161,7 @@ function apresEnregistrement(store) {
 const kitCalcul = {
   moteur: moteurCalcul,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,
