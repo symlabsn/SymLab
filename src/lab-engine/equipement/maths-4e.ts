@@ -35,6 +35,17 @@ const GROUPES: GroupeMateriel[] = [
       ['ardoise-equation', 'Ardoise des équations', 'Ardoise', 'Ardoise accrochée derrière le comptoir.', 'Garder la trace des étapes en équilibre.', 'Une étape où la balance penche n’est pas écrite.', ['Lis les étapes de haut en bas.', 'Compare la dernière ligne avec l’équation de départ.']],
     ],
   },
+  {
+    dossier: 'inequations',
+    modele: 'inequations-chargement',
+    categorie: 'Inéquations',
+    lignes: [
+      ['pirogue-chargee', 'Pirogue et ligne de charge', 'Pirogue', 'Pirogue de transport avec une marque rouge peinte sur la coque.', 'Montrer une limite à ne pas dépasser.', 'Charge maximale de 650 kg dans cet atelier, piroguier et moteur compris.', ['Ajoute des sacs et surveille la marque rouge.', 'Si la marque est sous l’eau, la charge est trop grande.']],
+      ['planche-graduee', 'Planche graduée', 'Planche', 'Longue planche peinte comme une droite graduée.', 'Représenter les nombres et les solutions.', 'Graduée de −7 à 7 ou de 0 à 14 selon la situation.', ['Repère d’abord le 0, puis la borne.']],
+      ['rubans-solutions', 'Rubans et taquets', 'Rubans', 'Rubans de tissu rouge et bleu, tenus par un taquet en forme de crochet.', 'Représenter les solutions de chaque inéquation.', 'Le taquet se glisse par demi-unités.', ['Glisse le taquet sur la borne.', 'Touche-le pour tourner le crochet : vers les solutions si la borne est comprise.']],
+      ['bouee-test', 'Bouée d’essai', 'Bouée', 'Petite bouée posée sur la planche graduée.', 'Essayer un nombre dans l’inéquation.', 'Elle essaie un nombre à la fois ; elle ne prouve pas pour tous les autres.', ['Essaie un nombre de chaque côté de la borne, puis la borne.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);

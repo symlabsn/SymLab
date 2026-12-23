@@ -95,6 +95,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `rationnels-fleuve-4e` | 4e | Maths A1 Nombres rationnels | echelle-rationnels 1.0.0 | brouillon |
 | `carreleur-algebre-4e` | 4e | Maths A2 Calcul algébrique | carreaux-algebriques 1.0.0 | brouillon |
 | `balance-equations-4e` | 4e | Maths A3 Équations à une inconnue | balance-equations 1.0.0 | brouillon |
+| `pirogue-inequations-4e` | 4e | Maths A4 Inéquations et systèmes | inequations-chargement 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
