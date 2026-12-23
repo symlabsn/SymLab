@@ -200,14 +200,6 @@ export function Moustiquaire({ l = 1.5, p = 2, h = 2, couleur = '#dcebf5', posee
   );
 }
 
-/** Places de couchage dans la maison : [x, y, z, rotation]. Deux adultes au lit, enfants au matelas. */
-export const COUCHAGES = [
-  [0.62, 0.45, -0.05, -Math.PI / 2],
-  [1.15, 0.45, -0.05, -Math.PI / 2],
-  [-1.18, 0.17, -0.18, -Math.PI / 2],
-  [-0.72, 0.17, -0.18, -Math.PI / 2],
-  [-0.95, 0.17, -0.18, -Math.PI / 2],
-];
 const interieur = () => [
   [boite(2.92, 0.04, 2.32), '#a89c8c', [0, 0.02, 0]],
   // Lit de bois, matelas, drap, oreillers.

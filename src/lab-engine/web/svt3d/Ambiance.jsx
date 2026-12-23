@@ -34,8 +34,20 @@ function useMoinsDeMouvement() {
   return reduit;
 }
 
+/** Qualité imposée (essais, captures) : localStorage « symlab:qualite » = haute ou basse. */
+function qualiteImposee() {
+  try {
+    const q = window.localStorage.getItem('symlab:qualite');
+    return q === 'haute' || q === 'basse' ? q : null;
+  } catch {
+    return null;
+  }
+}
+
 function qualiteDepart() {
   if (typeof window === 'undefined') return 'haute';
+  const imposee = qualiteImposee();
+  if (imposee) return imposee;
   const petit = window.matchMedia('(max-width: 899px)').matches;
   const faible = (navigator.hardwareConcurrency ?? 4) <= 4 || (navigator.deviceMemory ?? 4) <= 3;
   return petit || faible ? 'basse' : 'haute';
@@ -502,6 +514,24 @@ export function Particules({ nombre = 100, init, maj, taille = 0.05, couleur = '
 
 // ——— Scène ————————————————————————————————————————————————————————————————————————————————
 
+/**
+ * Ombres sur les appareils modestes : la carte d'ombres n'est redessinée qu'une image sur trois
+ * (une sur huit si l'appareil peine encore). Une scène immobile la redessine à chaque image demandée.
+ */
+function OmbresEspacees({ eco }) {
+  const { anime, qualite } = useAmbiance();
+  const gl = useThree((s) => s.gl);
+  const n = useRef(0);
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = qualite === 'haute';
+    gl.shadowMap.needsUpdate = true;
+  }, [gl, qualite]);
+  useFrame(() => {
+    if (qualite !== 'haute' && (!anime || n.current++ % (eco ? 8 : 3) === 0)) gl.shadowMap.needsUpdate = true;
+  });
+  return null;
+}
+
 function Horloge() {
   const { anime } = useAmbiance();
   useFrame((_, dt) => {
@@ -519,6 +549,13 @@ function Horloge() {
 export function SceneSVT({ children, api, cadrage, label, anime = true, fov = 38, controles = {}, exposition = 1, distanceVise, colonne = true }) {
   const reduit = useMoinsDeMouvement();
   const [qualite, setQualite] = useState(qualiteDepart);
+  // eco : la qualité basse ne suffit pas, moins de pixels et ombres plus rares.
+  const [eco, setEco] = useState(false);
+  const ralenti = ({ fps }) => {
+    if (qualiteImposee()) return;
+    if (qualite === 'haute') setQualite('basse');
+    else if (fps < 26) setEco(true);
+  };
   const [visible, setVisible] = useState(true);
   const boite = useRef(null);
   useEffect(() => {
@@ -539,7 +576,7 @@ export function SceneSVT({ children, api, cadrage, label, anime = true, fov = 38
   }, []);
   const vivant = anime && !reduit;
   const ctx = useMemo(() => ({ anime: vivant, qualite }), [vivant, qualite]);
-  const dpr = qualite === 'haute' ? [1, 1.75] : [1, 1.25];
+  const dpr = qualite === 'haute' ? [1, 1.75] : eco ? 0.85 : [1, 1.25];
   return (
     <div ref={boite} className="sv-toile" data-scene-realiste="oui">
       <Canvas
@@ -551,7 +588,8 @@ export function SceneSVT({ children, api, cadrage, label, anime = true, fov = 38
         aria-label={label}
       >
         <Contexte.Provider value={ctx}>
-          <PerformanceMonitor onDecline={() => setQualite('basse')} />
+          <PerformanceMonitor key={qualite} onDecline={ralenti} />
+          <OmbresEspacees eco={eco} />
           <Horloge />
           {children}
           <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={controles.min ?? 1.5} maxDistance={controles.max ?? 40} maxPolarAngle={controles.polaire ?? 1.42} minPolarAngle={controles.polaireMin ?? 0.05} enablePan={controles.pan ?? true} />

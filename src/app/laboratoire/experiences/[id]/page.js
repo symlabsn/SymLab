@@ -17,6 +17,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ExperiencePage({ params }) {
   const { id } = await params;
-  if (!experienceDe(id)) notFound();
-  return <ExperienceClient id={id} />;
+  const e = experienceDe(id);
+  if (!e) notFound();
+  return <ExperienceClient id={id} moteur={e.moteur} />;
 }

@@ -12,7 +12,8 @@ import { alea, fbm3, lisse } from './bruit';
 import { bosseler, corps, feuille, profil } from './geometrie';
 import { mergeSimple, tube } from './faune';
 import { Ossature, geoOreille } from './locomotion';
-import { lierOs, recolorer, useSculpture } from './sculpture/charger';
+import { useAnimal } from './animaux-legers';
+import { lierOs, recolorer } from './sculpture/charger';
 import { JOINTS as OS_MOUTON } from './sculpture/mouton';
 import { bois, crinting, ecailles, fane, filetOmbrage, metalBrosse, pelage, repeter, sol, solCraquele, tole } from './textures';
 
@@ -976,7 +977,7 @@ function moutonSculpte(donnees, { embonpoint, robe, cornes, phase }) {
  */
 export function Mouton({ embonpoint = 0.4, robe = 'touabire', cornes = false, anim = 'rumine', phase = 0, detail = 'proche', ...props }) {
   const { anime } = useAmbiance();
-  const { donnees, erreur } = useSculpture(detail === 'loin' ? 'mouton-loin' : 'mouton');
+  const { donnees, erreur } = useAnimal(detail === 'loin' ? 'mouton-loin' : 'mouton');
   const e = Math.round(Math.max(0, Math.min(1, embonpoint)) * 20) / 20;
   const modele = useMemo(() => (donnees ? moutonSculpte(donnees, { embonpoint: e, robe, cornes, phase }) : null), [donnees, e, robe, cornes, phase]);
   useEffect(

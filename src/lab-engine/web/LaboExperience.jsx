@@ -48,7 +48,6 @@ import { stockageNavigateur } from '@/lab-engine/core/stockage';
 import { progression } from '@/lab-engine/core/evaluation';
 import { MODES } from '@/lab-engine/core/types';
 import { experienceDe } from '@/lab-engine/experiences';
-import { KITS } from './kits';
 import TableauMesures, { BoutonEnregistrer, Observations } from './panneaux/TableauMesures';
 import Graphique from './panneaux/Graphique';
 import Guide from './panneaux/Guide';
@@ -203,9 +202,8 @@ function Recommencer({ store }) {
   );
 }
 
-export default function LaboExperience({ id }) {
+export default function LaboExperience({ id, kit }) {
   const exp = experienceDe(id);
-  const kit = KITS[exp.moteur];
   const store = useMemo(() => creerSession(exp, kit.moteur, stockageNavigateur), [exp, kit]);
   const actions = useMemo(() => kit.creerInteractions(store), [store, kit]);
   const api = useRef(null);

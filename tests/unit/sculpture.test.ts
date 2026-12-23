@@ -28,6 +28,7 @@ import moustique, { OS_MOUSTIQUE } from '../../src/lab-engine/web/svt3d/sculptur
 import larve, { OS_LARVE } from '../../src/lab-engine/web/svt3d/sculpture/larve.js';
 import nymphe, { OS_NYMPHE } from '../../src/lab-engine/web/svt3d/sculpture/nymphe.js';
 import femme from '../../src/lab-engine/web/svt3d/sculpture/femme.js';
+import { LEGERS } from '../../src/lab-engine/web/svt3d/sculpture/legers.js';
 import femmeLoin from '../../src/lab-engine/web/svt3d/sculpture/femme-loin.js';
 import homme from '../../src/lab-engine/web/svt3d/sculpture/homme.js';
 import hommeLoin from '../../src/lab-engine/web/svt3d/sculpture/homme-loin.js';
@@ -398,5 +399,18 @@ describe('fichiers des animaux sculptés', () => {
     expect(h.os).toEqual(def.os);
     expect(h.ni / 3).toBeLessThanOrEqual(def.triangles);
     expect(readFileSync(`public/modeles/animaux/${nom}.bin`).length).toBeLessThan(ko * 1024);
+  });
+  it.each(Object.entries(LEGERS))('%s-leger : mêmes os, bien plus léger que l’original', (nom, triangles) => {
+    const h = entete(`${nom}-leger`);
+    const complet = entete(nom);
+    expect(h.os).toEqual(complet.os);
+    expect(h.ni / 3).toBeLessThanOrEqual(triangles);
+    expect(h.ni).toBeLessThan(complet.ni * 0.35);
+    // Même encombrement à 3 % près : la silhouette est gardée.
+    for (let q = 0; q < 3; q++) {
+      const l = complet.max[q] - complet.min[q];
+      expect(Math.abs(h.max[q] - complet.max[q])).toBeLessThan(l * 0.03);
+      expect(Math.abs(h.min[q] - complet.min[q])).toBeLessThan(l * 0.03);
+    }
   });
 });

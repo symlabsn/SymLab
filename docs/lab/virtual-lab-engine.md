@@ -67,3 +67,16 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
+
+## Performances sur téléphones modestes (2026-12-23)
+- **Kits à la demande** : `web/kits/index.js` donne `chargerKit(moteur)` ; un atelier ne télécharge plus le code des autres.
+- **Trois paliers** dans `svt3d/Ambiance.jsx` : `haute` (ordinateur), `basse` (téléphone, processeur ou mémoire
+  modestes, ou images trop lentes), puis économie si la qualité basse passe sous 26 images par seconde (moins de pixels,
+  ombres redessinées une image sur huit). En `basse`, les ombres sont redessinées une image sur trois.
+- **Qualité imposée** pour les essais et captures : `localStorage['symlab:qualite'] = 'haute' | 'basse'`.
+- **Feuillage et animaux** : folioles simplifiées et maillages `-leger` en `basse` (voir `sculpture-animaux.md`).
+- Triangles dessinés par image, ombres comprises, format téléphone (avant → après, image la plus lourde) :
+  milieu 2,45 M → 0,54 M ; collection 1,22 M → 0,31 M ; réseau 2,80 M → 0,88 M ; mini-ferme 2,04 M → 0,49 M ;
+  déplacements 1,90 M → 0,37 M ; paludisme 2,74 M → 0,80 M ; choléra 2,73 M → 0,79 M ; boîte à choix 0,56 M → 0,09 M.
+- Mesures faites sur un navigateur sans carte graphique, processeur ralenti quatre fois : **reste à essayer sur de vrais
+  téléphones modestes**.

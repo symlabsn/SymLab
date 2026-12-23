@@ -238,17 +238,39 @@ export function bois(teinte = 'clair') {
   });
 }
 
+/** Relief, taches, salissures et fissures de l'enduit : calculés une fois, repris pour chaque couleur. */
+const motifs = new Map();
+function motifEnduit(t) {
+  if (motifs.has(t)) return motifs.get(t);
+  const m = new Float32Array(t * t * 4);
+  for (let y = 0; y < t; y++)
+    for (let x = 0; x < t; x++) {
+      const u = x / t;
+      const v = y / t;
+      const p = (y * t + x) * 4;
+      m[p] = fbm2(u * 6, v * 6, { periode: 6, octaves: 5 });
+      m[p + 1] = lisse(-0.1, 0.7, fbm2(u * 3 + 7, v * 3, { periode: 3, octaves: 4 }));
+      m[p + 2] = lisse(0.55, 1, v) * (0.6 + 0.4 * fbm2(u * 10, v * 2, { periode: 10, octaves: 3 }));
+      m[p + 3] = Math.pow(crete2(u * 5 + 2, v * 5, { periode: 5, octaves: 3 }), 60);
+    }
+  motifs.set(t, m);
+  return m;
+}
+
 /** Mur enduit et peint (u horizontal, v vertical : v = 0 en haut, salissures en bas). */
 export function enduit(couleur = '#ead9b6') {
   const A = rgb(couleur);
   const S = mix(A, [0.45, 0.36, 0.25], 0.55);
+  const T = tailleTextures();
+  const M = motifEnduit(T);
   return fabriquer(
     `enduit-${couleur}`,
     (u, v, o) => {
-      const n = fbm2(u * 6, v * 6, { periode: 6, octaves: 5 });
-      const tache = lisse(-0.1, 0.7, fbm2(u * 3 + 7, v * 3, { periode: 3, octaves: 4 }));
-      const bas = lisse(0.55, 1, v) * (0.6 + 0.4 * fbm2(u * 10, v * 2, { periode: 10, octaves: 3 }));
-      const fissure = Math.pow(crete2(u * 5 + 2, v * 5, { periode: 5, octaves: 3 }), 60);
+      const p = (Math.round(v * T) * T + Math.round(u * T)) * 4;
+      const n = M[p];
+      const tache = M[p + 1];
+      const bas = M[p + 2];
+      const fissure = M[p + 3];
       let c = mix(A, mix(A, S, 0.3), tache * 0.3);
       c = mix(c, S, bas * 0.5 + fissure * 0.22);
       c = mix(c, [c[0] * 1.05, c[1] * 1.05, c[2] * 1.05], lisse(0, 0.4, n) * 0.3);

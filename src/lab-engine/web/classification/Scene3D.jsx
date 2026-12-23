@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useStore } from 'zustand';
 import { MILIEUX, NOM_MILIEU, SPECIMENS, bienPlace, specimen } from '@/lab-engine/models/classification/modele';
+import { AnimauxProches } from '../svt3d/animaux-legers';
 import { Etiquette, Interactif, Laboratoire, SceneSVT, TEMPS, useAmbiance } from '../svt3d/Ambiance';
 import { Araignee, Cloporte, Criquet, Escargot, Roussette, SQUELETTE_MARGOUILLAT, SQUELETTE_ROUSSETTE, SQUELETTE_TILAPIA, SQUELETTE_TISSERIN, Squelette, Tilapia, Tisserin, VerDeTerre, useRadiographie } from '../svt3d/especes';
 import { Grenouille, Lezard } from '../svt3d/faune';
@@ -58,7 +59,9 @@ function Specimen({ id, echelle, actif = true, radio = false, orienter = false }
     <group scale={echelle} rotation-y={orienter ? (M.rot ?? -0.45) : 0} position-y={orienter ? (M.haut ?? 0) * echelle : 0}>
       <group rotation-z={orienter ? (M.incl ?? 0) : 0}>
         <group ref={ref}>
-          <C actif={actif} />
+          <AnimauxProches actif={actif}>
+            <C actif={actif} />
+          </AnimauxProches>
         </group>
         {radio && M.squelette && <Squelette {...M.squelette} />}
       </group>

@@ -8,6 +8,7 @@ import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore } from 'zustand';
 import * as M from '@/lab-engine/models/anatomie/modele';
+import { AnimauxProches } from '../svt3d/animaux-legers';
 import { Exterieur, Particules, SceneSVT, TEMPS, useAmbiance } from '../svt3d/Ambiance';
 import { partieTouchee, useCouches } from '../svt3d/anatomie';
 import { rythme, useCommandes } from '../svt3d/commandes';
@@ -389,7 +390,9 @@ export default function Scene3D({ store, actions, api }) {
         <VoileSombre force={{ squelette: 0.9, transparent: 0.85, muscles: 0.35 }[s.couche] ?? 0} />
         <Podium tourne={!!extra.tourne}>
           {s.animal === 'tilapia' && <Bassin />}
-          <Modele key={s.animal} s={s} resultat={resultat} extra={extra} actions={actions} calque={calque} ids={ids} />
+          <AnimauxProches>
+            <Modele key={s.animal} s={s} resultat={resultat} extra={extra} actions={actions} calque={calque} ids={ids} />
+          </AnimauxProches>
         </Podium>
       </SceneSVT>
       <div ref={calque} className="an-legendes" data-legendes={parties.length}>

@@ -1,7 +1,7 @@
 // Plan du quartier fictif (mètres) : 12 maisons en trois rangs, une place centrale avec le puits,
 // le poste de santé au fond. La 3D et le plan 2D lisent les mêmes positions.
-import { famille } from '../svt3d/habitants';
-import { COUCHAGES, TYPES_GITE } from '../svt3d/village';
+import { COUCHAGES, famille } from '../svt3d/menages';
+import { TYPES_GITE } from '../svt3d/noms-gites';
 
 const COLONNES = [-8.9, -4.25, 4.25, 8.9];
 const RANGS = [-6.1, -0.6, 4.9];
