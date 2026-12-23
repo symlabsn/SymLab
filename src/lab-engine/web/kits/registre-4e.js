@@ -11,4 +11,5 @@ export const CHARGEURS_4E = {
   'droites-remarquables': () => import('./remarquables'),
   'triangle-rectangle': () => import('./rectangle'),
   'translations-vecteurs': () => import('./translation'),
+  'projection-orthogonale': () => import('./projection'),
 };

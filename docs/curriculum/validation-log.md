@@ -355,3 +355,9 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Bruit (112 dB à 1 m, moins 20 × log de la distance), poussière, baisse du puits, coûts, notes, rythme du retour des plantes, part des
   gravats : **valeurs choisies, à relire**. Elles respectent le sens des effets, pas une mesure de terrain.
 - Densité du calcaire en place : 2,4 t/m³, dans la fourchette courante des calcaires (environ 2,0 à 2,7).
+
+## 2026-12-23 : Maths 4e G6, soleil au zénith à Dakar (atelier `projection-orthogonale-4e`)
+
+- Dates « vers le 30 avril et vers le 12 août » : **calculées**, pas lues dans une source. Déclinaison du Soleil (formule de position
+  approchée, précision d'environ 0,01°) comparée à la latitude de Dakar, 14,69° N : passages entre le 29 et le 30 avril et entre le 12
+  et le 13 août en 2026 et 2027. Une recherche n'a donné aucune page qui publie ces dates : à confirmer avec une éphéméride.

@@ -10,5 +10,6 @@ import { moteurMilieux } from '@/lab-engine/models/milieux/moteur';
 import { moteurRemarquables } from '@/lab-engine/models/remarquables/moteur';
 import { moteurRectangle } from '@/lab-engine/models/rectangle/moteur';
 import { moteurTranslation } from '@/lab-engine/models/translation/moteur';
+import { moteurProjection } from '@/lab-engine/models/projection/moteur';
 
-export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation];
+export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection];

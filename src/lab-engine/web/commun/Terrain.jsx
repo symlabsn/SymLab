@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { Etiquette } from '../svt3d/Ambiance';
 import { bois, repeter } from '../svt3d/textures';
 import { useSuivi } from '../cadre/pieces';
-import { Glisser, planHorizontal } from './Glisser';
+import { Glisser, planHorizontal, planVertical } from './Glisser';
 import { matTissu } from './tissus';
 
 const cache = {};
@@ -150,11 +150,18 @@ function Marque({ o, ep, y }) {
   });
 }
 
-export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0 }) {
-  const plan = useMemo(() => planHorizontal(y), [y]);
+/**
+ * Figure posée au sol. Avec `mur` = [z, base], elle est dressée face à l'élève dans le plan
+ * vertical de profondeur z : y devient la hauteur, comptée à partir de `base`.
+ */
+export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0, mur = null }) {
+  const [zm, base] = mur ?? [0, 0];
+  const dresse = !!mur;
+  const plan = useMemo(() => (dresse ? planVertical(zm) : planHorizontal(y)), [y, dresse, zm]);
+  const glisser = (id, q) => (dresse ? onDeplacer(id, q.x, q.y - base) : onDeplacer(id, q.x, -q.z));
   const { points = [], segments = [], cercles = [], droits = [], polygones = [], arcs = [], marques = [] } = fig;
   return (
-    <group>
+    <group position={[0, base, zm]} rotation={[dresse ? Math.PI / 2 : 0, 0, 0]}>
       {polygones.map((o, i) => (
         <Polygone key={`g${i}`} o={o} y={y} />
       ))}
@@ -204,7 +211,7 @@ export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0 }) {
       ))}
       {points.map((p) =>
         p.mobile ? (
-          <Glisser key={p.id} plan={plan} onGlisse={(q) => onDeplacer(p.id, q.x, -q.z)} onTouche={() => onTouche?.(p.id)}>
+          <Glisser key={p.id} plan={plan} onGlisse={(q) => glisser(p.id, q)} onTouche={() => onTouche?.(p.id)}>
             <mesh position={[p.x, y + 0.4 * ep, -p.y]} visible={false}>
               <cylinderGeometry args={[0.45 * ep, 0.45 * ep, 1 * ep, 10]} />
             </mesh>

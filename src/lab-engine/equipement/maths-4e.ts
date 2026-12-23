@@ -119,6 +119,17 @@ const GROUPES: GroupeMateriel[] = [
       ['chariot-elevateur', 'Chariot élévateur', 'Chariot', 'Petit engin à fourches qui transporte une caisse.', 'Enchaîner deux déplacements.', 'Il suit les deux flèches l’une après l’autre.', ['Déplace le point de passage B et compare avec le trajet direct.']],
     ],
   },
+  {
+    dossier: 'projection',
+    modele: 'projection-orthogonale',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['echelle-suspendue', 'Échelle suspendue à deux palans', 'Échelle', 'Échelle d’aluminium tenue à plat par deux chaînes verticales sous un rail.', 'Observer le projeté orthogonal d’un segment sur le sol.', 'L’ombre du rail n’est pas dessinée.', ['Tire sur A pour déplacer l’échelle.', 'Tire sur B pour la faire tourner.']],
+      ['rampe-chargement', 'Rampe de chargement', 'Rampe', 'Plan incliné en béton ; son bord avant est la droite (d).', 'Construire le pied d’une perpendiculaire à une droite inclinée.', 'Pente de 5 m pour 12 m, plus forte qu’une vraie rampe d’accès.', ['Fais glisser l’anneau H le long de la rampe.']],
+      ['fil-plomb', 'Fil à plomb', 'Fil à plomb', 'Masse de laiton pendue à un fil.', 'Donner la verticale.', 'La verticale n’est perpendiculaire qu’aux droites horizontales.', ['Compare le fil à plomb et la corde [MH].']],
+      ['mur-quadrille', 'Mur quadrillé', 'Mur quadrillé', 'Mur peint avec un repère gradué en mètres.', 'Lire et calculer des coordonnées.', 'Seules les ordonnées positives sont visibles.', ['Projette A et B sur les deux axes, puis calcule le milieu.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
