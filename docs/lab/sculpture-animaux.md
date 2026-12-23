@@ -173,6 +173,7 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Coq, poussin, poussin replié et embryon de poulet | SV5-06 `reproduction-animaux-5e` | coq ≈ 0,45 m ; embryons très agrandis | `coq.bin`, `poussin*.bin`, `embryon-poulet.bin` |
 | Taureau Gobra, veau, fœtus de veau, embryon | SV5-06 | mêmes os que la vache (`bovin-jeune.js` pour les jeunes) | `taureau.bin`, `veau.bin`, `foetus-veau.bin`, `embryon.bin` |
 | Criquet femelle (tarière), femelle qui pond, larves des stades 1 et 5 | SV5-06 | femelle ≈ 5,5 cm, larve 1 ≈ 1 cm | `criquet-femelle.bin`, `criquet-ponte.bin`, `criquet-larve*.bin` |
+| Souimanga mâle (bec courbe, plumage à reflets ; ailes à plumes calculées sur le site, `web/fleur/Oiseau3D.jsx`) | SV5-07 `reproduction-fleurs-5e` | ≈ 11 cm | `souimanga.bin` (22 000 triangles) |
 | Mouton « loin » (1 800 triangles, 13 Ko, pour les troupeaux des maquettes) | SV6-12 | ≈ 0,75 m au garrot | `mouton-loin.bin` |
 
 **Versions légères** : `node scripts/sculpture/alleger.mjs` écrit `<nom>-leger.bin` pour les animaux listés dans

@@ -78,6 +78,18 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['cycles-maquettes', 'Roue des cycles', 'Cycles', 'Six maquettes par animal, une roue à six places, puis trois bandes de temps.', 'Ordonner les étapes et comparer les durées.', 'La roue ne montre pas les durées ; « Même échelle » le fait.', ['Touche les maquettes dans l’ordre du cycle.', 'La roue tourne quand le cycle est complet.']],
     ],
   },
+  {
+    dossier: 'fleur',
+    modele: 'reproduction-fleur',
+    categorie: 'SVT · reproduction des plantes à fleurs',
+    lignes: [
+      ['fleur-demontable', 'Fleur de flamboyant démontable', 'Fleur', 'Fleur de flamboyant modelée : 5 sépales, 5 pétales dont un blanc taché de rouge, 10 étamines, 1 pistil.', 'Reconnaître les organes, les compter et trouver leur rôle.', 'Une vraie fleur est plus fragile, et ses pièces varient un peu d’un arbre à l’autre.', ['Touche une pièce pour la détacher : commence par l’extérieur.', '« Éclater la fleur » écarte les pièces sans les détacher.', 'Quand le pistil est seul, ouvre l’ovaire.']],
+      ['pinceau-pollen', 'Pinceau, fleurs et souimanga', 'Pinceau', 'Deux fleurs de flamboyant, une fleur de gombo, un pinceau fin et un souimanga, petit oiseau qui boit le nectar.', 'Transporter le pollen et reconnaître la pollinisation directe ou croisée.', 'Le souimanga fait toujours le même trajet, de A vers B.', ['Touche les étamines : le pinceau se charge.', 'Touche un stigmate : le pinceau dépose le pollen.', 'Nettoie le pinceau avant de changer de fleur.']],
+      ['pistil-geant', 'Pistil géant ouvert', 'Pistil', 'Pistil très agrandi, coupé en long : stigmate, style de 25 mm, ovaire de 15 mm et 40 ovules.', 'Voir les grains germer et les tubes polliniques atteindre les ovules.', 'La vitesse des tubes est choisie ; les ovules sont fécondés l’un après l’autre pour la clarté.', ['Règle le nombre de grains et leur origine.', 'Avance heure par heure.', '« Un ovule de près » montre la rencontre des gamètes.']],
+      ['gousse-regle', 'Fleur et gousse contre une règle', 'Fruit', 'La même fleur suivie pendant 40 semaines, posée contre une règle de 60 cm.', 'Mesurer la croissance du fruit et compter les graines.', 'En réalité, la fleur reste sur l’arbre ; ici, on la pose chaque semaine sur la table pour la mesurer.', ['Le fruit vient de la fleur pollinisée au poste « Tube pollinique ».', 'Lis la longueur sur la règle, à partir du zéro.', '« Ouvrir le fruit » montre les graines.']],
+      ['lots-fleurs', 'Deux lots de dix fleurs', 'Lots', 'Deux branches de dix fleurs, des sachets de gaze, des étiquettes et du pollen à apporter au pinceau.', 'Prouver ce qui est nécessaire pour obtenir un fruit.', 'Le nombre de fruits est fixé par le modèle ; dans un vrai essai, il change d’un arbre à l’autre.', ['Règle chaque lot, puis attends 5 semaines.', 'Ne change qu’un réglage entre les deux lots.', 'Une étiquette jaune : pollen de flamboyant ; crème : pollen de gombo.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

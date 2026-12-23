@@ -86,6 +86,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `besoins-organisme-5e` | 5e | SVT L4 | nutrition 1.0.0 | brouillon |
 | `respiration-animaux-5e` | 5e | L5 Respiration chez les animaux | respiration-animale 1.0.0 | brouillon |
 | `reproduction-animaux-5e` | 5e | SVT 5e L6 La reproduction chez les animaux | reproduction-animale 1.0.0 | brouillon |
+| `reproduction-fleurs-5e` | 5e | SVT, leçon 7 (plantes à fleurs) | reproduction-fleur 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

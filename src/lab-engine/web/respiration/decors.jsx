@@ -17,6 +17,8 @@ const FONDS = {
   // [hauteur 0 (haut) à 1 (bas), couleur], teintes des taches et zone où elles tombent.
   mil: { ciel: [[0, '#bcd6ea'], [0.4, '#e8ead6'], [0.52, '#b9c27c'], [0.72, '#7e9a48'], [1, '#8a7a48']], taches: ['#6f9a3c', '#a9bd5a', '#d8c878', '#4f7a33', '#f0e6b0'], zone: [0.4, 0.86] },
   mare: { ciel: [[0, '#c3dcec'], [0.34, '#dfe8dc'], [0.46, '#6f9058'], [0.62, '#4f7466'], [1, '#3c5a50']], taches: ['#5d8a4a', '#8fb06a', '#cfe3df', '#3d6a52', '#e6efda'], zone: [0.34, 0.9] },
+  jardin: { ciel: [[0, '#6fa8dc'], [0.3, '#b9d6ea'], [0.46, '#d3e2c4'], [0.56, '#7fa254'], [0.78, '#5c7f3c'], [1, '#6f6a3c']], taches: ['#5d8f3a', '#8db45a', '#c9d98a', '#3f6b2c', '#e4e7b4', '#c8452a'], zone: [0.26, 0.86] },
+  corolle: { ciel: [[0, '#5a1512'], [0.35, '#8c2016'], [0.55, '#a83420'], [0.8, '#5d2416'], [1, '#2f1a10']], taches: ['#d2452c', '#f0a08a', '#7d1a12', '#e8c06a', '#5a7a35'], zone: [0.1, 0.95] },
   toits: { ciel: [[0, '#8dbce6'], [0.45, '#dbe8ef'], [0.56, '#d9c39a'], [0.75, '#b79566'], [1, '#a48a63']], taches: ['#5f8a45', '#e8d6b0', '#c98f5a', '#86a862', '#f3ead2'], zone: [0.46, 0.8] },
 };
 const cache = new Map();
