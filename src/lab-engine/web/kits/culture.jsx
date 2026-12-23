@@ -4,7 +4,7 @@
 // grains, tableau comparatif des rendements et courbe de poids des moutons.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { CalendarPlus, LocateFixed, Pause, Play, RotateCcw, Scale, Sprout, Wheat, ZoomIn, ZoomOut } from 'lucide-react';
+import { CalendarPlus, Pause, Play, RotateCcw, Scale, Sprout, Wheat } from 'lucide-react';
 import { moteurCulture } from '@/lab-engine/models/culture/moteur';
 import * as C from '@/lab-engine/models/culture/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -58,7 +58,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const f = useStore(store, (s) => s.montage);
   const extra = useStore(store, (s) => s.extra);
   const sel = useStore(store, (s) => s.selection);
@@ -80,10 +80,6 @@ function Outils({ store, actions, api }) {
       {C.PARCELLES.map((p) => b(`parcelle-${p}`, `Parcelle ${p}`, Sprout, () => actions.choisirParcelle(p), sel === `parcelle-${p}`))}
       {C.ENCLOS.map((e) => b(`enclos-${e}`, `Enclos ${e}`, null, () => actions.choisirEnclos(e), sel === `enclos-${e}`))}
       {C.ENCLOS.map((e) => b(`peser-${e}`, `Peser l’enclos ${e}`, Scale, () => actions.peserEnclos(e), extra?.bascule === e))}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Vue d’ensemble', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -348,6 +344,7 @@ function apresEnregistrement(store) {
 const kitCulture = {
   moteur: moteurCulture,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,

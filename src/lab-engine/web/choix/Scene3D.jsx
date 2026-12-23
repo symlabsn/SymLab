@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { useStore } from 'zustand';
 import { compter, texteCompartiment } from '@/lab-engine/models/choix/modele';
 import { Etiquette, Interactif, Laboratoire, SceneSVT, useAmbiance } from '../svt3d/Ambiance';
+import { rythme } from '../svt3d/commandes';
 import { Cloporte } from '../svt3d/especes';
 import { metalBrosse, papierFiltre, repeter } from '../svt3d/textures';
 
@@ -217,7 +218,7 @@ function Cloportes({ cloportes }) {
     etat.current.forEach((e, i) => cibles[i] && e.p.copy(cibles[i]));
   }, [anime, cibles]);
   useFrame((_, dt) => {
-    const d = Math.min(dt, 0.05);
+    const d = Math.min(dt, 0.05) * rythme();
     etat.current.forEach((e, i) => {
       const g = refs.current[i];
       const c = cibles[i];

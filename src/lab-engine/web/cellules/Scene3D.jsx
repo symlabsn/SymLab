@@ -137,7 +137,7 @@ export default function Scene3D({ store, actions, api }) {
   const surligne = ouvert ? ouvert.split('-')[1] : null;
   return (
     <div className="cm-paillasse" data-station={station}>
-      <SceneSVT api={api} cadrage={cadrage} label="Laboratoire en 3D : microscope optique, lames et maquette de cellule" fov={34} controles={{ min: 0.18, max: 2.4, polaire: 1.5 }} distanceVise={0.6}>
+      <SceneSVT api={api} cadrage={cadrage} label="Laboratoire en 3D : microscope optique, lames et maquette de cellule" fov={34} controles={{ min: 0.18, max: 2.4, polaire: 1.5 }} distanceVise={0.6} colonne={false}>
         <Laboratoire table={[3.8, 1.3]} plateau="verre" moderne etendueOmbres={1.1} soleil={[-0.5, 0.85, 0.5]} />
         <group position={POS_MICRO} rotation={[0, 0.85, 0]}>
           <Interactif onSelect={() => actions.voir('microscope')} nom="Microscope optique" rayon={0.16} halo={false} hauteurNom={0.42}>

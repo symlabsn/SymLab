@@ -4,7 +4,7 @@
 // tracent leur courbe, l'observation des racines, puis le test des feuilles à l'eau iodée.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { Clock, FlaskConical, Lamp, LocateFixed, Moon, Pause, Play, Scissors, Shield, Sprout, Undo2, Wind, ZoomIn, ZoomOut } from 'lucide-react';
+import { Clock, FlaskConical, Lamp, Moon, Pause, Play, Scissors, Shield, Sprout, Undo2, Wind } from 'lucide-react';
 import { moteurAmidon, texteCouleur } from '@/lab-engine/models/amidon/moteur';
 import { CLOCHES, LUMIERES, NOM_AIR, ORDRE_TEST, ZONES, nomLumiere } from '@/lab-engine/models/amidon/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -77,9 +77,6 @@ function Outils({ store, actions, api }) {
       {CLOCHES.map((c) => b(`racines-${c}`, `Racines ${c}`, Sprout, () => actions.racines(c), extra?.racines === c))}
       {b('echanges', 'Échanges gazeux', Wind, () => actions.echanges(), Boolean(extra?.echanges))}
       {b('voir-test', 'Poste du test', FlaskConical, () => api.current?.viser?.(VUE_POSTE_TEST, 0.75))}
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Recentrer', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -353,6 +350,7 @@ function apresEnregistrement(store) {
 const kitAmidon = {
   moteur: moteurAmidon,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D: Paillasse2D,
   creerInteractions,
   Boite: Materiel,

@@ -3,7 +3,7 @@
 // radiographie, clé de détermination, arbre de classement et milieux de vie.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { Bone, Bug, CheckCircle2, LocateFixed, MapPin, Search, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
+import { Bone, Bug, CheckCircle2, MapPin, Search, Undo2 } from 'lucide-react';
 import { moteurClassification } from '@/lab-engine/models/classification/moteur';
 import { CLE, MILIEUX, NOM_GROUPE, NOM_MILIEU, SPECIMENS, bienClasse, bienPlace, etape, groupeTrouve, specimen } from '@/lab-engine/models/classification/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -28,7 +28,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const c = useStore(store, (s) => s.montage);
   const b = (id, label, Icon, onClick, on) => (
     <button key={id} type="button" className={`lb-outil${on ? ' is-on' : ''}`} onClick={onClick} data-geste={id} aria-pressed={on === undefined ? undefined : on}>
@@ -41,10 +41,6 @@ function Outils({ store, actions, api }) {
       {b('loupe', 'Loupe', Search, () => actions.couche('loupe'), c.loupe)}
       {b('radiographie', 'Radiographie', Bone, () => actions.couche('radiographie'), c.radiographie)}
       {b('revenir', 'Question précédente', Undo2, () => actions.revenir())}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Recentrer', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -256,6 +252,7 @@ function apresEnregistrement(store) {
 const kitClassification = {
   moteur: moteurClassification,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,

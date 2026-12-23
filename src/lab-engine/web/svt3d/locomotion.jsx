@@ -10,6 +10,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { TEMPS, useAmbiance } from './Ambiance';
+import { rythme } from './commandes';
 import { corps, feuille, profil } from './geometrie';
 import { ecailles, fabriquer, pelage, plumage, repeter } from './textures';
 import { fbm3, lisse, perlin2 } from './bruit';
@@ -897,7 +898,7 @@ export function Cheval({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, c
   useFrame((_, dt) => {
     if (!modele) return;
     const d = Math.min(dt, 0.05);
-    if (anime && allure) cycle.current = frac(cycle.current + d * cadence * ralenti);
+    if (anime && allure) cycle.current = frac(cycle.current + d * rythme() * cadence * ralenti);
     const c = anime ? cycle.current : PHASE_FIXE[allure] ?? 0;
     poserCheval(modele.os, allure, c, vitesse, cadence, anime ? TEMPS.value : 0);
   });
@@ -1509,7 +1510,7 @@ export function Pigeon({ allure = null, vitesse = 0, cadence = 1, ralenti = 1, c
   useFrame((_, dt) => {
     if (!modele) return;
     const d = Math.min(dt, 0.05);
-    if (anime && allure) cycle.current = frac(cycle.current + d * (cadence || 0.5) * ralenti);
+    if (anime && allure) cycle.current = frac(cycle.current + d * rythme() * (cadence || 0.5) * ralenti);
     const c = anime ? cycle.current : allure === 'battu' ? 0.45 : 0.3;
     poserPigeon(modele.os, allure, c, vitesse, cadence, anime ? TEMPS.value : 0, couche !== 'entier');
   });
@@ -1843,7 +1844,7 @@ export function TilapiaNageur({ allure = null, cadence = 2.5, ralenti = 1, couch
     if (!modele) return;
     const d = Math.min(dt, 0.05);
     const f = allure ? cadence : 0.6;
-    if (anime) cycle.current = frac(cycle.current + d * f * ralenti);
+    if (anime) cycle.current = frac(cycle.current + d * rythme() * f * ralenti);
     const c = anime ? cycle.current : 0.2;
     const os = modele.os;
     const ampl = allure === 'rapide' ? 1 : allure === 'lente' ? 0.55 : 0.12;

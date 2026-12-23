@@ -3,7 +3,7 @@
 // éléments trouvés.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { Droplets, ListChecks, LocateFixed, MapPin, Sun, Thermometer, ZoomIn, ZoomOut } from 'lucide-react';
+import { Droplets, ListChecks, MapPin, Sun, Thermometer } from 'lucide-react';
 import { moteurMilieu } from '@/lab-engine/models/milieu/moteur';
 import { INSTRUMENTS, NOM_CATEGORIE, NOM_STATION, STATIONS, bienClasse, presents, texteLux } from '@/lab-engine/models/milieu/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -29,7 +29,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const m = useStore(store, (s) => s.montage);
   const b = (id, label, Icon, onClick, on = false) => (
     <button key={id} type="button" className={`lb-outil${on ? ' is-on' : ''}`} onClick={onClick} data-geste={id} aria-pressed={on}>
@@ -42,10 +42,6 @@ function Outils({ store, actions, api }) {
       {STATIONS.map((s) => b(`station-${s}`, NOM_STATION[s], MapPin, () => actions.aller(s), m.station === s))}
       <span className="am-separateur" aria-hidden="true" />
       {INSTRUMENTS.map((i) => b(`instrument-${i}`, `${m.poses.includes(i) ? 'Retirer' : 'Poser'} : ${equipement(i)?.nomCourt ?? i}`, ICONES[i], () => actions.instrument(i), m.poses.includes(i)))}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Recentrer', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -154,6 +150,7 @@ function apresEnregistrement(store) {
 const kitMilieu = {
   moteur: moteurMilieu,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,

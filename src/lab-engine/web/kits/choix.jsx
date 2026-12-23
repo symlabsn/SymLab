@@ -2,7 +2,7 @@
 // Kit « boîte à choix » (SVT 6e, L2) : régler les deux compartiments, attendre, compter.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { Bug, LocateFixed, RotateCcw, Timer, ZoomIn, ZoomOut } from 'lucide-react';
+import { Bug, RotateCcw, Timer } from 'lucide-react';
 import { moteurChoix } from '@/lab-engine/models/choix/moteur';
 import { equipement } from '@/lab-engine/equipement/catalogue';
 import Vue2D from '../choix/Vue2D';
@@ -26,7 +26,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ actions, api }) {
+function Outils({ actions }) {
   const b = (id, label, Icon, onClick) => (
     <button key={id} type="button" className="lb-outil" onClick={onClick} data-geste={id}>
       {Icon && <Icon size={17} aria-hidden="true" />}
@@ -38,10 +38,6 @@ function Outils({ actions, api }) {
       {b('attendre-1', 'Attendre 1 min', Timer, () => actions.attendre(1))}
       {b('attendre-5', 'Attendre 5 min', Timer, () => actions.attendre(5))}
       {b('recommencer', 'Reposer au milieu', RotateCcw, () => actions.recommencer())}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18))}
-      {b('recentrer', 'Recentrer', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -127,6 +123,7 @@ function apresEnregistrement(store) {
 const kitChoix = {
   moteur: moteurChoix,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,
