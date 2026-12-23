@@ -41,15 +41,15 @@ const V = (revetement: Revetement, pattes: number, o: Partial<Caracteres> = {}):
 const I = (revetement: Revetement, pattes: number, o: Partial<Caracteres> = {}): Caracteres => ({ colonne: false, revetement, nageoires: false, pattes, pattesArticulees: pattes > 0, coquille: false, ailes: false, ...o });
 
 export const SPECIMENS: Specimen[] = [
-  { id: 'chauve-souris', nom: 'Roussette (chauve-souris)', groupe: 'mammiferes', caracteres: V('poils', 2, { ailes: true }), milieux: ['arbre'], indices: ['poils sur tout le corps', 'ailes faites de peau entre les doigts', 'oreilles externes'], tailleCm: 18 },
-  { id: 'tisserin', nom: 'Tisserin gendarme', groupe: 'oiseaux', caracteres: V('plumes', 2, { ailes: true }), milieux: ['arbre'], indices: ['plumes', 'bec corné', 'deux pattes à écailles'], tailleCm: 15 },
+  { id: 'chauve-souris', nom: 'Roussette (chauve-souris)', groupe: 'mammiferes', caracteres: V('poils', 2, { ailes: true }), milieux: ['arbre'], indices: ['poils sur tout le corps', 'ailes faites de peau entre les doigts', 'oreilles externes'], tailleCm: 19 },
+  { id: 'tisserin', nom: 'Tisserin gendarme', groupe: 'oiseaux', caracteres: V('plumes', 2, { ailes: true }), milieux: ['arbre'], indices: ['plumes', 'bec corné', 'deux pattes à écailles'], tailleCm: 16 },
   { id: 'margouillat', nom: 'Margouillat (agame)', groupe: 'reptiles', caracteres: V('ecailles', 4), milieux: ['savane', 'arbre'], indices: ['écailles sèches soudées', 'quatre pattes à griffes', 'longue queue'], tailleCm: 30 },
   { id: 'grenouille', nom: 'Grenouille', groupe: 'amphibiens', caracteres: V('peau-nue', 4), milieux: ['mare'], indices: ['peau nue, lisse et humide', 'pattes arrière palmées', 'pas d’écailles'], tailleCm: 7 },
-  { id: 'tilapia', nom: 'Tilapia', groupe: 'poissons', caracteres: V('ecailles', 0, { nageoires: true }), milieux: ['fleuve', 'mare'], indices: ['écailles qui se chevauchent', 'nageoires', 'branchies sous l’opercule'], tailleCm: 25 },
+  { id: 'tilapia', nom: 'Tilapia', groupe: 'poissons', caracteres: V('ecailles', 0, { nageoires: true }), milieux: ['fleuve', 'mare'], indices: ['écailles qui se chevauchent', 'nageoires', 'branchies sous l’opercule'], tailleCm: 30 },
   { id: 'criquet', nom: 'Criquet', groupe: 'insectes', caracteres: I('carapace', 6, { ailes: true }), milieux: ['savane'], indices: ['6 pattes articulées', 'corps en 3 parties', '2 antennes, 4 ailes'], tailleCm: 6 },
   { id: 'araignee', nom: 'Araignée', groupe: 'arachnides', caracteres: I('carapace', 8), milieux: ['arbre', 'savane'], indices: ['8 pattes articulées', 'corps en 2 parties', 'pas d’antennes'], tailleCm: 3 },
   { id: 'cloporte', nom: 'Cloporte', groupe: 'crustaces', caracteres: I('carapace', 14), milieux: ['sol'], indices: ['14 pattes articulées', 'carapace en plaques', '2 antennes'], tailleCm: 1.5 },
-  { id: 'escargot', nom: 'Escargot (achatine)', groupe: 'mollusques', caracteres: I('peau-molle', 0, { coquille: true }), milieux: ['sol'], indices: ['corps mou', 'coquille enroulée', 'tentacules à yeux'], tailleCm: 12 },
+  { id: 'escargot', nom: 'Escargot (achatine)', groupe: 'mollusques', caracteres: I('peau-molle', 0, { coquille: true }), milieux: ['sol'], indices: ['corps mou', 'coquille enroulée', 'tentacules à yeux'], tailleCm: 14 },
   { id: 'ver', nom: 'Ver de terre', groupe: 'vers', caracteres: I('peau-molle', 0), milieux: ['sol'], indices: ['corps mou en anneaux', 'pas de pattes', 'pas de coquille'], tailleCm: 15 },
 ];
 

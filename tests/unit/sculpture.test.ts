@@ -18,6 +18,12 @@ import grenouille, { OS_GRENOUILLE, SQUELETTE_GRENOUILLE } from '../../src/lab-e
 import cloporte, { ANNEAUX, OS_CLOPORTE, anneau } from '../../src/lab-engine/web/svt3d/sculpture/cloporte.js';
 import criquet, { OS_CRIQUET, SAUTEUSE } from '../../src/lab-engine/web/svt3d/sculpture/criquet.js';
 import araignee, { OS_ARAIGNEE, PATTES, YEUX, articulations } from '../../src/lab-engine/web/svt3d/sculpture/araignee.js';
+import escargot, { APEX, OS_ESCARGOT, OUVERTURE, estCoquille } from '../../src/lab-engine/web/svt3d/sculpture/escargot.js';
+import ver, { CHAINE_VER, X0_VER, LONG_VER, Y_VER, rayonVer } from '../../src/lab-engine/web/svt3d/sculpture/ver.js';
+import tetard from '../../src/lab-engine/web/svt3d/sculpture/tetard.js';
+import tisserin, { OS_TISSERIN } from '../../src/lab-engine/web/svt3d/sculpture/tisserin.js';
+import { SQUELETTE_ROUSSETTE, SQUELETTE_TISSERIN } from '../../src/lab-engine/web/svt3d/sculpture/squelettes-collection.js';
+import roussette, { OS_ROUSSETTE, articulations as doigts } from '../../src/lab-engine/web/svt3d/sculpture/roussette.js';
 
 type Squelette = { vertebres: [number[][], number, number]; crane: [number[], number[]]; os: [number[][], number][] };
 /** Tous les points d'appui du squelette de radiographie (vertèbres, crâne, os). */
@@ -244,6 +250,57 @@ describe('sculpture par champs de distance', () => {
         expect(s.d(a[5][0], -0.0002, a[5][2])).toBeGreaterThan(0);
       }
   });
+  it('escargot : os dans la chair, coquille conique pointée vers l’arrière, ouverture contre le pied', () => {
+    const s = scene(escargot.formes());
+    for (const p of Object.values(OS_ESCARGOT)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    // La pointe est derrière et bien plus haut que l'ouverture ; l'ouverture touche presque le pied.
+    expect(APEX[0]).toBeLessThan(OUVERTURE[0] - 0.05);
+    expect(APEX[1]).toBeGreaterThan(OUVERTURE[1] + 0.03);
+    expect(OUVERTURE[1]).toBeLessThan(0.03);
+    expect(estCoquille(APEX[0], APEX[1], APEX[2])).toBe(true);
+    expect(estCoquille(0.055, 0.01, 0)).toBe(false);
+    // Sole molle écrasée contre le sol : elle ne s'y enfonce pas de plus de 1,5 mm.
+    expect(s.d(0.03, 0.002, 0)).toBeLessThan(0);
+    for (let x = -0.07; x < 0.08; x += 0.005) expect(s.d(x, -0.0015, 0)).toBeGreaterThan(0);
+  });
+  it('ver de terre : anneaux sur tout le corps, clitellum renflé, chaîne d’os d’un bout à l’autre', () => {
+    const s = scene(ver.formes());
+    for (let i = 0; i < CHAINE_VER.n; i++) expect(s.d(CHAINE_VER.x0 - i * CHAINE_VER.pas, Y_VER, 0)).toBeLessThan(0);
+    expect(rayonVer(0.265)).toBeGreaterThan(rayonVer(0.5) * 1.1);
+    expect(rayonVer(0)).toBe(0);
+    expect(rayonVer(1)).toBe(0);
+    let sillons = 0;
+    for (let u = 0.002; u < 0.998; u += 0.0005) if (rayonVer(u) < rayonVer(u - 0.0005) && rayonVer(u) <= rayonVer(u + 0.0005)) sillons++;
+    expect(sillons).toBeGreaterThan(80);
+    expect(s.d(X0_VER + 0.002, Y_VER, 0)).toBeGreaterThan(0);
+    expect(s.d(X0_VER - LONG_VER - 0.002, Y_VER, 0)).toBeGreaterThan(0);
+  });
+  it('têtard : sans pattes, queue bordée de nageoires minces', () => {
+    const s = scene(tetard.formes());
+    expect(s.d(0.0045, 0, 0)).toBeLessThan(0);
+    expect(s.d(-0.0185, 0.0055, 0)).toBeLessThan(0);
+    expect(s.d(-0.0185, 0.0055, 0.001)).toBeGreaterThan(0);
+    // Corps symétrique, sans membre : rien au-delà de 1 cm sur les côtés.
+    for (let x = -0.03; x < 0.016; x += 0.001) expect(s.d(x, 0, 0.0105)).toBeGreaterThan(0);
+  });
+  it('tisserin : squelette dans le plumage, doigts posés, gros bec en avant', () => {
+    const s = scene(tisserin.formes());
+    for (const p of Object.values(OS_TISSERIN)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    for (const p of pointsSquelette(SQUELETTE_TISSERIN as unknown as Squelette)) expect(s.d(...p)).toBeLessThan(0.0005);
+    expect(s.d(0.068, 0.0838, 0)).toBeLessThan(0);
+    for (let x = -0.03; x < 0.04; x += 0.002) for (const z of [-0.01, 0.01]) expect(s.d(x, -0.001, z)).toBeGreaterThan(0);
+  });
+  it('roussette : squelette dans la peau, ailes portées par les doigts, envergure vers 74 cm', () => {
+    const s = scene(roussette.formes());
+    for (const p of Object.values(OS_ROUSSETTE)) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0);
+    for (const p of pointsSquelette(SQUELETTE_ROUSSETTE as unknown as Squelette)) expect(s.d(...p)).toBeLessThan(0.0005);
+    for (const sg of [1, -1]) {
+      const a = doigts(sg);
+      for (const d of [a.D2, a.D3, a.D4, a.D5]) for (const p of d) expect(s.d(p[0], p[1], p[2])).toBeLessThan(0.0002);
+      // Le troisième doigt fait le bout de l'aile.
+      expect(Math.abs(a.D3[3][2])).toBeCloseTo(0.37, 6);
+    }
+  });
   it('cheval : les articulations des membres sont dans la peau', () => {
     const s = scene(cheval.formes());
     for (const j of [AV.coude, AV.carpe, AV.boulet, AR.grasset, AR.jarret, AR.boulet]) expect(s.d(j[0], j[1], 0.17)).toBeLessThan(0);
@@ -284,6 +341,11 @@ describe('fichiers des animaux sculptés', () => {
     ['cloporte', cloporte],
     ['criquet', criquet],
     ['araignee', araignee],
+    ['escargot', escargot],
+    ['ver', ver],
+    ['tisserin', tisserin],
+    ['roussette', roussette],
+    ['tetard', tetard],
   ])('%s : en-tête, os du squelette et taille raisonnable', (nom, def) => {
     const h = entete(nom);
     expect(h.os).toEqual(def.os);

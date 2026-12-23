@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { useStore } from 'zustand';
 import { MILIEUX, NOM_MILIEU, SPECIMENS, bienPlace, specimen } from '@/lab-engine/models/classification/modele';
 import { Etiquette, Interactif, Laboratoire, SceneSVT, TEMPS, useAmbiance } from '../svt3d/Ambiance';
-import { Araignee, Cloporte, Criquet, Escargot, Roussette, SQUELETTE_GRENOUILLE, SQUELETTE_MARGOUILLAT, SQUELETTE_ROUSSETTE, SQUELETTE_TILAPIA, SQUELETTE_TISSERIN, Squelette, Tilapia, Tisserin, VerDeTerre, useRadiographie } from '../svt3d/especes';
+import { Araignee, Cloporte, Criquet, Escargot, Roussette, SQUELETTE_MARGOUILLAT, SQUELETTE_ROUSSETTE, SQUELETTE_TILAPIA, SQUELETTE_TISSERIN, Squelette, Tilapia, Tisserin, VerDeTerre, useRadiographie } from '../svt3d/especes';
 import { Grenouille, Lezard } from '../svt3d/faune';
 import { Herbes, Neem } from '../svt3d/flore';
 import { Eau, Pierre } from '../svt3d/objets';
@@ -17,29 +17,29 @@ import { bois, coton, metalBrosse, repeter, sol } from '../svt3d/textures';
 
 /** Modèle 3D de chaque spécimen (taille réelle, tête vers +x) et ses échelles d'affichage. */
 const MODELES = {
-  'chauve-souris': { C: Roussette, casier: 0.17, plateau: 0.42, squelette: SQUELETTE_ROUSSETTE, rot: Math.PI / 2, incl: 0.7, haut: 0.05 },
+  'chauve-souris': { C: Roussette, casier: 0.17, plateau: 0.52, squelette: SQUELETTE_ROUSSETTE, rot: Math.PI / 2, incl: 0.7, haut: 0.05 },
   tisserin: { C: Tisserin, casier: 0.8, plateau: 2.1, squelette: SQUELETTE_TISSERIN },
   margouillat: { C: Lezard, casier: 0.23, plateau: 0.55, squelette: SQUELETTE_MARGOUILLAT },
-  grenouille: { C: Grenouille, casier: 1.35, plateau: 3.2, squelette: SQUELETTE_GRENOUILLE },
+  grenouille: { C: Grenouille, casier: 1.35, plateau: 3.2, squelette: { sculpture: 'grenouille-squelette' } },
   tilapia: { C: Tilapia, casier: 0.46, plateau: 1.1, squelette: SQUELETTE_TILAPIA },
   criquet: { C: Criquet, casier: 2.0, plateau: 3.9, rot: -0.3 },
   araignee: { C: Araignee, casier: 2.6, plateau: 6 },
   cloporte: { C: Cloporte, casier: 5.5, plateau: 13 },
   escargot: { C: Escargot, casier: 0.9, plateau: 2.1 },
-  ver: { C: VerDeTerre, casier: 0.8, plateau: 1.9 },
+  ver: { C: VerDeTerre, casier: 0.8, plateau: 2.5 },
 };
 /** Où pointent les étiquettes de la loupe (repère du spécimen, taille réelle), dans l'ordre des indices. */
 const REPERES = {
-  'chauve-souris': [[0.0, 0.055, 0], [0.03, 0.045, 0.25], [0.075, 0.065, 0.012]],
-  tisserin: [[-0.012, 0.088, 0.016], [0.066, 0.086, 0], [0.004, 0.016, 0.011]],
+  'chauve-souris': [[-0.03, 0.044, 0], [0.03, 0.04, -0.27], [0.073, 0.062, 0.0165]],
+  tisserin: [[-0.012, 0.079, 0.018], [0.066, 0.085, 0], [0.0, 0.016, 0.0098]],
   margouillat: [[-0.02, 0.047, 0], [0.1, 0.006, 0.06], [-0.3, 0.011, 0.005]],
   grenouille: [[-0.004, 0.027, 0], [0.006, 0.0012, 0.052], [0.008, 0.02, 0.016]],
-  tilapia: [[0.0, 0.1, 0.022], [-0.035, 0.115, 0], [0.058, 0.072, 0.022]],
+  tilapia: [[0.0, 0.1, 0.02], [-0.03, 0.135, 0], [0.068, 0.07, 0.02]],
   criquet: [[0.005, 0.002, 0.0098], [0.0156, 0.0172, 0], [0.0378, 0.0207, 0.006]],
   araignee: [[0.0086, 0.012, 0.0099], [-0.0082, 0.0126, 0], [0.0088, 0.0085, 0]],
   cloporte: [[-0.001, 0.0005, 0.0042], [0.0, 0.0024, 0], [0.0086, 0.0012, 0.0039]],
-  escargot: [[0.045, 0.02, 0.012], [-0.012, 0.08, 0], [0.077, 0.045, 0.011]],
-  ver: [[-0.03, 0.009, 0], [0.04, 0.007, 0.004], [0.0, 0.011, 0.012]],
+  escargot: [[0.045, 0.021, 0.01], [-0.02, 0.05, 0.014], [0.077, 0.0487, 0.0126]],
+  ver: [[-0.055, 0.006, 0.002], [0.055, 0.006, 0.004], [0.0, 0.006, 0.0]],
 };
 
 const COLLECTION = { x: -0.5, z: -0.34, l: 0.175, p: 0.235 };

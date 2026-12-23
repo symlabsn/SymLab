@@ -505,25 +505,16 @@ export function Grenouille({ teinte = '#6f8f3a', saute = false, onModele, ...pro
 
 // ——— Têtards ——————————————————————————————————————————————————————————————————————————————
 
-/** Têtards qui nagent en rond juste sous la surface. */
+/** Têtards sculptés qui nagent en rond juste sous la surface, la queue ondule. */
 export function Tetards({ centre = [0, 0, 0], rayon = 0.4, nombre = 5, echelle = 2.5, graine = 2 }) {
   const { anime } = useAmbiance();
-  const geo = useMemo(
-    () =>
-      corps({
-        points: [[0.012, 0, 0], [0.004, 0, 0], [-0.006, 0, 0], [-0.016, 0, 0], [-0.03, 0, 0]],
-        rayons: profil([[0, 0.003, 0.003], [0.15, 0.0065, 0.0058], [0.32, 0.006, 0.0055], [0.45, 0.0016, 0.0045], [0.7, 0.0008, 0.0035], [1, 0.0002, 0.0004]]),
-        segments: 30,
-        radial: 12,
-        couleur: degrade([[0, '#2c2a22'], [0.4, '#3a3428'], [1, '#6b6250']]),
-      }),
-    [],
-  );
+  const { donnees } = useSculpture('tetard');
+  const geo = donnees?.geo;
   const liste = useMemo(() => {
     const r = alea(graine);
     return Array.from({ length: nombre }, () => ({ a: r() * Math.PI * 2, r: rayon * (0.3 + r() * 0.7), v: 0.25 + r() * 0.3, s: r() < 0.5 ? 1 : -1, p: r() * 6 }));
   }, [nombre, rayon, graine]);
-  const mats = useMemo(() => liste.map((x) => onduler(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3 }), { debut: -0.004, fin: -0.03, amplitude: 0.006, frequence: 140, vitesse: 16, phase: x.p, puissance: 1.2 })), [liste]);
+  const mats = useMemo(() => liste.map((x) => onduler(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.15 }), { debut: -0.004, fin: -0.03, amplitude: 0.006, frequence: 140, vitesse: 16, phase: x.p, puissance: 1.2 })), [liste]);
   const refs = useRef([]);
   useFrame(() => {
     const t = anime ? TEMPS.value : 0;
@@ -537,7 +528,7 @@ export function Tetards({ centre = [0, 0, 0], rayon = 0.4, nombre = 5, echelle =
   });
   return (
     <group>
-      {liste.map((x, i) => (
+      {geo && liste.map((x, i) => (
         <mesh key={i} ref={(el) => (refs.current[i] = el)} geometry={geo} material={mats[i]} scale={echelle} />
       ))}
     </group>
