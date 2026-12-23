@@ -260,7 +260,7 @@ function Tableau({ s, r, actif, onSelect }) {
     { largeur: 860, hauteur: 520 },
   );
   return (
-    <Interactif position={[-3.1, 0, -6.1]} rotation={[0, 0.16, 0]} nom="Tableau de dépouillement" hauteurNom={3.2} halo={false} actif={actif} onSelect={onSelect}>
+    <Interactif position={[1.5, 0, -6.6]} rotation={[0, -0.06, 0]} nom="Tableau de dépouillement" hauteurNom={3.2} halo={false} actif={actif} onSelect={onSelect}>
       <mesh position={[0, 1.95, 0]} material={brun()} castShadow>
         <boxGeometry args={[3.7, 2.3, 0.08]} />
       </mesh>
@@ -279,7 +279,7 @@ function Tableau({ s, r, actif, onSelect }) {
 
 const VUES = {
   cour: (a) => ({ position: [0.2, 4.6, Math.max(9.6, 9.4 / a)], cible: [0, 0.9, -0.6] }),
-  colonnes: (a) => ({ position: [0.1, 7.6, Math.max(9.2, 9.6 / a)], cible: [0, 0.2, -0.6] }),
+  colonnes: (a) => ({ position: [0.1, 7.6, Math.max(10, 10.2 / a)], cible: [0, 0.2, 0.3] }),
   cercle: (a) => ({ position: [0, Math.max(9.4, 9.4 / a), Math.max(6.6, 6.8 / a)], cible: [0, 0.3, 0.2] }),
 };
 export default function Scene3D({ store, actions, api }) {
