@@ -297,3 +297,14 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Gousses de 30 à 75 cm sur 5 à 7,6 cm, 30 à 45 graines, qui restent longtemps sur l'arbre (World Agroforestry ; NParks).
 - Vitesse des tubes (2 mm par heure), semaines de croissance, couleur des sépales, nombre de fruits par lot, absence de
   germination du pollen de gombo : **valeurs choisies, sans source directe, à relire**.
+
+## 2026-12-23 : SVT 5e L8, plantes sans fleurs (atelier `cycle-fougere-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Sporange : l'anneau (12 à 25 cellules) se déforme en séchant, ouvre le sac, puis se referme très vite et lance les spores
+  (Noblin et al., 2012, *Science* 335 ; Llorens et al., 2016, *J. R. Soc. Interface*).
+- Prothalle mûr en forme de cœur, avec une partie centrale épaisse qui porte rhizoïdes et organes sexuels (*Christella
+  dentata*, IJRASET 2022). Cette fougère vit en lisière et au bord des ruisseaux en Afrique tropicale ; la fougère de la
+  scène s'en inspire sans la nommer.
+- 64 spores par sporange, 40 sporanges par sore, humidité d'ouverture, durées, tailles et effet de l'humidité du sol :
+  **valeurs choisies, sans source directe, à relire**.

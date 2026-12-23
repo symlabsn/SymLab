@@ -90,6 +90,18 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['lots-fleurs', 'Deux lots de dix fleurs', 'Lots', 'Deux branches de dix fleurs, des sachets de gaze, des étiquettes et du pollen à apporter au pinceau.', 'Prouver ce qui est nécessaire pour obtenir un fruit.', 'Le nombre de fruits est fixé par le modèle ; dans un vrai essai, il change d’un arbre à l’autre.', ['Règle chaque lot, puis attends 5 semaines.', 'Ne change qu’un réglage entre les deux lots.', 'Une étiquette jaune : pollen de flamboyant ; crème : pollen de gombo.']],
     ],
   },
+  {
+    dossier: 'fougere',
+    modele: 'cycle-fougere',
+    categorie: 'SVT · reproduction des plantes sans fleurs',
+    lignes: [
+      ['fougere-bloc', 'Fougère et mousse au bord de l’eau', 'Fougère', 'Bloc de terre coupé : une fougère avec ses frondes, ses crosses, son rhizome et ses racines, une pierre moussue et une fronde cueillie.', 'Reconnaître les organes et trouver les sores.', 'Fougère modèle : elle ne représente pas une espèce précise. Une vraie touffe est souvent plus serrée.', ['Touche un nom pour lire le rôle de la structure.', '« Retourner la fronde » montre les sores.']],
+      ['sore-geant', 'Sore géant', 'Sore', 'Un sore très grossi : 40 sporanges, chacun avec son anneau et 64 spores.', 'Voir les sporanges s’ouvrir quand l’air sèche.', 'Dans la nature, chaque sporange s’ouvre à son moment ; ici, il s’en ouvre un par point d’humidité perdu.', ['Baisse l’humidité de l’air avec le curseur.', 'Un sporange ouvert ne se referme pas : prends un autre sore pour recommencer.']],
+      ['boite-semis', 'Boîte de semis', 'Semis', 'Une spore posée sur un sol dont on règle l’humidité, avec une petite règle. La vue change d’échelle quand l’être vivant grandit.', 'Suivre la spore, le filament, le prothalle, puis la jeune fougère.', 'Une seule spore est suivie ; en réalité, presque toutes meurent.', ['Avance avec « Étape suivante » ou avec le curseur des jours.', 'Lis toujours la longueur écrite sur la règle : elle change.', 'Modifier l’humidité du sol, c’est faire un nouveau semis.']],
+      ['prothalle-geant', 'Prothalle géant et compte-gouttes', 'Eau', 'Face inférieure du prothalle très grossie : un organe mâle, un organe femelle coupé en long et de l’eau à ajouter goutte à goutte.', 'Montrer comment les gamètes mâles rejoignent le gamète femelle.', 'Le prothalle est montré retourné, organes vers le haut.', ['Le prothalle doit être mûr : 60 jours en sol humide.', 'Ajoute les gouttes une par une et observe les gamètes.']],
+      ['roue-fougere', 'Roue du cycle', 'Cycle', 'Six maquettes et une roue à six places.', 'Ranger les étapes, puis comparer une spore et une graine.', 'La roue ne montre pas la durée des étapes.', ['Touche les maquettes dans l’ordre du cycle.', 'La comparaison s’affiche quand la roue est complète.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>
