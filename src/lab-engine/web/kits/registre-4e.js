@@ -1,4 +1,5 @@
 // Kits des ateliers de 4e, chargés à la demande.
 export const CHARGEURS_4E = {
   'echelle-rationnels': () => import('./rationnels'),
+  'carreaux-algebriques': () => import('./tuiles'),
 };
