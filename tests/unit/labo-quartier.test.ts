@@ -137,6 +137,17 @@ describe('sol et eau (L10, L11)', () => {
     expect(A.maturation(sol({ jour: 21, chaud: false }))).toBe(0.5);
     expect(A.maturation(sol({ jour: 42, humide: false }))).toBe(0);
   });
+  it('échantillon d’eau : traitements uniques, examen noté une fois, avis de l’élève', () => {
+    let e = A.choisirSource(A.atelierDepart('cholera') as A.Eau, 'marigot');
+    e = A.traiterEau(A.traiterEau(e, 'filtre'), 'filtre');
+    expect(e.traitements).toEqual(['filtre']);
+    e = A.examinerEau(A.examinerEau(e, true), false);
+    expect(e.essais).toHaveLength(1);
+    expect([e.essais[0].avis, A.potable(e.essais[0])]).toEqual([true, false]);
+    e = A.examinerEau(A.traiterEau(e, 'javel'));
+    expect([e.essais.length, A.potable(e.essais[1]), A.nomEau(e)]).toEqual([2, true, 'eau du marigot, filtrée, javellisée']);
+    expect(A.choisirSource(e, 'puits')).toMatchObject({ traitements: [], vu: false });
+  });
   it('filtrer rend l’eau claire mais pas sûre ; filtrer puis javelliser, ou bouillir, la rend sûre', () => {
     const f = A.qualiteEau({ source: 'marigot', traitements: ['filtre'] });
     expect(f).toMatchObject({ claire: true, sure: false });

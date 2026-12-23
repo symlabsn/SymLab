@@ -111,7 +111,8 @@ function Annonces({ store }) {
     <div className="lb-annonces" aria-live="assertive">
       {annonces.slice(-2).map((a) => (
         <p key={a.id} className={`lb-annonce lb-annonce--${a.niveau}`}>
-          <span>{a.texte}</span>
+          {/* Espace insécable : le point d’interrogation ne part pas seul à la ligne. */}
+          <span>{a.texte.replace(/ ([?!:;»])/g, '\u00a0$1')}</span>
           <button type="button" className="lb-icone" aria-label="Fermer le message" onClick={() => store.getState().fermerAnnonce(a.id)}>
             <X size={14} aria-hidden="true" />
           </button>

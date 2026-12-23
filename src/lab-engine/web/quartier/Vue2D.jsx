@@ -1,6 +1,6 @@
 'use client';
 // Vue 2D de chaque station : plan du quartier et courbe des malades ; chaîne de transmission en
-// boucle avec ses barrières ; observation rapprochée (seau d'eau, œuf d'ascaris et corps).
+// boucle avec ses barrières ; observation rapprochée (seau d'eau, œuf d'ascaris et corps, eau à traiter).
 import { useStore } from 'zustand';
 import * as A from '@/lab-engine/models/quartier/atelier';
 import { BARRIERES, ETAPES, ORGANES, coupures } from '@/lab-engine/models/quartier/chaine';
@@ -224,6 +224,46 @@ function Sol2D({ s, choisi, actions }) {
   );
 }
 
+function Eau2D({ e }) {
+  const x = A.qualiteEau(e);
+  const n = e.vu ? x.vibrions : 0;
+  return (
+    <svg viewBox="0 0 420 240" className="am-paillasse" role="img" aria-label={`${A.nomEau(e)} : ${x.claire ? 'claire' : 'trouble'}, ${e.vu ? `${x.vibrions} vibrions vivants` : 'pas encore regardée'}`}>
+      <rect width="420" height="240" fill="#f7faff" />
+      <text x="16" y="40" className="pv-dim">
+        échantillon
+      </text>
+      <path d="M30 60 v118 q0 10 10 10 h70 q10 0 10 -10 v-118" fill="none" stroke="#7d93b8" strokeWidth="3" />
+      <path d="M32 86 v91 q0 9 9 9 h68 q9 0 9 -9 v-91 z" fill="#bfe2f2" />
+      <path d="M32 86 v91 q0 9 9 9 h68 q9 0 9 -9 v-91 z" fill="#8d6b37" opacity={Math.min(0.95, x.trouble * 1.1)} />
+      {Array.from({ length: Math.round(x.trouble * 40) }, (_, i) => (
+        <circle key={i} cx={38 + ((i * 31) % 74)} cy={92 + ((i * 53) % 88)} r="1.5" fill="#5b4220" />
+      ))}
+      <text x="75" y="206" textAnchor="middle" fontSize="10" fill="#0a2257">
+        {x.claire ? 'claire' : 'trouble'}
+      </text>
+      <path d="M136 124 h34 m-9 -7 l9 7 l-9 7" stroke="#1553c1" strokeWidth="2.6" fill="none" />
+      <circle cx="286" cy="124" r="88" fill={e.vu ? '#dcedf6' : '#c4cddc'} stroke="#25304a" strokeWidth="5" />
+      {Array.from({ length: n }, (_, i) => {
+        const r = 78 * Math.sqrt((i + 0.5) / n);
+        const a = i * 2.39996;
+        return (
+          <g key={i} transform={`translate(${286 + Math.cos(a) * r} ${124 + Math.sin(a) * r}) rotate(${(i * 67) % 360}) scale(0.62)`}>
+            <path d="M-8 0 C -4 -7 4 -7 8 -1" stroke="#1d4fa8" strokeWidth="4.6" fill="none" strokeLinecap="round" />
+            <path d="M8 -1 q 6 6 11 -1 q 5 -6 10 0" stroke="#1d4fa8" strokeWidth="1.1" fill="none" />
+          </g>
+        );
+      })}
+      <text x="286" y="230" textAnchor="middle" fontSize="10" fill="#0a2257">
+        {e.vu ? (n ? `${n} vibrions vivants` : 'aucun vibrion vivant') : 'pas encore regardée au microscope'}
+      </text>
+      <text x="16" y="24" className="pv-titre">
+        {A.nomEau(e)}
+      </text>
+    </svg>
+  );
+}
+
 export default function Vue2D({ store, actions }) {
   const q = useStore(store, (s) => s.montage);
   const r = useStore(store, (s) => s.resultat);
@@ -232,5 +272,6 @@ export default function Vue2D({ store, actions }) {
   if (station === 'chaine') return <Boucle q={q} actions={actions} />;
   if (station === 'atelier' && q.atelier.type === 'gite') return <Seau2D g={q.atelier} />;
   if (station === 'atelier' && q.atelier.type === 'sol') return <Sol2D s={q.atelier} choisi={partie} actions={actions} />;
+  if (station === 'atelier' && q.atelier.type === 'eau') return <Eau2D e={q.atelier} />;
   return <Plan q={q} r={r} actions={actions} />;
 }

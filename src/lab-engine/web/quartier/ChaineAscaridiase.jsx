@@ -5,16 +5,15 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { useStore } from 'zustand';
-import { Etiquette, Exterieur, Interactif, Particules, useAmbiance } from '../svt3d/Ambiance';
-import { alea } from '../svt3d/bruit';
+import { Etiquette, Exterieur, Interactif, useAmbiance } from '../svt3d/Ambiance';
 import { Ascaris, CorpsTransparent, Grains, Laitue, OeufGeant, OeufsEntiers, PresentoirCorps, TRAJET } from '../svt3d/corps';
-import { Herbes, Neem } from '../svt3d/flore';
+import { Neem } from '../svt3d/flore';
 import { Habitant } from '../svt3d/habitants';
 import { Bulle } from '../svt3d/loupe';
 import { MurEnceinte, TasSable } from '../svt3d/objets';
 import { repeter, sol } from '../svt3d/textures';
 import { Latrine, LaveMains, LegumesLaves, Natte } from '../svt3d/village';
-import { useAvance } from './commun3d';
+import { CoinSale, Doigts, EauQuiCoule, semis, useAvance } from './commun3d';
 
 const X = { coin: -3.7, potager: -1.15, repas: 1.35, corps: 3.75 };
 export const cadrageAscaridiase = (aspect) => {
@@ -22,79 +21,10 @@ export const cadrageAscaridiase = (aspect) => {
   return { position: [0.1, 1 + d * 0.45, d * 0.92], cible: [0.1, 0.75, 0] };
 };
 
-/** Petits œufs et grains de terre vus à la loupe. */
-const semis = (n, graine, r0, r1, z = 0) => {
-  const r = alea(graine);
-  return Array.from({ length: n }, () => {
-    const a = r() * 6.28;
-    const d = Math.sqrt(r()) * 0.88;
-    return [Math.cos(a) * d, Math.sin(a) * d, z - r() * 0.12, r0 + r() * (r1 - r0)];
-  });
-};
 const GRAINS = semis(150, 5, 0.06, 0.18, -0.1);
 const OEUFS = semis(9, 8, 0.08, 0.11, 0.08);
 const OEUFS_DOIGT = semis(7, 21, 0.09, 0.12, 0.1).map(([x, y, z, R]) => [x * 0.78, y * 0.75 - 0.22, z + 0.06, R * 0.85]);
 const TERRE_DOIGT = semis(26, 22, 0.03, 0.08, 0.06).map(([x, y, z, R]) => [x * 0.85, y * 0.75 - 0.25, z + 0.03, R]);
-
-/** Doigt dont le bas s'arrête au bord rond de la loupe. */
-const DOIGTS = new Map();
-function doigt(dx, dy) {
-  const cle = `${dx}|${dy}`;
-  if (DOIGTS.has(cle)) return DOIGTS.get(cle);
-  const g = new THREE.CapsuleGeometry(0.235, 0.9, 12, 30, 24);
-  const p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i) + dx;
-    const y = p.getY(i) + dy;
-    const k = Math.min(1, 1 / Math.hypot(x, y));
-    p.setXY(i, x * k - dx, y * k - dy);
-  }
-  g.computeVertexNormals();
-  DOIGTS.set(cle, g);
-  return g;
-}
-/** Bout de doigt géant dans la loupe : sale, avec de la terre et des œufs, ou propre. */
-function Doigts({ sales }) {
-  const peau = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#a8714c', roughness: 0.5, clearcoat: 0.15 }), []);
-  const ongle = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#e6bda2', roughness: 0.3, clearcoat: 0.6 }), []);
-  return (
-    <group>
-      {[-0.5, 0.02, 0.52].map((x, i) => (
-        <group key={i} position={[x, -0.6 + (i === 1 ? 0.12 : 0), -0.14]}>
-          <mesh material={peau} geometry={doigt(x, -0.6 + (i === 1 ? 0.12 : 0))} />
-          <mesh material={ongle} position={[0, 0.51, 0.15]} rotation={[-0.42, 0, 0]} scale={[0.15, 0.2, 0.08]}>
-            <sphereGeometry args={[1, 24, 16]} />
-          </mesh>
-        </group>
-      ))}
-      {sales && <Grains places={TERRE_DOIGT} />}
-      {sales && <OeufsEntiers places={OEUFS_DOIGT} />}
-    </group>
-  );
-}
-
-const TACHE = (() => {
-  const f = new THREE.Shape();
-  for (let i = 0; i <= 60; i++) {
-    const a = (i / 60) * Math.PI * 2;
-    const r = 0.42 + 0.06 * Math.sin(a * 3 + 1) + 0.04 * Math.sin(a * 7) + 0.02 * Math.sin(a * 13 + 2);
-    f[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
-  }
-  return f;
-})();
-const ZONE_HERBES = (r) => [(r() - 0.5) * 1.8, -0.95 + r() * 0.55];
-/** Coin de terre où l'on a fait ses besoins : sol souillé, herbes. Représentation sobre. */
-function CoinSale() {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ ...repeter(sol('sable'), 1), color: '#6f5434', transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }), []);
-  return (
-    <>
-      <mesh rotation={[-Math.PI / 2, 0, 0.4]} position={[0, 0.004, 0]} material={mat} receiveShadow scale={[1.25, 0.8, 1]}>
-        <shapeGeometry args={[TACHE]} />
-      </mesh>
-      <Herbes zone={ZONE_HERBES} nombre={620} teintes="verte" hauteur={[0.2, 0.85]} largeur={0.028} graine={6} />
-    </>
-  );
-}
 
 function Potager({ sale }) {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ ...repeter(sol('sable'), 2, 1.4), color: '#7d5c3c' }), []);
@@ -108,29 +38,6 @@ function Potager({ sale }) {
     </>
   );
 }
-
-/** Eau et savon qui coulent sur les mains. */
-const Eau = ({ y }) => (
-  <Particules
-    nombre={26}
-    taille={0.035}
-    couleur="#bfe4ff"
-    opacite={0.85}
-    init={(i, p, r) => {
-      p.vie = 0.7;
-      p.age = r() * 0.7;
-      p.a = (r() - 0.5) * 0.05;
-    }}
-    maj={(p, dt) => {
-      p.age += dt;
-      const k = p.age / p.vie;
-      p.x = p.a;
-      p.y = y - k * k * 0.5;
-      p.z = 0.24 + p.a;
-      return p.age < p.vie;
-    }}
-  />
-);
 
 export default function ChaineAscaridiase({ store, actions, api }) {
   const c = useStore(store, (s) => s.montage.chaine);
@@ -201,7 +108,7 @@ export default function ChaineAscaridiase({ store, actions, api }) {
         {propre === 'mains' && (
           <group position={[-0.5, 0, 0.25]}>
             <LaveMains />
-            <Eau y={0.83} />
+            <EauQuiCoule y={0.83} />
           </group>
         )}
         {propre === 'legumes' ? (
@@ -218,7 +125,12 @@ export default function ChaineAscaridiase({ store, actions, api }) {
         <Habitant qui="enfant" allure={1} teint={0} pose={propre === 'mains' ? 'laver' : 'manger'} detail={detail} position={[propre === 'mains' ? 0.06 : 0.12, 0, propre === 'mains' ? 0.42 : -0.02]} rotation={[0, propre === 'mains' ? Math.PI - 0.25 : -1.25, 0]} phase={4} />
       </Interactif>
       <Bulle position={[X.repas + 0.88, 1.12, 0]} rayon={0.5} rotation={[-0.14, -0.1, 0]} fond={propre ? '#5f9fc0' : '#4a5a6a'}>
-        {propre === 'legumes' ? <Laitue scale={6.2} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -0.2]} /> : <Doigts sales={!propre && e >= 3} />}
+        {propre === 'legumes' ? <Laitue scale={6.2} rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -0.2]} /> : (
+          <Doigts>
+            {!propre && e >= 3 && <Grains places={TERRE_DOIGT} />}
+            {!propre && e >= 3 && <OeufsEntiers places={OEUFS_DOIGT} />}
+          </Doigts>
+        )}
       </Bulle>
       <Etiquette position={[X.repas + 0.88, 0.46, 0.1]} variante="cu-tag">
         {propre === 'mains' ? 'mains lavées au savon : plus d’œufs' : propre === 'legumes' ? 'légumes lavés : les œufs partent avec l’eau' : e >= 3 ? 'sur les doigts : terre et œufs mûrs' : 'les doigts, vus de près'}

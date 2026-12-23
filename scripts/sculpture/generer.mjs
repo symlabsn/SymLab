@@ -50,6 +50,14 @@ if (def.triangles && indices.length / 3 > def.triangles) {
     MeshoptSimplifier.useExperimentalFeatures = true;
     const w = def.poidsCouleur;
     [s, err] = MeshoptSimplifier.simplifyWithAttributes(indices, positions, 3, cols, 3, [w, w, w], null, def.triangles * 3, def.erreur ?? 0.0015);
+  } else if (def.bordsMatieres) {
+    // Vêtements : les limites entre matières (ourlet, col, sandales) restent nettes.
+    const inf = influences(sdf.elements, positions, def.os, def.matieres, def.influences ?? {});
+    const nm = def.matieres.length;
+    const attr = new Float32Array((positions.length / 3) * nm);
+    inf.mats.forEach((l, m) => l.forEach((v, i) => (attr[i * nm + m] = v)));
+    MeshoptSimplifier.useExperimentalFeatures = true;
+    [s, err] = MeshoptSimplifier.simplifyWithAttributes(indices, positions, 3, attr, nm, new Array(nm).fill(def.bordsMatieres), null, def.triangles * 3, def.erreur ?? 0.0015);
   } else [s, err] = MeshoptSimplifier.simplify(indices, positions, 3, def.triangles * 3, def.erreur ?? 0.0015, []);
   indices = s;
   console.log(`simplifié : ${indices.length / 3} triangles (erreur ${err.toFixed(5)})`);
