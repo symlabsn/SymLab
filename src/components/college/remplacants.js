@@ -21,6 +21,7 @@ export const REMPLACANTS = {
   HumanNutrition: 'besoins-organisme-5e',
   AnimalRespiration: 'respiration-animaux-5e',
   AnimalReproduction: 'reproduction-animaux-5e',
+  FlowerReproduction: 'reproduction-fleurs-5e',
   // Maths 6e
   'angles-measurement': 'angles-6e',
   // Maths 5e (src/app/courses/data/math5e.js)

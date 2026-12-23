@@ -286,3 +286,14 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Somme de températures du criquet (200 degrés-jours au-dessus de 15 °C), seuils de la couveuse, taille des ovules et des
   spermatozoïdes, durée de chaque stade larvaire, âge de la première ponte (175 jours) : **valeurs choisies ou ordres de
   grandeur, à relire**.
+
+## 2026-12-23 : SVT 5e L7, reproduction des plantes à fleurs (atelier `reproduction-fleurs-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Fleur du flamboyant : 5 sépales, 5 pétales à onglet de 3 à 7 cm, 10 étamines à filets jusqu'à 4 cm, anthères d'environ 4 mm,
+  ovaire à nombreux ovules, style de 2,5 cm (Naturalis, *Caesalpinioideae*). **Taille des sépales : sources en désaccord.**
+- Pollen jaune, 78,9 % de germination en 12 h au laboratoire (Wani et al., 2015, *Indian Forester*). Kew (POWO) signale une
+  auto-incompatibilité partielle et une pollinisation probable par des souimangas.
+- Gousses de 30 à 75 cm sur 5 à 7,6 cm, 30 à 45 graines, qui restent longtemps sur l'arbre (World Agroforestry ; NParks).
+- Vitesse des tubes (2 mm par heure), semaines de croissance, couleur des sépales, nombre de fruits par lot, absence de
+  germination du pollen de gombo : **valeurs choisies, sans source directe, à relire**.

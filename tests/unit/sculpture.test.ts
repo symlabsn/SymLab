@@ -39,6 +39,7 @@ import poussin from '../../src/lab-engine/web/svt3d/sculpture/poussin.js';
 import poussinReplie from '../../src/lab-engine/web/svt3d/sculpture/poussin-replie.js';
 import embryonPoulet from '../../src/lab-engine/web/svt3d/sculpture/embryon-poulet.js';
 import embryon from '../../src/lab-engine/web/svt3d/sculpture/embryon.js';
+import souimanga from '../../src/lab-engine/web/svt3d/sculpture/souimanga.js';
 import criquetFemelle from '../../src/lab-engine/web/svt3d/sculpture/criquet-femelle.js';
 import criquetPonte from '../../src/lab-engine/web/svt3d/sculpture/criquet-ponte.js';
 import criquetLarve1 from '../../src/lab-engine/web/svt3d/sculpture/criquet-larve1.js';
@@ -438,6 +439,7 @@ describe('fichiers des animaux sculptés', () => {
     ['poussin-replie', poussinReplie, 400],
     ['embryon-poulet', embryonPoulet, 400],
     ['embryon', embryon, 400],
+    ['souimanga', souimanga, 300],
     ['criquet-femelle', criquetFemelle, 400],
     ['criquet-ponte', criquetPonte, 400],
     ['criquet-larve1', criquetLarve1, 400],
