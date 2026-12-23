@@ -170,6 +170,9 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Vache zébu Gobra (robe blanche, bosse, fanon, cornes en lyre) | SV5-03 `regimes-alimentaires-5e` | ≈ 1,3 m au garrot ; bouche fendue, mâchoire mobile de haut en bas et de côté | `vache.bin` (56 000 triangles) |
 | Lion mâle (crinière en mèches, moustaches) | SV5-03 `regimes-alimentaires-5e` | ≈ 1,1 m au garrot ; gueule qui s'ouvre | `lion.bin` (80 000 triangles) |
 | Crânes à dents séparées (vache, lion, enfant) et organes digestifs (vache, lion, épervier, criquet) | SV5-03 | pièces nommées, mêmes repères que la peau | `*-crane.bin`, `*-organes.bin` |
+| Coq, poussin, poussin replié et embryon de poulet | SV5-06 `reproduction-animaux-5e` | coq ≈ 0,45 m ; embryons très agrandis | `coq.bin`, `poussin*.bin`, `embryon-poulet.bin` |
+| Taureau Gobra, veau, fœtus de veau, embryon | SV5-06 | mêmes os que la vache (`bovin-jeune.js` pour les jeunes) | `taureau.bin`, `veau.bin`, `foetus-veau.bin`, `embryon.bin` |
+| Criquet femelle (tarière), femelle qui pond, larves des stades 1 et 5 | SV5-06 | femelle ≈ 5,5 cm, larve 1 ≈ 1 cm | `criquet-femelle.bin`, `criquet-ponte.bin`, `criquet-larve*.bin` |
 | Mouton « loin » (1 800 triangles, 13 Ko, pour les troupeaux des maquettes) | SV6-12 | ≈ 0,75 m au garrot | `mouton-loin.bin` |
 
 **Versions légères** : `node scripts/sculpture/alleger.mjs` écrit `<nom>-leger.bin` pour les animaux listés dans
@@ -183,6 +186,9 @@ Le bec de la poule et de l'épervier a son propre os (`bec`).
 
 **Planches 2D des régimes** : `node scripts/sculpture/planches-regimes.mjs [animal]` écrit `public/modeles/regimes/`
 (contours, têtes et corps dessinés depuis les mêmes sculptures ; outils communs dans `planche-outils.mjs`).
+
+**Vignettes 2D** : `node --no-warnings scripts/sculpture/vignettes.mjs` écrit `public/modeles/vignettes/` (profils pour les vues 2D)
+et `web/reproduction/vignettes.js` (échelle de chaque image). À relancer si une sculpture de la leçon 6 change.
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

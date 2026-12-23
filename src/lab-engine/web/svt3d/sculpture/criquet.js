@@ -5,6 +5,7 @@
 // tibias rougeâtres repliés dessous. Environ 6 cm, ailes comprises. Mètres, sol à y = 0, tête
 // vers +x.
 import { cone, ellipsoide, groupe, plan, scene, tube } from './sdf.js';
+import { semer } from './anatomie/outils.js';
 import { lisse, perlin2 } from '../bruit.js';
 
 export const COTES = [
@@ -77,9 +78,34 @@ function pronotum() {
   ];
 }
 
-function abdomen() {
+function abdomen({ femelle = false, larve = 0, ponte = false } = {}) {
   const c = (e) => ({ os: 'corps', ...e });
   const f = [];
+  if (ponte) {
+    // Pondeuse : l'abdomen s'étire et s'enfonce dans le sol ; une membrane claire entre les anneaux.
+    const pts = semer([[0.004, 0.0094, 0], [-0.006, 0.0068, 0], [-0.0118, -0.002, 0], [-0.0138, -0.02, 0], [-0.0146, -0.045, 0], [-0.015, -0.074, 0]], 34);
+    pts.forEach(({ p, t }, i) => f.push(ellipsoide(p, [0.0024, 0.0024, 0.0044 - 0.0014 * t].map((r, q) => (q < 2 ? 0.0043 - 0.0014 * t : r) * (i % 3 === 2 ? 0.84 : 1)), c({ matiere: 'abdomen', k: 0.0016 }))));
+    for (const s of [1, -1]) f.push(cone([-0.0146, -0.0745, 0.0011 * s], [-0.0172, -0.0788, 0.0021 * s], 0.0011, 0.0002, c({ matiere: 'valve', k: 0.0004 })), cone([-0.0152, -0.0745, 0.001 * s], [-0.0138, -0.079, 0.002 * s], 0.001, 0.0002, c({ matiere: 'valve', k: 0.0004 })));
+    return f;
+  }
+  if (femelle) {
+    // Femelle : abdomen plus long et plus large, terminé par quatre valves dures (tarière).
+    for (let i = 0; i < 10; i++) {
+      const r = 0.0051 - i * 0.00027;
+      f.push(ellipsoide([0.0045 - i * 0.0034, 0.0092 - i * 0.00042, 0], [0.0027, r * 0.98, r], c({ matiere: 'abdomen', k: 0.001 })));
+    }
+    for (const s of [1, -1]) f.push(cone([-0.0275, 0.0062, 0.001 * s], [-0.0338, 0.0083, 0.0013 * s], 0.0013, 0.0002, c({ matiere: 'valve', k: 0.0004 })), cone([-0.0275, 0.0042, 0.001 * s], [-0.0332, 0.0026, 0.0012 * s], 0.0012, 0.0002, c({ matiere: 'valve', k: 0.0004 })));
+    return f;
+  }
+  if (larve) {
+    const e = larve === 1 ? 0.0021 : 0.0026;
+    for (let i = 0; i < 10; i++) {
+      const r = (larve === 1 ? 0.0043 : 0.0046) - i * 0.0003;
+      f.push(ellipsoide([0.0045 - i * e, 0.0098 + i * 0.00012, 0], [e * 0.86, r * 1.02, r * 0.96], c({ matiere: 'abdomen', k: 0.001 })));
+    }
+    f.push(cone([0.0045 - 9.4 * e, 0.011, 0], [0.0045 - 10.6 * e, 0.0112, 0], 0.0013, 0.0006, c({ matiere: 'abdomen', k: 0.0008 })));
+    return f;
+  }
   // Dix anneaux qui se rétrécissent vers l'arrière ; petit sillon entre deux anneaux.
   for (let i = 0; i < 10; i++) {
     const x = 0.0045 - i * 0.0029;
@@ -89,6 +115,9 @@ function abdomen() {
   f.push(cone([-0.0225, 0.0073, 0], [-0.0262, 0.0068, 0], 0.0016, 0.0007, c({ matiere: 'abdomen', k: 0.0008 })));
   return f;
 }
+
+/** Moignons d'ailes de la larve âgée : deux écailles courtes derrière le pronotum. */
+const moignons = () => COTES.map(([s]) => [cone([0.0092, 0.0125, 0.0028 * s], [0.0006, 0.0126, 0.0036 * s], 0.0032, 0.0013, { os: 'corps', matiere: 'moignon', aplat: [[0, 0.5, 0.86 * s], 0.13], k: 0.0003 }), cone([0.0092, 0.0145, 0.0014 * s], [0.0022, 0.0146, 0.002 * s], 0.0024, 0.001, { os: 'corps', matiere: 'moignon', aplat: [[0, 0.75, 0.66 * s], 0.14], k: 0.0003 })]);
 
 function elytres() {
   const f = [];
@@ -124,14 +153,15 @@ function sauteuse(s, nom) {
   ];
 }
 
-function formes() {
+function formes(options = {}) {
+  const { larve = 0, ponte = false } = options;
   return [
     pronotum(),
-    abdomen(),
+    abdomen(options),
     // Rien sous le ventre plus bas que 4 mm (pattes mises à part, ajoutées après).
-    plan([0, 0.0042, 0], [0, -1, 0], { os: 'corps', op: '&', k: 0.0008 }),
+    !ponte && !options.femelle && plan([0, 0.0042, 0], [0, -1, 0], { os: 'corps', op: '&', k: 0.0008 }),
     tete(),
-    elytres(),
+    larve === 5 ? moignons() : larve ? null : elytres(),
     COTES.map(([s, n]) => antenne(s, n)),
     COTES.map(([s]) => petitesPattes(s)),
     COTES.map(([s, n]) => sauteuse(s, n)),
@@ -151,9 +181,9 @@ export const TEINTES = {
   tibia: hex('#b4664c'),
   oeil: hex('#5e4630'),
 };
-const T = TEINTES;
+const VALVE = hex('#1f1712');
 
-function couleur([x, y, zz], mat, n) {
+const teinter = (T, larve = 0) => function couleur([x, y, zz], mat, n) {
   const az = Math.abs(zz);
   let c = mix(T.corps, T.dos, lisse(0.2, 0.8, n[1]) * 0.6);
   c = mix(c, T.ventre, lisse(-0.1, -0.6, n[1]));
@@ -190,10 +220,23 @@ function couleur([x, y, zz], mat, n) {
   if (mat.antenne) c = mix(c, mix(T.dos, T.pale, lisse(0.6, 0.95, Math.sin(x * 3800)) * 0.4), mat.antenne);
   if (mat.bouche) c = mix(c, mix(T.pale, T.sombre, 0.25), mat.bouche);
   if (mat.oeil) c = mix(c, mix(T.oeil, T.pale, lisse(0.5, 0.95, Math.sin(y * 4200)) * 0.35), mat.oeil);
+  if (mat.valve) c = mix(c, VALVE, mat.valve);
+  if (larve) {
+    // Larve : taches noires sur le dos des anneaux, le pronotum et la tête.
+    const nu = 1 - Math.min(1, (mat.femur ?? 0) + (mat.tibia ?? 0) + (mat.patte ?? 0) + (mat.antenne ?? 0) + (mat.oeil ?? 0));
+    const t = perlin2(x * 760 + 5, (y + az * 0.6) * 760) + 0.25 * Math.sin(x * 2300);
+    c = mix(c, T.sombre, lisse(0.08, 0.3, t) * nu * (larve === 1 ? 0.85 : 0.6));
+    if (mat.moignon) c = mix(c, mix(T.sombre, T.pale, lisse(0.6, 0.9, Math.sin((y + az) * 6200)) * 0.35), mat.moignon * 0.85);
+  }
   // Fin grain de la cuticule.
   const g = 0.05 * Math.sin(x * 4100 + Math.sin(zz * 3300) * 2) * Math.sin(y * 3700 + x * 900);
   return c.map((v) => v * (1 + g));
-}
+};
+const couleur = teinter(TEINTES);
+
+const LARVES = { ...TEINTES, corps: hex('#8f9a3c'), dos: hex('#74802c'), ventre: hex('#c9cf86'), pale: hex('#dfe0a0'), sombre: hex('#26241a'), tibia: hex('#a8a24a') };
+/** Autres criquets sur les mêmes os : femelle, pondeuse, larves (criquet-<nom>.js). */
+export const variante = (nom, options, reste = {}) => ({ ...CRIQUET, nom, matieres: [...CRIQUET.matieres, 'valve', 'moignon'], formes: () => formes(options), couleur: options.larve ? teinter(LARVES, options.larve) : couleur, ...reste });
 
 const CRIQUET = {
   nom: 'criquet',

@@ -25,7 +25,7 @@ export const CHARNIERE = [0.075, -0.075];
 const PM = T(...CHARNIERE);
 
 export const JOINTS = { corps: [0, 1, 0], cou: [0.52, 1.14, 0], tete: [0.9, 1.33, 0], machoire: PM, q1: [-0.73, 1.17, 0], q2: [-0.79, 0.85, 0] };
-const OS = Object.keys(JOINTS);
+export const OS = Object.keys(JOINTS);
 
 function anterieur(s) {
   const z = 0.125 * s;
@@ -74,7 +74,10 @@ function posterieur(s) {
 
 /** Corne en lyre : part de côté, monte, s'écarte puis revient un peu, pointe vers l'arrière. */
 export const CORNE = (s) => [T(0.0, 0.012, 0.075 * s), T(-0.02, 0.035, 0.15 * s), [0.975, 1.53, 0.265 * s], [0.995, 1.67, 0.335 * s], [0.98, 1.81, 0.335 * s], [0.925, 1.93, 0.285 * s], [0.87, 2.01, 0.27 * s]];
-const R_CORNE = (t) => 0.004 + 0.036 * (1 - t) ** 0.75;
+export const R_CORNE = (t) => 0.004 + 0.036 * (1 - t) ** 0.75;
+
+/** Cornes du taureau : plus courtes et plus épaisses à la base. */
+export const CORNE_TAUREAU = (s) => [T(0.0, 0.012, 0.08 * s), T(-0.02, 0.035, 0.17 * s), [0.98, 1.5, 0.29 * s], [1.01, 1.61, 0.35 * s], [0.99, 1.72, 0.345 * s], [0.95, 1.79, 0.32 * s]];
 
 /** Fente de la bouche : sépare vraiment les deux lèvres, de la commissure (u0) au bout du museau. */
 export const BOUCHE = { u0: 0.31, v: (u) => -0.099, demi: 0.0055 };
@@ -93,14 +96,14 @@ const fente = () => {
   };
 };
 
-function tete() {
+export function tete({ corne = CORNE, rCorne = R_CORNE, large = 1 } = {}) {
   const t = (e) => ({ os: 'tete', ...e });
   const m = (e) => ({ os: 'machoire', ...e });
   const e = (u, v, z, r, o) => ellipsoide(T(u, v, z), r, { rot: [0, 0, ROT_TETE], ...o });
   return [
     // Chignon large, front plat, orbites saillantes, chanfrein, mufle épais.
-    e(0.055, -0.02, 0, [0.09, 0.062, 0.088], t({ k: 0.04 })),
-    e(0.13, -0.022, 0, [0.12, 0.058, 0.09], t({ k: 0.05 })),
+    e(0.055, -0.02, 0, [0.09, 0.062, 0.088 * large], t({ k: 0.04 })),
+    e(0.13, -0.022, 0, [0.12, 0.058, 0.09 * large], t({ k: 0.05 })),
     cone(T(0.2, -0.035), T(0.41, -0.05), 0.074, 0.06, t({ aplat: [Z, 0.98], k: 0.05 })),
     COTES.map(([s]) => [
       e(0.155, -0.012, 0.083 * s, [0.036, 0.028, 0.026], t({ k: 0.028 })),
@@ -122,12 +125,12 @@ function tete() {
     e(0.37, -0.1, 0, [0.085, 0.024, 0.038], { op: '-', k: 0.006 }),
     fente(),
     // Cornes.
-    COTES.map(([s]) => conduit(CORNE(s), R_CORNE, t({ k: 0.004, matiere: 'corne' }), 34)),
+    COTES.map(([s]) => conduit(corne(s), rCorne, t({ k: 0.004, matiere: 'corne' }), 34)),
     COTES.map(([s]) => ellipsoide(T(0.0, 0.01, 0.075 * s), [0.045, 0.045, 0.03], t({ k: 0.03 }))),
   ];
 }
 
-function formes() {
+export function formes({ taureau = false } = {}) {
   const corps = (e) => ({ os: 'corps', ...e });
   const c = (l) => l.flat(Infinity).map((e) => ({ os: 'corps', ...e }));
   return [
@@ -147,9 +150,20 @@ function formes() {
     ellipsoide([0.35, 1.305, 0], [0.08, 0.07, 0.052], corps({ rot: [0, 0, 0.5], k: 0.05 })),
     ellipsoide([0.52, 0.86, 0], [0.12, 0.17, 0.1], corps({ k: 0.1 })),
     ellipsoide([0.58, 0.72, 0], [0.09, 0.075, 0.05], corps({ k: 0.08 })),
+    // Le taureau : bosse très haute, encolure épaisse, poitrail large, bourses entre les cuisses.
+    taureau && [
+      ellipsoide([0.38, 1.32, 0], [0.17, 0.16, 0.105], corps({ rot: [0, 0, 0.35], k: 0.07 })),
+      ellipsoide([0.31, 1.42, 0], [0.1, 0.09, 0.075], corps({ rot: [0, 0, 0.6], k: 0.06 })),
+      ellipsoide([0.45, 0.98, 0], [0.2, 0.26, 0.225], corps({ k: 0.1 })),
+      ellipsoide([0.56, 0.74, 0], [0.13, 0.11, 0.085], corps({ k: 0.08 })),
+      ellipsoide([-0.545, 0.665, 0], [0.04, 0.085, 0.052], corps({ k: 0.03, matiere: 'pis' })),
+      cone([0.44, 1.1, 0], [0.86, 1.28, 0], 0.25, 0.145, { aplat: [Z, 0.7], os: 'cou', k: 0.1 }),
+      cone([0.46, 1.3, 0], [0.87, 1.385, 0], 0.12, 0.08, { aplat: [Z, 0.75], os: 'cou', k: 0.08 }),
+      cone([0.6, 0.76, 0], [0.9, 1.12, 0], 0.15, 0.08, { aplat: [Z, 0.3], os: 'cou', k: 0.07 }),
+    ],
     // Pis et trayons.
-    ellipsoide([-0.42, 0.7, 0], [0.12, 0.085, 0.095], corps({ k: 0.05 })),
-    COTES.map(([s]) => [-0.37, -0.45].map((x) => cone([x, 0.645, 0.04 * s], [x + 0.004, 0.585, 0.045 * s], 0.014, 0.011, corps({ k: 0.015, matiere: 'pis' })))),
+    !taureau && ellipsoide([-0.42, 0.7, 0], [0.12, 0.085, 0.095], corps({ k: 0.05 })),
+    !taureau && COTES.map(([s]) => [-0.37, -0.45].map((x) => cone([x, 0.645, 0.04 * s], [x + 0.004, 0.585, 0.045 * s], 0.014, 0.011, corps({ k: 0.015, matiere: 'pis' })))),
     c(anterieur(1)),
     c(anterieur(-1)),
     c(posterieur(1)),
@@ -163,7 +177,7 @@ function formes() {
     cone([0.44, 1.2, 0], [0.88, 1.37, 0], 0.07, 0.055, { aplat: [Z, 0.7], os: 'cou', k: 0.07 }),
     cone([0.62, 0.86, 0], [0.89, 1.17, 0], 0.115, 0.05, { aplat: [Z, 0.2], os: 'cou', k: 0.07 }),
     cone([0.5, 0.71, 0], [0.63, 0.83, 0], 0.075, 0.1, { aplat: [Z, 0.24], os: 'cou', k: 0.07 }),
-    tete(),
+    tete(taureau ? { corne: CORNE_TAUREAU, rCorne: (t) => 0.005 + 0.047 * (1 - t) ** 0.7, large: 1.12 } : {}),
     plan([0, 0.002, 0], [0, -1, 0], { op: '&', k: 0.003 }),
   ];
 }
@@ -180,7 +194,7 @@ const CORNE_B = hex('#b8a88c');
 const CORNE_P = hex('#2b2520');
 const ONGLON = hex('#37302a');
 
-function couleur([x, y, z], mat) {
+export function couleur([x, y, z], mat) {
   let c = mix(BLANC, CREME, lisse(0.95, 0.62, y) * 0.55 + 0.12);
   // Cou, bosse et tête un peu plus gris, articulations salies.
   c = mix(c, GRIS, lisse(0.42, 0.75, x) * 0.16 + lisse(1.2, 1.32, y) * lisse(0.6, 0.45, x) * 0.2);
