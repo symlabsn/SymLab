@@ -18,6 +18,17 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['calendrier-cadre', 'Calendrier et pluviomètre', 'Calendrier', 'Calendrier qui commence en mai, avec la hauteur de pluie de chaque mois.', 'Suivre un lieu pendant la saison sèche et l’hivernage.', 'Trois ans au plus ; pluies d’exemple, de juin à octobre.', ['« Un mois passe » avance d’un mois.', '« Aller en août » mène au cœur de l’hivernage.']],
     ],
   },
+  {
+    dossier: 'bassin',
+    modele: 'bassin-versant',
+    categorie: 'SVT · pollutions',
+    lignes: [
+      ['maquette-bassin', 'Bassin versant virtuel', 'Bassin versant', 'Une rivière de 20 km, des collines à la lagune : champ, village, quartier, atelier de batteries, dépôt sauvage, école.', 'Suivre un polluant de sa source jusqu’aux milieux qui le reçoivent.', 'Lieu inventé ; les points colorés sont des traceurs ajoutés pour rendre visibles des polluants invisibles.', ['Touche une source pour ouvrir ou fermer son rejet.', 'Laisse passer les heures : la pollution descend avec l’eau.']],
+      ['flacons-prelevement', 'Flacons de prélèvement', 'Flacons', 'Flacons propres et étiquetés, un par station.', 'Prélever l’eau à un endroit et à une heure notés.', 'Un seul échantillon à la fois sur la table.', ['Choisis une station numérotée.', '« Prélever ici » remplit le flacon et ouvre la table d’analyse.']],
+      ['mallette-analyse', 'Mallette d’analyse de l’eau', 'Analyses', 'Bandelettes à nitrates, boîte de Petri, sonde à dioxygène, réactif du plomb, tamis à plastiques.', 'Mesurer cinq polluants ou signes de pollution et les comparer à des limites.', 'La boîte de Petri demande en réalité 24 heures à l’étuve.', ['Touche un matériel entouré de jaune.', 'Lis la valeur et la règle, puis dis si la limite est respectée.']],
+      ['barrieres-pollution', 'Protections de la rivière', 'Protections', 'Bande de roseaux, station d’épuration, bassin et filtre, collecte et tri des ordures.', 'Retenir ou traiter un polluant avant qu’il n’atteigne l’eau ou l’air.', 'Une protection n’agit que sur sa source, et ne retient pas toujours tout.', ['Associe chaque protection à sa source.', 'Attends que l’eau propre arrive avant de prélever.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

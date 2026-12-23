@@ -16,6 +16,7 @@ export const REMPLACANTS = {
   LandscapeBuilder: 'erosion-paysage-6e',
   // SVT 5e (src/app/courses/data/svt5e.js)
   LivingEnvironment: 'cadre-de-vie-5e',
+  PollutionExplorer: 'bassin-versant-5e',
   // Maths 6e
   'angles-measurement': 'angles-6e',
   // Maths 5e (src/app/courses/data/math5e.js)

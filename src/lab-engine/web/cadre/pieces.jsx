@@ -104,10 +104,10 @@ const texFumee = () =>
     return new THREE.CanvasTexture(c);
   });
 /** Panache de fumée poussé par le vent (vers +x) : `long`, `haut` et `gros` règlent sa forme. */
-export function Panache({ graine = 0, long = 0.75, haut = 1.15, gros = 1, depart = 0.1, teintes = ['#8b8784', '#6c6967'], force = 1 }) {
+export function Panache({ graine = 0, long = 0.75, haut = 1.15, gros = 1, depart = 0.1, teintes = ['#8b8784', '#6c6967'], force = 1, nombre = 9 }) {
   const refs = useRef([]);
   const { anime } = useAmbiance();
-  const N = 9;
+  const N = nombre;
   useFrame(() => {
     refs.current.forEach((s, i) => {
       if (!s) return;
