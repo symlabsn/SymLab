@@ -188,7 +188,7 @@ function Contenu({ store, actions, api }) {
       <group position={[MARE.x, 0, MARE.z]}>
         {visible('eau') && (
           <Interactif onSelect={() => choisir('eau')} actif={choisi === 'eau'} rayon={MARE.r * 1.05} nom={nom('eau')} halo={false} surligne={surligne('eau')}>
-            <Eau rayon={MARE.r} position={[0, -0.075, 0]} />
+            <Eau rayon={MARE.r} opacite={0.42} couleur="#22382a" position={[0, -0.075, 0]} />
           </Interactif>
         )}
       </group>
@@ -196,7 +196,7 @@ function Contenu({ store, actions, api }) {
       {E(
         'tetards',
         <>
-          <Tetards centre={[0, -0.075, 0]} rayon={0.3} nombre={6} />
+          <Tetards centre={[0, -0.075, 0]} rayon={0.3} nombre={7} echelle={3} />
           <Zone rayon={0.35} hauteur={0.04} />
         </>,
       )}
