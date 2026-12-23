@@ -3,7 +3,7 @@
 // angles droits. La même description `fig` est dessinée en 2D par Plan2D. Repère : x vers la
 // droite, y vers le fond de la scène (z = −y), en mètres.
 //   fig = { points: [{ id, x, y, nom, couleur, mobile, genre: 'piquet' | 'plot' | 'nom' }],
-//           segments: [{ a, b, genre: 'corde' | 'craie' | 'pointille', couleur, label, variante, h }],
+//           segments: [{ a, b, genre: 'corde' | 'craie' | 'pointille' | 'fleche', couleur, label, variante, h }],
 //           cercles: [{ c, r, couleur, plein, epais }], droits: [{ en, u, v }],
 //           polygones: [{ pts, couleur, opacite, motif, h, rot: { c, deg } }], marques: [{ a, b, n }], arcs: [{ c, r, de, a, couleur, label }] }
 import { useMemo, useRef } from 'react';
@@ -45,6 +45,20 @@ export function Trait3D({ a, b, genre = 'craie', couleur = '#ffffff', h = 0.14, 
   const pointille = useMemo(() => (genre === 'pointille' ? matPointille(couleur, Math.round(l * 5) / 5) : null), [genre, couleur, Math.round(l * 5)]); // eslint-disable-line react-hooks/exhaustive-deps
   if (l < 1e-6) return null;
   const m = [(a.x + b.x) / 2, -(a.y + b.y) / 2];
+  if (genre === 'fleche') {
+    // Flèche peinte au sol : une bande et une pointe pleine.
+    const k = Math.min(0.55 * ep, l * 0.45);
+    return (
+      <group position={[a.x, y + 0.026, -a.y]} rotation={[0, t, 0]}>
+        <mesh position={[(l - k) / 2, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} material={couleurMat(couleur)} receiveShadow>
+          <planeGeometry args={[l - k * 0.9, 0.13 * ep]} />
+        </mesh>
+        <mesh position={[l - k * 0.667, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[k * 0.667, k * 0.52, 1]} material={couleurMat(couleur)} receiveShadow>
+          <circleGeometry args={[1, 3]} />
+        </mesh>
+      </group>
+    );
+  }
   if (genre === 'corde')
     return (
       <group position={[m[0], h + y, m[1]]} rotation={[0, t, 0]}>
@@ -196,6 +210,19 @@ export function Terrain({ fig, onDeplacer, onTouche, ep = 1, y = 0 }) {
             </mesh>
             <Piquet3D p={p} ep={ep} y={y} />
           </Glisser>
+        ) : p.clic ? (
+          <group
+            key={p.id}
+            onClick={(e) => {
+              e.stopPropagation();
+              onTouche?.(p.id);
+            }}
+          >
+            <mesh position={[p.x, y + 0.2 * ep, -p.y]} visible={false}>
+              <cylinderGeometry args={[0.6 * ep, 0.6 * ep, 0.5 * ep, 10]} />
+            </mesh>
+            <Piquet3D p={p} ep={ep} y={y} />
+          </group>
         ) : (
           <Piquet3D key={p.id} p={p} ep={ep} y={y} />
         ),

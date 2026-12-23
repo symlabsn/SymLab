@@ -2,7 +2,7 @@
 // Triangle rectangle : machine à eau de Pythagore, échelle contre une façade, corde à nœuds sur un
 // terrain à bâtir, arène de lutte, murs à vérifier et poteau d'une charpente.
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useStore } from 'zustand';
 import * as THREE from 'three';
 import { dist } from '@/lab-engine/models/commun/plan';
@@ -270,7 +270,7 @@ function Murs({ murs }) {
 function Arene({ m }) {
   const sacs = useRef();
   const n = 46;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const o = new THREE.Object3D();
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2;
@@ -290,7 +290,7 @@ function Arene({ m }) {
         <circleGeometry args={[RAYON + 0.2, 72]} />
         <meshStandardMaterial color="#e2c48d" roughness={1} transparent opacity={0.55} />
       </mesh>
-      <instancedMesh ref={sacs} args={[mat('g-sac', () => new THREE.CapsuleGeometry(0.16, 0.42, 6, 14).rotateZ(Math.PI / 2)), std('m-sac', () => ({ ...repeter(coton(), 2, 1), roughness: 0.95 })), n]} castShadow receiveShadow />
+      <instancedMesh ref={sacs} args={[mat('g-sac', () => new THREE.CapsuleGeometry(0.16, 0.42, 6, 14).rotateZ(Math.PI / 2)), std('m-sac', () => ({ ...repeter(coton(), 2, 1), roughness: 0.95 })), n]} castShadow receiveShadow frustumCulled={false} />
       <Habitant qui="homme" allure={1} pose="porter" position={[m.a.x + 0.55, 0, -m.a.y - 0.45]} rotation={[0, -Math.PI / 2, 0]} />
       <Habitant qui="homme" allure={3} pose="laver" position={[-0.55, 0, 2.2]} taille={1.08} />
       <Habitant qui="homme" allure={0} pose="laver" position={[0.6, 0, 2.2]} rotation={[0, Math.PI, 0]} taille={1.05} />

@@ -102,6 +102,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `droites-milieux-4e` | 4e | Maths G2 Droites des milieux | droites-milieux 1.0.0 | brouillon |
 | `droites-remarquables-4e` | 4e | Maths G3 Droites remarquables | droites-remarquables 1.0.0 | brouillon |
 | `triangle-rectangle-4e` | 4e | Maths G4 Triangle rectangle | triangle-rectangle 1.0.0 | brouillon |
+| `translations-vecteurs-4e` | 4e | Maths G5 Translations et vecteurs | translations-vecteurs 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

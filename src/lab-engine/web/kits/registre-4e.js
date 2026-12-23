@@ -10,4 +10,5 @@ export const CHARGEURS_4E = {
   'droites-milieux': () => import('./milieux'),
   'droites-remarquables': () => import('./remarquables'),
   'triangle-rectangle': () => import('./rectangle'),
+  'translations-vecteurs': () => import('./translation'),
 };
