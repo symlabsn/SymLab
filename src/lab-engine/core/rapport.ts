@@ -5,7 +5,7 @@
  * mesures, graphique, questions, interprétation, conclusion, exercices, évaluation).
  * Le rendu (page imprimable, PDF par l'impression du navigateur) est dans web/.
  */
-import type { AnalyseMesures, Experience, ModeExperience } from './types';
+import type { AnalyseMesures, Experience, ModeExperience, PhotoRapport } from './types';
 import { MODES, STATUTS_EXPERIENCE } from './types';
 import { corriger, defiReussi, progression, type EtatReponse } from './evaluation';
 import { equipement } from '../equipement/catalogue';
@@ -22,6 +22,7 @@ export interface Rapport {
   hypothese: { question: string; reponse: string };
   protocole: { titre: string; consigne: string; fait: boolean }[];
   observations: string[];
+  photos: PhotoRapport[];
   mesures: AnalyseMesures;
   questions: { question: string; reponse: string; etat: EtatReponse; attendu: string | null; explication: string }[];
   conclusion: { eleve: string; attendue: string };
@@ -65,6 +66,7 @@ export function construireRapport<S extends EtatRapport>(exp: Experience<S>, s: 
     hypothese: { question: exp.hypothese.question, reponse: s.hypothese },
     protocole: exp.protocole.map((e, i) => ({ titre: e.titre, consigne: e.consigne, fait: prog.etapes[i].fait })),
     observations: s.observations,
+    photos: exp.photos?.(s) ?? [],
     mesures: exp.analyse(s),
     questions: exp.questions.map((q) => {
       const c = corriger(q, s.reponses[q.id], s);

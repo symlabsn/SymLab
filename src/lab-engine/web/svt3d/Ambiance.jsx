@@ -10,7 +10,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { alea, fbm2 } from './bruit';
-import { bois, fondSalle, fondSavane, repeter, sol } from './textures';
+import { bois, fondLaboratoire, fondSalle, fondSavane, repeter, sol } from './textures';
 
 // ——— Temps, vent, qualité ———————————————————————————————————————————————————————————————
 
@@ -254,26 +254,34 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
 
 /**
  * Salle de sciences : paillasse en bois, lumière de fenêtre, salle floue derrière (comme sur
- * une photographie).
+ * une photographie). `moderne` : laboratoire clair et bleuté, rayonnages éclairés ; `plateau` :
+ * 'bois', 'resine' (noire) ou 'verre' (paillasse claire et brillante).
  */
-export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair', plateau = 'bois' }) {
-  const tex = useMemo(() => (plateau === 'resine' ? { color: '#30363d', roughness: 0.34, metalness: 0.05 } : repeter(bois(teinteBois), Math.max(1, table[0] / 0.55), Math.max(0.6, table[1] / 0.55))), [table, teinteBois, plateau]);
-  const fondTex = useMemo(() => fondSalle(), []);
+export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair', plateau = 'bois', moderne = false }) {
+  const tex = useMemo(() => (plateau === 'resine' ? { color: '#30363d', roughness: 0.34, metalness: 0.05 } : plateau === 'verre' ? { color: '#a9c0de', roughness: 0.27, metalness: 0.1 } : repeter(bois(teinteBois), Math.max(1, table[0] / 0.55), Math.max(0.6, table[1] / 0.55))), [table, teinteBois, plateau]);
+  const fondTex = useMemo(() => (moderne ? fondLaboratoire() : fondSalle()), [moderne]);
   return (
     <>
-      <EnvironnementCalcule type="salle" intensite={0.55} />
-      <color attach="background" args={['#d9dfe5']} />
-      <Soleil direction={soleil} intensite={2.4} etendue={etendueOmbres} couleur="#fff6e8" />
-      <hemisphereLight args={['#eef3ff', '#9c8366', 0.45]} />
+      <EnvironnementCalcule type="salle" intensite={moderne ? 0.42 : 0.55} />
+      <color attach="background" args={[moderne ? '#a9c9ec' : '#d9dfe5']} />
+      <Soleil direction={soleil} intensite={moderne ? 1.75 : 2.4} etendue={etendueOmbres} couleur={moderne ? '#f4f8ff' : '#fff6e8'} />
+      <hemisphereLight args={moderne ? ['#dcebff', '#5f86bd', 0.42] : ['#eef3ff', '#9c8366', 0.45]} />
       {lampe}
       <mesh position={[0, hauteurTable - 0.12, 0]} receiveShadow castShadow>
         <boxGeometry args={[table[0], 0.24, table[1]]} />
         <meshStandardMaterial {...tex} />
       </mesh>
-      {fond && (
+      {fond && !moderne && (
         <mesh position={[0, 3.2, -9]}>
           <planeGeometry args={[34, 17]} />
           <meshBasicMaterial map={fondTex} toneMapped={false} color="#e9e9e9" />
+        </mesh>
+      )}
+      {/* Laboratoire moderne : les rayonnages font le tour de la salle. */}
+      {fond && moderne && (
+        <mesh position={[0, 0.5, 0]} rotation={[0, (Math.PI * 9) / 8, 0]}>
+          <cylinderGeometry args={[3.4, 3.4, 3.8, 48, 1, true]} />
+          <meshBasicMaterial map={fondTex} toneMapped={false} side={THREE.BackSide} />
         </mesh>
       )}
     </>

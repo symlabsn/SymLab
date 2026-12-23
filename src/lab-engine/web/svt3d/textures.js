@@ -607,6 +607,91 @@ export function fondSalle() {
   return t;
 }
 
+/**
+ * Fond de laboratoire moderne, flou : murs bleu clair, rayonnages éclairés, verrerie colorée,
+ * vitrages et reflets ronds (mise au point sur la paillasse).
+ */
+export function fondLaboratoire() {
+  const k = 'fond-laboratoire';
+  if (cache.has(k)) return cache.get(k);
+  const W = 1536;
+  const H = 768;
+  const c = toile(W, H);
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#9cc4ee');
+  g.addColorStop(0.55, '#c4dcf5');
+  g.addColorStop(0.72, '#a9c6e8');
+  g.addColorStop(1, '#6f97c9');
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  const r = alea(21);
+  // Vitrages lumineux.
+  for (const fx of [30, 1180]) {
+    const gl = x.createLinearGradient(fx, 60, fx + 320, 420);
+    gl.addColorStop(0, '#ffffff');
+    gl.addColorStop(1, '#d9ebff');
+    x.fillStyle = gl;
+    x.fillRect(fx, 60, 320, 400);
+    x.fillStyle = '#7fa6d6';
+    for (const q of [104, 212]) x.fillRect(fx + q, 60, 9, 400);
+    x.fillRect(fx, 230, 320, 9);
+  }
+  // Rayonnages rétroéclairés et verrerie.
+  const teintes = ['#2f7fe0', '#35b7d8', '#4fc08a', '#f0a63c', '#d8574f', '#ffffff', '#8f7fe0'];
+  for (let q = 0; q < 3; q++) {
+    const bx = 400 + q * 262;
+    x.fillStyle = '#e9f3fe';
+    x.fillRect(bx, 70, 236, 440);
+    for (let e = 0; e < 4; e++) {
+      const y = 170 + e * 108;
+      const l = x.createLinearGradient(0, y - 96, 0, y);
+      l.addColorStop(0, '#f8fcff');
+      l.addColorStop(1, '#bcd8f6');
+      x.fillStyle = l;
+      x.fillRect(bx + 6, y - 96, 224, 96);
+      x.fillStyle = '#5b86bd';
+      x.fillRect(bx, y, 236, 9);
+      let u = bx + 16;
+      while (u < bx + 205) {
+        const w = 13 + r() * 22;
+        const h = 28 + r() * 46;
+        x.globalAlpha = 0.45;
+        x.fillStyle = '#ffffff';
+        x.fillRect(u, y - h, w, h);
+        x.globalAlpha = 0.85;
+        x.fillStyle = teintes[Math.floor(r() * teintes.length)];
+        x.fillRect(u, y - h * (0.35 + r() * 0.35), w, h * 0.5);
+        x.globalAlpha = 1;
+        u += w + 6 + r() * 12;
+      }
+    }
+  }
+  // Paillasse du fond.
+  x.fillStyle = '#eef5fd';
+  x.fillRect(0, 540, W, 34);
+  x.fillStyle = '#5f8ac2';
+  x.fillRect(0, 574, W, H - 574);
+  const c2 = toile(W, H);
+  const y = c2.getContext('2d');
+  y.filter = 'blur(6px)';
+  y.drawImage(c, -10, -10, W + 20, H + 20);
+  y.filter = 'none';
+  // Reflets ronds.
+  for (let q = 0; q < 26; q++) {
+    const [cx, cy, rr] = [r() * W, 40 + r() * 470, 9 + r() * 24];
+    y.fillStyle = `rgba(255,255,255,${(0.08 + r() * 0.2).toFixed(2)})`;
+    y.beginPath();
+    y.arc(cx, cy, rr, 0, Math.PI * 2);
+    y.fill();
+  }
+  const t = texture(c2, { couleur: true, repeter: false });
+  t.wrapS = THREE.MirroredRepeatWrapping;
+  t.repeat.set(4, 1);
+  cache.set(k, t);
+  return t;
+}
+
 /** Brume d'horizon : silhouettes floues d'arbres de savane (acacias, rôniers, baobabs). */
 export function fondSavane() {
   const k = 'fond-savane';

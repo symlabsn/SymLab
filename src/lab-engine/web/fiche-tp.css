@@ -1,5 +1,10 @@
 .ft { max-width: 860px; margin: 0 auto; padding: 88px 16px 60px; color: #111a1e; } /* sous l'en-tête fixe du site */
 @media (min-width: 1024px) { .ft { padding-top: 100px; } }
+.ft-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 12px; }
+.ft-photo { margin: 0; break-inside: avoid; font-size: 0.86rem; }
+.ft-photo .cm-champ { max-width: 240px; margin: 0 auto 8px; box-shadow: 0 0 0 3px #0b1220; }
+.ft-photo ol { margin: 4px 0; padding-left: 1.4em; }
+.ft-photo p { margin: 4px 0 0; }
 @media print { .ft { padding-top: 0; } }
 .ft-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .ft-alerte { background: #fff3cd; padding: 10px 12px; border-radius: 10px; }

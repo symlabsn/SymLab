@@ -95,6 +95,9 @@ export interface MaterielExperience {
   role: string;
 }
 
+/** Photo d'une observation : seuls les réglages sont gardés, l'image est redessinée à partir d'eux. */
+export type PhotoRapport = { n: number; prep: string; objectif: number; legendes: { x: number; y: number; texte: string }[]; commentaire: string };
+
 export interface Experience<S> {
   id: string;
   version: string;
@@ -129,6 +132,8 @@ export interface Experience<S> {
   exercicesComplementaires: { titre: string; enonce: string; reponse: string }[];
   /** Tableau de mesures, séries du graphique et interprétation, à partir des mesures de l'élève. */
   analyse: (s: S) => AnalyseMesures;
+  /** Photos prises pendant l'expérience (réglages et légendes), jointes à la rubrique « Observations ». */
+  photos?: (s: S) => PhotoRapport[];
   /** Figure ou schéma de référence décrit par l'expérience (repère 220 × 120), si le kit le permet. */
   figureAttendue?: (mode: ModeExperience, defiId: string | null) => FigureSchema;
 }
