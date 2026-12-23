@@ -331,3 +331,101 @@ export function Moto({ couleur = '#c0392b', caisse = null, avance, children, ...
     </group>
   );
 }
+
+// ——— Pirogue ————————————————————————————————————————————————————————————————————————————————
+
+const texPirogue = () =>
+  unique('tex-pirogue', () => {
+    const c = document.createElement('canvas');
+    c.width = 2048;
+    c.height = 256;
+    const x = c.getContext('2d');
+    const bandes = [['#f7f4ea', 0, 34], ['#c8372d', 34, 22], ['#f3bd27', 56, 18], ['#1f6fae', 74, 92], ['#f7f4ea', 166, 12], ['#1c8a5a', 178, 78]];
+    for (const [f, y, h] of bandes) {
+      x.fillStyle = f;
+      x.fillRect(0, y, 2048, h);
+    }
+    // Losanges, étoiles et triangles peints sur la bande bleue.
+    for (let i = 0; i < 26; i++) {
+      const cx = 40 + i * 79;
+      x.fillStyle = ['#f3bd27', '#f7f4ea', '#c8372d'][i % 3];
+      x.save();
+      x.translate(cx, 120);
+      if (i % 2) {
+        x.rotate(Math.PI / 4);
+        x.fillRect(-20, -20, 40, 40);
+        x.fillStyle = '#1f6fae';
+        x.fillRect(-9, -9, 18, 18);
+      } else {
+        x.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const a = (k * Math.PI) / 5 - Math.PI / 2;
+          const r = k % 2 ? 12 : 30;
+          x.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        x.fill();
+      }
+      x.restore();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  });
+const geoPirogue = () =>
+  unique('geo-pirogue', () => {
+    // Sections en U le long de la coque ; la proue et la poupe se relèvent.
+    const [nx, na] = [48, 14];
+    const [ext, int] = [[], []].map(() => ({ p: [], u: [], i: [] }));
+    for (const [o, e] of [[ext, 0], [int, 0.045]]) {
+      for (let k = 0; k <= nx; k++) {
+        const t = k / nx;
+        const s = 2 * t - 1;
+        const w = Math.max(0.01, 0.78 * Math.sin(Math.PI * Math.min(1, Math.max(0, t))) ** 0.62 - e);
+        const haut = 0.62 + 1.15 * Math.abs(s) ** 3.2;
+        const bas = -0.28 + 1.5 * Math.abs(s) ** 5 + e;
+        for (let a = 0; a <= na; a++) {
+          const b = (a / na) * Math.PI;
+          const c = Math.cos(b);
+          o.p.push(s * 4.6 * (1 - e * 0.02), bas + (haut - bas) * (1 - Math.sin(b) ** 0.7), Math.sign(c) * Math.abs(c) ** 0.6 * w);
+          o.u.push(t, 1 - Math.sin(b) ** 0.7 < 0 ? 0 : 1 - Math.sin(b) ** 0.7);
+          if (k < nx && a < na) {
+            const q = k * (na + 1) + a;
+            if (e) o.i.push(q, q + na + 1, q + 1, q + 1, q + na + 1, q + na + 2);
+            else o.i.push(q, q + 1, q + na + 1, q + 1, q + na + 2, q + na + 1);
+          }
+        }
+      }
+    }
+    return [ext, int].map((o) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(o.p, 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(o.u, 2));
+      g.setIndex(o.i);
+      g.computeVertexNormals();
+      return g;
+    });
+  });
+/** Pirogue de pêche peinte, 9,2 m, proue vers +x ; flotteur à y = 0 ; `children` : pêcheurs, filets. */
+export function Pirogue({ children, ...props }) {
+  const [ext, int] = geoPirogue();
+  const bordages = unique('pirogue-bancs', () =>
+    fondre([
+      ...[-2.4, -0.9, 0.7, 2.3].map((x) => [bx(0.24, 0.05, 1.35), '#a8743f', [x, 0.42, 0]]),
+      [new THREE.TorusGeometry(0.34, 0.07, 8, 20), '#2f8a5a', [1.5, 0.12, 0.1], [Math.PI / 2, 0, 0]],
+      [new THREE.TorusGeometry(0.25, 0.06, 8, 20), '#37a06b', [1.5, 0.2, 0.1], [Math.PI / 2, 0, 0]],
+      [bx(0.5, 0.36, 0.44), '#e9eef1', [-1.65, 0.16, 0.1]],
+      // Moteur hors-bord.
+      [bx(0.3, 0.42, 0.26), '#2a2e33', [-3.95, 1.45, 0.42]],
+      [bx(0.12, 1.3, 0.1), '#8c9196', [-4.0, 0.7, 0.42]],
+    ]),
+  );
+  return (
+    <group {...props}>
+      <mesh geometry={ext} material={unique('mat-pirogue', () => new THREE.MeshPhysicalMaterial({ map: texPirogue(), roughness: 0.5, clearcoat: 0.35, side: THREE.DoubleSide }))} castShadow receiveShadow />
+      <mesh geometry={int} material={unique('mat-pirogue-int', () => new THREE.MeshStandardMaterial({ color: '#b98a55', roughness: 0.85, side: THREE.DoubleSide }))} receiveShadow />
+      <mesh geometry={bordages} material={unique('mat-pirogue-bois', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }))} castShadow receiveShadow />
+      {children}
+    </group>
+  );
+}

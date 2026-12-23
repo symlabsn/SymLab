@@ -1058,8 +1058,10 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ Maths : sauts sur la droite des relatifs (5e, A5)
   ...(
     [
-      ['droite-sauts', 'Droite des relatifs', 'Droite', 'Règle graduée de −20 à 20, zéro marqué en rouge.', 'Repérer la position du pion et lire le résultat d’un calcul.', 'De −20 à 20 ; positions au dixième.', ['Le point bleu est le départ, le cône rouge la position du pion ; les arcs montrent chaque saut.']],
-      ['pion-sauteur', 'Pion sauteur', 'Pion', 'Pion qui saute le long de la droite : ajouter b le déplace de b, soustraire b le déplace de l’opposé de b.', 'Calculer une somme algébrique, une différence, un produit par un entier.', 'Au plus 6 sauts ; saut répété au plus 5 fois.', ['Dans les réglages, choisis le geste et le nombre, puis « Sauter ».']],
+      ['droite-sauts', 'Droite des relatifs', 'Droite', 'Règle graduée de −20 à 20, zéro marqué en rouge.', 'Repérer la position du pion et lire le résultat d’un calcul.', 'De −20 à 20 ; positions au dixième.', ['Touche la droite pour choisir le départ ; les arcs montrent chaque saut.']],
+      ['pion-sauteur', 'Grenouille sauteuse', 'Grenouille', 'Elle saute le long de la droite, à reculons pour un nombre négatif, après un demi-tour pour une soustraction : ajouter b le déplace de b, soustraire b le déplace de l’opposé de b.', 'Calculer une somme algébrique, une différence, un produit par un entier.', 'Au plus 6 sauts ; saut répété au plus 5 fois.', ['Dans les réglages, choisis le geste et le nombre, puis « Sauter ».']],
+      ['cabine-altitude', 'Cabine et mât gradué', 'Cabine', 'Cabine suspendue à une grue, entre le haut d’une falaise et le fond de la mer. Le zéro est la surface de l’eau.', 'Relier un nombre négatif à une profondeur.', 'De −20 m à 20 m ; marées et vagues négligées.', ['Choisis l’altitude de départ, puis ajoute ou soustrais des mètres.']],
+      ['thermometre-froid', 'Thermomètre de chambre froide', 'Thermomètre', 'Grand thermomètre d’une chambre froide où l’on conserve le poisson.', 'Lire et calculer des températures négatives.', 'De −20 °C à 20 °C ; l’eau gèle à 0 °C.', ['Ajoute −5 pour refroidir de 5 °C et regarde l’eau du bac.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
     id,

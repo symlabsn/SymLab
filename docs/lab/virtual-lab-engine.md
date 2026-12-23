@@ -78,7 +78,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `diviseurs-5e` | 5e | Maths A2 Multiples et diviseurs | jetons-diviseurs 2.0.0 | brouillon |
 | `fractions-5e` | 5e | Maths A3 Fractions | bandes-fractions 2.0.0 | brouillon |
 | `trajet-echelle-5e` | 5e | Maths A4 Proportionnalité | trajet-echelle 2.0.0 | brouillon |
-| `sauts-relatifs-5e` | 5e | Maths A5 Nombres décimaux relatifs | sauts-relatifs 1.0.0 | brouillon |
+| `sauts-relatifs-5e` | 5e | Maths A5 Nombres décimaux relatifs | sauts-relatifs 2.0.0 | brouillon |
 | `graphique-carre-5e` | 5e | Maths A6 Représentation graphique | tableau-graphique 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
