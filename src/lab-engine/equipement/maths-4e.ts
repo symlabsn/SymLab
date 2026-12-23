@@ -140,6 +140,18 @@ const GROUPES: GroupeMateriel[] = [
       ['corde-tendue', 'Corde tendue', 'Corde', 'Corde tendue entre deux points du bord.', 'Tracer un côté de polygone ou reporter une longueur.', 'Son épaisseur est négligée.', ['Règle sa longueur, puis reporte-la sur le bord.']],
     ],
   },
+  {
+    dossier: 'espace',
+    modele: 'geometrie-espace',
+    categorie: 'Géométrie dans l’espace',
+    lignes: [
+      ['abri-marche', 'Abri de marché en bois', 'Abri', 'Ossature en pavé droit de 6 m sur 3 m sur 2 m, avec deux barres de renfort.', 'Observer des droites et des plans de l’espace.', 'Les poutres sont vues comme des droites.', ['Touche deux poutres pour les choisir.', 'Tourne autour de l’abri avant de répondre.']],
+      ['mat-drapeau', 'Mât à haubans', 'Mât', 'Tube de 5 m tenu par quatre câbles réglables.', 'Obtenir une droite perpendiculaire au plan du sol.', 'Il pivote autour de son pied, de 10° au plus.', ['Règle les deux paires de haubans.']],
+      ['equerre-chantier', 'Grande équerre de maçon', 'Équerre', 'Équerre de bois de 1,50 m sur 1,90 m.', 'Mesurer l’angle entre le mât et une droite du sol.', 'Elle affiche le dixième de degré.', ['Tourne-la autour du mât.', 'Mesure dans deux directions différentes.']],
+      ['pasteque', 'Pastèque ronde', 'Pastèque', 'Fruit de 15 cm de rayon, à l’écorce rayée.', 'Représenter une boule que l’on coupe.', 'Forme supposée parfaitement ronde.', ['Calcule le rayon de la tranche avant de couper.']],
+      ['couteau-plan', 'Grand couteau', 'Couteau', 'Lame droite et plane.', 'Matérialiser le plan de coupe.', 'Objet coupant : dans la réalité, un adulte coupe.', ['Règle sa distance au centre, puis coupe.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);

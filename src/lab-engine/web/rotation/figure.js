@@ -71,7 +71,7 @@ export function figure(m, r) {
       bras: m.arc,
       guirlande: m.arc,
       segments: [trait(O, surCercle(0), BLEU, { label: `R = ${m_(RAYON)}` }), trait(O, B, BLEU)],
-      arcs: [arcEntre(0, m.arc, 1, ROUGE, `${m.arc}°`), arcEntre(0, m.arc, RAYON, ok ? VERT : OR, ok ? `ℓ ≈ ${m_(r.arc)}` : 'ℓ = ?', { variante: 'fg-aire', decale: [-0.75, 0.35] })],
+      arcs: [arcEntre(0, m.arc, 1, ROUGE, `${m.arc}°`), arcEntre(0, m.arc, RAYON, ok ? VERT : OR, ok ? `ℓ ≈ ${m_(r.arc)}` : 'ℓ = ?', { variante: 'fg-aire' })],
       points: [centre, plot('A', surCercle(0), 'A', BLEU), mobile('B', B, 'B')],
     };
   }
