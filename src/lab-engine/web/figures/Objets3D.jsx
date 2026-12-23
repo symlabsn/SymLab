@@ -41,7 +41,7 @@ export function Poutre({ a, b, l = 0.1, h = 0.1, mat, rond = false, ...props }) 
 }
 
 /** Applique à chaque image `f(t)` ; t en secondes de la scène, 0 si l'animation est arrêtée. */
-function useAnime(f) {
+export function useAnime(f) {
   const { anime } = useAmbiance();
   const { invalidate } = useThree();
   const g = useRef(f);

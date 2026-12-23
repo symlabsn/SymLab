@@ -27,6 +27,7 @@ const CHARGEURS = {
   'maquette-erosion': () => import('./erosion'),
   'figures-mobiles': () => import('./figures'),
   'angles-droites': () => import('./angles'),
+  'prisme-droit': () => import('./prisme'),
 };
 
 const promesses = new Map();

@@ -1258,3 +1258,9 @@
 .fg-icone--demi-droites { background: linear-gradient(0deg, transparent 47%, #5b93e6 47% 54%, transparent 54%) 12px 6px / 14px 14px no-repeat, linear-gradient(45deg, transparent 47%, #e06a5a 47% 54%, transparent 54%), #3a4658; }
 .fg-icone--droites-secante { background: linear-gradient(#5b93e6, #5b93e6) 0 8px / 100% 2px no-repeat, linear-gradient(#5b93e6, #5b93e6) 0 17px / 100% 2px no-repeat, linear-gradient(115deg, transparent 47%, #e06a5a 47% 54%, transparent 54%), #3a4658; }
 .fg-icone--passage-niveau { background: repeating-linear-gradient(90deg, #c62f22 0 6px, #f5f4ee 6px 12px) 0 9px / 100% 6px no-repeat, linear-gradient(#cfd4d8, #cfd4d8) 0 20px / 100% 2px no-repeat, #3a4658; }
+.pr2 .fg2-angle { font-size: 0.85px; stroke-width: 0.22px; }
+.pr2 .fg2-aire { font-size: 1.05px; stroke-width: 0.25px; }
+.fg-icone--prisme-carton { background: linear-gradient(135deg, transparent 50%, #c99d63 50%) 4px 6px / 12px 18px no-repeat, linear-gradient(#e2c08c, #e2c08c) 16px 6px / 9px 18px no-repeat, #3a4658; }
+.fg-icone--patron-carton { background: linear-gradient(#c99d63, #c99d63) 3px 11px / 23px 8px no-repeat, linear-gradient(#e2c08c, #e2c08c) 11px 3px / 8px 24px no-repeat, #1f6b57; }
+.fg-icone--couches-cm3 { background: repeating-linear-gradient(0deg, #2fb6a3 0 4px, #8fe3d6 4px 8px) 6px 5px / 17px 20px no-repeat, #3a4658; }
+.fg-icone--etal-arachides { background: repeating-linear-gradient(90deg, #d8a31c 0 5px, #1f5fa8 5px 10px, #f3ead2 10px 15px, #b3261e 15px 20px) 0 5px / 100% 8px no-repeat, linear-gradient(#a5562c, #a5562c) 5px 18px / 19px 6px no-repeat, #3a4658; }
