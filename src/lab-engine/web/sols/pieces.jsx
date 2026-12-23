@@ -45,6 +45,8 @@ export function Chevalet({ texte, actif = false, largeur = 1.5, hauteur = 0.5, .
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.font = `800 ${texte.length > 10 ? 70 : 88}px system-ui, sans-serif`;
+      const large = x.measureText(texte).width;
+      if (large > l - 50) x.font = `800 ${Math.floor(((texte.length > 10 ? 70 : 88) * (l - 50)) / large)}px system-ui, sans-serif`;
       x.fillText(texte, l / 2, h / 2 + 4);
     },
     `${texte}${actif}`,
