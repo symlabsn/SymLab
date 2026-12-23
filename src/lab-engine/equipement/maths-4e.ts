@@ -13,6 +13,17 @@ const GROUPES: GroupeMateriel[] = [
       ['barrage-vanne', 'Petit barrage et sa vanne', 'Barrage', 'Mur de béton qui coupe le fleuve : l’amont est à gauche, l’aval à droite.', 'Comparer deux niveaux d’eau et calculer leur différence.', 'La vanne reste fermée : les deux niveaux ne se mélangent pas.', ['Cherche des parts qui conviennent aux deux niveaux.', 'Le dénivelé est le niveau amont moins le niveau aval.']],
     ],
   },
+  {
+    dossier: 'tuiles',
+    modele: 'carreaux-algebriques',
+    categorie: 'Calcul algébrique',
+    lignes: [
+      ['carreau-x', 'Grand carreau de côté x', 'Carreau x²', 'Dalle de ciment décorée, carrée, dont le côté est la longueur x.', 'Représenter le terme x² et développer un produit.', 'x se règle de 3 à 7 par pas de 0,5.', ['Choisis la longueur et la largeur de la terrasse.', 'Compte les grands carreaux, les bandes et les petits carreaux.']],
+      ['lot-carreaux', 'Lot de bandes et de petits carreaux', 'Lot', 'Un grand carreau, des bandes de x sur 1 et des petits carreaux de 1 sur 1.', 'Retrouver un produit à partir d’une somme : factoriser.', 'Six lots, à termes positifs.', ['Range les bandes à droite ou en bas.', 'Le rectangle est complet quand il ne manque rien et qu’il ne reste rien.']],
+      ['scie-carrelage', 'Scie à carrelage', 'Scie', 'Table d’acier et disque diamanté.', 'Couper un coin carré, puis déplacer la bande restante.', 'Le côté du coin est un nombre entier, plus petit que x.', ['Règle le côté du coin.', '« Couper et tourner » réarrange les morceaux sans changer l’aire.'], ['Dans la réalité, seul un adulte équipé utilise une scie.']],
+      ['lattes-cotes', 'Lattes de bois', 'Lattes', 'Lattes posées au bord de la terrasse, coupées aux longueurs x et 1.', 'Lire la longueur et la largeur de la terrasse.', 'Une partie hachurée en rouge est retirée.', ['Lis la longueur au-dessus et la largeur à gauche.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
