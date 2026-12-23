@@ -23,6 +23,7 @@ export const REMPLACANTS = {
   AnimalReproduction: 'reproduction-animaux-5e',
   FlowerReproduction: 'reproduction-fleurs-5e',
   SporeReproduction: 'cycle-fougere-5e',
+  SoilScience: 'sols-5e',
   // Maths 6e
   'angles-measurement': 'angles-6e',
   // Maths 5e (src/app/courses/data/math5e.js)

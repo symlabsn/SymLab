@@ -102,6 +102,17 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['roue-fougere', 'Roue du cycle', 'Cycle', 'Six maquettes et une roue à six places.', 'Ranger les étapes, puis comparer une spore et une graine.', 'La roue ne montre pas la durée des étapes.', ['Touche les maquettes dans l’ordre du cycle.', 'La comparaison s’affiche quand la roue est complète.']],
     ],
   },
+  {
+    dossier: 'sols',
+    modele: 'diversite-sols',
+    categorie: 'Sols',
+    lignes: [
+      ['bloc-sol', 'Blocs de sol coupés', 'Profils', 'Trois blocs de terre de 1,50 m de profondeur, avec leurs plantes et un ruban gradué.', 'Observer les couches d’un sol, du haut vers le bas.', 'Les couleurs et les épaisseurs sont des exemples.', ['Choisis un sol, puis touche ses trois couches.', '« Voir l’eau » et « Voir l’humus » colorent les couches selon leur contenu.']],
+      ['bocaux-sols', 'Bocaux de sédimentation', 'Bocaux', 'Quatre bocaux d’eau et de terre, avec une règle en millimètres.', 'Séparer les sables, les limons et les argiles.', 'Chaque famille de grains tombe à une seule vitesse.', ['Agite, puis laisse reposer.', 'Lis l’épaisseur de chaque couche après 2 jours.']],
+      ['cube-terre', 'Terre grossie et planche', 'Texture', 'Un petit cube de terre très grossi et la même terre, mouillée et roulée sur une planche.', 'Relier la composition d’une terre à son toucher.', 'Les argiles et les limons sont dessinés plus gros qu’en réalité.', ['Règle le sable, l’argile et l’humus : le limon complète.', 'Regarde ce que devient la terre roulée.']],
+      ['colonnes-sols', 'Colonnes d’infiltration', 'Eau', 'Quatre tubes de 500 g de terre sèche au-dessus de béchers de 250 mL.', 'Comparer la vitesse de l’eau et l’eau gardée par la terre.', 'Les vitesses sont calculées par une formule simple.', ['Verse 250 mL sur chaque colonne.', 'Avance dans le temps et lis les béchers.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

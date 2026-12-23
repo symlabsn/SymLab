@@ -31,6 +31,7 @@ const CHARGEURS = {
   'trajet-echelle': () => import('./trajet'),
   'sauts-relatifs': () => import('./sauts'),
   'tableau-graphique': () => import('./graphique'),
+  'diversite-sols': () => import('./sols'),
   'cycle-fougere': () => import('./fougere'),
   'reproduction-fleur': () => import('./fleur'),
   'reproduction-animale': () => import('./reproduction'),

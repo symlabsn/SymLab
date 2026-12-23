@@ -23,7 +23,7 @@ function useEtroit() {
   return etroit;
 }
 /** Légendes reliées par un trait aux parties de la scène. */
-function Calque({ calque, liste, choisi, vus = [], onChoisir }) {
+export function Calque({ calque, liste, choisi, vus = [], onChoisir }) {
   return (
     <div ref={calque} className="an-legendes" data-legendes={liste.length}>
       <svg aria-hidden="true">
