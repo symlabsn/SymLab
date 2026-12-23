@@ -243,6 +243,8 @@ const ROUTES = [
   '/laboratoire/experiences/cycle-fougere-5e/fiche',
   '/laboratoire/experiences/sols-5e',
   '/laboratoire/experiences/sols-5e/fiche',
+  '/laboratoire/experiences/genese-sol-5e',
+  '/laboratoire/experiences/genese-sol-5e/fiche',
   '/laboratoire/experiences/graphique-carre-5e',
   '/laboratoire/experiences/graphique-carre-5e/fiche',
   '/laboratoire/experiences/repere-plan-6e',

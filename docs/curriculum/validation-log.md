@@ -319,3 +319,14 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Niayes : dunes sableuses pauvres en humus, cuvettes riches en humus où la nappe affleure par endroits (AJOL, CORE). La même
   recherche donne une nappe entre 10 et 30 m ailleurs : l'atelier montre une cuvette, avec une nappe à 1 m choisie pour la leçon.
 - Couleurs, épaisseurs et teneurs des couches, seuils du toucher, formules d'infiltration : **valeurs choisies, à relire**.
+
+## 2026-12-23 : SVT 5e L10, la genèse des sols (atelier `genese-sol-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Vitesse de formation : l'AFES (fiches « Temps » et « Pédogenèse ») donne une formation lente, plus rapide au début puis ralentie
+  avec l'âge. Les vitesses citées vont de 1,25 mm par millier d'années (coquilles calcaires, climat tropical sec, Sénégal) à 400 mm
+  par millier d'années (sédiments, France). L'atelier obtient 62 mm par millier d'années, dans cette fourchette, **valeur choisie**.
+- Cordons de pierres : au Yatenga (Burkina Faso), des obstacles filtrants cloisonnés réduisent de moitié les matériaux exportés des
+  champs (IRD). L'atelier prend × 0,45. Au Sénégal, un aménagement par cordons et haies a réduit les sédiments de 80 à 90 % (IRD).
+- Pertes d'un champ nu (0,3 cm par an sur 8 % de pente), effets de la paille, des arbres et du compost, vitesses de décomposition des
+  feuilles et effet de l'humidité : **valeurs choisies, à relire**.

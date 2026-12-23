@@ -113,6 +113,18 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['colonnes-sols', 'Colonnes d’infiltration', 'Eau', 'Quatre tubes de 500 g de terre sèche au-dessus de béchers de 250 mL.', 'Comparer la vitesse de l’eau et l’eau gardée par la terre.', 'Les vitesses sont calculées par une formule simple.', ['Verse 250 mL sur chaque colonne.', 'Avance dans le temps et lis les béchers.']],
     ],
   },
+  {
+    dossier: 'genese',
+    modele: 'genese-sol',
+    categorie: 'Sols',
+    lignes: [
+      ['bloc-granite', 'Bloc de granite', 'Roche', 'Un bloc de roche, un bac pour le sable et un bac pour l’argile.', 'Voir la roche se fissurer et se transformer.', 'Le temps est très accéléré.', ['Choisis le chaud et le froid, l’eau ou les racines.', 'Avance dans le temps et lis les deux bacs.']],
+      ['sacs-litiere', 'Sacs de feuilles', 'Feuilles', 'Trois sacs de 20 g de feuilles mortes posés sur la terre, chacun sur sa balance.', 'Montrer le rôle des êtres vivants dans la formation de l’humus.', 'On pèse seulement les feuilles encore reconnaissables.', ['Règle l’eau de la terre, puis avance de semaine en semaine.', 'Compare les trois balances.']],
+      ['bloc-genese', 'Bloc de sol dans le temps', 'Temps', 'Un bloc de roche de 1,50 m de profondeur, suivi pendant 20 000 ans.', 'Observer l’apparition des horizons.', 'Le climat reste le même pendant toute la durée.', ['Lance le film accéléré.', 'Touche chaque couche pour lire son nom et son origine.']],
+      ['blocs-compares', 'Témoin et essai', 'Milieu', 'Deux blocs identiques au départ : le témoin ne change pas, l’essai suit tes réglages.', 'Trouver l’effet de la pluie, des plantes et de la pente.', 'Les épaisseurs sont calculées par des formules simples.', ['Change un seul facteur à la fois.', 'Compare les deux rubans gradués.']],
+      ['champ-pente', 'Champ de mil en pente', 'Champ', 'Un champ sur une pente de 8 %, coupé pour montrer la terre, avec un piquet gradué.', 'Mesurer la terre perdue et choisir des protections.', 'La profondeur est agrandie par rapport au champ.', ['Le trait rouge marque la surface de départ.', 'Ajoute de la paille, des cordons, des arbres ou du compost, puis avance dans le temps.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>
