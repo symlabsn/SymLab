@@ -96,6 +96,8 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `carreleur-algebre-4e` | 4e | Maths A2 Calcul algébrique | carreaux-algebriques 1.0.0 | brouillon |
 | `balance-equations-4e` | 4e | Maths A3 Équations à une inconnue | balance-equations 1.0.0 | brouillon |
 | `pirogue-inequations-4e` | 4e | Maths A4 Inéquations et systèmes | inequations-chargement 1.0.0 | brouillon |
+| `pompe-lineaire-4e` | 4e | Maths A5 Applications linéaires | application-lineaire 1.0.0 | brouillon |
+| `enquete-statistique-4e` | 4e | Maths A6 Statistique | enquete-statistique 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

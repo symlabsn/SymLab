@@ -46,6 +46,28 @@ const GROUPES: GroupeMateriel[] = [
       ['bouee-test', 'Bouée d’essai', 'Bouée', 'Petite bouée posée sur la planche graduée.', 'Essayer un nombre dans l’inéquation.', 'Elle essaie un nombre à la fois ; elle ne prouve pas pour tous les autres.', ['Essaie un nombre de chaque côté de la borne, puis la borne.']],
     ],
   },
+  {
+    dossier: 'lineaire',
+    modele: 'application-lineaire',
+    categorie: 'Fonctions',
+    lignes: [
+      ['pompe-volume', 'Pompe et bidon gradué', 'Pompe', 'Pompe de station-service avec un bidon transparent de 10 L.', 'Donner le prix en fonction du volume.', 'Le prix du litre est un exemple ; le bidon s’arrête à 10 L.', ['Règle le volume, puis lis le prix.', 'Deux fois plus de litres coûtent deux fois plus cher.']],
+      ['treuil-puits', 'Treuil du puits', 'Treuil', 'Puits vu en coupe, avec tambour, corde, seau et règle de profondeur.', 'Donner l’altitude du seau en fonction du nombre de tours.', 'De 0 à 12 tours ; l’altitude est négative sous la margelle.', ['Tourne la manivelle et lis l’altitude sur la règle.']],
+      ['tableau-graphique', 'Tableau graphique', 'Tableau', 'Grand tableau quadrillé avec deux axes gradués.', 'Placer les points (x ; f(x)).', 'Il garde les 7 derniers points.', ['Lis x en bas (ou en haut), puis f(x) sur l’axe vertical.', 'Les points bleus sont lus, les violets sont calculés.']],
+      ['cordon-droite', 'Cordon tendu', 'Cordon', 'Cordon fixé à l’origine du repère, avec une poignée.', 'Représenter toutes les images d’un seul trait.', 'Il part toujours de l’origine.', ['Fais glisser la poignée jusqu’à passer par tous les points.']],
+    ],
+  },
+  {
+    dossier: 'enquete',
+    modele: 'enquete-statistique',
+    categorie: 'Statistique',
+    lignes: [
+      ['eleves-enquete', 'Élèves interrogés', 'Élèves', 'Vingt-quatre élèves d’une classe fictive, chacun avec une ardoise.', 'Former la population de l’enquête.', 'Une seule réponse par élève.', ['Touche un élève pour connaître sa réponse.', 'Interroge tout le monde avant de conclure.']],
+      ['tableau-depouillement', 'Tableau de dépouillement', 'Tableau', 'Grand tableau où l’on trace un bâton par réponse.', 'Compter les réponses sans se tromper.', 'Les effectifs s’affichent quand toutes les réponses sont recueillies.', ['Trace le cinquième bâton en travers des quatre premiers.', 'Contrôle que la somme est égale au nombre d’élèves.']],
+      ['craie-sol', 'Colonnes à la craie', 'Colonnes', 'Colonnes graduées tracées dans la cour.', 'Former un diagramme en bâtons.', 'Toutes les places ont la même taille.', ['Range les élèves par réponse et lis la hauteur de chaque colonne.']],
+      ['corde-secteurs', 'Cordes du cercle', 'Cercle', 'Cordes tendues du centre au bord d’un grand cercle.', 'Former un diagramme circulaire.', 'Le tour complet mesure 360° pour toute la population.', ['Forme le cercle, puis calcule l’angle de chaque secteur.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);
