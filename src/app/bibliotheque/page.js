@@ -1,5 +1,7 @@
 import { CLASSES_BIBLIO, MATIERES_V2, couvertureDe } from '@/modules/courses';
+import { redirect } from 'next/navigation';
 import Bibliotheque from './Bibliotheque';
+import { nouvellePage } from './classes';
 
 export const metadata = {
   title: 'Bibliothèque scientifique · SymLab',
@@ -25,14 +27,9 @@ const RESUME = Object.fromEntries(
 
 export default async function BibliothequePage({ searchParams }) {
   const sp = (await searchParams) || {};
-  return (
-    <Bibliotheque
-      cycle={texte(sp.cycle) === 'lycee' ? 'lycee' : 'college'}
-      classe={texte(sp.classe)}
-      matiere={texte(sp.matiere)}
-      vue={texte(sp.vue)}
-      tp={texte(sp.tp)}
-      resume={RESUME}
-    />
-  );
+  const choix = { cycle: texte(sp.cycle) === 'lycee' ? 'lycee' : 'college', classe: texte(sp.classe), matiere: texte(sp.matiere), vue: texte(sp.vue), tp: texte(sp.tp) };
+  // Niveau complet : l'ancien module ne s'ouvre plus, on va directement aux nouvelles pages.
+  const vers = nouvellePage(choix);
+  if (vers) redirect(vers);
+  return <Bibliotheque {...choix} resume={RESUME} />;
 }

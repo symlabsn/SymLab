@@ -164,7 +164,7 @@ Le sol s’épaissit et ses horizons se différencient : il **évolue** sans ces
     ],
   },
   simulation: null,
-  sansSimulation: 'La perméabilité se compare avec le matériel virtuel de la partie 6 ; le profil s’observe sur un vrai sol.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : comparer la perméabilité de trois sols',

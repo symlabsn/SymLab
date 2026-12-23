@@ -112,3 +112,12 @@ export function trouverClasse(cycle, id) {
   const liste = CLASSES[cycle] || CLASSES.college;
   return liste.find((c) => c.id === id) || liste[0];
 }
+
+/** Nouvelle page qui remplace l'ancien module (cours ou TP guidé) dans un niveau complet, sinon null. */
+export function nouvellePage({ cycle, classe, matiere, vue, tp }) {
+  const c = trouverClasse(cycle, classe);
+  if (cycle !== 'college' || !NIVEAUX_COMPLETS.includes(c.id) || !(vue === 'cours' || tp)) return null;
+  if (!tp) return lienChapitres(c.id, c.matieres.includes(matiere) ? matiere : c.matieres[0]);
+  const t = TP_COLLEGE.find((x) => x.id === tp);
+  return t?.experience ? lienTP(t) : null;
+}

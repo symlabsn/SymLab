@@ -1314,3 +1314,17 @@
 .dv-criteres small { color: #44546f; }
 .dv-case { cursor: pointer; }
 .dv-case text { font: 700 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+
+/* Cadre de vie (SVT 5e, L1) */
+.fg-icone--maquettes-cadre { background: linear-gradient(#d9804f, #d9804f) 25% 60% / 9px 9px no-repeat, radial-gradient(circle at 70% 45%, #4d8a35 0 6px, transparent 6.5px), linear-gradient(#cbb084 60%, #8a6a42 60%); }
+.fg-icone--grille-cadre { background: linear-gradient(90deg, transparent 62%, #2f9e55 62%) 0 3px / 100% 5px no-repeat, linear-gradient(90deg, transparent 62%, #ee9a1f 62%) 0 11px / 100% 5px no-repeat, linear-gradient(90deg, transparent 62%, #d23b2f 62%) 0 19px / 100% 5px no-repeat, repeating-linear-gradient(0deg, #fbfdff 0 7px, #c7d3e3 7px 8px); }
+.fg-icone--boite-amenagements { background: linear-gradient(#2f7d4a, #2f7d4a) 28% 62% / 8px 13px no-repeat, linear-gradient(#4f93bd, #4f93bd) 76% 66% / 8px 11px no-repeat, #e6dcc6; }
+.fg-icone--calendrier-cadre { background: linear-gradient(#c8443a, #c8443a) top / 100% 30% no-repeat, radial-gradient(circle at 50% 66%, #2f8fd0 0 5px, transparent 5.5px), #fbfdff; }
+.cv-bouton--bon { border-color: #2f9e55; }
+.cv-bouton--moyen { border-color: #ee9a1f; }
+.cv-bouton--mauvais { border-color: #d23b2f; }
+.cv-grille td { text-align: center; }
+.cv-grille small { display: block; color: #8f1f15; }
+.cv-note--bon { background: #dff3e5; }
+.cv-note--moyen { background: #fdeed2; }
+.cv-note--mauvais { background: #fbdedb; }

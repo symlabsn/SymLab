@@ -151,7 +151,7 @@ Une alimentation déséquilibrée rend malade :
     ],
   },
   simulation: null,
-  sansSimulation: 'Les tests et le calcul se font avec le matériel virtuel de la partie 6, puis, si possible, au laboratoire avec le professeur.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'TP : mettre en évidence les constituants des aliments',

@@ -513,6 +513,65 @@ export function Bosquets({ arbres }) {
   ));
 }
 
+/**
+ * Peuplement dont chaque arbre pousse ou disparaît à son rythme : `tailles[i]` (0 à 1) est la part
+ * de sa taille adulte que l'arbre i doit atteindre.
+ */
+export function Peuplement({ arbres, tailles }) {
+  const { qualite } = useAmbiance();
+  const groupes = useMemo(() => [...new Set(arbres.map((a) => a.type))].map((type) => ({ type, l: arbres.map((a, i) => ({ ...a, i })).filter((a) => a.type === type), m: modeleArbre(type, qualite === 'haute') })), [arbres, qualite]);
+  return groupes.map(({ type, l, m }) => <Espece key={type} type={type} l={l} m={m} tailles={tailles} />);
+}
+function Espece({ l, m, tailles }) {
+  const bois = useRef();
+  const feuilles = useRef();
+  const etat = useRef(null);
+  const { anime } = useAmbiance();
+  const { invalidate } = useThree();
+  const poser = useMemo(() => {
+    const M = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const haut = V(0, 1, 0);
+    return (v) => {
+      l.forEach((a, k) => {
+        const s = Math.max(0.0001, a.e * v[k]);
+        M.compose(V(a.x, a.y, a.z), q.setFromAxisAngle(haut, a.a ?? 0), V(s, s, s));
+        bois.current.setMatrixAt(k, M);
+        feuilles.current.setMatrixAt(k, M);
+      });
+      for (const r of [bois, feuilles]) {
+        r.current.instanceMatrix.needsUpdate = true;
+        r.current.computeBoundingSphere();
+      }
+    };
+  }, [l]);
+  useLayoutEffect(() => {
+    if (!anime || !etat.current || etat.current.l !== l) {
+      etat.current = { l, v: l.map((a) => tailles[a.i] ?? 0) };
+      poser(etat.current.v);
+    }
+    invalidate();
+  }, [l, tailles, anime, poser, invalidate]);
+  useFrame((_, dt) => {
+    const e = etat.current;
+    let bouge = false;
+    l.forEach((a, k) => {
+      const c = tailles[a.i] ?? 0;
+      if (e.v[k] === c) return;
+      bouge = true;
+      const pas = Math.min(dt, 0.05) * 1.4;
+      e.v[k] = Math.abs(c - e.v[k]) <= pas ? c : e.v[k] + Math.sign(c - e.v[k]) * pas;
+    });
+    if (bouge) poser(e.v);
+  });
+  return (
+    <>
+      <instancedMesh ref={bois} args={[m.bois, matBois(), l.length]} castShadow receiveShadow />
+      <instancedMesh ref={feuilles} args={[m.feuilles, m.matiere === 'palme' ? matPalme() : matBouquet(m.matiere), l.length]} castShadow />
+    </>
+  );
+}
+
 // ——— Herbes, roseaux, riz, légumes ————————————————————————————————————————————————————————————
 function touffe({ brins, haut, ecart, teintes, epi = null, graine = 1, largeur = 0.006 }) {
   const r = alea(graine);
@@ -565,6 +624,7 @@ const TOUFFES = {
   verte: () => touffe({ brins: 13, haut: 0.08, ecart: 0.06, teintes: ['#6f8d38', '#85a046', '#5d7c30'], graine: 4 }),
   typha: () => touffe({ brins: 22, haut: 0.36, ecart: 0.085, teintes: ['#6d8a3d', '#587634', '#83994c'], epi: '#5b3517', graine: 5, largeur: 0.0065 }),
   riz: () => touffe({ brins: 12, haut: 0.12, ecart: 0.03, teintes: ['#86ad3c', '#9cbd4d', '#74992f'], graine: 6, largeur: 0.0045 }),
+  mil: () => touffe({ brins: 9, haut: 0.27, ecart: 0.03, teintes: ['#7d9a3e', '#94a84a', '#6b8634'], epi: '#a9834a', graine: 7, largeur: 0.008 }),
   chou: () => {
     const g = touffe({ brins: 20, haut: 0.05, ecart: 0.03, teintes: ['#6fa15a', '#8ab878', '#5b8b4b'], graine: 8, largeur: 0.013 });
     return g;
@@ -661,8 +721,36 @@ function forage() {
   p.push([bx(0.3, 0.22, 0.24), '#e6d8bd', [0.62, 0.11, -0.1]], [bx(0.35, 0.02, 0.3), '#9aa2a8', [0.62, 0.23, -0.1]], [bx(0.62, 0.07, 0.16), '#bdb6a8', [-0.12, 0.035, 0.6]], [bx(0.56, 0.01, 0.1), '#5d93ad', [-0.12, 0.072, 0.6]]);
   return p;
 }
-const BATIS = { maison, immeuble, case: caseRonde, phare, mosquee, forage };
-const matBati = () => unique('mat-bati', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, side: THREE.DoubleSide }));
+/** École : longue salle de classe à véranda, mât et cour. */
+function ecole() {
+  const p = [[bx(1.5, 0.34, 0.5), '#efe2c4', [0, 0.16, -0.1]], [bx(1.5, 0.1, 0.504), '#b5583a', [0, 0.05, -0.1]], [bx(1.62, 0.03, 0.8), '#a8b0b6', [0, 0.36, 0.0], [0.09, 0, 0]]];
+  for (let k = 0; k < 3; k++) {
+    const x = -0.5 + k * 0.5;
+    p.push([bx(0.1, 0.22, 0.012), '#2f6d92', [x - 0.14, 0.11, 0.155]], [bx(0.18, 0.1, 0.012), '#2f6d92', [x + 0.07, 0.2, 0.155]]);
+  }
+  for (const x of [-0.74, -0.37, 0, 0.37, 0.74]) p.push([bx(0.025, 0.32, 0.025), '#d8cbb0', [x, 0.16, 0.34]]);
+  p.push([cy(0.008, 0.008, 0.7, 6), '#e5e8ea', [0.45, 0.35, 0.62]], [bx(0.06, 0.1, 0.004), '#1f8a4c', [0.485, 0.63, 0.62]], [bx(0.06, 0.1, 0.004), '#f2ce2e', [0.545, 0.63, 0.62]], [bx(0.06, 0.1, 0.004), '#c8342c', [0.605, 0.63, 0.62]]);
+  return p;
+}
+/** Poste de santé : bâtiment blanc à croix verte. */
+function poste() {
+  const p = [[bx(0.85, 0.34, 0.5), '#f4f3ee', [0, 0.16, 0]], [bx(0.92, 0.03, 0.62), '#c9cfd3', [0, 0.345, 0.03]], [bx(0.85, 0.05, 0.504), '#2f8f62', [0, 0.28, 0]], [bx(0.12, 0.22, 0.012), '#5b7f92', [0, 0.11, 0.252]]];
+  p.push([bx(0.12, 0.036, 0.012), '#1f9a5a', [0, 0.44, 0.27]], [bx(0.036, 0.12, 0.012), '#1f9a5a', [0, 0.44, 0.27]], [bx(0.02, 0.05, 0.01), '#9aa2a8', [0, 0.37, 0.265]]);
+  for (const x of [-0.27, 0.27]) p.push([bx(0.16, 0.12, 0.012), VITRE, [x, 0.18, 0.252]]);
+  return p;
+}
+/** Étal de marché : quatre poteaux, toile rayée, cageots de légumes. */
+function etal(v) {
+  const c = ['#c94f36', '#2f7da6', '#d9a22e'][v % 3];
+  const p = [];
+  for (const x of [-0.13, 0.13]) for (const z of [-0.09, 0.09]) p.push([cy(0.006, 0.006, 0.24, 6), '#7a5a3a', [x, 0.12, z]]);
+  for (let k = 0; k < 6; k++) p.push([bx(0.053, 0.008, 0.25), k % 2 ? '#f3ecdc' : c, [-0.1325 + k * 0.053, 0.245, 0], [0.16, 0, 0]]);
+  p.push([bx(0.28, 0.012, 0.16), '#96704a', [0, 0.095, 0]]);
+  ['#d8552f', '#6d9a3a', '#e0b13a', '#8c3f62'].forEach((h, k) => p.push([new THREE.SphereGeometry(0.03, 8, 6), h, [-0.1 + k * 0.066, 0.108, (k % 2) * 0.05 - 0.02], [0, 0, 0], [1, 0.6, 1.2]]));
+  return p;
+}
+const BATIS = { ecole, poste, etal, maison, immeuble, case: caseRonde, phare, mosquee, forage };
+export const matBati = () => unique('mat-bati', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, side: THREE.DoubleSide }));
 /** Bâtiments : [type, x, z, angle, échelle, avant, apres, variante] ; `sol(x, z, t)` : hauteur du terrain. */
 export function Batiments({ liste, sol: hauteurSol }) {
   const groupes = useMemo(() => {
@@ -764,4 +852,38 @@ export function Barrage({ longueur = 1.9, ...props }) {
     return fondre(p);
   });
   return <mesh geometry={geo} material={matBati()} castShadow receiveShadow {...props} />;
+}
+
+// ——— Épingle ——————————————————————————————————————————————————————————————————————————————————
+/** Épingle d'un repère de la maquette : grossit quand elle est choisie, anneau blanc si le relevé est juste. */
+const OU = new THREE.Vector3();
+export function Epingle({ haut, couleur, choisi, ok }) {
+  const ref = useRef();
+  const { anime } = useAmbiance();
+  const e = choisi ? 1.35 : 1;
+  useFrame(({ camera }) => {
+    if (!ref.current) return;
+    // Vue du sol : l'épingle proche rapetisse pour ne pas cacher le paysage.
+    const loin = camera.position.distanceTo(ref.current.getWorldPosition(OU));
+    ref.current.scale.setScalar(e * Math.min(1, Math.max(0.16, loin / 12)));
+    ref.current.position.y = haut + (choisi && anime ? Math.abs(Math.sin(TEMPS.value * 3)) * 0.06 : 0);
+  });
+  return (
+    <group ref={ref} position={[0, haut, 0]}>
+      <mesh castShadow>
+        <sphereGeometry args={[0.135, 24, 18]} />
+        <meshPhysicalMaterial color={couleur} roughness={0.25} clearcoat={0.8} emissive={couleur} emissiveIntensity={0.25} />
+      </mesh>
+      <mesh position={[0, -0.18, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.075, 0.23, 18]} />
+        <meshPhysicalMaterial color={couleur} roughness={0.3} emissive={couleur} emissiveIntensity={0.2} />
+      </mesh>
+      {ok && (
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.175, 0.02, 8, 32]} />
+          <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        </mesh>
+      )}
+    </group>
+  );
 }

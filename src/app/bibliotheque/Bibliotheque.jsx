@@ -14,6 +14,7 @@ import {
   TP_COLLEGE,
   lienChapitres,
   lienTP,
+  nouvellePage,
   trouverClasse,
 } from "./classes";
 import { useEffect } from "react";
@@ -51,21 +52,9 @@ export default function Bibliotheque({
   const router = useRouter();
   const c = trouverClasse(cycle, classe);
 
-  // Collège : le cours (ou le TP guidé) s'ouvre dans le module du collège.
-  // Niveau complet : l'ancien module n'est plus ouvert, on va aux nouvelles pages.
-  const versNouveau =
-    cycle === "college" &&
-    NIVEAUX_COMPLETS.includes(c.id) &&
-    (vue === "cours" || tp)
-      ? tp
-        ? tpParId(tp)?.experience
-          ? lienTP(tpParId(tp))
-          : null
-        : lienChapitres(
-            c.id,
-            matiere && c.matieres.includes(matiere) ? matiere : c.matieres[0],
-          )
-      : null;
+  // Collège : le cours (ou le TP guidé) s'ouvre dans le module du collège. Pour un niveau complet, le
+  // serveur redirige déjà vers les nouvelles pages ; ceci couvre la navigation dans le navigateur.
+  const versNouveau = nouvellePage({ cycle, classe, matiere, vue, tp });
   useEffect(() => {
     if (versNouveau) router.replace(versNouveau);
   }, [versNouveau, router]);

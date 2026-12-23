@@ -157,7 +157,7 @@ Hors de l’eau, les filaments des branchies se collent et se dessèchent : le p
     ],
   },
   simulation: null,
-  sansSimulation: 'Les expériences se font avec le matériel virtuel de la partie 6 (eau de chaux et BBT), puis en classe avec de l’eau de chaux.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'TP : les animaux rejettent du dioxyde de carbone',

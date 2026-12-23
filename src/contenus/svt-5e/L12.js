@@ -167,7 +167,7 @@ Certaines roches sédimentaires poreuses (sables, grès, calcaires) contiennent 
     ],
   },
   simulation: null,
-  sansSimulation: 'Les tests virtuels de la partie 6 servent de laboratoire ; la sensibilisation se prépare en classe.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : reconnaître des roches utiles',

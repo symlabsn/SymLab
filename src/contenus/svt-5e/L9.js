@@ -153,7 +153,7 @@ Dans le bassin arachidier, les paysans distinguent les sols **« dior »**, sabl
     ],
   },
   simulation: null,
-  sansSimulation: 'L’éprouvette virtuelle de la partie 6 sert de simulation ; l’expérience se fait aussi avec de la vraie terre.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : séparer les constituants d’un sol par sédimentation',

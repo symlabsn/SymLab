@@ -181,7 +181,7 @@ Un **compte rendu** présente ce qu’on a observé (où, quand, quoi), les caus
     ],
   },
   simulation: null,
-  sansSimulation: 'Cette leçon se fait sur le terrain : l’enquête dans le quartier ou le village, guidée par la fiche, remplace une simulation.',
+  sansSimulation: 'Cette leçon a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'observation',
     titre: 'Fiche d’enquête : le cadre de vie de mon quartier ou de mon village',
