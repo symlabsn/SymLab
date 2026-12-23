@@ -220,8 +220,9 @@ function Decor({ m, r, actions, sel }) {
 }
 
 const cadrage = (aspect) => {
-  const d = Math.max(14.6, 14.4 / Math.min(aspect, 1.3));
-  return { position: [1, d * 0.66, d * 0.76 + 0.7], cible: [1, 0, 0.7] };
+  const d = Math.max(14.6, 16.6 / Math.min(aspect, 1.3));
+  const x = aspect < 1 ? 0 : 1;
+  return { position: [x, d * 0.66, d * 0.76 + 0.7], cible: [x, 0, 0.7] };
 };
 export default function Scene3D({ store, actions, api }) {
   const m = useStore(store, (s) => s.montage);

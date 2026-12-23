@@ -88,6 +88,16 @@ const GROUPES: GroupeMateriel[] = [
       ['toile-ombrage', 'Voile d’ombrage', 'Voile', 'Grand triangle de tissu imprimé, coupé en quatre pièces.', 'Comparer des triangles en les superposant.', 'Le tissu est supposé plat, sans plis.', ['Fais pivoter chaque coin d’un demi-tour.', 'Déplace les sommets pour changer la forme.']],
     ],
   },
+  {
+    dossier: 'remarquables',
+    modele: 'droites-remarquables',
+    categorie: 'Géométrie sur le terrain',
+    lignes: [
+      ['cordeau-traceur', 'Cordeau à tracer', 'Cordeau', 'Ficelle enduite de poudre de couleur, tendue puis claquée sur le sol.', 'Tracer une droite bien visible.', 'Un seul coup de cordeau par droite.', ['Trace deux droites d’une même famille.', 'Trace la troisième pour vérifier qu’elles sont concourantes.']],
+      ['plaque-triangle', 'Plaque triangulaire', 'Plaque', 'Plaque de contreplaqué posée sur une pointe de laiton.', 'Trouver le centre de gravité.', 'Bois supposé homogène ; inclinaison agrandie.', ['Fais glisser la pointe sous la plaque jusqu’à l’équilibre.']],
+      ['bassin-jardin', 'Bassin rond', 'Bassin', 'Bassin en ciment dont le bord touche le côté le plus proche.', 'Chercher le plus grand cercle contenu dans un triangle.', 'Bord supposé parfaitement circulaire.', ['Déplace son centre et regarde quels côtés il touche.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_4E = equiper('maths', GROUPES);

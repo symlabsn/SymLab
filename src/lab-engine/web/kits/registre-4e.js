@@ -8,4 +8,5 @@ export const CHARGEURS_4E = {
   'enquete-statistique': () => import('./enquete'),
   'distances-terrain': () => import('./distance'),
   'droites-milieux': () => import('./milieux'),
+  'droites-remarquables': () => import('./remarquables'),
 };
