@@ -53,6 +53,18 @@ const GROUPES: { dossier: string; modele: string; categorie: string; lignes: Lig
       ['loupe-organes', 'Corps transparent et loupe', 'Loupe', 'Un corps transparent et une grande loupe sur le sang, un os, la thyroïde, l’œil, les gencives, un muscle, une dent, une artère.', 'Voir ce qu’un manque ou un excès durable change dans un organe.', 'Effets accélérés et simplifiés ; ces maladies ont aussi d’autres causes.', ['Choisis un manque ou un excès, puis « Le temps passe ».', 'Choisis ensuite ce qu’il faut changer dans les repas.']],
     ],
   },
+  {
+    dossier: 'respiration',
+    modele: 'respiration-animale',
+    categorie: 'SVT · respiration des animaux',
+    lignes: [
+      ['animaux-transparents', 'Animaux transparents', 'Animaux', 'Enfant, pigeon, grenouille, tilapia, criquet et ver de terre, sculptés d’après leur anatomie. La peau devient transparente.', 'Suivre le dioxygène du milieu jusqu’aux organes.', 'Tous sont mis à peu près à la même taille ; les gaz, invisibles en vrai, sont dessinés par des billes.', ['Choisis un animal, puis touche les lieux du trajet dans l’ordre.', '« Peau transparente » montre l’intérieur du corps.']],
+      ['fiche-respiration', 'Fiche respiration', 'Fiche', 'Une ligne par animal : milieu et organe respiratoire.', 'Noter ce que tu as observé et comparer les six animaux.', 'La grenouille respire aussi par la peau : note son organe principal, les poumons.', ['Quand le trajet est complet, choisis l’organe.', 'Le tableau des six animaux est dans l’onglet Mesures.']],
+      ['compteur-souffle', 'Compteur de mouvements', 'Compteur', 'Un chronomètre de 15 secondes et une touche « + 1 ».', 'Mesurer le rythme des mouvements respiratoires.', 'Le ver de terre ne fait aucun mouvement visible pour respirer.', ['Lance le chronomètre, puis touche « + 1 » à chaque mouvement.', 'Le nombre compté, multiplié par 4, donne le rythme par minute.', 'Un mouvement trop rapide se compte mieux au ralenti : la vitesse ralentit aussi le chronomètre.']],
+      ['surfaces-geantes', 'Surfaces d’échange géantes', 'Surfaces', 'Maquettes très agrandies : filaments d’une branchie, alvéoles d’un poumon, trachées d’un criquet, peau d’un ver.', 'Comprendre ce qui aide ou gêne le passage du dioxygène.', 'Le pourcentage compare des réglages ; il ne vient pas d’un vrai organe.', ['Change un seul réglage à la fois.', '« Tout remettre » redonne l’état normal.']],
+      ['enceinte-respiration', 'Enceinte de mesure', 'Enceinte', 'Bocal ou aquarium fermé avec une sonde à dioxygène et une sonde à dioxyde de carbone ; à côté, un témoin sans animal.', 'Prouver que les animaux prennent du dioxygène et rejettent du dioxyde de carbone.', 'L’aquarium est aéré avant que le dioxygène ne manque au poisson.', ['Choisis les animaux, puis laisse passer le temps.', 'Compare toujours avec le témoin.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_5E: Equipement[] = GROUPES.flatMap(({ dossier, modele, categorie, lignes }) =>

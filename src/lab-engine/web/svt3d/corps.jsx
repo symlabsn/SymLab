@@ -96,11 +96,26 @@ const LIGNE = courbe(TRAJET.map((t) => t.p));
 
 let organes = null;
 const Nue = ({ children }) => children;
+/** Un poumon qui se gonfle autour de son centre. */
+function Poumon({ geometry, material, souffle }) {
+  const ref = useRef();
+  const c = useMemo(() => {
+    geometry.computeBoundingBox();
+    return geometry.boundingBox.getCenter(new THREE.Vector3());
+  }, [geometry]);
+  useFrame(() => {
+    if (!ref.current) return;
+    ref.current.scale.setScalar(souffle.current);
+    ref.current.position.copy(c).multiplyScalar(1 - souffle.current);
+  });
+  return <mesh ref={ref} geometry={geometry} material={material} castShadow />;
+}
 /**
  * Corps transparent. `trajet` (0 à 1, ou null) : avancée de la larve ; `vers` : vers adultes dans
- * l'intestin ; `choisi` : région surlignée ; `organe` : un seul organe surligné ; `Partie` : enveloppe un organe pour le toucher.
+ * l'intestin ; `choisi` : région surlignée ; `organe` : un seul organe surligné ; `Partie` : enveloppe un organe pour le toucher ;
+ * `souffle` : ref dont la valeur (autour de 1) gonfle les poumons.
  */
-export function CorpsTransparent({ trajet = null, vers = 0, choisi = null, organe = null, Partie = Nue, detail = 'proche', ...props }) {
+export function CorpsTransparent({ trajet = null, vers = 0, choisi = null, organe = null, Partie = Nue, detail = 'proche', souffle = null, ...props }) {
   organes ??= GEOS();
   const g = organes;
   const peau = useMemo(() => materiauVerre({ teinte: '#cfe3f3', opacite: 0.1, bord: 0.72 }), []);
@@ -126,9 +141,9 @@ export function CorpsTransparent({ trajet = null, vers = 0, choisi = null, organ
   });
   const m = (id, geos) => (
     <Partie id={APPARTIENT[id]} key={id}>
-      {(Array.isArray(geos) ? geos : [geos]).map((x, i) => (
-        <mesh key={i} geometry={x} material={mats[id]} castShadow />
-      ))}
+      {(Array.isArray(geos) ? geos : [geos]).map((x, i) =>
+        id === 'poumons' && souffle ? <Poumon key={i} geometry={x} material={mats[id]} souffle={souffle} /> : <mesh key={i} geometry={x} material={mats[id]} castShadow />,
+      )}
     </Partie>
   );
   return (

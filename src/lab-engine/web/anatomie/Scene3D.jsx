@@ -4,7 +4,7 @@
 // montre son squelette, ses muscles ou ses organes (cœur qui bat, poumons qui se gonflent). Des
 // légendes reliées par un trait suivent chaque partie ; toucher une partie ouvre sa fiche.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore } from 'zustand';
 import * as M from '@/lab-engine/models/anatomie/modele';
@@ -20,6 +20,7 @@ import { Cheval, Pigeon, TilapiaNageur } from '../svt3d/locomotion';
 import { Cailloux, Eau, Pierre } from '../svt3d/objets';
 import { PLANS } from '../svt3d/sculpture/anatomie/plans';
 import { useVerre } from '../svt3d/verrerie';
+import { Suiveur, VoileSombre } from './pieces';
 import { bois, repeter } from '../svt3d/textures';
 
 const H = 0.2;
@@ -97,36 +98,6 @@ function Bassin() {
       <Eau rayon={r - 0.02} couleur="#7fc4d6" opacite={0.32} irregulier={0} position={[0, h - 0.16, 0]} />
       <Particules nombre={26} init={init} maj={maj} taille={0.045} couleur="#eaf8ff" opacite={0.75} graine={3} />
     </group>
-  );
-}
-
-/**
- * Voile sombre et doux derrière l'animal, comme l'écran d'une salle de radiographie : les os clairs
- * et les tissus transparents se lisent mal devant le sable. Il est toujours du côté opposé à l'œil.
- */
-function VoileSombre({ force }) {
-  const mat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        transparent: true,
-        depthWrite: false,
-        uniforms: { uF: { value: 0 } },
-        vertexShader: 'varying vec3 vN; varying vec3 vP; void main() { vN = normalMatrix * normal; vec4 p = modelViewMatrix * vec4(position, 1.0); vP = p.xyz; gl_Position = projectionMatrix * p; }',
-        fragmentShader: 'varying vec3 vN; varying vec3 vP; uniform float uF; void main() { float c = abs(dot(normalize(vN), normalize(vP))); gl_FragColor = vec4(0.012, 0.03, 0.075, uF * smoothstep(0.0, 0.62, c)); }',
-      }),
-    [],
-  );
-  useEffect(() => () => mat.dispose(), [mat]);
-  const { anime } = useAmbiance();
-  useFrame((_, dt) => {
-    const u = mat.uniforms.uF;
-    u.value += (force - u.value) * (anime ? 1 - Math.exp(-Math.min(dt, 0.05) * 4) : 1);
-  });
-  return (
-    <mesh material={mat} position={[0, 1.15, 0]} renderOrder={1}>
-      <sphereGeometry args={[2.9, 48, 32]} />
-    </mesh>
   );
 }
 
@@ -226,93 +197,6 @@ function Sujet({ id, bouge, onModele }) {
 }
 
 const TAILLE = { cheval: [1.0, 5.9], poule: [1.0, 4.9], pigeon: [0.72, 4.4], tilapia: [1.05, 5.5], grenouille: [0.55, 4.0] };
-
-/** Place les légendes (HTML) en deux colonnes et trace les traits vers les parties. */
-function Suiveur({ calque, ancre, ids, gauche, selection }) {
-  const { camera, size, clock } = useThree();
-  const p = useMemo(() => new THREE.Vector3(), []);
-  const lisse = useRef(new Map());
-  // Quand l'animal bouge, les étiquettes gardent leur ordre un moment pour ne pas sautiller.
-  const ordre = useRef({ t: -1, cle: '', rang: new Map() });
-  const placer = useRef(null);
-  placer.current = () => {
-    const el = calque.current;
-    if (!el) return;
-    const o = ordre.current;
-    const t = clock.elapsedTime;
-    const suivre = 1 - Math.exp(-Math.min(0.5, Math.max(0, t - (o.tp ?? 0))) * 14);
-    o.tp = t;
-    const pts = [];
-    const etroit = size.width < 560;
-    for (const id of ids) {
-      // Sur téléphone, une carte ouverte prend la place : seule la partie choisie garde son nom.
-      if (etroit && o.carte && id !== selection) continue;
-      const ok = ancre(id, camera.position, p);
-      if (!ok) continue;
-      p.project(camera);
-      pts.push({ id, x: ((p.x + 1) / 2) * size.width, y: ((1 - p.y) / 2) * size.height });
-    }
-    const [xg, xd] = etroit ? [8, size.width - 8] : [gauche, size.width - 66];
-    // Sur téléphone les commandes occupent le haut à droite ; une carte ouverte occupe le bas.
-    const hauts = etroit ? [64, 206] : [104, 104];
-    const carte = o.carte;
-    const bas = etroit ? [size.height - 24, size.height - 24] : [size.height - 118, size.height - 60];
-    if (carte) for (const k of [0, 1]) if (etroit || k) bas[k] = Math.min(bas[k], carte - 18);
-    const cleOrdre = pts.map((q) => q.id).join();
-    if (t - (o.tc ?? -1) > 0.2) {
-      o.tc = t;
-      const c = el.closest('.lb-vue')?.querySelector('.an-carte');
-      o.carte = c ? c.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
-    }
-    if (o.cle !== cleOrdre || t - o.t > 1.6) {
-      o.t = t;
-      o.cle = cleOrdre;
-      pts.sort((a, b) => a.x - b.x);
-      const m = Math.ceil(pts.length / 2);
-      o.rang.clear();
-      for (const col of [pts.slice(0, m), pts.slice(m)]) col.sort((a, b) => a.y - b.y).forEach((q) => o.rang.set(q.id, o.rang.size));
-    }
-    pts.sort((a, b) => o.rang.get(a.id) - o.rang.get(b.id));
-    const moitie = Math.ceil(pts.length / 2);
-    const colonnes = [pts.slice(0, moitie), pts.slice(moitie)];
-    const vus = new Set();
-    colonnes.forEach((col, k) => {
-      const pas = Math.min(etroit ? 30 : 38, (bas[k] - hauts[k]) / Math.max(1, col.length));
-      // Chaque étiquette reste à la hauteur de sa partie quand la place le permet.
-      let y = hauts[k];
-      const ys = col.map((q, i) => {
-        const reste = (col.length - 1 - i) * pas;
-        y = Math.min(bas[k] - reste, Math.max(y, q.y));
-        const r = y;
-        y += pas;
-        return r;
-      });
-      for (let i = col.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - pas);
-      col.forEach((q, i) => {
-        const b = el.querySelector(`[data-legende="${q.id}"]`);
-        const l = el.querySelector(`[data-trait="${q.id}"]`);
-        const r = el.querySelector(`[data-rond="${q.id}"]`);
-        if (!b || !l || !r) return;
-        vus.add(q.id);
-        const cle = `${q.id}${k}`;
-        const y1 = (lisse.current.get(cle) ?? ys[i]) * (1 - suivre) + ys[i] * suivre;
-        lisse.current.set(cle, y1);
-        const x1 = k ? xd : xg;
-        b.style.transform = `translate(${x1}px, ${y1}px) translate(${k ? '-100%' : '0'}, -50%)`;
-        b.style.visibility = 'visible';
-        const lx = k ? x1 - b.offsetWidth - 2 : x1 + b.offsetWidth + 2;
-        l.setAttribute('points', `${lx},${y1} ${lx + (k ? -12 : 12)},${y1} ${q.x},${q.y}`);
-        r.setAttribute('cx', q.x);
-        r.setAttribute('cy', q.y);
-        l.style.visibility = r.style.visibility = 'visible';
-      });
-    });
-    for (const n of el.querySelectorAll('[data-suivi]')) if (!vus.has(n.dataset.suivi)) n.style.visibility = 'hidden';
-  };
-  // Après le rendu : les os sont alors à leur place définitive, même en plein saut.
-  useEffect(() => addAfterEffect(() => placer.current?.()), []);
-  return null;
-}
 
 /** Animal et ses couches ; toucher le modèle choisit la partie sous le doigt. */
 function Modele({ s, resultat, extra, actions, calque, ids }) {

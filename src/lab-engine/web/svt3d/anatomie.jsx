@@ -429,7 +429,7 @@ const avecGrain = (m, g) =>
 
 /**
  * Pièces sculptées (os ou organes) rattachées aux os de l'animal. Renvoie { meshes, parId, dispose,
- * montrer(oui), choisir(id), opacite }.
+ * montrer(oui), garder(ids), choisir(id), opacite }.
  */
 export function poserPieces(
   donnees,
@@ -503,11 +503,14 @@ export function poserPieces(
     (parId[p.id] ??= []).push(m);
   }
   let fort = 0.2;
+  let nets = null;
   return {
     meshes,
     parId,
     materiau: base,
     montrer: (oui) => meshes.forEach((m) => (m.visible = oui)),
+    /** Liste des pièces qui restent nettes ; les autres deviennent presque transparentes (null : toutes nettes). */
+    garder: (liste) => (nets = liste),
     choisir: (id, isoler) => {
       // Isolée, la pièce choisie est dessinée après les autres, devenues transparentes : elle
       // reste nette même au fond du corps.
@@ -524,7 +527,7 @@ export function poserPieces(
             : voile
           : oui
             ? choisi
-            : id && isoler
+            : (id && isoler) || (nets && !nets.includes(m.userData.piece))
               ? efface
               : base;
         m.renderOrder = m.material === efface ? 2 : m.userData.voile ? 3 : isoler && oui ? 4 : 0;
@@ -556,9 +559,9 @@ export function poserPieces(
 export function useCouches(
   modele,
   plan,
-  { couche = 'entier', selection = null, isoler = false, ouverture = 1, bpm = 0, souffle = 0, echelle = 1 } = {},
+  { couche = 'entier', selection = null, isoler = false, ouverture = 1, bpm = 0, souffle = 0, echelle = 1, sansOs = false, garder = null } = {},
 ) {
-  const besoinOs = couche === 'squelette' || couche === 'transparent';
+  const besoinOs = couche === 'squelette' || (couche === 'transparent' && !sansOs);
   const besoinOrganes = couche === 'organes' || couche === 'transparent';
   const osD = useSculptureSi(besoinOs, `${plan.nom}-squelette`);
   const organesD = useSculptureSi(besoinOrganes, `${plan.nom}-organes`);
@@ -620,6 +623,7 @@ export function useCouches(
         couche === 'organes' || couche === 'transparent',
       );
       os.current?.choisir(selection, isoler);
+      organes.current?.garder(garder);
       organes.current?.choisir(selection, isoler);
       const peauVisible = couche === 'entier' || couche === 'organes';
       for (const { mesh, materiau } of peaux) {
@@ -686,6 +690,7 @@ export function useCouches(
     muscles,
     verre,
     echelle,
+    garder,
   ]);
 
   const pouls = useRef({ c: 0, s: 0 });
@@ -770,6 +775,7 @@ export function useCouches(
   return {
     os,
     organes,
+    verre,
     ancre,
     pret:
       !!modele &&

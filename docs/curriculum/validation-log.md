@@ -256,3 +256,17 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   et eau : ordres de grandeur connus, arrondis, **sans source directe, à relire**.
 - Tests des aliments : résultats classiques ; riz, niébé et arachide ne montrent que leurs constituants principaux.
 - Stades et vitesse des effets : **simplifiés, à relire par un professeur de SVT ou un soignant**.
+
+## 2026-12-23 : SVT 5e L5, respiration des animaux (atelier `respiration-animaux-5e`)
+
+Sources lues dans les résultats de recherche, pas en texte intégral.
+- Battements des ouïes du tilapia du Nil selon la température : 77, 119 et 136 par minute à 18, 28 et 38 °C pour le groupe le
+  plus lourd (Dan-kishiya et al., 2016, *Cuadernos de Investigación UNED*).
+- Métabolisme de base du tilapia : 79,8 à 255,1 mg de dioxygène par kg et par heure de 18 à 38 °C, Q10 de 1,79 (*Journal of
+  Thermal Biology*, 2022).
+- Surface d'échange des poumons humains : estimations de 50 à 140 m² ; barrière de moins de 1 µm. Aucun chiffre n'est affiché
+  dans l'atelier.
+- Dioxygène dissous à saturation : formule APHA (documentation SWAT+).
+- Grenouille : ventilations pulmonaires isolées entre 10 à 50 mouvements de gorge ; l'atelier ne compte que la gorge.
+- Rythmes de l'enfant, du pigeon, de la grenouille et du criquet, consommation des criquets et des vers, dix paires de
+  stigmates, part restante hors du milieu normal : ordres de grandeur, **sans source directe, à relire**.
