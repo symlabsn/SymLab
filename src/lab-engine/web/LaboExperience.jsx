@@ -53,6 +53,7 @@ import TableauMesures, { BoutonEnregistrer, Observations } from './panneaux/Tabl
 import Graphique from './panneaux/Graphique';
 import Guide from './panneaux/Guide';
 import Analyse from './panneaux/Analyse';
+import Commandes from './Commandes';
 import useMonte from '@/components/useMonte';
 import './labo.css';
 
@@ -214,6 +215,7 @@ export default function LaboExperience({ id }) {
   const [tiroir, setTiroir] = useState(false);
   const [plein, setPlein] = useState(false);
   const [note3d, setNote3d] = useState(null);
+  const [panneaux, setPanneaux] = useState(false);
   const scene = useRef(null);
   const enregistrer = useMemo(() => kit.apresEnregistrement(store), [store, kit]);
   const restrictions = exp.boite ? exp.boite(etat.mode, etat.defiId).restrictions : [];
@@ -250,6 +252,7 @@ export default function LaboExperience({ id }) {
     if (plein) {
       if (document.fullscreenElement) document.exitFullscreen?.();
       setPlein(false);
+      setPanneaux(false);
     } else {
       scene.current?.requestFullscreen?.().catch(() => {});
       setPlein(true);
@@ -311,7 +314,7 @@ export default function LaboExperience({ id }) {
       </aside>
       {tiroir && <button type="button" className="lb-voile" aria-label="Fermer le menu" onClick={() => setTiroir(false)} />}
 
-      <div className="lb-principal">
+      <div ref={scene} className={`lb-principal${plein ? ' is-plein' : ''}${panneaux ? ' is-panneaux' : ''}`}>
         <header className="lb-titre">
           <button type="button" className="lb-menu lb-icone" onClick={() => setTiroir(true)} aria-label="Ouvrir le menu du chapitre">
             <Menu size={20} aria-hidden="true" />
@@ -339,7 +342,7 @@ export default function LaboExperience({ id }) {
           </div>
         </header>
 
-        <section ref={scene} className={`lb-scene${plein ? ' is-plein' : ''}`} aria-label="Paillasse virtuelle">
+        <section className={`lb-scene${plein ? ' is-plein' : ''}`} aria-label="Paillasse virtuelle">
           <div className="lb-vue">
             <div className="lb-rendu">
               <Vue kit={kit} vue={etat.vue} store={store} actions={actions} api={api} />
@@ -359,10 +362,16 @@ export default function LaboExperience({ id }) {
                 {etat.vue === '3d' ? '2D' : '3D'}
               </button>
               )}
+              {plein && (
+                <button type="button" className={`lb-coin-btn${panneaux ? ' is-on' : ''}`} onClick={() => setPanneaux(!panneaux)} aria-label={panneaux ? 'Cacher les réglages et mesures' : 'Afficher les réglages et mesures'} aria-pressed={panneaux} data-panneaux>
+                  <Settings2 size={18} aria-hidden="true" />
+                </button>
+              )}
               <button type="button" className="lb-coin-btn" onClick={basculerPleinEcran} aria-label={plein ? 'Quitter le plein écran' : 'Plein écran'}>
                 {plein ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
               </button>
             </div>
+            {kit.commandes && etat.vue === '3d' && <Commandes api={api} />}
             <div className="lb-pile-messages">
               {kit.EnCours && <kit.EnCours store={store} actions={actions} />}
               <Annonces store={store} />

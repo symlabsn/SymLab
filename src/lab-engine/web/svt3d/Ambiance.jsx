@@ -10,6 +10,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { alea, fbm2 } from './bruit';
+import { rythme, useCommandes } from './commandes';
 import { bois, fondLaboratoire, fondSalle, fondSavane, repeter, sol } from './textures';
 
 // ——— Temps, vent, qualité ———————————————————————————————————————————————————————————————
@@ -295,7 +296,9 @@ export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lam
  * douceur vers un point choisi (viser). L'élève peut toujours tourner autour librement.
  * `cadrage(aspect)` renvoie { position, cible }.
  */
-export function Pilote({ api, cadrage, vise = null, distanceVise = 3 }) {
+/** Largeur (px) de la colonne « matériel » posée à gauche de la scène sur ordinateur. */
+const COLONNE = 142;
+export function Pilote({ api, cadrage, vise = null, distanceVise = 3, colonne = true }) {
   const { camera, controls, size, invalidate } = useThree();
   const vol = useRef(null);
   const premier = useRef(true);
@@ -306,9 +309,16 @@ export function Pilote({ api, cadrage, vise = null, distanceVise = 3 }) {
     },
     [invalidate],
   );
+  const marge = colonne && size.width >= 560 ? COLONNE : 0;
+  // La scène remplit tout le cadre ; son centre est décalé vers la droite de la colonne de matériel.
+  useEffect(() => {
+    if (marge) camera.setViewOffset(size.width, size.height, -marge / 2, 0, size.width, size.height);
+    else camera.clearViewOffset();
+    invalidate();
+  }, [camera, marge, size.width, size.height, invalidate]);
   const recentrer = useCallback(
     (direct = false) => {
-      const { position, cible } = cadrage(size.width / Math.max(1, size.height));
+      const { position, cible } = cadrage((size.width - marge) / Math.max(1, size.height));
       if (direct && controls) {
         camera.position.set(...position);
         controls.target.set(...cible);
@@ -317,7 +327,7 @@ export function Pilote({ api, cadrage, vise = null, distanceVise = 3 }) {
         invalidate();
       } else voler(position, cible);
     },
-    [cadrage, size.width, size.height, camera, controls, voler, invalidate],
+    [cadrage, marge, size.width, size.height, camera, controls, voler, invalidate],
   );
   useEffect(() => {
     if (!controls) return;
@@ -402,6 +412,7 @@ export function Etiquette({ position, children, variante = '', visible = true })
  */
 export function Interactif({ children, onSelect, nom, rayon = 0.5, actif = false, position, rotation, hauteurNom = 0.6, halo = true, desactive = false, surligne = null, ...props }) {
   const [survol, setSurvol] = useState(false);
+  const legendes = useCommandes((s) => s.legendes);
   useCursor(survol && !desactive);
   return (
     <group
@@ -421,8 +432,8 @@ export function Interactif({ children, onSelect, nom, rayon = 0.5, actif = false
       {children}
       {halo && (survol || actif) && !desactive && <Halo rayon={rayon} actif={actif} />}
       {surligne && !actif && <Halo rayon={rayon * 1.08} couleur={surligne} actif />}
-      {survol && nom && !actif && (
-        <Html position={[0, hauteurNom, 0]} center zIndexRange={[30, 0]} className="sv-etiquette sv-etiquette--survol">
+      {nom && (legendes || (survol && !actif)) && (
+        <Html position={[0, hauteurNom, 0]} center zIndexRange={[30, 0]} className={`sv-etiquette sv-etiquette--survol${legendes ? ' sv-etiquette--legende' : ''}`}>
           {nom}
         </Html>
       )}
@@ -468,7 +479,7 @@ export function Particules({ nombre = 100, init, maj, taille = 0.05, couleur = '
   const geo = useRef();
   useFrame((_, dt) => {
     if (!geo.current) return;
-    const d = Math.min(dt, 0.05);
+    const d = Math.min(dt, 0.05) * rythme();
     etat.ps.forEach((p, k) => {
       if (actif && anime && !maj(p, d, r)) init(p.i, p, r, false);
       etat.pos[k * 3] = p.x;
@@ -492,7 +503,7 @@ export function Particules({ nombre = 100, init, maj, taille = 0.05, couleur = '
 function Horloge() {
   const { anime } = useAmbiance();
   useFrame((_, dt) => {
-    if (anime) TEMPS.value += Math.min(dt, 0.1);
+    if (anime) TEMPS.value += Math.min(dt, 0.1) * rythme();
   });
   return null;
 }
@@ -503,7 +514,7 @@ function Horloge() {
  * - `controles` : limites de la caméra ;
  * - `anime` : scène vivante (animaux, vent, eau) — false pour une scène immobile.
  */
-export function SceneSVT({ children, api, cadrage, label, anime = true, fov = 38, controles = {}, exposition = 1, distanceVise }) {
+export function SceneSVT({ children, api, cadrage, label, anime = true, fov = 38, controles = {}, exposition = 1, distanceVise, colonne = true }) {
   const reduit = useMoinsDeMouvement();
   const [qualite, setQualite] = useState(qualiteDepart);
   const [visible, setVisible] = useState(true);
@@ -542,7 +553,7 @@ export function SceneSVT({ children, api, cadrage, label, anime = true, fov = 38
           <Horloge />
           {children}
           <OrbitControls makeDefault enableDamping dampingFactor={0.12} minDistance={controles.min ?? 1.5} maxDistance={controles.max ?? 40} maxPolarAngle={controles.polaire ?? 1.42} minPolarAngle={controles.polaireMin ?? 0.05} enablePan={controles.pan ?? true} />
-          {cadrage && <Pilote api={api} cadrage={cadrage} distanceVise={distanceVise} />}
+          {cadrage && <Pilote api={api} cadrage={cadrage} distanceVise={distanceVise} colonne={colonne} />}
         </Contexte.Provider>
       </Canvas>
     </div>

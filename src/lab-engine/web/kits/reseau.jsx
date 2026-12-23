@@ -6,7 +6,7 @@
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { useStore } from 'zustand';
-import { Eraser, GitFork, LocateFixed, Network, Pause, Play, Recycle, RotateCcw, Skull, StepForward, ZoomIn, ZoomOut } from 'lucide-react';
+import { Eraser, GitFork, Network, Pause, Play, Recycle, RotateCcw, Skull, StepForward } from 'lucide-react';
 import { moteurReseau } from '@/lab-engine/models/reseau/moteur';
 import {
   EFFECTIF,
@@ -48,7 +48,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const r = useStore(store, (s) => s.montage);
   return (
     <div className="lb-outils am-gestes" role="toolbar" aria-label="Êtres vivants : touche le mangé, puis le mangeur">
@@ -62,18 +62,6 @@ function Outils({ store, actions, api }) {
       <button type="button" className="lb-outil" data-geste="effacer" onClick={() => actions.effacer()}>
         <Eraser size={17} aria-hidden="true" />
         <span>Effacer les flèches</span>
-      </button>
-      <button type="button" className="lb-outil" data-geste="zoom+" onClick={() => api.current?.zoom(0.8)}>
-        <ZoomIn size={17} aria-hidden="true" />
-        <span>Zoomer</span>
-      </button>
-      <button type="button" className="lb-outil" data-geste="zoom-" onClick={() => api.current?.zoom(1.25)}>
-        <ZoomOut size={17} aria-hidden="true" />
-        <span>Dézoomer</span>
-      </button>
-      <button type="button" className="lb-outil" data-geste="recentrer" onClick={() => api.current?.recentrer()}>
-        <LocateFixed size={17} aria-hidden="true" />
-        <span>Recentrer</span>
       </button>
     </div>
   );
@@ -361,6 +349,7 @@ function apresEnregistrement(store) {
 const kitReseau = {
   moteur: moteurReseau,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,

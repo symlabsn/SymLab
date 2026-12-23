@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Html } from '@react-three/drei';
 import { TEMPS, Particules, avecVent, useAmbiance } from './Ambiance';
+import { rythme } from './commandes';
 import { herbes } from './geometrie';
 import { tube } from './faune';
 import { fabriquer, repeter, sol, vaguelettes, ecorce } from './textures';
@@ -404,7 +405,7 @@ export function BergeFleuve({ vitesses, distanceTerre, children }) {
     return Array.from({ length: 9 }, () => [-9 + r() * 18, 2.4 + r() * 3.2, -6 - r() * 10, 1.6 + r() * 2.4]);
   }, []);
   useFrame((_, dt) => {
-    const d = Math.min(dt, 0.05);
+    const d = Math.min(dt, 0.05) * rythme();
     if (anime) {
       distanceTerre.current += (vitesses.terre ?? 0) * d;
       dEau.current += (vitesses.eau ?? 0) * d;

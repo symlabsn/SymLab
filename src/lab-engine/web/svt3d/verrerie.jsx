@@ -8,6 +8,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Particules, useAmbiance } from './Ambiance';
+import { rythme } from './commandes';
 import { revolution } from './geometrie';
 import { metalBrosse, repeter } from './textures';
 
@@ -431,6 +432,6 @@ export function useEcran(dessiner, cle, { largeur = 512, hauteur = 300 } = {}) {
 export function useRotationLente(ref, vitesse = 0.3) {
   const { anime } = useAmbiance();
   useFrame((_, dt) => {
-    if (anime && ref.current) ref.current.rotation.y += vitesse * Math.min(dt, 0.05);
+    if (anime && ref.current) ref.current.rotation.y += vitesse * Math.min(dt, 0.05) * rythme();
   });
 }

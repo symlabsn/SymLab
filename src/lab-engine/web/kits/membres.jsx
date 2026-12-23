@@ -4,7 +4,7 @@
 // vitesses, tableau d'adaptation.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { Bird, Fish, Gauge, Layers, LocateFixed, PawPrint, RotateCw, Snail, Timer, Users, ZoomIn, ZoomOut } from 'lucide-react';
+import { Bird, Fish, Gauge, Layers, PawPrint, RotateCw, Snail, Timer, Users } from 'lucide-react';
 import { moteurMembres } from '@/lab-engine/models/membres/moteur';
 import * as M from '@/lab-engine/models/membres/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -31,7 +31,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const animal = useStore(store, (s) => s.montage.animal);
   const ralenti = useStore(store, (s) => !!s.extra?.ralenti);
   const comparer = useStore(store, (s) => !!s.extra?.comparer);
@@ -50,10 +50,6 @@ function Outils({ store, actions, api }) {
       {b('ralenti', 'Ralenti', Snail, () => actions.ralenti(), { on: ralenti })}
       {b('comparer', 'Les trois', Users, () => actions.comparer(), { on: comparer })}
       {b('tourner', 'Tourner', RotateCw, () => actions.tourner(1))}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.8))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.25))}
-      {b('recentrer', 'Vue d’ensemble', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -311,6 +307,7 @@ function apresEnregistrement(store) {
 const kitMembres = {
   moteur: moteurMembres,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,

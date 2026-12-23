@@ -3,7 +3,7 @@
 // coloration, comptages, oculaire ; maquettes de cellules à annoter ; division étape par étape.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, ChevronsUp, ChevronUp, Droplet, Droplets, Eye, Layers, LocateFixed, MoveHorizontal, Play, Square, ZoomIn, ZoomOut } from 'lucide-react';
+import { Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, ChevronsUp, ChevronUp, Droplet, Droplets, Eye, Layers, MoveHorizontal, Play, Square, ZoomIn } from 'lucide-react';
 import { moteurCellules } from '@/lab-engine/models/cellules/moteur';
 import * as C from '@/lab-engine/models/cellules/modele';
 import { equipement } from '@/lab-engine/equipement/catalogue';
@@ -29,7 +29,7 @@ function Materiel({ store, actions }) {
   );
 }
 
-function Outils({ store, actions, api }) {
+function Outils({ store, actions }) {
   const grand = useStore(store, (s) => !!s.extra?.oculaire);
   const lecture = useStore(store, (s) => !!s.extra?.lecture);
   const b = (id, label, Icon, onClick, on = false) => (
@@ -53,10 +53,6 @@ function Outils({ store, actions, api }) {
       {b('etape-moins', 'Étape précédente', ChevronLeft, () => actions.etape(-1))}
       {b('etape-plus', 'Étape suivante', ChevronRight, () => actions.etape(1))}
       {b('lire', lecture ? 'Arrêter' : 'Lire la division', lecture ? Square : Play, () => actions.lire(), lecture)}
-      <span className="am-separateur" aria-hidden="true" />
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.82))}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.2))}
-      {b('recentrer', 'Vue d’ensemble', LocateFixed, () => api.current?.recentrer())}
     </div>
   );
 }
@@ -269,6 +265,7 @@ function apresEnregistrement(store) {
 const kitCellules = {
   moteur: moteurCellules,
   Vue3D: Scene3D,
+  commandes: true,
   Vue2D,
   creerInteractions,
   Boite: Materiel,
