@@ -582,10 +582,13 @@ export const EQUIPEMENTS: Equipement[] = [
   // ------------------------------------------------------------------ SVT : germination (6e, L8)
   ...(
     [
-      ['boites-petri', 'Boîtes de Petri et coton', 'Boîtes', 'Boîtes rondes transparentes garnies de coton.', 'Faire germer des graines dans des conditions contrôlées.', 'Coton sec, humide, ou graines noyées.', ['Une étiquette par boîte : nom et conditions.']],
+      ['boites-petri', 'Boîtes de Petri et coton', 'Boîtes', 'Boîtes rondes transparentes garnies de coton.', 'Faire germer des graines dans des conditions contrôlées.', 'Coton sec, humide, ou graines noyées ; un carton opaque cache la lumière.', ['Une étiquette par boîte : nom et conditions.']],
       ['graines-niebe', 'Graines de niébé', 'Graines', 'Graines de niébé, vivantes ou bouillies (tuées).', 'Observer la germination.', 'Dix graines par boîte.', ['Répartis les graines sans qu’elles se touchent.']],
-      ['refrigerateur', 'Réfrigérateur', 'Frigo', 'Enceinte froide, environ 5 °C.', 'Tester l’effet d’une température basse.', 'Il est sombre quand la porte est fermée : pense-y en interprétant.', ['Place la boîte et note la date.']],
+      ['refrigerateur', 'Réfrigérateur', 'Frigo', 'Petite enceinte froide à porte vitrée, éclairée, environ 5 °C.', 'Tester l’effet d’une température basse.', 'Un réfrigérateur de cuisine est sombre quand il est fermé : la lumière change aussi. Celui-ci est vitré et éclairé, seule la température change.', ['Place la boîte et note la date.']],
       ['scalpel', 'Scalpel', 'Scalpel', 'Petit couteau à lame très fine.', 'Ouvrir une graine gonflée en deux.', 'Manipulé par l’adulte en 6e.', ['Coupe sur une planche, lame vers le bas.']],
+      ['bacs-vitres', 'Bacs à vitre', 'Bacs vitrés', 'Trois bacs en bois remplis de terre, avec une face en verre et des règles graduées.', 'Faire pousser une plante et voir ses racines derrière la vitre.', 'Croissance simulée jusqu’au 70e jour ; hauteurs et longueurs en centimètres.', ['Plante contre la vitre.', 'Ne change qu’une condition d’un bac à l’autre.']],
+      ['bouture-manioc', 'Bouture de manioc', 'Bouture', 'Morceau de tige de manioc de 20 cm, avec ses nœuds et ses bourgeons.', 'Obtenir une nouvelle plante sans graine : c’est la multiplication végétative.', 'Les tubercules, qui demandent plusieurs mois, ne sont pas simulés.', ['Enterre la moitié de la tige, bourgeons vers le haut.']],
+      ['carnet-observation', 'Carnet d’observation', 'Carnet', 'Carnet où l’on note le jour, le stade, la hauteur, les feuilles et les racines.', 'Garder la trace des observations et comparer les bacs.', 'Une page par jour noté.', ['Note souvent au début : les changements sont rapides.']],
     ] as [string, string, string, string, string, string, string[]][]
   ).map(([id, nom, nomCourt, description, fonction, limites, utilisation]) => ({
     id,

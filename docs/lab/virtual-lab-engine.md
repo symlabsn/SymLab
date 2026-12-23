@@ -40,7 +40,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `membres-deplacement-6e` | 6e | SVT L6 Déplacement chez les animaux | membres-animaux 2.0.0 (cheval, pigeon, tilapia) | brouillon |
 | `anatomie-animale-6e` | 6e | SVT L6 Déplacement chez les animaux | anatomie-animale 1.0.0 (cheval, poule, pigeon, tilapia, grenouille) | brouillon |
 | `cellules-microscope-6e` | 6e | SVT L7 Cellule et division cellulaire | microscope-optique 1.0.0 | brouillon |
-| `germination-6e` | 6e | SVT L8 Comment obtenir une nouvelle plante | germination 1.0.0 | brouillon |
+| `germination-6e` | 6e | SVT L8 Comment obtenir une nouvelle plante | germination 2.0.0 | brouillon |
 | `paludisme-quartier-6e` | 6e | SVT L9 Le paludisme | quartier-sante 1.0.0 | brouillon |
 | `ascaridiase-quartier-6e` | 6e | SVT L10 L’ascaridiase | quartier-sante 1.0.0 | brouillon |
 | `cholera-quartier-6e` | 6e | SVT L11 Le choléra | quartier-sante 1.0.0 | brouillon |

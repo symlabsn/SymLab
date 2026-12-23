@@ -344,9 +344,10 @@ export function Pilote({ api, cadrage, vise = null, distanceVise = 3, colonne = 
         voler(t.clone().add(d.setLength(l)).toArray(), t.toArray());
       },
       recentrer: () => recentrer(false),
-      viser: (p, distance = distanceVise) => {
+      // `depuis` impose l'angle de vue (vecteur du point visé vers la caméra) ; sinon l'angle est gardé.
+      viser: (p, distance = distanceVise, depuis = null) => {
         const t = controls?.target ?? new THREE.Vector3();
-        const dir = camera.position.clone().sub(t).normalize();
+        const dir = depuis ? new THREE.Vector3(...depuis).normalize() : camera.position.clone().sub(t).normalize();
         if (dir.y < 0.35) dir.y = 0.35;
         dir.normalize();
         const c = new THREE.Vector3(...p);

@@ -172,3 +172,17 @@ de SVT :
 - Masse des animaux, durée de vie du cheval et du pigeon : ordres de grandeur, sans source unique.
 - Rôle des organes, os et muscles (fiches) : connaissances courantes d'anatomie, sans source unique,
   **à relire en priorité**.
+
+## 2026-12-23 — Jardin expérimental (L8) : calendrier du niébé et du manioc (recherche web, à vérifier)
+Valeurs utilisées par le modèle `germination` 2.0.0, toutes **à faire vérifier** par un professeur de SVT :
+- Niébé, variété Mélakh : port semi-érigé, floraison vers 45 jours, cycle de 52 à 61 jours (catalogue
+  CEDEAO 2017, cité dans https://hal.inrae.fr/hal-05071408) → fleurs au jour 45, gousses à partir du
+  jour 48 ; variété Yacine, maturité vers 62 jours (« Registration of 'Yacine' Cowpea ») → gousses
+  mûres vers le jour 62.
+- Manioc : racines et pousses entre 5 et 15 jours après la plantation, feuilles et racines de 18 à
+  40 jours (Saleh et al. 2016, cité dans la revue Bioeduscience, journal.uhamka.ac.id) → racines dès le
+  jour 5, bourgeons ouverts dès le jour 8, premières feuilles au jour 12. Boutures de 20 cm.
+  Ces deux sources ont été lues dans les résultats de recherche, pas en texte intégral.
+- **Hypothèses de l'atelier, sans source** : hauteurs, nombre de feuilles, longueur des racines, effet
+  du sable (0,55), du compost (1,2) et de l'ombre (0,6) sur la croissance, durée de survie sur les
+  réserves à l'obscurité (niébé 20 jours, bouture 38 jours), dix graines par gousse.
