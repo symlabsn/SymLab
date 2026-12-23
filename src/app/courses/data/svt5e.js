@@ -314,7 +314,7 @@ Sols sableux (légers mais gardent mal l'eau), sols argileux (lourds), sols humi
             part: 'Partie 2 : Sciences de la Terre',
             title: '10. Genèse et évolution des sols',
             image: '/images/courses/svt5/svt5_ch10_soil_evolution.png',
-            simulation: { id: 'SoilScience', title: 'Formation des Sols' },
+            simulation: { id: 'SoilFormation', title: 'Formation des Sols' },
             story: "Fabriquer 1 cm de sol prend des siècles ! C'est une lente collaboration entre la pluie qui casse la roche et les plantes qui meurent pour faire du terreau. Le sol est une ressource très lente à renouveler.",
             content: `
 ### 1. Les étapes de formation
@@ -380,7 +380,7 @@ Avec le temps et le poids des couches au-dessus, le sable mou se transforme en p
             part: 'Partie 2 : Sciences de la Terre',
             title: '12. Gestion des roches sédimentaires',
             image: '/images/courses/svt5/svt5_ch12_rock_management.png',
-            simulation: { id: 'SedimentaryRocks', title: 'Gestion des Ressources Géologiques' },
+            simulation: { id: 'RockManagement', title: 'Gestion des Ressources Géologiques' },
             story: "Regardez autour de vous. Les murs de l'école (ciment), les vitres (sable), le plâtre (gypse)... Notre monde moderne est construit avec des roches sédimentaires. Ce sont des trésors géologiques.",
             content: `
 ### 1. Utilité

@@ -59,7 +59,7 @@ export const lienTP = (t) =>
  * Classes du collège dont tous les chapitres ont leur page et leur atelier du nouveau laboratoire :
  * l'ancien module « cours » n'y est plus utilisé (demande du 10 décembre 2026).
  */
-export const NIVEAUX_COMPLETS = ['6e'];
+export const NIVEAUX_COMPLETS = ['6e', '5e'];
 const MATIERE_V2 = { ma: 'mathematiques', pc: 'physique-chimie', svt: 'svt' };
 /** Liste des chapitres (nouvelle bibliothèque) d'une classe et d'une matière. */
 export const lienChapitres = (classe, matiere) => `/bibliotheque/${classe}/${MATIERE_V2[matiere] || matiere}`;
