@@ -1285,8 +1285,17 @@
 .fg-icone--thermometre-froid { background: radial-gradient(circle at 50% 82%, #d8262a 0 5px, transparent 6px), linear-gradient(#d8262a, #d8262a) 50% 60% / 4px 40% no-repeat, linear-gradient(90deg, transparent 38%, #8fa3bd 38% 41%, #fff 41% 59%, #8fa3bd 59% 62%, transparent 62%), #dcecf8; }
 .sr-saut { flex-wrap: wrap; }
 /* Du tableau au graphique (maths 5e, A6) */
-.gq-icone--plaque-carree { background: linear-gradient(#f6c75a, #f6c75a) left bottom / 60% 60% no-repeat, repeating-linear-gradient(0deg, #fbfdff 0 5px, #c7d3e3 5px 6px); }
-.gq-icone--repere-gradue { background: linear-gradient(#0a2257, #0a2257) left / 2px 100% no-repeat, linear-gradient(#0a2257, #0a2257) bottom / 100% 2px no-repeat, radial-gradient(circle at 40% 60%, #1553c1 0 3px, transparent 4px), radial-gradient(circle at 70% 25%, #1553c1 0 3px, transparent 4px), #f7f9fc; }
+.gq-plat { width: 100%; height: 100%; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 6px; padding: 6px; box-sizing: border-box; }
+.gq-plat svg { min-height: 0; min-width: 0; width: 100%; height: 100%; }
+@media (min-width: 1024px) { .gq-plat { padding: 92px 62px 62px 146px; } }
+.gq-saisie { border-collapse: collapse; width: 100%; max-width: 320px; }
+.gq-saisie th, .gq-saisie td { border: 1px solid #c8d4e6; padding: 0; width: 50%; }
+.gq-saisie input { width: 100%; box-sizing: border-box; border: 0; padding: 7px 8px; font: inherit; text-align: center; background: transparent; }
+.gq-saisie th input { font-weight: 700; background: #eef3fb; }
+.fg-icone--robinet-recipients { background: linear-gradient(#aeb6bd, #aeb6bd) 50% 12% / 6px 26% no-repeat, linear-gradient(transparent 40%, #3aa6da 40%) 50% 90% / 60% 46% no-repeat, linear-gradient(#0a2257, #0a2257) 50% 92% / 68% 50% no-repeat, #e6dcc6; }
+.fg-icone--feuille-valeurs { background: linear-gradient(90deg, transparent 48%, #7f98b6 48% 52%, transparent 52%), repeating-linear-gradient(0deg, #fffdf2 0 6px, #7f98b6 6px 7px); }
+.fg-icone--plaque-carree { background: linear-gradient(#f6c75a, #f6c75a) left bottom / 60% 60% no-repeat, repeating-linear-gradient(0deg, #fbfdff 0 5px, #c7d3e3 5px 6px); }
+.fg-icone--repere-gradue { background: linear-gradient(#0a2257, #0a2257) left / 2px 100% no-repeat, linear-gradient(#0a2257, #0a2257) bottom / 100% 2px no-repeat, radial-gradient(circle at 40% 60%, #1553c1 0 3px, transparent 4px), radial-gradient(circle at 70% 25%, #1553c1 0 3px, transparent 4px), #f7f9fc; }
 .fg-icone--jetons { background: radial-gradient(circle at 30% 32%, #f39a1f 0 5px, transparent 5.6px), radial-gradient(circle at 70% 32%, #f39a1f 0 5px, transparent 5.6px), radial-gradient(circle at 30% 72%, #f39a1f 0 5px, transparent 5.6px), radial-gradient(circle at 70% 72%, #f39a1f 0 5px, transparent 5.6px), #e9d9ae; }
 .fg-icone--grille-nombres { background: conic-gradient(#d9b27a 0 25%, #1553c1 0 50%, #d9b27a 0 75%, #f0a020 0) 0 0 / 12px 12px; }
 .fg-icone--arbre-facteurs { background: radial-gradient(circle at 50% 22%, #f7f0dc 0 4px, transparent 4.5px), radial-gradient(circle at 26% 74%, #2fa84f 0 4px, transparent 4.5px), radial-gradient(circle at 74% 74%, #f6c75a 0 4px, transparent 4.5px), #1d4234; }
