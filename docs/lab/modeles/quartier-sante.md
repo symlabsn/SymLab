@@ -1,16 +1,18 @@
-# Modèle « quartier et santé » (`quartier-sante` v1.0.0)
+# Modèle « quartier et santé » (`quartier-sante` v2.0.0)
 
 Expériences reliées : `paludisme-quartier-6e` (L9), `ascaridiase-quartier-6e` (L10), `cholera-quartier-6e` (L11),
 SVT 6e. Statut : brouillon, **à relire par un professeur de SVT**.
 
 ## État
-Maladie ; mesures de prévention cochées (verrouillées une fois le temps lancé) ; jour ; tirage.
-Quartier fictif : 12 maisons, 60 habitants (sain, malade, guéri).
+Maladie ; mesures de prévention installées **lieu par lieu** (`poses` : rangs des maisons, des gîtes ou du poste
+de santé équipés ; verrouillées une fois le temps lancé) ; jour ; tirage ; chaîne de transmission ; poste
+d'observation. Quartier fictif : 12 maisons de 5 habitants (sain, malade, guéri).
 
 ## Règles (individu par individu, tirage reproductible)
 Les mécanismes suivent le cours ; **tous les nombres sont illustratifs, ce ne sont pas des données de santé**.
 - Paludisme (56 jours) : 4 malades au départ ; incubation 10 jours ; maladie 14 jours (3 avec soins rapides) ;
-  risque quotidien 0,2 × (gîtes/10) × (malades/60), × 0,3 avec moustiquaires ; 10 gîtes, 2 si on supprime les eaux.
+  risque quotidien 0,2 × (gîtes/10) × (malades/60), × 0,3 pour les habitants d'une maison
+  équipée de moustiquaires ; 10 gîtes, dont 8 que l'on peut vider (les deux mares restent).
 - Ascaridiase (84 jours) : 10 porteurs ; chaque porteur dépose des œufs (×0,1 avec latrines) qui deviennent
   infestants 21 jours plus tard et disparaissent de 2 % par jour ; risque 0,0003 × œufs mûrs, ×0,3 (mains),
   ×0,5 (légumes) ; déparasitage : tous les porteurs guéris au jour 28, mais réinfestation possible.
@@ -19,7 +21,25 @@ Les mécanismes suivent le cours ; **tous les nombres sont illustratifs, ce ne s
 - Contrôles (tirage 1, cas au dernier jour) : paludisme sans mesure 51, toutes 4 ; ascaridiase sans mesure 58,
   latrines 21, déparasitage seul 67 ; choléra sans mesure 58, eau traitée 2.
 
+Une mesure installée dans une partie des maisons ne protège que leurs habitants (moustiquaires, mains, légumes,
+eau traitée) ou ne réduit que leurs rejets (latrines). Installée partout, elle redonne les résultats de la v1.
+
+## Chaîne de transmission (`chaine.ts`)
+Cinq étapes en boucle par maladie, quatre barrières, chacune reliée aux étapes qu'elle empêche. « Étape suivante »
+s'arrête dès qu'une barrière coupe l'étape où l'on est ou la suivante. Le cycle est ensuite à remettre dans l'ordre.
+
+## Seau d'eau oublié (`atelier.ts`, L9)
+24 œufs au jour 0, larves à partir du jour 2, nymphes au jour 8, adultes au jour 10 (cycle d'une dizaine de jours,
+comme dans le cours) ; pertes naturelles : 12 adultes. Couvert ou vidé avant le jour 10 : aucun envol. Effectifs
+illustratifs.
+
+## Stations 3D
+- **Quartier** : maisons dont le toit s'ouvre, familles sculptées, point d'eau stagnante à vider, poste de santé,
+  nuit avec moustiques agrandis. Repère orange : malade ; vert : guéri. Les malades sont montrés au repos.
+- **Chaîne** (L9) : personne malade, anophèle agrandi, personne saine ; loupes sur le sang et le foie.
+- **Eau stagnante** (L9) : seau en coupe agrandi 50 fois et anophèle femelle dont on touche les parties.
+
 ## Fichiers
-`src/lab-engine/models/quartier/{modele,moteur}.ts`, `src/lab-engine/experiences/sante-6e.ts`,
+`src/lab-engine/models/quartier/{modele,moteur,chaine,atelier}.ts`, `src/lab-engine/experiences/sante-6e.ts`,
 `src/lab-engine/web/quartier/*`, `src/lab-engine/web/kits/quartier.jsx`.
 Tests : `tests/unit/labo-quartier.test.ts`, `tests/e2e/labo-sante.spec.js`.

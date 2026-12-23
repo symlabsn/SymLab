@@ -22,7 +22,8 @@ export interface MesureQuartier {
   maladie: Maladie;
   jour: number;
   graine: number;
-  mesures: Record<string, boolean>;
+  /** Lieux équipés pour chaque mesure. */
+  poses: Record<string, number[]>;
   malades: number;
   cas: number;
   texte: string;
@@ -38,7 +39,7 @@ export const moteurQuartier: MoteurSimulation<Quartier, ResultatQuartier, Mesure
   id: 'quartier-sante',
   version: VERSION_MODELE_QUARTIER,
   resoudre: (montage) => ({ montage, resultat: resoudreQuartier(montage), evenements: [] }),
-  mesurer: (q, r) => ({ maladie: q.maladie, jour: q.jour, graine: q.graine, mesures: { ...q.mesures }, malades: r.malades, cas: r.cas, texte: `jour ${q.jour}, ${texteMesures(q)} : ${r.malades} ${NOM_MALADES[q.maladie]}, ${r.cas} cas depuis le début` }),
+  mesurer: (q, r) => ({ maladie: q.maladie, jour: q.jour, graine: q.graine, poses: q.poses, malades: r.malades, cas: r.cas, texte: `jour ${q.jour}, ${texteMesures(q)} : ${r.malades} ${NOM_MALADES[q.maladie]}, ${r.cas} cas depuis le début` }),
   echantillon: () => ({}),
   annonce: () => '',
 };

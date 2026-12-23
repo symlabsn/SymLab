@@ -125,7 +125,8 @@ function materiauCiel(soleil, { zenith = '#5f8fcf', horizon = '#e9e2d2', solCoul
 }
 
 /** Éclairage d'ambiance (reflets, lumière diffuse) calculé à partir d'un ciel ou d'une salle. */
-function EnvironnementCalcule({ type, soleil, intensite = 1 }) {
+const NUIT = { zenith: '#0b1630', horizon: '#26365c', solCouleur: '#141a26' };
+function EnvironnementCalcule({ type, soleil, intensite = 1, nuit = false }) {
   const { gl, scene } = useThree();
   const cle = soleil?.join(',');
   useEffect(() => {
@@ -139,7 +140,7 @@ function EnvironnementCalcule({ type, soleil, intensite = 1 }) {
     } else {
       const s = new THREE.Scene();
       const g = new THREE.SphereGeometry(10, 48, 24);
-      const m = materiauCiel(cle.split(',').map(Number), { intensite: 1.15, disque: 60 });
+      const m = materiauCiel(cle.split(',').map(Number), { intensite: 1.15, disque: nuit ? 0 : 60, ...(nuit ? NUIT : {}) });
       s.add(new THREE.Mesh(g, m));
       rt = pmrem.fromScene(s, 0.02);
       jeter = () => {
@@ -155,7 +156,7 @@ function EnvironnementCalcule({ type, soleil, intensite = 1 }) {
       pmrem.dispose();
       jeter();
     };
-  }, [gl, scene, type, cle, intensite]);
+  }, [gl, scene, type, cle, intensite, nuit]);
   return null;
 }
 
@@ -191,10 +192,10 @@ function Soleil({ direction, intensite = 3.2, etendue = 8, cible = [0, 0, 0], co
 
 /**
  * Plein air au Sénégal en saison sèche : ciel légèrement voilé, soleil d'après-midi, sol
- * sableux à perte de vue, silhouettes d'arbres dans la brume.
+ * sableux à perte de vue, silhouettes d'arbres dans la brume. `nuit` : ciel sombre et clair de lune.
  */
-export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol: typeSol = 'sable', horizon = true, brume = [30, 115], solVisible = true, trou = null, cible = [0, 0, 0], intensite = 4.2 }) {
-  const ciel = useMemo(() => materiauCiel(soleil, { disque: 0 }), [soleil]);
+export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol: typeSol = 'sable', horizon = true, brume = [30, 115], solVisible = true, trou = null, cible = [0, 0, 0], intensite = 4.2, nuit = false }) {
+  const ciel = useMemo(() => materiauCiel(soleil, { disque: 0, ...(nuit ? NUIT : {}) }), [soleil, nuit]);
   const solTex = useMemo(() => repeter(sol(typeSol), 0.25), [typeSol]);
   // Grand sol plat (texture d'un carreau tous les 4 m), percé au besoin d'un rectangle centré où
   // la scène pose son propre terrain en relief.
@@ -231,13 +232,13 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
   }, []);
   return (
     <>
-      <EnvironnementCalcule type="ciel" soleil={soleil} intensite={0.5} />
-      <fog attach="fog" args={['#e4dccb', brume[0], brume[1]]} />
+      <EnvironnementCalcule type="ciel" soleil={soleil} intensite={nuit ? 1.5 : 0.5} nuit={nuit} />
+      <fog attach="fog" args={[nuit ? '#1b2847' : '#e4dccb', brume[0], brume[1]]} />
       <mesh material={ciel} renderOrder={-10} frustumCulled={false}>
         <sphereGeometry args={[400, 32, 16]} />
       </mesh>
-      <Soleil direction={soleil} etendue={etendueOmbres} cible={cible} intensite={intensite} />
-      <hemisphereLight args={['#d8e6ff', '#c2a06c', 0.32]} />
+      <Soleil direction={soleil} etendue={etendueOmbres} cible={cible} intensite={nuit ? 1.15 : intensite} couleur={nuit ? '#a9c3ff' : undefined} />
+      <hemisphereLight args={nuit ? ['#7f9ad6', '#3a3f55', 0.55] : ['#d8e6ff', '#c2a06c', 0.32]} />
       {solVisible && (
         <mesh geometry={solGeo} position={[0, trou ? 0 : -0.02, 0]} receiveShadow>
           <meshStandardMaterial {...solTex} normalScale={[0.8, 0.8]} vertexColors />
@@ -246,7 +247,7 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
       {horizon && (
         <mesh position={[0, 5.5, 0]}>
           <cylinderGeometry args={[68, 68, 16, 64, 1, true]} />
-          <meshBasicMaterial map={fond} transparent side={THREE.BackSide} depthWrite={false} fog />
+          <meshBasicMaterial map={fond} transparent side={THREE.BackSide} depthWrite={false} fog color={nuit ? '#2a3a60' : '#ffffff'} />
         </mesh>
       )}
     </>

@@ -162,6 +162,9 @@ la taille des fichiers et quelques repères anatomiques (sabots au sol, garrot d
 | Tisserin gendarme (mâle nuptial, masque noir) | SV6-02 `collection-naturaliste-6e` | ≈ 16 cm | `tisserin.bin` |
 | Roussette paillée (ailes ouvertes) | SV6-02 `collection-naturaliste-6e` | corps ≈ 19 cm, envergure ≈ 74 cm | `roussette.bin` |
 | Têtard | SV6-01 `inventaire-milieu-6e` | ≈ 4,5 cm | `tetard.bin` (7 000 triangles) |
+| Anophèle femelle (palpes longs, ailes tachetées, abdomen levé au repos) | SV6-09 `paludisme-quartier-6e` | modèle × 50 : 1 mm = 5 cm | `moustique.bin` |
+| Larve et nymphe d'anophèle | SV6-09 `paludisme-quartier-6e` | modèle × 50 | `larve.bin`, `nymphe.bin` |
+| Femme, homme, enfant (articulés, vêtements teints dans la scène ; versions `-loin` légères) | SV6-09 à 11 | ≈ 1,65 m, 1,75 m, 1,25 m | `femme.bin`, `homme.bin`, `enfant.bin` |
 
 Simplifications assumées : poil ras rendu par la teinte et un reflet satiné (pas de poils
 individuels) ; plumes de contour rendues par un motif en relief (pas de plumes séparées sur le

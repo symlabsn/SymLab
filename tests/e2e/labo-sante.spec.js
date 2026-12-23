@@ -1,5 +1,5 @@
-// Ateliers « quartier et santé » (SVT 6e, L9 paludisme, L10 ascaridiase, L11 choléra) : sans
-// mesure, une mesure, toutes ; défis ; liens depuis les leçons. Tendances : tests/unit/labo-quartier.test.ts.
+// Ateliers « quartier et santé » (SVT 6e, L9 paludisme, L10 ascaridiase, L11 choléra) : gîte et
+// chaîne de transmission (L9), essais sans mesure, une mesure, toutes ; défis ; liens depuis les leçons. Tendances : tests/unit/labo-quartier.test.ts.
 import { expect, test } from './fixtures';
 
 const onglet = async (page, testInfo, nom) => {
@@ -19,11 +19,43 @@ async function essai(page, testInfo, toutes, cochees, pas) {
   return Number(await page.locator('[data-mesure="cas"] output').textContent());
 }
 
+const geste = (page, id) => page.locator(`[data-geste="${id}"]`).click();
+
 test.use({ reducedMotion: 'reduce' });
 
-test('paludisme : sans mesure, une mesure, toutes', async ({ page }, testInfo) => {
+test('paludisme : vecteur, seau d’eau, chaîne coupée, puis quartier', async ({ page }, testInfo) => {
+  test.slow();
   await ouvrir(page, 'paludisme-quartier-6e');
-  for (const m of ['quartier', 'moustiquaire', 'gite-larvaire', 'microscope']) await page.locator(`[data-materiel="${m}"]`).click();
+  for (const m of ['quartier', 'moustiquaire', 'gite-larvaire', 'anophele-geant', 'loupe-sang']) await page.locator(`[data-materiel="${m}"]`).click();
+  // Les stations 3D viennent d'être ouvertes ; la suite se fait en 2D (mêmes résultats, plus rapide).
+  await page.getByRole('button', { name: /2D/ }).first().click();
+  // Observation de près : anophèle, puis seau laissé ouvert et seau vidé à temps.
+  await geste(page, 'station-atelier');
+  await onglet(page, testInfo, 'Réglages');
+  for (const p of ['trompe', 'palpes', 'ailes', 'pattes', 'abdomen']) await page.locator(`[data-partie="${p}"]`).click();
+  for (let i = 0; i < 10; i++) await geste(page, 'gite-jour');
+  await onglet(page, testInfo, 'Mesures');
+  await expect(page.locator('[data-mesure="gite-adulte"] output')).toHaveText('12');
+  await geste(page, 'gite-recommencer');
+  for (let i = 0; i < 7; i++) await geste(page, 'gite-jour');
+  await geste(page, 'gite-vider');
+  for (let i = 0; i < 3; i++) await geste(page, 'gite-jour');
+  await expect(page.locator('[data-mesure="gite-adulte"] output')).toHaveText('0');
+  // Chaîne suivie, remise dans l'ordre, puis coupée par trois barrières.
+  await geste(page, 'station-chaine');
+  for (let i = 0; i < 4; i++) await geste(page, 'etape');
+  await onglet(page, testInfo, 'Réglages');
+  for (const c of ['malade', 'pique-malade', 'moustique', 'pique-sain', 'foie']) await page.locator(`[data-carte="${c}"]`).click();
+  await expect(page.locator('.qs-cartes')).toHaveAttribute('data-ordre', '5');
+  for (const b of ['moustiquaire', 'eaux', 'soin']) {
+    await geste(page, `barriere-${b}`);
+    for (let i = 0; i < 4; i++) await geste(page, 'etape');
+    await geste(page, `barriere-${b}`);
+  }
+  await onglet(page, testInfo, 'Mesures');
+  await expect(page.locator('[data-mesure="barrieres"] output')).toHaveText('3/4');
+  // Quartier : essais comparés.
+  await geste(page, 'station-quartier');
   const ids = ['moustiquaires', 'eaux', 'soins'];
   const sans = await essai(page, testInfo, ids, [], 8);
   const moust = await essai(page, testInfo, ids, ['moustiquaires'], 8);
@@ -32,7 +64,19 @@ test('paludisme : sans mesure, une mesure, toutes', async ({ page }, testInfo) =
   expect(moust).toBeLessThan(sans);
   expect(tout).toBeLessThan(10);
   await onglet(page, testInfo, 'Guide');
-  await expect(page.locator('.lb-progression')).toContainText('4 étape(s) sur 4');
+  await expect(page.locator('.lb-progression')).toContainText('8 étape(s) sur 8');
+});
+
+test('paludisme en 2D : une moustiquaire posée maison par maison, boucle de transmission', async ({ page }, testInfo) => {
+  await ouvrir(page, 'paludisme-quartier-6e');
+  await page.getByRole('button', { name: /2D/ }).first().click();
+  await onglet(page, testInfo, 'Réglages');
+  await page.locator('[data-reglage="poser-moustiquaires"]').click();
+  for (const m of [0, 5]) await page.locator(`[data-maison="${m}"]`).click();
+  await expect(page.locator('[data-poses="moustiquaires"]')).toHaveText('2 maisons sur 12');
+  await geste(page, 'station-chaine');
+  await geste(page, 'etape');
+  await expect(page.getByRole('img', { name: /Chaîne de transmission, étape 2/ })).toBeVisible();
 });
 
 test('ascaridiase : soigner ne suffit pas (défi)', async ({ page }, testInfo) => {

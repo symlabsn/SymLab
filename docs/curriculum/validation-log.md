@@ -186,3 +186,13 @@ Valeurs utilisées par le modèle `germination` 2.0.0, toutes **à faire vérifi
 - **Hypothèses de l'atelier, sans source** : hauteurs, nombre de feuilles, longueur des racines, effet
   du sable (0,55), du compost (1,2) et de l'ombre (0,6) sur la croissance, durée de survie sur les
   réserves à l'obscurité (niébé 20 jours, bouture 38 jours), dix graines par gousse.
+
+## 2026-12-23 — Quartier et paludisme (L9) : chaîne, seau d'eau et anophèle (à vérifier)
+- Durées de la chaîne (une à deux semaines dans le moustique, une à deux semaines d'incubation) et cycle du
+  moustique d'une dizaine de jours : reprises de la leçon L9 du site. Elles varient avec la chaleur et l'espèce.
+- Répartition des dix jours (œufs 0 à 2, larves 2 à 8, nymphes 8 à 10), 24 œufs et 12 adultes :
+  **hypothèses de l'atelier, sans source**.
+- Anatomie de l'anophèle (palpes aussi longs que la trompe chez la femelle, ailes tachetées, abdomen levé au
+  repos, larves parallèles à la surface, œufs à flotteurs pondus un par un) : connaissances courantes,
+  **à relire** par un professeur de SVT.
+- Effets des mesures et nombres de cas : illustratifs, inchangés depuis la version 1.

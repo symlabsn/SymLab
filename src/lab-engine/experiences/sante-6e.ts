@@ -5,24 +5,29 @@
  * Contenu original SymLab, à relire par un professeur de SVT.
  */
 import type { DefinitionExperience, EtatSession } from '../core/session';
-import { DUREE, MESURES, NOM_MALADES, quartierDepart, texteMesures, type Maladie, type Quartier } from '../models/quartier/modele';
+import { complete, DUREE, MESURES, NOM_MALADES, quartierDepart, texteMesures, type Maladie, type Quartier } from '../models/quartier/modele';
+import type { Gite } from '../models/quartier/atelier';
 import type { MesureQuartier, ResultatQuartier } from '../models/quartier/moteur';
 
 type Etat = EtatSession<Quartier, ResultatQuartier, MesureQuartier>;
 type Def = DefinitionExperience<Quartier, ResultatQuartier, MesureQuartier>;
 const toutes = (s: Etat) => s.mesures.map((m) => m.donnees).filter((d): d is MesureQuartier => !!d);
-const actives = (d: MesureQuartier) => Object.keys(d.mesures).filter((k) => d.mesures[k]);
+/** Mesures installées quelque part ; `completes` : partout. */
+const actives = (d: MesureQuartier) => Object.keys(d.poses).filter((k) => d.poses[k].length);
+const completes = (d: MesureQuartier) => actives(d).filter((k) => complete(d, k));
+const gite = (s: Etat) => s.montage.atelier as Gite;
 const nom = (mal: Maladie, id: string) => MESURES[mal].find((x) => x.id === id)?.nom.toLowerCase() ?? id;
 
-function commun(mal: Maladie, materiel: Def['materiel']): Pick<Def, 'version' | 'statut' | 'revues' | 'moteur' | 'modele' | 'discipline' | 'disciplineLabel' | 'classe' | 'modes' | 'protocole' | 'analyse' | 'montageInitial' | 'boite' | 'materiel'> {
+/** `avant` : étapes d'observation propres à la maladie, placées avant les essais dans le quartier. */
+function commun(mal: Maladie, materiel: Def['materiel'], avant: Def['protocole'] = []): Pick<Def, 'version' | 'statut' | 'revues' | 'moteur' | 'modele' | 'discipline' | 'disciplineLabel' | 'classe' | 'modes' | 'protocole' | 'analyse' | 'montageInitial' | 'boite' | 'materiel'> {
   const D = DUREE[mal];
   const ids = MESURES[mal].map((x) => x.id);
   return {
-    version: '1.0.0',
+    version: '2.0.0',
     statut: 'a-verifier-scientifiquement',
     revues: { calculs: null, consignes: null, animations: null, pedagogie: null },
     moteur: 'quartier-sante',
-    modele: { id: 'quartier-sante', version: '1.0.0', documentation: 'docs/lab/modeles/quartier-sante.md' },
+    modele: { id: 'quartier-sante', version: '2.0.0', documentation: 'docs/lab/modeles/quartier-sante.md' },
     discipline: 'svt',
     disciplineLabel: 'SVT',
     classe: '6e',
@@ -30,15 +35,16 @@ function commun(mal: Maladie, materiel: Def['materiel']): Pick<Def, 'version' | 
     materiel,
     protocole: [
       { id: 'materiel', titre: 'Découvre le quartier', consigne: 'Touche chaque élément de la boîte à matériel et lis sa fiche.', aide: 'Dans la boîte à matériel.', fait: (s) => materiel.every((m) => s.vus.includes(m.equipement)) },
-      { id: 'sans', titre: 'Sans prévention', consigne: `Sans aucune mesure, fais passer le temps jusqu’au jour ${D} et enregistre.`, aide: 'Regarde la courbe des malades dans la vue 2D.', fait: (s) => toutes(s).some((d) => d.jour >= D && actives(d).length === 0) },
-      { id: 'une', titre: 'Une mesure à la fois', consigne: `Recommence avec une seule mesure ; essaie-en au moins deux différentes, en enregistrant au jour ${D}.`, aide: 'Une seule case cochée par essai, pour savoir ce qui agit.', fait: (s) => new Set(toutes(s).filter((d) => d.jour >= D && actives(d).length === 1).map((d) => actives(d)[0])).size >= 2 },
-      { id: 'toutes', titre: 'Toutes les mesures', consigne: `Coche toutes les mesures, va au jour ${D} et enregistre.`, aide: 'Compare le nombre de cas avec ton premier essai.', fait: (s) => toutes(s).some((d) => d.jour >= D && ids.every((i) => d.mesures[i])) },
+      ...avant,
+      { id: 'sans', titre: 'Sans prévention', consigne: `Reviens au quartier. Sans aucune mesure, fais passer le temps jusqu’au jour ${D} et enregistre.`, aide: 'Regarde la courbe des malades dans la vue 2D.', fait: (s) => toutes(s).some((d) => d.jour >= D && actives(d).length === 0) },
+      { id: 'une', titre: 'Une mesure à la fois', consigne: `Recommence avec une seule mesure ; essaie-en au moins deux différentes, en enregistrant au jour ${D}.`, aide: 'Une seule case cochée par essai, installée partout, pour savoir ce qui agit.', fait: (s) => new Set(toutes(s).filter((d) => d.jour >= D && actives(d).length === 1 && completes(d).length === 1).map((d) => actives(d)[0])).size >= 2 },
+      { id: 'toutes', titre: 'Toutes les mesures', consigne: `Coche toutes les mesures, va au jour ${D} et enregistre.`, aide: 'Compare le nombre de cas avec ton premier essai.', fait: (s) => toutes(s).some((d) => d.jour >= D && ids.every((i) => complete(d, i))) },
     ],
     analyse: (s) => {
       const ms = toutes(s);
       const series = new Map<string, { nom: string; points: { x: number; y: number }[] }>();
       for (const d of ms) {
-        const k = `${d.graine}|${actives(d).join('+')}`;
+        const k = `${d.graine}|${texteMesures(d)}`;
         if (!series.has(k)) series.set(k, { nom: texteMesures(d), points: [] });
         const sr = series.get(k)!;
         if (!sr.points.some((p) => p.x === d.jour)) sr.points.push({ x: d.jour, y: d.cas });
@@ -71,22 +77,30 @@ export const paludisme6e: Def = {
     { equipement: 'quartier', quantite: 1, role: 'Quartier fictif de 60 habitants.' },
     { equipement: 'moustiquaire', quantite: 12, role: 'Moustiquaires imprégnées d’insecticide.' },
     { equipement: 'gite-larvaire', quantite: 10, role: 'Eaux stagnantes où vivent œufs, larves et nymphes.' },
-    { equipement: 'microscope', quantite: 1, role: 'Observer le plasmodium dans une goutte de sang (schéma).' },
+    { equipement: 'anophele-geant', quantite: 1, role: 'Reconnaître l’anophèle femelle et ses organes.' },
+    { equipement: 'loupe-sang', quantite: 1, role: 'Voir les plasmodiums dans le sang, le moustique et le foie.' },
+  ], [
+    { id: 'vecteur', titre: 'Reconnais le vecteur', consigne: 'Va à « Eau stagnante » et touche au moins cinq parties de l’anophèle femelle.', aide: 'Touche la trompe, les palpes, les ailes… ou choisis-les dans « Réglages ».', fait: (s) => gite(s).parties.length >= 5 },
+    { id: 'gite', titre: 'De l’œuf au moustique', consigne: 'Laisse le seau ouvert jusqu’à l’envol des adultes, puis recommence en le couvrant ou en le vidant avant le jour 10.', aide: 'Dans « Eau stagnante » : + 1 jour, Couvrir, Vider.', fait: (s) => gite(s).acquis.includes('libre') && gite(s).acquis.includes('agi') },
+    { id: 'chaine', titre: 'Suis la chaîne', consigne: 'Va à « Chaîne », suis les cinq étapes, puis remets le cycle dans l’ordre.', aide: '« Étape suivante » dans la barre d’outils ; les cartes sont dans « Réglages ».', fait: (s) => s.montage.chaine.vues.length === 5 && s.montage.chaine.ordre === 5 },
+    { id: 'couper', titre: 'Coupe la chaîne', consigne: 'Pose une barrière à la fois et avance : trouve où elle arrête la chaîne. Essaie au moins trois barrières.', aide: 'Retire la barrière avant d’en essayer une autre.', fait: (s) => s.montage.chaine.arrets.length >= 3 },
   ]),
   id: 'paludisme-quartier-6e',
   chapitre: 'svt-6e:L9',
   chapitreTitre: 'L9 · Le paludisme',
   chapitreUrl: '/bibliotheque/6e/svt/l9-le-paludisme',
   titre: 'Protéger un quartier du paludisme',
-  dureeMinutes: 35,
+  dureeMinutes: 50,
   problematique: 'Quelles mesures réduisent le nombre de malades du paludisme dans un quartier ?',
-  objectifs: ['Relier la transmission (plasmodium, anophèle) aux moyens de prévention.', 'Comparer des essais qui ne diffèrent que par une mesure.', 'Lire une courbe d’évolution du nombre de cas.'],
+  objectifs: ['Reconnaître l’anophèle femelle et les stades de son développement dans l’eau.', 'Relier la transmission (plasmodium, anophèle) aux moyens de prévention.', 'Comparer des essais qui ne diffèrent que par une mesure.', 'Lire une courbe d’évolution du nombre de cas.'],
   competences: ['Formuler une hypothèse', 'Comparer', 'Lire un graphique', 'Argumenter'],
   prerequis: ['Cycle du moustique (cours L9)'],
   securite: ['Toute fièvre doit faire consulter rapidement un agent de santé : on ne se soigne pas seul.'],
   hypothese: { question: 'La mesure la plus efficace sera…', propositions: ['dormir sous une moustiquaire imprégnée', 'supprimer les eaux stagnantes', 'se soigner vite', 'aucune : il faut les combiner'] },
   questions: [
     { id: 'vecteur', question: 'Quel est le vecteur du paludisme ?', type: 'choix', options: ['la mouche', 'l’anophèle femelle', 'le plasmodium'], correct: 1, explication: 'Le moustique transporte le plasmodium, l’agent pathogène.' },
+    { id: 'delai', question: 'On vide le seau une fois par semaine. Pourquoi est-ce suffisant ?', type: 'choix', options: ['les adultes ne sortent de l’eau qu’après une dizaine de jours', 'les moustiques ne pondent qu’une fois par semaine', 'les larves ne vivent que deux jours'], correct: 0, explication: 'Vidé chaque semaine, le seau ne laisse jamais le temps aux larves de devenir des adultes.' },
+    { id: 'soigner', question: 'Pourquoi soigner un malade protège-t-il aussi ses voisins ?', type: 'choix', options: ['le moustique ne trouve plus de plasmodium dans son sang', 'le médicament tue les moustiques du quartier'], correct: 0, explication: 'Sans plasmodium dans le sang, la piqûre d’un moustique ne transmet plus rien.' },
     { id: 'eaux', question: 'Pourquoi supprimer les eaux stagnantes ?', type: 'choix', options: ['les larves de moustique y vivent', 'le plasmodium y vit', 'elles donnent de la fièvre'], correct: 0, explication: 'Sans eau stagnante, le cycle du moustique est coupé.' },
   ],
   conclusionAttendue: 'Le plasmodium passe d’une personne malade à une personne saine par la piqûre de l’anophèle femelle. Les moustiquaires imprégnées, la suppression des eaux stagnantes et des soins rapides réduisent chacune le nombre de malades ; ensemble, elles protègent le mieux le quartier.',
@@ -100,10 +114,19 @@ export const paludisme6e: Def = {
         return d ? { ok: true, message: `Bravo : ${d.cas} cas avec ${texteMesures(d)}.` } : { ok: false, message: 'Combine les mesures et va jusqu’au jour 56.' };
       },
     },
+    {
+      id: 'budget',
+      titre: 'Six moustiquaires seulement',
+      enonce: 'Le quartier n’a des moustiquaires que pour six maisons. Garde moins de 15 cas au jour 56, et enregistre.',
+      reussi: (s) => {
+        const d = finales(s, 'paludisme').find((x) => x.poses.moustiquaires.length > 0 && x.poses.moustiquaires.length <= 6 && x.cas < 15);
+        return d ? { ok: true, message: `Bravo : ${d.cas} cas avec ${texteMesures(d)}. Des gestes gratuits complètent les moustiquaires.` } : { ok: false, message: 'Pose six moustiquaires au plus, maison par maison, puis cherche quelles mesures les complètent.' };
+      },
+    },
   ],
-  limites: [LIMITE],
-  pistesLibres: ['Moustiquaires seules : la maladie disparaît-elle ?', 'Recommence le même essai : le nombre de cas change-t-il beaucoup ?'],
-  exercicesComplementaires: [{ titre: 'Cycle', enonce: 'Range dans l’ordre : nymphe, œuf, adulte, larve.', reponse: 'Œuf, larve, nymphe, adulte.' }],
+  limites: [LIMITE, 'Les moustiques, les œufs et les larves sont dessinés très agrandis ; les parasites sont colorés en violet pour bien les voir.', 'Dans la nature, les durées changent avec la chaleur et l’espèce de moustique.'],
+  pistesLibres: ['Installe des moustiquaires dans la moitié des maisons seulement : qui est protégé ?', 'Moustiquaires seules : la maladie disparaît-elle ?', 'Recommence le même essai : le nombre de cas change-t-il beaucoup ?'],
+  exercicesComplementaires: [{ titre: 'Cycle', enonce: 'Range dans l’ordre : nymphe, œuf, adulte, larve.', reponse: 'Œuf, larve, nymphe, adulte.' }, { titre: 'Le bon moment', enonce: 'Une bassine se remplit de pluie un lundi et des moustiques y pondent le jour même. On la vide le lundi suivant. Des adultes ont-ils pu s’envoler ?', reponse: 'Non : après sept jours, il n’y a encore que des larves. Les adultes ne sortent que vers le dixième jour.' }, { titre: 'Vecteur ou parasite ?', enonce: 'Classe : plasmodium, anophèle, personne malade (agent pathogène, vecteur, hôte).', reponse: 'Plasmodium : agent pathogène. Anophèle femelle : vecteur. Personne malade : hôte.' }],
 };
 
 export const ascaridiase6e: Def = {
