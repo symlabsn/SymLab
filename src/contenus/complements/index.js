@@ -6,6 +6,8 @@ import maths6eB from './maths-6e-b.js';
 import maths6eG from './maths-6e-g.js';
 import maths5eA from './maths-5e-a.js';
 import maths5eG from './maths-5e-g.js';
+import maths4eA from './maths-4e-a.js';
+import maths4eG from './maths-4e-g.js';
 import svt6e from './svt-6e.js';
 import svt5eA from './svt-5e-a.js';
 import svt5eB from './svt-5e-b.js';
@@ -19,6 +21,8 @@ export const COMPLEMENTS = {
   ...maths5eG,
   ...svt5eA,
   ...svt5eB,
+  ...maths4eA,
+  ...maths4eG,
 };
 
 const CHAMPS = ['cours', 'exemples', 'exercices', 'questions', 'quiz'];

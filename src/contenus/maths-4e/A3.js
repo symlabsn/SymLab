@@ -165,7 +165,7 @@ Exemple : Awa a 3 fois l’âge de son frère ; dans 10 ans, elle aura le double
     ],
   },
   simulation: null,
-  sansSimulation: 'La balance de la partie 6 suffit à représenter une équation ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Pour résoudre 4x = −20, on :',

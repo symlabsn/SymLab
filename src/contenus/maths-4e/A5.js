@@ -153,7 +153,7 @@ Inversement, une droite qui passe par l’origine (et qui n’est pas l’axe de
     ],
   },
   simulation: null,
-  sansSimulation: 'Les applications linéaires se représentent dans le tableau et le repère de la partie 6 ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'f(x) = 5x. L’image de −3 est :',

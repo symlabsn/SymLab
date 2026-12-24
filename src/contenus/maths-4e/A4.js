@@ -155,7 +155,7 @@ Si les deux ensembles n’ont aucun nombre en commun, le système n’a pas de s
     ],
   },
   simulation: null,
-  sansSimulation: 'Les solutions d’une inéquation se lisent sur la droite graduée de la partie 6 ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Si a < b, alors :',

@@ -148,7 +148,7 @@ Exemple fictif : notes 8 (effectif 3), 10 (effectif 5), 14 (effectif 2). Moyenne
     ],
   },
   simulation: null,
-  sansSimulation: 'Une série statistique se représente avec le tableau et les diagrammes de la partie 6 ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Le caractère « nombre d’enfants par famille » est :',
