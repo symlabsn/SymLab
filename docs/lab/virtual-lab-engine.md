@@ -123,6 +123,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `sang-composition-4e` | 4e | SVT 4e, L3 | sang-composition 1.0.0 | brouillon |
 | `circulation-sang-4e` | 4e | SVT 4e, L4 | circulation-sang 1.0.0 | brouillon |
 | `pression-arterielle-4e` | 4e | SVT 4e, L5 | pression-arterielle 1.0.0 | brouillon |
+| `puberte-organes-4e` | 4e | SVT 4e, L6 | puberte 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

@@ -87,6 +87,26 @@ const GROUPES: GroupeMateriel[] = [
       ['loupe-dossier', 'Loupe sur le vaisseau du patient', 'Loupe du patient', 'Montre l’artère, la veine ou le cœur du patient.', 'Voir la cause du trouble.', 'Vaisseaux très agrandis.', ['Compare avec une artère normale ', 'Donne ta réponse']],
     ],
   },
+  {
+    dossier: 'puberte',
+    modele: 'puberte',
+    categorie: 'Reproduction humaine',
+    lignes: [
+      ['toise', 'Toise en bois', 'Toise', 'Planche graduée de 0 à 200 cm avec deux curseurs.', 'Mesurer la taille.', 'Tailles moyennes, à chaque anniversaire.', ['Fais passer une année ', 'Lis les deux curseurs']],
+      ['courbe-taille', 'Écran des tailles', 'Courbe de taille', 'Courbes de la fille, en rose, et du garçon, en bleu.', 'Comparer les deux croissances.', 'Moyennes arrondies.', ['Cherche où les courbes se croisent']],
+      ['tableau-puberte', 'Tableau des changements', 'Changements', 'Tableau à trois colonnes : fille, garçon, les deux.', 'Classer les changements de la puberté.', 'Neuf changements seulement.', ['Lis la carte ', 'Choisis la colonne']],
+      ['modele-feminin', 'Modèle de l’appareil féminin', 'Modèle féminin', 'Ovaires, trompes, utérus et vagin, ouverts de face.', 'Nommer les organes et suivre l’ovule.', 'Canaux élargis pour être visibles.', ['Touche un organe ', 'Suis l’ovule']],
+      ['modele-masculin', 'Modèle de l’appareil masculin', 'Modèle masculin', 'Testicules, canaux déférents, glandes et urètre, ouverts de face.', 'Nommer les organes et suivre les spermatozoïdes.', 'Seuls les organes internes utiles sont montrés.', ['Touche un organe ', 'Suis les spermatozoïdes']],
+      ['ecran-roles', 'Écran des rôles', 'Rôles', 'Affiche le rôle de l’organe touché et la question suivante.', 'Relier un organe à son rôle.', 'Une question à la fois.', ['Lis la question ', 'Touche l’organe']],
+      ['animal-temoin', 'Animal témoin', 'Témoin', 'Animal du même âge, qui n’est pas opéré.', 'Servir de comparaison.', 'Un seul animal montré ; une vraie étude en compte plusieurs.', ['Compare avec l’animal opéré']],
+      ['animal-opere', 'Animal opéré', 'Opéré', 'Animal dont on a enlevé les testicules ou les ovaires.', 'Découvrir le rôle de l’organe enlevé.', 'Résultats simplifiés.', ['Choisis l’opération ', 'Laisse passer huit semaines'], ['Expérience réservée aux chercheurs']],
+      ['loupe-hormone', 'Loupe sur le sang', 'Loupe du sang', 'Vaisseau grossi où les hormones sont des grains jaunes.', 'Voir si l’hormone circule.', 'Les hormones sont bien plus petites que les globules.', ['Compare le témoin et l’opéré']],
+      ['ecran-ablation', 'Écran des mesures', 'Mesures', 'Courbe de la crête ou de l’utérus, semaine par semaine.', 'Suivre l’effet de l’opération.', 'Loi simplifiée.', ['Compare la courbe verte et la jaune']],
+      ['ovaire-cycle', 'Ovaire au cours du cycle', 'Ovaire', 'Ovaire ouvert : un follicule grandit, libère l’ovule, puis devient un corps jaune.', 'Voir l’ovulation.', 'Un seul follicule mûrit ici.', ['Avance jour après jour']],
+      ['uterus-cycle', 'Utérus au cours du cycle', 'Utérus', 'Utérus ouvert, tapissé par une muqueuse rouge.', 'Voir la muqueuse s’épaissir, puis se détacher.', 'Épaisseur exagérée.', ['Compare le jour 5 et le jour 20']],
+      ['thermometre-cycle', 'Thermomètre et courbe', 'Température', 'Température prise chaque matin au réveil.', 'Repérer l’ovulation.', 'Une fièvre ou une mauvaise nuit changent la courbe.', ['Cherche la montée de température']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

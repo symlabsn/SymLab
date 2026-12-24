@@ -30,5 +30,6 @@ import { moteurDigestion } from '@/lab-engine/models/digestion/moteur';
 import { moteurSang } from '@/lab-engine/models/sang/moteur';
 import { moteurCirculation } from '@/lab-engine/models/circulation/moteur';
 import { moteurTension } from '@/lab-engine/models/tension/moteur';
+import { moteurPuberte } from '@/lab-engine/models/puberte/moteur';
 
-export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol, moteurPoids, moteurElectricite, moteurLumiere, moteurOmbres, moteurReflexion, moteurSeparation, moteurMatiere, moteurMole, moteurReaction, moteurRessources, moteurDigestion, moteurSang, moteurCirculation, moteurTension];
+export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol, moteurPoids, moteurElectricite, moteurLumiere, moteurOmbres, moteurReflexion, moteurSeparation, moteurMatiere, moteurMole, moteurReaction, moteurRessources, moteurDigestion, moteurSang, moteurCirculation, moteurTension, moteurPuberte];
