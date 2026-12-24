@@ -133,6 +133,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `seismes-globe-4e` | 4e | SVT 4e, L13 | seisme 1.0.0 | brouillon |
 | `potager-racine-3e` | 3e | A1 Racine carrée | racine-carree 1.0.0 | brouillon |
 | `route-solutions-3e` | 3e | Maths A2, équations et inéquations | route-solutions 1.0.0 | brouillon |
+| `commandes-marche-3e` | 3e | Maths A3, systèmes d’équations | commandes-marche 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

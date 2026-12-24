@@ -24,6 +24,17 @@ const GROUPES: GroupeMateriel[] = [
       ['tableau-signes', 'Tableau de signes', 'Tableau', 'Ardoise où s’écrivent le calcul, les signes et l’ensemble S.', 'Garder une trace de chaque intervalle essayé.', 'Il se remplit quand tous les drapeaux sont plantés.', ['Essaie un nombre dans chaque intervalle.', 'Décide enfin si les bornes conviennent.']],
     ],
   },
+  {
+    dossier: 'systeme',
+    modele: 'commandes-marche',
+    categorie: 'Systèmes d’équations',
+    lignes: [
+      ['commandes', 'Commandes du marché', 'Commandes', 'Deux plateaux de bouteilles de bissap et de mangues.', 'Montrer chaque équation avec de vrais objets : x bouteilles, y mangues.', 'Au plus 12 objets de chaque sorte par plateau.', ['Touche un plateau pour le choisir.', 'Multiplie, retranche ou partage la commande choisie.']],
+      ['ardoises-prix', 'Ardoises des commandes', 'Ardoises', 'Une ardoise par commande, avec l’équation et le total.', 'Écrire l’équation qui correspond aux objets posés.', 'x et y sont des prix en francs CFA.', ['Lis l’équation après chaque opération.', 'Une seule lettre avec le coefficient 1 : le prix est trouvé.']],
+      ['monnaie', 'Pièces de 50 F', 'Pièces', 'Piles de dix pièces de 50 F.', 'Montrer le total payé pour chaque commande.', 'Les totaux dépassant 6 000 F ne sont pas tous dessinés.', ['Compte les piles : une pile vaut 500 F.']],
+      ['tableau-droites', 'Tableau des droites', 'Tableau', 'Tableau quadrillé : le prix d’une bouteille en abscisse, celui d’une mangue en ordonnée.', 'Représenter chaque commande par une droite.', 'De 0 à 1 000 F, par pas de 50 F.', ['Fais glisser le point.', 'Un point sur une droite convient à la commande de cette couleur.', 'Le point commun convient aux deux.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

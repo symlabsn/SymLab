@@ -2,4 +2,5 @@
 export const CHARGEURS_3E = {
   'racine-carree': () => import('./racine'),
   'route-solutions': () => import('./signes'),
+  'commandes-marche': () => import('./systeme'),
 };

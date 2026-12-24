@@ -1,4 +1,4 @@
-import { definirMoteur } from '../../core/moteur';
+import { definirMoteur } from '../../core/atelier';
 import { VERSION_MODELE_SYSTEME, preuve, seule, systemeDe, unitaire, verifie, vide, type Commande, type Montage } from './modele';
 
 /** 1900 → « 1 900 » (espace insécable). */

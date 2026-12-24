@@ -1,5 +1,6 @@
 /** Ateliers de 3e, dans l'ordre des chapitres (la loi d'Ohm, plus ancienne, est dans index.ts). */
 import { racine3e } from './racine-3e';
 import { signes3e } from './signes-3e';
+import { systeme3e } from './systeme-3e';
 
-export const EXPERIENCES_3E = [racine3e, signes3e];
+export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e];
