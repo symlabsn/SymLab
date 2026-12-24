@@ -297,17 +297,30 @@ test('5e : l’ancien module de cours mène aux nouvelles pages et aux ateliers'
   await expect(page).toHaveURL(/\/laboratoire\/experiences\/roches-sedimentaires-5e$/);
 });
 
-for (const [matiere, n] of [['svt', 12], ['mathematiques', 15]])
-  test(`5e : chaque chapitre (${matiere}) montre sa simulation 3D à lancer`, async ({ page }) => {
+test('4e : l’ancien module de cours mène aux nouvelles pages et aux ateliers', async ({ page }) => {
+  for (const [m, nom] of [['ma', 'mathematiques'], ['pc', 'physique-chimie'], ['svt', 'svt']]) {
+    await page.goto(`/bibliotheque?cycle=college&classe=4e&matiere=${m}&vue=cours`);
+    await expect(page).toHaveURL(new RegExp(`/bibliotheque/4e/${nom}$`));
+  }
+  await page.goto('/bibliotheque?cycle=college&classe=4e&matiere=pc&tp=densite');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/masse-volumique-4e$/);
+  await page.goto('/bibliotheque?cycle=college&classe=4e&matiere=ma&tp=pythagore');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/triangle-rectangle-4e$/);
+  await page.goto('/laboratoire/activites/chimie-labo');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/reaction-chimique-4e$/);
+});
+
+for (const [classe, matiere, n] of [['5e', 'svt', 12], ['5e', 'mathematiques', 15], ['4e', 'mathematiques', 14], ['4e', 'physique-chimie', 12], ['4e', 'svt', 13]])
+  test(`${classe} : chaque chapitre (${matiere}) montre sa simulation 3D à lancer`, async ({ page }) => {
     test.setTimeout(120_000);
-    await page.goto(`/bibliotheque/5e/${matiere}`);
+    await page.goto(`/bibliotheque/${classe}/${matiere}`);
     const liens = await page.locator('a.chx-ligne').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(liens.length).toBe(n);
     for (const href of liens) {
       await page.goto(href);
       const lancer = page.locator('#simulation a.chap-labo-apercu').first();
       await expect(lancer, href).toBeVisible();
-      await expect(lancer).toHaveAttribute('href', /^\/laboratoire\/experiences\/[a-z-]+-5e$/);
+      await expect(lancer).toHaveAttribute('href', new RegExp(`^/laboratoire/experiences/[a-z-]+-${classe}$`));
     }
   });
 

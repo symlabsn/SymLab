@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import { SUBJECTS, publishedInvestigations } from "@/modules/lab";
 import { TP_COLLEGE, lienTP } from "@/app/bibliotheque/classes";
 import { DEMOS_PC } from "@/components/pc/registre-pc";
+import { ACTIVITES_REMPLACEES } from "@/components/college/remplacants";
 import { EXPERIENCES } from "@/lab-engine/experiences";
 import { MODES } from "@/lab-engine/core/types";
 
@@ -257,14 +258,12 @@ export default async function LaboratoirePage({ searchParams }) {
             >
               <h2 id="labo-pc">Matériel de physique-chimie</h2>
               <p>
-                Balance, éprouvette, dynamomètre, circuits, banc d’optique,
-                verrerie de séparation et modèles moléculaires, utilisés dans
-                les chapitres de physique-chimie de 4e et de 3e. Modèles
-                simplifiés et testés ; un enseignant de physique-chimie ne les a
-                pas encore relus.
+                Mesures sur des dipôles (conducteur ohmique, lampe), utilisées
+                en 3e. Le matériel de 4e est maintenant dans les ateliers 3D de
+                chaque chapitre.
               </p>
               <div className="rub-grille">
-                {Object.entries(DEMOS_PC).map(([id, d]) => (
+                {Object.entries(DEMOS_PC).filter(([id]) => !ACTIVITES_REMPLACEES[id]).map(([id, d]) => (
                   <Link
                     key={id}
                     href={`/laboratoire/activites/${id}`}

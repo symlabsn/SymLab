@@ -45,7 +45,7 @@ const nextConfig = {
             // reçoit son expérience sur le nouveau moteur du laboratoire.
             { source: '/simulations', destination: '/laboratoire', permanent: false },
             { source: '/simulations/:id([^./]+)', destination: '/laboratoire', permanent: false },
-            // Anciennes activités de SVT de 6e et de 5e : chaque leçon a son atelier sur le nouveau laboratoire.
+            // Anciennes activités de SVT (6e, 5e) et de physique-chimie (4e) : chaque chapitre a son atelier sur le nouveau laboratoire.
             ...Object.entries({
                 // Même liste que ACTIVITES_REMPLACEES (src/components/college/remplacants.js).
                 'tri-categories': 'inventaire-milieu-6e',
@@ -58,6 +58,12 @@ const nextConfig = {
                 'test-co2': 'respiration-animaux-5e',
                 'sol-labo': 'sols-5e',
                 'roches-labo': 'roches-sedimentaires-5e',
+                'masse-volumique': 'masse-volumique-4e',
+                dynamometre: 'poids-dynamometre-4e',
+                'circuit-labo': 'circuit-courant-4e',
+                'optique-labo': 'reflexion-refraction-4e',
+                'separation-labo': 'separation-melanges-4e',
+                'chimie-labo': 'reaction-chimique-4e',
             }).map(([id, exp]) => ({
                 source: `/laboratoire/activites/${id}`,
                 destination: `/laboratoire/experiences/${exp}`,

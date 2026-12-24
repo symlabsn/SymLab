@@ -35,7 +35,46 @@ export const REMPLACANTS = {
   'triangles-properties': 'triangles-5e',
 };
 
-/** Anciennes activités de SVT de 6e et de 5e (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
+/** Une même ancienne simulation peut servir dans plusieurs classes : l'atelier dépend alors de la classe (null : pas encore d'atelier). */
+export const REMPLACANTS_CLASSE = {
+  '4e': {
+    // Maths 4e (src/app/courses/data/math4e.js)
+    'linear-equations': 'balance-equations-4e',
+    'pythagoras-theorem': 'triangle-rectangle-4e',
+    'geometric-shapes': 'geometrie-espace-4e',
+    // PC 4e (src/app/courses/data/pc4e.js)
+    'scientific-method-sim': 'changements-etat-4e',
+    'measurement-tools-sim': 'metrologie-4e',
+    'density-explorer': 'masse-volumique-4e',
+    'weight-mass-sim': 'poids-dynamometre-4e',
+    'intro-electricity-sim': 'circuit-courant-4e',
+    'light-sources-sim': 'sources-lumiere-4e',
+    'light-propagation-pc4': 'propagation-ombres-4e',
+    'refraction-simulator': 'reflexion-refraction-4e',
+    'mixture-separation-sim': 'separation-melanges-4e',
+    'atom-builder-sim': 'structure-matiere-4e',
+    'mole-concept-sim': 'mole-4e',
+    'mass-conservation': 'reaction-chimique-4e',
+    // SVT 4e (src/app/courses/data/svt4e.js)
+    'digestive-system': 'digestion-absorption-4e',
+    'blood-groups': 'sang-composition-4e',
+    'blood-circulation': 'circulation-sang-4e',
+    'human-reproduction': 'fecondation-naissance-4e',
+    'genetics-dna': 'heredite-4e',
+    'immune-system': 'contamination-microbes-4e',
+    'volcano-eruption': 'volcanisme-4e',
+    'plate-tectonics': 'seismes-globe-4e',
+  },
+  '3e': { 'geometric-shapes': null },
+};
+
+/** Atelier qui remplace une ancienne simulation dans une classe, ou null. */
+export const remplacantDe = (simId, classe) => {
+  const parClasse = REMPLACANTS_CLASSE[classe];
+  return (parClasse && simId in parClasse ? parClasse[simId] : REMPLACANTS[simId]) ?? null;
+};
+
+/** Anciennes activités de SVT (6e, 5e) et de physique-chimie (4e) (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
 export const ACTIVITES_REMPLACEES = {
   'tri-categories': 'inventaire-milieu-6e',
   'cle-determination': 'boite-choix-6e',
@@ -47,4 +86,10 @@ export const ACTIVITES_REMPLACEES = {
   'test-co2': 'respiration-animaux-5e',
   'sol-labo': 'sols-5e',
   'roches-labo': 'roches-sedimentaires-5e',
+  'masse-volumique': 'masse-volumique-4e',
+  dynamometre: 'poids-dynamometre-4e',
+  'circuit-labo': 'circuit-courant-4e',
+  'optique-labo': 'reflexion-refraction-4e',
+  'separation-labo': 'separation-melanges-4e',
+  'chimie-labo': 'reaction-chimique-4e',
 };
