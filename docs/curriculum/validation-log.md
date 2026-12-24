@@ -384,3 +384,6 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - P6 (`sources-lumiere-4e`) : lampe de 40 cd, plafonnier de 150 lx, panneau à 1,5 µA/lx, seuil de 50 lx du lampadaire et bulles de
   l'élodée : **valeurs choisies**, d'un ordre de grandeur réaliste, **à relire**. Pupille : formule de Moon et Spencer citée de mémoire,
   non vérifiée dans une source.
+- P7 (`propagation-ombres-4e`) : part de lumière transmise par les plaques : **valeurs choisies**, à relire. Soleil environ 109 fois plus
+  large que la Terre, Lune à environ 30 diamètres terrestres, orbite inclinée d'environ 5° : valeurs usuelles, non revérifiées. Contours
+  des continents : Natural Earth (domaine public), par le paquet npm world-atlas 2.0.2.
