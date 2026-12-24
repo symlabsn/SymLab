@@ -54,6 +54,21 @@ const GROUPES: GroupeMateriel[] = [
       ['fiche-analyse', 'Fiche d’analyse de sang', 'Analyse', 'Écran avec les nombres de cellules et les zones normales en vert.', 'Conclure à partir de valeurs.', 'Patients inventés ; ne remplace pas un médecin.', ['Repère ce qui sort de la zone verte ', 'Choisis une conclusion']],
     ],
   },
+  {
+    dossier: 'circulation',
+    modele: 'circulation-sang',
+    categorie: 'Nutrition',
+    lignes: [
+      ['coeur-ouvert', 'Cœur humain ouvert', 'Cœur', 'Cœur coupé de face, avec ses quatre cavités, sa cloison et ses valvules.', 'Voir le cœur se remplir et se vider.', 'Gros vaisseaux un peu écartés ; battement ralenti.', ['Touche une partie pour la nommer ', 'Fige un temps du battement']],
+      ['circuit-double', 'Panneau du double circuit', 'Double circuit', 'Cœur, poumons, cerveau, intestin et muscle reliés par des tubes transparents.', 'Suivre la petite et la grande circulation.', 'Trois organes seulement ; longueurs réduites.', ['Repère les tubes rouges et bleus ', 'Touche l’étape suivante']],
+      ['goutte-sang', 'Goutte de sang suivie', 'Goutte', 'Goutte brillante, bleue ou rouge selon son dioxygène.', 'Décrire un trajet complet.', 'Couleurs de code.', ['Fais-la avancer ', 'Regarde où elle change de couleur']],
+      ['capillaire-ouvert', 'Capillaire ouvert', 'Capillaire', 'Vaisseau très fin où les hématies passent presque une à une.', 'Montrer le lieu des échanges.', 'Agrandi environ dix mille fois.', ['Suis les molécules qui traversent la paroi']],
+      ['tissu-echange', 'Cellules d’un organe', 'Organe', 'Fibres de muscle, alvéoles du poumon ou villosités de l’intestin.', 'Comparer ce que chaque organe prend et donne.', 'Cellules simplifiées.', ['Change d’organe ', 'Compare le sens des flèches']],
+      ['ecran-teneurs', 'Écran des teneurs du sang', 'Teneurs', 'Barres de dioxygène, de dioxyde de carbone et de glucose, avant et après l’organe.', 'Prouver les échanges par des mesures.', 'Valeurs arrondies pour 100 mL de sang.', ['Lis ce qui entre ', 'Lis ce qui sort ', 'Calcule la différence']],
+      ['tapis-course', 'Tapis de course', 'Tapis', 'Tapis roulant où l’élève se repose, marche ou court.', 'Changer l’effort du corps.', 'Trois efforts seulement.', ['Choisis un effort ', 'Prends le pouls'], ['S’arrêter si on a mal ou la tête qui tourne']],
+      ['colonnes-debit', 'Colonnes de débit', 'Débits', 'Sept tubes gradués remplis du sang reçu en une minute par chaque organe.', 'Comparer le partage du sang.', 'Valeurs arrondies d’un adulte.', ['Compare repos et effort ', 'Cherche l’organe dont le débit ne change pas']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

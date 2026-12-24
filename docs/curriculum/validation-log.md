@@ -416,3 +416,4 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   mesures plus récentes donnent environ 30 à 40 m² (connaissance générale, non revérifiée, signalée dans les limites). Durées de transit et
   nutriments du sang : **ordres de grandeur**, à relire. Vitesses des enzymes : choisies.
 - L3 (`sang-composition-4e`) : normes d'adulte arrondies (hématies 4,6 à 6 millions par mm³, leucocytes 4 000 à 10 000, plaquettes 150 000 à 400 000, hémoglobine 12 à 17 g pour 100 mL), patients fictifs. À relire par un professeur ou un soignant.
+- L4 (`circulation-sang-4e`) : 70 battements par minute et 80 mL par battement (valeurs du programme) ; débits par organe et teneurs du sang choisis, ordres de grandeur d'un adulte, à relire. Le tableau du fascicule n'est pas repris.
