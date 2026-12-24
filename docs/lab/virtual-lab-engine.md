@@ -129,6 +129,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `heredite-4e` | 4e | SVT 4e, L9 | heredite 1.0.0 | brouillon |
 | `contamination-microbes-4e` | 4e | SVT 4e, L10 | microbes 1.0.0 | brouillon |
 | `volcanisme-4e` | 4e | SVT 4e, L11 | volcan 1.0.0 | brouillon |
+| `roches-magmatiques-4e` | 4e | SVT 4e, L12 | magma 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

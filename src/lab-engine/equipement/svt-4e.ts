@@ -190,6 +190,23 @@ const GROUPES: GroupeMateriel[] = [
       ['modele-volcans', 'Modèle du volcan choisi', 'Modèle', 'Petit volcan animé qui montre la bonne forme quand le type est juste.', 'Relier la forme du volcan et le type d’éruption', 'Deux formes seulement', ['Choisis effusif ou explosif', 'Compare les pentes'], ['Aucun danger']],
     ],
   },
+  {
+    dossier: 'magma',
+    modele: 'modele',
+    categorie: 'Géologie',
+    lignes: [
+      ['plaque-soufre', 'Soufre fondu sur la plaque', 'Soufre', 'Petite casserole de soufre fondu à 130 °C, sur une plaque électrique.', 'Verser le soufre dans l’eau, à l’air ou dans l’étuve', 'Le soufre n’est pas un magma', ['Choisis le milieu', 'Verse'], ['Sous une hotte, par l’enseignant', 'Jamais de flamme']],
+      ['loupe-soufre', 'Loupe sur le soufre', 'Loupe soufre', 'Vue agrandie de la coupelle.', 'Voir naître et grandir les aiguilles de soufre', 'Un seul essai à la fois', ['Regarde pendant le refroidissement', 'Lis la longueur des aiguilles'], ['Aucun danger']],
+      ['echantillons-roches', 'Échantillons de roches', 'Échantillons', 'Huit roches magmatiques et trois bacs.', 'Classer les roches selon leurs grains', 'Un seul exemple de chaque roche', ['Choisis une roche', 'Range-la dans un bac'], ['L’obsidienne coupe']],
+      ['loupe-roches', 'Loupe à roches', 'Loupe', 'Grosse loupe sur pied.', 'Agrandir la surface de la roche choisie', 'Ne montre pas les microlites', ['Choisis une roche', 'Cherche les grains'], ['Aucun danger']],
+      ['microscope-polarisant', 'Microscope polarisant', 'Microscope', 'Microscope avec deux filtres et une platine qui tourne.', 'Observer une lame mince de roche', 'Couleurs simplifiées', ['Croise les filtres', 'Tourne la platine'], ['Porte-le à deux mains']],
+      ['vue-lame', 'Vue de la lame mince', 'Lame mince', 'Champ rond vu dans l’oculaire.', 'Reconnaître les minéraux et la texture', 'Lame dessinée par calcul', ['Touche un cristal pour lire son nom', 'Compare lumière naturelle et polarisée'], ['Aucun danger']],
+      ['coupe-croute', 'Bloc de croûte terrestre', 'Croûte', 'Bloc coupé avec chambre magmatique, volcan et mer.', 'Suivre le trajet du magma', 'Les profondeurs sont très réduites', ['Choisis le séjour et la sortie', 'Lance le refroidissement'], ['Aucun danger']],
+      ['loupe-magma', 'Loupe sur le magma', 'Loupe magma', 'Vue agrandie d’une goutte de magma.', 'Voir les cristaux grandir selon la vitesse de refroidissement', 'Durées très accélérées', ['Suis la goutte cerclée de blanc', 'Lis la texture finale'], ['Aucun danger']],
+      ['bloc-granite', 'Bloc de granite', 'Granite', 'Cinq blocs de granite empilés.', 'Observer l’altération par l’eau', 'Durée très accélérée', ['Laisse agir l’eau', 'Observe les boules et l’arène'], ['En vrai, un bloc peut rouler']],
+      ['tamis-arene', 'Tamis et eau', 'Tamis', 'Tamis posé sur un bécher, sous un filet d’eau.', 'Séparer le quartz et l’argile', 'L’argile se dépose ensuite très lentement', ['Attends que l’arène se forme', 'Lave-la'], ['Aucun danger']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);
