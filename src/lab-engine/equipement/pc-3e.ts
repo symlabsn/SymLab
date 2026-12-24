@@ -16,6 +16,21 @@ const GROUPES: GroupeMateriel[] = [
       ['verres-essai', 'Verres d’essai', 'Verres', 'Lunette d’essai et verres de −4 δ à +4 δ.', 'Chercher le verre qui ramène l’image sur la rétine.', 'Les verres vont de dioptrie en dioptrie.', ['Place un verre avec le curseur.', 'Teste la vue de loin et de près.', 'Valide avec le bouton « Prescrire ».'], ['Ne porte jamais les lunettes d’une autre personne.']],
     ],
   },
+  {
+    dossier: 'dispersion',
+    modele: 'dispersion-lumiere',
+    categorie: 'Optique',
+    lignes: [
+      ['lampe-fente', 'Lampe et fente', 'Lampe', 'Lampe blanche, laser rouge ou lampe à sodium placée derrière une fente fine.', 'Envoie un faisceau fin et parallèle vers le prisme.', 'Le laser et la lampe à sodium n’émettent ici qu’une seule longueur d’onde.', ['prisme'], ['Ne regarde jamais le faisceau d’un laser en face ni son reflet.']],
+      ['prisme-verre', 'Prisme de verre', 'Prisme', 'Bloc de verre à base triangulaire dont les faces font un angle de 60°, posé sur un plateau tournant gradué.', 'Dévie la lumière et sépare ses couleurs.', 'Verre flint très dispersif : le spectre est plus large qu’avec un verre ordinaire.', ['prisme'], ['Tiens le prisme par ses bases : les traces de doigts brouillent le spectre.']],
+      ['filtres-couleur', 'Filtres colorés', 'Filtres', 'Lames transparentes rouge, verte et bleue.', 'Laissent passer une partie des couleurs et absorbent les autres.', 'Filtres parfaits : une couleur passe entièrement ou pas du tout.', ['prisme'], ['Ne pose pas un filtre en plastique sur une lampe chaude.']],
+      ['ecran-spectre', 'Écran blanc et tablette', 'Écran', 'Écran blanc filmé par une tablette qui en montre un agrandissement.', 'Reçoit le spectre et permet de repérer chaque couleur.', 'Les couleurs d’un téléphone ou d’un ordinateur sont fabriquées avec trois lumières seulement.', ['prisme']],
+      ['disque-newton', 'Disque de Newton', 'Disque', 'Disque portant les sept couleurs du spectre, entraîné par un moteur à vitesse réglable.', 'Superpose les couleurs dans l’œil quand il tourne vite.', 'Le disque réel paraît plutôt gris clair que blanc.', ['newton'], ['Garde les doigts et les cheveux loin d’un disque qui tourne.']],
+      ['objets-colores', 'Objets colorés', 'Objets', 'Tomate, citron, feuilles de manguier, tissus bleu, blanc et noir, drapeau du Sénégal.', 'Renvoient une partie de la lumière reçue et absorbent le reste.', 'Chaque objet est décrit par sa part de rouge, de vert et de bleu renvoyée.', ['objets']],
+      ['lampe-couleur', 'Lampe de couleur', 'Projecteur', 'Projecteur blanc équipé de filtres rouge, vert et bleu.', 'Éclaire les objets avec une seule partie du spectre.', 'Les lumières rouge, verte et bleue sont supposées pures.', ['objets'], ['Un projecteur chauffe : ne le touche pas après usage.']],
+      ['pluie-soleil', 'Pluie et Soleil', 'Averse', 'Paysage où l’on règle la hauteur du Soleil et la pluie.', 'Reproduit les conditions d’apparition d’un arc-en-ciel.', 'Gouttes parfaitement rondes ; l’arc est dessiné un peu plus large qu’en réalité.', ['arc'], ['Ne regarde jamais le Soleil en face. Abrite-toi en cas d’orage.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

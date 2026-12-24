@@ -14,4 +14,5 @@ export const CHARGEURS_3E = {
   'reperage-plan': () => import('./fouilles'),
   'transformations-plan': () => import('./pagne'),
   'lentilles-minces': () => import('./lentilles'),
+  'dispersion-lumiere': () => import('./dispersion'),
 };
