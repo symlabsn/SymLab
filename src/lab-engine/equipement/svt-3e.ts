@@ -162,6 +162,22 @@ const GROUPES: GroupeMateriel[] = [
       ['pied-coulisse', 'Pied à coulisse', 'Pied à coulisse', 'Une règle à deux mâchoires qui mesure au dixième de centimètre.', 'Mesurer le diamètre du ganglion.', 'En réalité, le médecin estime cette taille avec les doigts ou avec une échographie.', ['Choisis un jour', 'Mesure et note le diamètre']],
     ],
   },
+  {
+    dossier: 'groupes',
+    modele: 'groupes-sanguins',
+    categorie: 'Biologie',
+    lignes: [
+      ['plaque-porcelaine', 'Plaque de porcelaine à godets', 'Plaque', 'Une plaque blanche à vingt-cinq petits creux : une ligne par sérum, une colonne par personne.', 'Mélanger une goutte de sérum et une goutte de globules rouges, puis comparer.', 'Les amas sont dessinés plus gros qu’en réalité.', ['Touche un godet pour choisir un mélange', 'Remplis une ligne entière avec un sérum'], ['Le sang peut transmettre des maladies : on ne le manipule qu’avec des gants']],
+      ['sangs-savants', 'Tubes de sang des cinq savants', 'Tubes', 'Cinq tubes laissés au repos : le sérum jaune est en haut, les globules rouges sont en bas.', 'Fournir séparément le sérum et les globules de chaque personne.', 'Le sang a coagulé, puis les globules ont été lavés à l’eau salée.', ['Choisis un sérum', 'Mélange-le avec les globules des autres']],
+      ['microscope-laiton', 'Microscope en laiton', 'Microscope', 'Un microscope ancien, en laiton, éclairé par un miroir.', 'Voir si les globules restent séparés ou forment des amas.', 'Les antigènes et les anticorps ne se voient pas au microscope : ils sont ajoutés pour expliquer.', ['Choisis un godet', 'Observe la goutte agrandie']],
+      ['hematie-geante', 'Globule rouge géant', 'Globule rouge', 'Un globule rouge agrandi environ 100 000 fois, en forme de disque creusé des deux côtés.', 'Montrer les antigènes portés par la membrane.', 'Un vrai globule porte environ un million d’antigènes A ou B.', ['Ajoute ou retire des antigènes', 'Valide le groupe obtenu']],
+      ['anticorps-abo', 'Antigènes et anticorps', 'Anticorps', 'Des antigènes A en pointe, des antigènes B en boule, et les anticorps qui leur correspondent.', 'Construire le plasma et la membrane de chaque groupe.', 'Les formes et les couleurs sont symboliques.', ['Compare la forme du creux et celle de l’antigène', 'Cherche les combinaisons possibles']],
+      ['serums-tests', 'Sérums tests', 'Sérums tests', 'Quatre flacons compte-gouttes : anti-A bleu, anti-B jaune, anti-D incolore et eau salée.', 'Révéler les antigènes présents sur les globules rouges.', 'Les vrais flacons ont les mêmes couleurs : bleu pour anti-A, jaune pour anti-B.', ['Verse une goutte par case', 'Garde l’eau salée comme témoin'], ['Un flacon se garde au froid et sert avant sa date limite']],
+      ['carte-test', 'Carte de test à quatre cases', 'Carte de test', 'Une carte blanche plastifiée, à quatre cases : anti-A, anti-B, anti-D et témoin.', 'Mélanger le sang et les sérums tests, puis lire le groupe.', 'Un laboratoire vérifie aussi les anticorps du plasma, sur un second prélèvement.', ['Dépose le sang', 'Verse les gouttes', 'Balance la carte et lis'], ['Une lancette ne sert qu’une seule fois']],
+      ['poches-sang', 'Poches de globules rouges', 'Poches', 'Huit poches de plastique souple, avec une étiquette de couleur qui indique le groupe.', 'Remplacer les globules rouges qu’un malade a perdus.', 'Une vraie poche contient environ 300 mL et se conserve 42 jours au froid.', ['Lis le groupe sur l’étiquette', 'Choisis une poche compatible'], ['Seul un soignant peut préparer et poser une transfusion']],
+      ['mannequin-perfuse', 'Mannequin d’entraînement', 'Mannequin', 'Un mannequin grandeur nature, allongé, avec une perfusion au bras et une loupe sur sa veine.', 'S’entraîner à choisir une poche sans mettre personne en danger.', 'Le mannequin réagit en quelques secondes. Chez un malade, on surveille surtout les quinze premières minutes.', ['Choisis le malade à jouer', 'Ouvre la perfusion et observe la veine']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

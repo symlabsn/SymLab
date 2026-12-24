@@ -33,4 +33,5 @@ export const CHARGEURS_3E = {
   'epuration-rein': () => import('./rein'),
   'reponse-immunitaire': () => import('./immunite'),
   'systeme-immunitaire': () => import('./defense'),
+  'groupes-sanguins': () => import('./groupes'),
 };
