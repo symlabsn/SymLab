@@ -123,6 +123,18 @@ const GROUPES: GroupeMateriel[] = [
       ['manche-air', 'Manche à air', 'Manche à air', 'Tube de tissu orange et blanc, monté sur un mât.', 'Montrer la direction et le sens du vent.', 'Elle ne donne pas la vitesse exacte du vent.', ['Lis le vecteur du vent, dessiné près du mât.']],
     ],
   },
+  {
+    dossier: 'fouilles',
+    modele: 'reperage-plan',
+    categorie: 'Repérage',
+    lignes: [
+      ['carroyage', 'Carroyage du chantier', 'Carroyage', 'Cordes tendues entre des piquets, une tous les 50 cm, avec deux axes de couleur.', 'Matérialiser un repère orthonormal (O, I, J).', 'Une unité du repère mesure 0,5 m.', ['Lis d’abord l’abscisse sur l’axe rouge, puis l’ordonnée sur l’axe bleu.']],
+      ['carnet-fouille', 'Carnet de fouille', 'Carnet', 'Cahier quadrillé où les archéologues notent la position de chaque objet.', 'Donner des coordonnées, un vecteur ou un milieu.', 'Certaines positions se calculent.', ['Lis les cartes de mesure en mode « Fouiller ».']],
+      ['truelle', 'Truelle d’archéologue', 'Truelle', 'Petite lame pointue avec un manche en bois.', 'Ouvrir un carré de fouille de 50 cm de côté.', 'Douze carrés au plus peuvent rester ouverts.', ['Place-la avec les curseurs ou en la faisant glisser, puis fouille.'], ['On ne fouille jamais un site sans archéologue.']],
+      ['laser-chantier', 'Laser de chantier', 'Laser', 'Boîtier sur trépied qui projette une ligne rouge au sol.', 'Tracer la droite d’équation y = ax + b.', 'Il ne trace pas les droites verticales.', ['Règle a et b, puis allume.'], ['Ne regarde jamais le rayon en face.']],
+      ['corde-piquet', 'Piquet et corde', 'Piquet', 'Un piquet planté au centre et une corde de longueur constante.', 'Tracer un cercle et comparer des distances.', 'La corde est supposée tendue et inextensible.', ['Place le piquet, puis tends la corde.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

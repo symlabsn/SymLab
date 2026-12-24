@@ -11,4 +11,5 @@ export const CHARGEURS_3E = {
   'trigonometrie-terrain': () => import('./trigo'),
   'cone-pyramide': () => import('./bougies'),
   'vecteurs-deplacements': () => import('./drone'),
+  'reperage-plan': () => import('./fouilles'),
 };
