@@ -21,4 +21,5 @@ export const CHARGEURS_4E = {
   'circuit-simple': () => import('./electricite'),
   'sources-lumiere': () => import('./lumiere'),
   'propagation-ombres': () => import('./ombres'),
+  'reflexion-refraction': () => import('./reflexion'),
 };
