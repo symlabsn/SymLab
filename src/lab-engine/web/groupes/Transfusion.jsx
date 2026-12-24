@@ -25,14 +25,14 @@ function peindreChambre(g, W, H) {
   for (let i = 0; i < 22; i++) { g.fillStyle = i % 2 ? '#7fb7c9' : '#96c8d8'; g.fillRect(W * 0.04 + i * W * 0.0105, H * 0.04, W * 0.011, H * 0.76); } g.fillStyle = '#c3ccd4'; g.fillRect(W * 0.02, H * 0.03, W * 0.27, 8);
   g.fillStyle = '#e4ebee'; g.fillRect(W * 0.66, H * 0.36, W * 0.2, H * 0.06); for (let i = 0; i < 4; i++) { g.fillStyle = ['#2f8f5a', '#e0b22f', '#2f72d0', '#8a97a5'][i]; g.beginPath(); g.arc(W * (0.69 + i * 0.045), H * 0.39, 10, 0, 7); g.fill(); } g.filter = 'none';
 }
-function Chambre() {
+export function Chambre() {
   const tex = useToile((g, w, h) => peindreChambre(g, w, h), 'chambre-hopital', 1800, 900);
   return <mesh position={[0, 3.4, -6.5]} raycast={() => null}><planeGeometry args={[22, 11]} /><meshBasicMaterial map={tex} toneMapped={false} color="#e8eeee" /></mesh>;
 }
 const Metal = ({ c = '#dfe6ec' }) => <meshStandardMaterial color={c} metalness={0.55} roughness={0.32} />;
 const Blanc = ({ c = '#f7fafc' }) => <meshStandardMaterial color={c} roughness={0.75} />;
-function Lit({ nom }) {
-  const drap = useMemo(() => { const g = new THREE.PlaneGeometry(1.36, 1.02, 60, 44); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const [x, y] = [p.getX(i), p.getY(i)]; const b = Math.min(1, Math.abs(y) / 0.51); const h = 0.43 * Math.exp(-((y / 0.32) ** 2)) * (0.75 + 0.25 * Math.cos(x * 2.4 + 0.5)); p.setXYZ(i, x, b > 0.8 ? y * (1 - (b - 0.8) * 0.12) : y, h + 0.012 * Math.sin(x * 16 + y * 9) * (1 - b) - (b > 0.82 ? (b - 0.82) * 1.6 : 0)); } g.computeVertexNormals(); return g; }, []);
+export function Lit({ nom, sous = 'mannequin d’entraînement', allure = 2, qui = 'homme' }) {
+  const drap = useMemo(() => { const g = new THREE.PlaneGeometry(1.36, 1.02, 60, 44); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const [x, y] = [p.getX(i), p.getY(i)]; const b = Math.min(1, Math.abs(y) / 0.51); const h = 0.49 * Math.exp(-((y / 0.36) ** 2)) * (0.75 + 0.25 * Math.cos(x * 2.4 + 0.5)); p.setXYZ(i, x, b > 0.8 ? y * (1 - (b - 0.8) * 0.12) : y, h + 0.012 * Math.sin(x * 16 + y * 9) * (1 - b) - (b > 0.82 ? (b - 0.82) * 1.6 : 0)); } g.computeVertexNormals(); return g; }, []);
   return (
     <group>
       {/* Châssis, matelas, têtes de lit, roues */}
@@ -40,9 +40,9 @@ function Lit({ nom }) {
       {[-1.36, 1.36].map((x) => <group key={x} position={[x, 0.7, 0]}><mesh castShadow><boxGeometry args={[0.07, x < 0 ? 0.78 : 0.52, 1.02]} /><Blanc c="#e9eff3" /></mesh><mesh position={[Math.sign(x) * 0.037, 0.05, 0]}><boxGeometry args={[0.01, 0.3, 0.8]} /><meshStandardMaterial color="#3f93a8" roughness={0.5} /></mesh></group>)}
       {[-1.15, 1.15].flatMap((x) => [-0.4, 0.4].map((z) => <group key={`${x}${z}`} position={[x, 0, z]}><mesh position={[0, 0.24, 0]} castShadow><cylinderGeometry args={[0.03, 0.03, 0.34, 16]} /><Metal /></mesh><mesh position={[0, 0.08, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.08, 0.08, 0.05, 24]} /><meshStandardMaterial color="#2b3440" roughness={0.6} /></mesh></group>))}
       <mesh position={[-1.06, 0.71, 0]} rotation={[0, 0, 0.12]} castShadow receiveShadow scale={[0.27, 0.085, 0.4]}><sphereGeometry args={[1, 40, 24]} /><Blanc c="#ffffff" /></mesh>
-      <group position={[0.02, 0.65, 0]}><Habitant qui="homme" allure={2} pose="couche" taille={1.4} detail="proche" fige /></group>
+      <group position={[0.02, 0.65, 0]}><Habitant qui={qui} allure={allure} pose="repos" taille={1.4} detail="proche" fige /></group>
       <mesh geometry={drap} position={[0.6, 0.68, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow><meshStandardMaterial color="#8fc3d6" roughness={0.9} side={2} /></mesh>
-      <Ecriteau texte={nom} sous="mannequin d’entraînement" l={0.86} h={0.32} position={[0.2, 0.3, 0.53]} />
+      <Ecriteau texte={nom} sous={sous} l={0.86} h={0.32} position={[0.2, 0.3, 0.53]} />
     </group>
   );
 }

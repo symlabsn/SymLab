@@ -38,10 +38,10 @@ export function DonRecu() {
         </>
       }
     >
-      <Puces nom="Donneur" options={LISTE_GROUPES.map((g) => [g, g])} v={d} onChange={setD} />
-      <Puces nom="Rhésus du donneur" options={[['+', 'positif'], ['-', 'négatif']]} v={rd} onChange={setRd} />
-      <Puces nom="Receveur" options={LISTE_GROUPES.map((g) => [g, g])} v={r} onChange={setR} />
-      <Puces nom="Rhésus du receveur" options={[['+', 'positif'], ['-', 'négatif']]} v={rr} onChange={setRr} />
+      <Puces visible nom="Donneur" options={LISTE_GROUPES.map((g) => [g, g])} v={d} onChange={setD} />
+      <Puces visible nom="Son rhésus" options={[['+', 'positif'], ['-', 'négatif']]} v={rd} onChange={setRd} />
+      <Puces visible nom="Receveur" options={LISTE_GROUPES.map((g) => [g, g])} v={r} onChange={setR} />
+      <Puces visible nom="Son rhésus" options={[['+', 'positif'], ['-', 'négatif']]} v={rr} onChange={setRr} />
     </Cadre>
   );
 }
@@ -69,9 +69,9 @@ export function CarteMystere() {
         </>
       }
     >
-      <Puces nom="Sujet" options={Object.keys(SUJETS).map((k) => [k, k])} v={s} onChange={choisir} />
-      <Puces nom="Son groupe" options={LISTE_GROUPES.map((k) => [k, k])} v={g} onChange={setG} />
-      <Puces nom="Son rhésus" options={[['+', 'positif'], ['-', 'négatif']]} v={rh} onChange={setRh} />
+      <Puces visible nom="Sujet" options={Object.keys(SUJETS).map((k) => [k, k])} v={s} onChange={choisir} />
+      <Puces visible nom="Son groupe" options={LISTE_GROUPES.map((k) => [k, k])} v={g} onChange={setG} />
+      <Puces visible nom="Son rhésus" options={[['+', 'positif'], ['-', 'négatif']]} v={rh} onChange={setRh} />
     </Cadre>
   );
 }

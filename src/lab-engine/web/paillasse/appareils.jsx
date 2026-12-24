@@ -43,7 +43,7 @@ export function dessinerGraphe(g, l, h, { axeX, axeY, titreX, titreY, series = [
     g.stroke();
     g.fillStyle = encre;
     g.textAlign = 'right';
-    g.fillText(nb(y), gx - f * 0.4, Y(y));
+    g.fillText(axeY.dire ? axeY.dire(y) : nb(y), gx - f * 0.4, Y(y));
   }
   g.strokeStyle = encre;
   g.lineWidth = 3;

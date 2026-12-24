@@ -30,9 +30,10 @@ export function Glissiere({ nom, texte, v, min, max, pas = 1, onChange }) {
   );
 }
 export const Reglages = ({ children }) => <div className="svt-reglages">{children}</div>;
-export function Puces({ nom, options, v, onChange }) {
+export function Puces({ nom, options, v, onChange, visible = false }) {
   return (
     <div className="geo-options" role="group" aria-label={nom}>
+      {visible && <strong style={{ display: 'inline-block', flex: '0 0 7.2em', width: '7.2em', alignSelf: 'center', fontSize: '0.92em' }}>{nom}</strong>}
       {options.map(([k, t]) => (
         <button key={k} type="button" className="chip" aria-pressed={Array.isArray(v) ? v.includes(k) : v === k} onClick={() => onChange(k)}>
           {t}

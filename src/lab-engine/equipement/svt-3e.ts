@@ -178,6 +178,22 @@ const GROUPES: GroupeMateriel[] = [
       ['mannequin-perfuse', 'Mannequin d’entraînement', 'Mannequin', 'Un mannequin grandeur nature, allongé, avec une perfusion au bras et une loupe sur sa veine.', 'S’entraîner à choisir une poche sans mettre personne en danger.', 'Le mannequin réagit en quelques secondes. Chez un malade, on surveille surtout les quinze premières minutes.', ['Choisis le malade à jouer', 'Ouvre la perfusion et observe la veine']],
     ],
   },
+  {
+    dossier: 'aide',
+    modele: 'aide-immunite',
+    categorie: 'Santé et immunité',
+    lignes: [
+      ['carnet-vaccins', 'Carnet de vaccination', 'Carnet', 'Grand carnet de santé ouvert à la page des vaccins, avec trois lignes à remplir.', 'Noter les doses reçues et leur date.', 'Calendrier simplifié. Le vrai calendrier est fixé par le ministère de la Santé.', ['vaccin'], ['Un carnet se garde toute la vie : il sert aussi à l’école et en voyage.']],
+      ['glaciere-vaccins', 'Glacière et vaccins', 'Vaccins', 'Glacière de campagne avec ses blocs de glace, des flacons de vaccin et une seringue neuve.', 'Garder les vaccins au froid, puis faire une dose.', 'La piqûre est seulement montrée.', ['vaccin'], ['Un vaccin se garde entre 2 et 8 °C.', 'Une seringue ne sert qu’une fois.']],
+      ['ecran-anticorps', 'Écran des anticorps', 'Écran', 'Écran qui trace le taux d’anticorps du sang, avec le seuil de protection.', 'Suivre le taux d’anticorps au cours du temps.', 'Unités arbitraires (UA). Un vrai dosage demande une prise de sang.', ['vaccin', 'serum'], ['Appareil virtuel.']],
+      ['cheval-serum', 'Cheval donneur', 'Cheval', 'Cheval en bonne santé, qui reçoit une toxine rendue inoffensive.', 'Fabriquer un sang très riche en anticorps contre le tétanos.', 'Méthode mise au point vers 1890. On utilise de plus en plus des anticorps humains.', ['serum'], ['Les prises de sang sont limitées et suivies par un vétérinaire.']],
+      ['flacon-serum', 'Flacon de sérum', 'Sérum', 'Flacon de liquide jaune, riche en anticorps contre la toxine du tétanos.', 'Apporter tout de suite des anticorps au blessé.', 'Ces anticorps disparaissent en quelques semaines.', ['serum'], ['Un sérum de cheval peut provoquer une allergie : il se fait sous surveillance.']],
+      ['boite-antibiogramme', 'Boîte de culture', 'Culture', 'Boîte ronde remplie d’une gelée nutritive, couverte de bactéries, avec six disques de papier.', 'Comparer l’effet de plusieurs antibiotiques sur une bactérie.', 'Les vraies boîtes mesurent 9 cm. Celle-ci est agrandie.', ['antibiogramme'], ['On n’ouvre jamais une boîte de culture en classe.']],
+      ['regle-zones', 'Règle à deux curseurs', 'Règle', 'Règle graduée en millimètres, avec deux curseurs qui touchent les bords de la zone claire.', 'Mesurer le diamètre d’une zone claire.', 'Précision de 1 mm.', ['antibiogramme'], ['Se lit à travers le fond de la boîte, sans l’ouvrir.']],
+      ['pilulier-semaine', 'Pilulier de la semaine', 'Pilulier', 'Boîte à sept cases, une par jour, avec un comprimé dans chaque case.', 'Choisir les jours où le malade prend son antibiotique.', 'Une prise par jour, pour simplifier.', ['traitement'], ['Un antibiotique se prend sur ordonnance, à la dose et pendant la durée prescrites.']],
+      ['thermometre-malade', 'Thermomètre médical', 'Thermomètre', 'Grand thermomètre électronique relié au malade.', 'Suivre la fièvre.', 'La fièvre est calculée à partir du nombre de microbes.', ['traitement'], ['Nettoyer le thermomètre après chaque usage.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);
