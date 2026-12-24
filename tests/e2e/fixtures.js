@@ -9,7 +9,14 @@ export const LAB_PAGES = ['/labo', '/labo/cahier', '/labo/libre', ...INVESTIGATI
 
 // Le site s'ouvre sans fenêtre d'identification (retirée en décembre 2026) : les tests
 // utilisent la page de Playwright telle quelle.
-export const test = base;
+export const test = base.extend({});
+
+// En CI, la 3D est dessinée sans carte graphique : un délai propre à un test ne descend jamais
+// sous celui de playwright.config.mjs.
+if (process.env.CI) {
+  const fixer = test.setTimeout;
+  test.setTimeout = (ms) => fixer(Math.max(ms, base.info().project.timeout));
+}
 
 /** Place un cahier de labo dans le navigateur avant le premier chargement (une seule fois par onglet). */
 export async function seedNotebook(page, store) {

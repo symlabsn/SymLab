@@ -61,7 +61,7 @@ Plutôt que de comparer des images pixel par pixel (fragile d'une machine à l'a
 tests vérifient des règles qui ne doivent jamais être enfreintes : aucun obstacle
 d'accessibilité grave (WCAG 2.1 AA, thèmes clair et sombre), aucun débordement horizontal
 jusqu'à 360 px de large. Une capture de chaque page est jointe au rapport Playwright
-(artefact `rapport-playwright` de la CI) pour la relecture humaine.
+(artefacts `rapport-playwright-…` de la CI) pour la relecture humaine.
 
 ### Budgets de performance
 
