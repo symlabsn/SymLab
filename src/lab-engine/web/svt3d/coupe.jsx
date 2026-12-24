@@ -7,7 +7,8 @@ import { useAnime } from '../figures/Objets3D';
 import { alea, fbm2 } from './bruit';
 
 /**
- * - `profil(u, p)` remplit p = [x haut, y haut, x bas, y bas, s] pour u de 0 à 1 ; s : abscisse attachée à la roche ;
+ * - `profil(u, p)` remplit p = [x haut, y haut, x bas, y bas, s, v haut, v bas] pour u de 0 à 1 ; s : abscisse attachée à la
+ *   roche ; v : hauteur dans la texture (1 et 0 si on ne dit rien), pour rogner ou épaissir une couche sans l'étirer ;
  * - `cle()` : nombre qui change quand le corps doit être recalculé ;
  * - `relief(s, z, x, y)` : hauteur ajoutée au dessus ; `teinte(s, z, y, c)` : couleur du dessus (THREE.Color) ;
  * - `face` : matériau de la tranche, `dessus` : matériau du dessus (couleurs de sommets si `teinte`).
@@ -40,22 +41,23 @@ export function Corps({ profil, cle, nu = 90, nv = 3, nz = 8, z = [-1.1, 1.1], f
     const v = cle ? cle() : 0;
     if (vu.current === v) return;
     vu.current = v;
-    const p = [0, 0, 0, 0, 0];
+    const p = [0, 0, 0, 0, 0, 1, 0];
     const c = new THREE.Color();
     const [fp, fn, fu] = ['position', 'normal', 'uv'].map((n) => geos.f.attributes[n].array);
     const [dp, du, dc] = ['position', 'uv', 'color'].map((n) => geos.d.attributes[n].array);
     const N = (nu + 1) * (nv + 1);
     for (let i = 0; i <= nu; i++) {
       profil(i / nu, p);
-      const [xh, yh, xb, yb, s] = p;
+      const [xh, yh, xb, yb, s, vh, vb] = p;
       const bord = [z1, z0].map((zz) => yh + (relief ? relief(s, zz, xh, yh) : 0));
       for (let b = 0; b < 2; b++) for (let j = 0; j <= nv; j++) {
         const k = b * N + i * (nv + 1) + j; const w = j / nv;
         const [x, y] = [xh + (xb - xh) * w, bord[b] + (yb - bord[b]) * w];
         fp[3 * k] = x; fp[3 * k + 1] = y; fp[3 * k + 2] = b ? z0 : z1;
         fn[3 * k + 2] = b ? -1 : 1;
-        fu[2 * k] = s * echelle; fu[2 * k + 1] = 1 - w;
-        if (bouts && (i === 0 || i === nu)) { const q = N * 2 + (i ? 1 : 0) * 2 * (nv + 1) + b * (nv + 1) + j; fp[3 * q] = x; fp[3 * q + 1] = y; fp[3 * q + 2] = b ? z0 : z1; fn[3 * q] = i ? 1 : -1; fu[2 * q] = (b ? z0 : z1) * echelle; fu[2 * q + 1] = 1 - w; }
+        const v = vh + (vb - vh) * w;
+        fu[2 * k] = s * echelle; fu[2 * k + 1] = v;
+        if (bouts && (i === 0 || i === nu)) { const q = N * 2 + (i ? 1 : 0) * 2 * (nv + 1) + b * (nv + 1) + j; fp[3 * q] = x; fp[3 * q + 1] = y; fp[3 * q + 2] = b ? z0 : z1; fn[3 * q] = i ? 1 : -1; fu[2 * q] = (b ? z0 : z1) * echelle; fu[2 * q + 1] = v; }
       }
       for (let j = 0; j <= nz; j++) {
         const k = i * (nz + 1) + j; const zz = z0 + ((z1 - z0) * j) / nz;

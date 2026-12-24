@@ -82,6 +82,22 @@ const GROUPES: GroupeMateriel[] = [
       ['cartes-cycle', 'Cartes de transformation', 'Cartes', 'Cinq cartes : refroidissement, érosion, cimentation, pression et chaleur, fusion.', 'Nommer ce qui se passe sur chaque flèche.', 'Le soulèvement, qui ramène les roches à la surface, n’a pas de carte.', ['Choisis une flèche, puis une carte.', 'Vérifie quand tout est posé.']],
     ],
   },
+  {
+    dossier: 'chronologie',
+    modele: 'chronologie-roches',
+    categorie: 'Chronologie en géologie',
+    lignes: [
+      ['bloc-coupe', 'Bloc de terrain découpé', 'Bloc', 'Un morceau de terrain coupé net : on voit les couches, une faille, un granite ou des plis.', 'Montre les indices qui permettent de retrouver l’ordre des événements.', 'Coupe simplifiée : une vraie coupe compte des dizaines de couches.', ['Touche les lettres du bloc, de l’événement le plus ancien au plus récent.', 'Quand ta liste est juste, lance le film pour voir l’histoire.'], ['Sur le terrain, porter un casque au pied d’une falaise.']],
+      ['rail-evenements', 'Rail des événements', 'Rail', 'Une réglette en bois où se rangent les tuiles des événements, du plus ancien au plus récent.', 'Garde l’ordre proposé et le vérifie.', 'Un seul ordre est juste pour chaque coupe de l’atelier.', ['Touche la dernière tuile pour la retirer.', 'Vérifie : les deux tuiles à revoir deviennent rouges.']],
+      ['falaises-fossiles', 'Falaises à fouiller', 'Falaises', 'Deux falaises de quatre couches, éloignées de 40 km.', 'Permettent de comparer les fossiles de couches éloignées.', 'Chaque couche ne contient ici qu’une seule espèce.', ['Touche une couche pour la fouiller.', 'Choisis une couche de chaque côté, puis relie-les.'], ['Ne jamais creuser sous un surplomb.']],
+      ['table-fossiles', 'Fossile agrandi', 'Fossile', 'Le fossile trouvé, posé sur la caisse de fouille et agrandi.', 'Montre la forme de l’espèce et le nom de la couche.', 'Taille agrandie : une vraie nummulite mesure souvent 1 à 3 cm.', ['Tourne autour pour l’observer.', 'Lis sur le panneau quand cette espèce a vécu.'], ['Un fossile rare se signale et ne se vend pas.']],
+      ['cuve-atomes', 'Cuve de 400 atomes', 'Cuve', 'Une boîte transparente qui contient 400 atomes radioactifs, très agrandis.', 'Montre que les atomes se transforment au hasard, mais que la moitié disparaît à chaque période.', 'Un vrai échantillon contient des milliards de milliards d’atomes.', ['Lance l’horloge ou avance d’une période.', 'Compte les atomes encore brillants.'], ['Une vraie source radioactive ne se manipule jamais en classe.']],
+      ['compteur-atomes', 'Écran de comptage', 'Compteur', 'Un écran qui compte les atomes restants et trace la courbe.', 'Relie la part restante au temps écoulé.', 'La courbe en pointillés est la moyenne attendue, sans hasard.', ['Lis le nombre de périodes en bas, la part restante à gauche.']],
+      ['echantillons-dater', 'Échantillons et spectromètre', 'Échantillons', 'Charbon, os, cendre volcanique et cristal, avec l’appareil qui mesure les atomes radioactifs.', 'Donne la part d’atomes radioactifs encore présents.', 'L’appareil donne ici directement la part restante.', ['Touche un échantillon pour le placer dans l’appareil.', 'Mesure, puis règle l’âge proposé.'], ['Prélever un échantillon avec des gants pour ne pas le polluer.']],
+      ['corde-temps', 'Corde du temps', 'Corde', 'Une corde de 46 m tendue dans la cour. Ses couleurs montrent les quatre ères.', 'Représente les 4 600 millions d’années de la Terre : 1 m vaut 100 millions d’années.', 'Le début des temps historiques est trop court pour être vu.', ['Change de loupe pour voir les derniers mètres ou les derniers centimètres.'], ['Tendre la corde au ras du sol pour ne pas trébucher.']],
+      ['piquets-temps', 'Piquets des événements', 'Piquets', 'Dix piquets à fanion : formation de la Terre, premiers êtres vivants, dinosaures, humains.', 'Marquent la date de chaque grand événement.', 'Dates arrondies : les scientifiques les précisent encore.', ['Choisis un événement, règle la distance, puis plante.', 'Vert : bien placé. Rouge : à déplacer.'], ['Garder la pointe vers le sol.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

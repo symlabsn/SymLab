@@ -58,7 +58,8 @@ const COMMUN = /* glsl */ `
     vec3 q = P; q.y += uPli*(sin(P.x*2.7+P.z*1.4+vn(P*1.6)*2.4)*.55 + (brume(P*1.9)-.5)*1.5);
     float lit = sin(q.y*34. + 2.6*vn(vec3(q.x*1.1,q.y*5.,q.z*1.1)*1.6))*.6 + sin(q.y*77.+1.7)*.25;
     vec3 g = q/uGrain; g.xz /= 1.+2.6*uPlat; g.y *= 1.+.9*uPlat;
-    float d,e; vec3 h; cellule(g,d,e,h); hasard = h;
+    // Chaque recherche de cristal coûte cher : on ne la fait que si la roche en montre.
+    float d = 0., e = 1.; vec3 h = vec3(.5); if (uFin<.97) cellule(g,d,e,h); hasard = h;
     float sombre = clamp(uMica*(1.+uBande*(lit*2.3-.15)),0.,1.);
     float estMica = step(h.x,sombre);
     float feld = step(h.y,uFeld);
@@ -70,13 +71,13 @@ const COMMUN = /* glsl */ `
     float ligne = abs(fract(q.y*21.+vn(q*vec3(1.3,4.,1.3))*.9)-.5);
     float fissure = smoothstep(.1,.0,ligne)*uFeuillet;
     c = mix(c,pate,uFin); 
-    float t2,te; vec3 th; cellule(vec3(q.x,q.y*(1.+.9*uPlat),q.z)*5.2+3.7,t2,te,th);
-    float rond = smoothstep(.27+.12*th.y,.2+.12*th.y,t2)*step(th.x,uTache*.62)*step(.01,uTache);
-    c = mix(c,uTacheC*(.8+.4*brume(P*30.)),rond);
+    float rond = 0.;
+    if (uTache>.01) { float t2,te; vec3 th; cellule(vec3(q.x,q.y*(1.+.9*uPlat),q.z)*5.2+3.7,t2,te,th);
+      rond = smoothstep(.27+.12*th.y,.2+.12*th.y,t2)*step(th.x,uTache*.62); if (rond>0.) c = mix(c,uTacheC*(.8+.4*brume(P*30.)),rond); }
     c *= 1.-.5*fissure;
-    float poche = smoothstep(.62,.74,brume(q*vec3(2.2,4.4,2.2)+11.))*uFondu;
-    float d3,e3; vec3 h3; cellule(P/.075,d3,e3,h3);
-    c = mix(c, mix(vec3(.93,.87,.8),vec3(.86,.66,.58),step(.6,h3.x))*(.9+.14*h3.z), poche);
+    float poche = 0.;
+    if (uFondu>.01) { poche = smoothstep(.62,.74,brume(q*vec3(2.2,4.4,2.2)+11.))*uFondu;
+      if (poche>0.) { float d3,e3; vec3 h3; cellule(P/.075,d3,e3,h3); c = mix(c, mix(vec3(.93,.87,.8),vec3(.86,.66,.58),step(.6,h3.x))*(.9+.14*h3.z), poche); } }
     brille = uEclat*estMica*(1.-uFin*.7)*(1.-rond)*(1.-poche);
     feu = poche;
     return vec4(c, smoothstep(0.,.25,e)*(1.-uFin)*.6 + (1.-fissure)*.4 + rond*.3);
@@ -100,9 +101,9 @@ export function materiauRoche(aspect, { echelle = 1 } = {}) {
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .24, rBrille);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, .22, rBrille);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(normal + (rHasard-.5)*(.12*(1.-uFin)+.75*rBrille));')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uChaud*(vec3(1.,.16,.02)*(.5+.5*brume(vRoche*uEch*3.)) + rFeu*vec3(1.6,.55,.12));');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif (uChaud>0.) totalEmissiveRadiance += uChaud*(vec3(1.,.16,.02)*(.5+.5*brume(vRoche*uEch*3.)) + rFeu*vec3(1.6,.55,.12));');
   };
-  mat.customProgramCacheKey = () => 'roche-solide-2';
+  mat.customProgramCacheKey = () => 'roche-solide-3';
   return { mat, regler(a, chaud = 0) { poser(u, a); u.uChaud.value = chaud; }, chauffer(x) { u.uChaud.value = x; }, monter(y) { u.uDec.value = y * echelle; } };
 }
 /** Matériau fixe d'une roche connue, libéré avec le composant. */

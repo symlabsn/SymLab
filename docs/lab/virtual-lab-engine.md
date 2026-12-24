@@ -159,6 +159,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `plaques-3e` | 3e | svt-3e:L12 | plaques 1.0.0 | brouillon |
 | `metamorphisme-3e` | 3e | svt-3e:L13 | metamorphisme 1.0.0 | brouillon |
 | `cycle-roches-3e` | 3e | svt-3e:L14 | cycle-roches 1.0.0 | brouillon |
+| `chronologie-3e` | 3e | svt-3e:L15 | chronologie-roches 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

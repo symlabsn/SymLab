@@ -27,5 +27,6 @@ import { moteurVision } from '@/lab-engine/models/vision/moteur';
 import { moteurPlaques } from '@/lab-engine/models/plaques/moteur';
 import { moteurMetamorphisme } from '@/lab-engine/models/metamorphisme/moteur';
 import { moteurCycle } from '@/lab-engine/models/cycle/moteur';
+import { moteurChronologie } from '@/lab-engine/models/chronologie/moteur';
 
-export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo, moteurBougies, moteurDrone, moteurFouille, moteurPagne, moteurLentilles, moteurDispersion, moteurForces, moteurTravail, moteurElectrisation, moteurEnergie, moteurSolutions, moteurAcides, moteurMetaux, moteurHydrocarbures, moteurNerveux, moteurVision, moteurPlaques, moteurMetamorphisme, moteurCycle];
+export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo, moteurBougies, moteurDrone, moteurFouille, moteurPagne, moteurLentilles, moteurDispersion, moteurForces, moteurTravail, moteurElectrisation, moteurEnergie, moteurSolutions, moteurAcides, moteurMetaux, moteurHydrocarbures, moteurNerveux, moteurVision, moteurPlaques, moteurMetamorphisme, moteurCycle, moteurChronologie];

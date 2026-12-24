@@ -1,12 +1,13 @@
 'use client';
 // Schémas interactifs de SVT 3e : un mode par notion, choisi par la page de la leçon.
+import { Avant, Moitie } from './labo3e/chronologie';
 import { Durees, Fleches } from './labo3e/cycle';
 import { Profondeur, Serrer } from './labo3e/metamorphisme';
 import { Freinage, Reaction } from './labo3e/nerveux';
 import { Plancher, Rencontre } from './labo3e/plaques';
 import { OeilVerre, PointAveugle } from './labo3e/vision';
 
-const MODES = { reaction: Reaction, freinage: Freinage, 'point-aveugle': PointAveugle, oeil: OeilVerre, rencontre: Rencontre, plancher: Plancher, profondeur: Profondeur, serrer: Serrer, fleches: Fleches, durees: Durees };
+const MODES = { reaction: Reaction, freinage: Freinage, 'point-aveugle': PointAveugle, oeil: OeilVerre, rencontre: Rencontre, plancher: Plancher, profondeur: Profondeur, serrer: Serrer, fleches: Fleches, durees: Durees, avant: Avant, moitie: Moitie };
 export default function Labo3e({ mode = 'reaction', ...props }) {
   const Mode = MODES[mode] ?? Reaction;
   return <Mode {...props} />;
