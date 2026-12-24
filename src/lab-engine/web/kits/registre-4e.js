@@ -37,4 +37,5 @@ export const CHARGEURS_4E = {
   'heredite': () => import('./heredite'),
   'microbes': () => import('./microbes'),
   'volcan': () => import('./volcan'),
+  'magma': () => import('./magma'),
 };
