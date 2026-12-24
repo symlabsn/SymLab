@@ -140,6 +140,24 @@ const GROUPES: GroupeMateriel[] = [
       ['table-methodes', 'Table des méthodes', 'Table', 'Les méthodes que l’on peut proposer.', 'Choisir une réponse pour chaque situation.', 'Plusieurs réponses sont parfois possibles.', ['Touche une méthode pour la conseiller']],
     ],
   },
+  {
+    dossier: 'heredite',
+    modele: 'heredite',
+    categorie: 'Génétique',
+    lignes: [
+      ['tableau-caracteres', 'Tableau des caractères', 'Caractères', 'Trois colonnes : toute l’espèce, ma famille, ma vie.', 'Distinguer héréditaire et dû aux conditions de vie.', 'Certains caractères dépendent des deux à la fois.', ['Lis la carte ', 'Choisis une colonne']],
+      ['papier-ptc', 'Papier au PTC', 'Papier PTC', 'Bandes de papier au goût amer.', 'Trouver qui sent et qui ne sent pas.', 'Ici, le goût dépend d’un seul gène.', ['Touche une personne'], ['On ne goûte rien en classe sans l’accord du professeur']],
+      ['cellule-receveuse', 'Cellule-œuf receveuse', 'Receveuse', 'Cellule-œuf dont on retire le noyau.', 'Garder le cytoplasme d’une souris.', 'Très agrandie, couleurs ajoutées.', ['Observe la couleur du cytoplasme']],
+      ['cellule-donneuse', 'Cellule-œuf donneuse', 'Donneuse', 'Cellule-œuf dont on prélève le noyau.', 'Donner l’information du noyau.', 'Très agrandie, couleurs ajoutées.', ['Observe la couleur du noyau']],
+      ['micropipette', 'Micropipette de transfert', 'Micropipette', 'Tube de verre très fin.', 'Aspirer puis injecter un noyau.', 'En vrai, le geste échoue souvent.', ['Clique sur « Étape suivante »']],
+      ['cage-naissance', 'Cage de la mère porteuse', 'Naissance', 'Souris grise qui porte l’embryon.', 'Voir la couleur du petit.', 'La mère porteuse ne change pas la couleur du petit.', ['Attends la naissance']],
+      ['planche-caryotype', 'Planche du caryotype', 'Caryotype', 'Chromosomes rangés par taille et par paires.', 'Compter les chromosomes et trouver le sexe.', 'Tailles relatives respectées, bandes simplifiées.', ['Compte les paires ', 'Regarde la dernière']],
+      ['chromosomes-vrac', 'Chromosomes à ranger', 'Chromosomes', 'Cinq chromosomes sans leur jumeau.', 'Apprendre à reconnaître une paire.', 'Le laboratoire en range 46.', ['Prends un chromosome ', 'Touche sa case']],
+      ['cellules-parents', 'Cellules des parents', 'Parents', 'Deux cellules avec deux paires de chromosomes.', 'Voir ce que chaque parent donne.', 'Deux paires montrées sur 23.', ['Regarde les chromosomes choisis']],
+      ['plateau-naissances', 'Plateau des naissances', 'Naissances', 'Cônes : filles ; cylindres : garçons ; orange : ne sent pas le PTC.', 'Compter les enfants.', 'Tirage au hasard, toujours dans le même ordre.', ['Fais naître un enfant ', 'Va jusqu’à 200']],
+      ['courbes-naissances', 'Courbes des naissances', 'Courbes', 'Part des filles et des enfants sans goût du PTC.', 'Voir l’effet d’une grande série.', 'Résultat pour 100 naissances.', ['Compare 10 et 200 naissances']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

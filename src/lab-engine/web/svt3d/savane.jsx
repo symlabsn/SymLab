@@ -117,9 +117,22 @@ function SourisProcedurale(props) {
 }
 
 // Modèle sculpté (sculpture/souris.js), géométrie et matériaux partagés.
-let sourisPartagee = null;
-function preparerSouris(donnees) {
-  if (sourisPartagee?.donnees === donnees) return sourisPartagee;
+const sourisPartagees = {};
+/** Robes d'élevage : blanche (yeux roses) ou grise ; la peau nue reste rose. */
+function robeSouris(geo, robe) {
+  const c = geo.attributes.color.clone();
+  for (let i = 0; i < c.count; i++) {
+    const [r, g, b] = [c.getX(i), c.getY(i), c.getZ(i)];
+    const nu = lisse(0.05, 0.16, (r - g) / Math.max(0.04, r)) * lisse(0.18, 0.4, r) * lisse(-0.12, 0.02, (b - g) / Math.max(0.04, r));
+    const l = 0.3 * r + 0.55 * g + 0.15 * b;
+    const v = robe === 'blanche' ? 0.62 + 0.3 * Math.sqrt(l) : 0.55 * l + 0.03;
+    const t = robe === 'blanche' ? [1, 0.98, 0.95] : [0.94, 1, 1.1];
+    c.setXYZ(i, r * nu + v * t[0] * (1 - nu), g * nu + v * t[1] * (1 - nu), b * nu + v * t[2] * (1 - nu));
+  }
+  geo.setAttribute('color', c);
+}
+function preparerSouris(donnees, robe) {
+  if (sourisPartagees[robe]?.donnees === donnees) return sourisPartagees[robe];
   const geo = lierOs(donnees, (n) => Object.keys(OS_SOURIS).indexOf(n) + 1);
   const b = donnees.base;
   // Parties nues (truffe, oreilles, pattes, queue) : sans poils, plus lisses. Repérées à leur teinte rosée.
@@ -132,18 +145,19 @@ function preparerSouris(donnees) {
     const pied = lisse(0.0035, 0.0018, y);
     return [0, Math.max(rose, queue, pied)];
   });
-  sourisPartagee = {
+  if (robe !== 'brune') robeSouris(geo, robe);
+  sourisPartagees[robe] = {
     donnees,
     geo,
     pelage: materiauPlumage({ motif: 'poils', echelle: 9, aniso: [1, 1], force: 0.42, bosse: 0.6, roughness: 0.9, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color('#b59c84') }),
-    oeil: new THREE.MeshPhysicalMaterial({ color: '#070606', roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 }),
+    oeil: new THREE.MeshPhysicalMaterial({ color: robe === 'blanche' ? '#8a1f2b' : '#070606', roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 }),
     moustache: new THREE.LineBasicMaterial({ color: '#e6dfd2', transparent: true, opacity: 0.75 }),
   };
-  return sourisPartagee;
+  return sourisPartagees[robe];
 }
 
-function sourisSculptee(donnees) {
-  const p = preparerSouris(donnees);
+function sourisSculptee(donnees, robe) {
+  const p = preparerSouris(donnees, robe);
   const oss = new Ossature();
   oss.os('racine', null, [0, 0, 0]);
   for (const [nom, pos] of Object.entries(OS_SOURIS)) oss.os(nom, nom === 'corps' ? 'racine' : nom === 'bec' ? 'tete' : 'corps', pos);
@@ -172,11 +186,11 @@ function sourisSculptee(donnees) {
   return { groupe, os: oss.par };
 }
 
-/** Souris des champs (≈ 8 cm sans la queue) : pelage brun, ventre clair, oreilles roses. */
-export function Souris(props) {
+/** Souris des champs (≈ 8 cm sans la queue) : pelage brun, ventre clair, oreilles roses. `robe` : 'brune', 'blanche' ou 'grise'. */
+export function Souris({ robe = 'brune', ...props }) {
   const { anime } = useAmbiance();
   const { donnees, erreur } = useAnimal('souris');
-  const modele = useMemo(() => (donnees ? sourisSculptee(donnees) : null), [donnees]);
+  const modele = useMemo(() => (donnees ? sourisSculptee(donnees, robe) : null), [donnees, robe]);
   const graine = useMemo(() => Math.random() * 10, []);
   useFrame(() => {
     if (!modele) return;
