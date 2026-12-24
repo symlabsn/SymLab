@@ -145,7 +145,8 @@ La **densité d’un gaz par rapport à l’air** est **d = M ÷ 29** (29 g/mol 
       { question: 'Que contiennent-elles de commun ?', reponse: 'Le même nombre d’entités : 6,02 × 10²³.' },
     ],
   },
-  simulation: { id: 'mole-concept-sim', titre: 'La mole' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : peser 0,1 mol de différents corps purs',

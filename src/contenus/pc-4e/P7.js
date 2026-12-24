@@ -146,7 +146,8 @@ Il n’y a pas d’éclipse à chaque nouvelle lune ou pleine lune, car l’orbi
       { question: 'Qu’apporte la source étendue ?', reponse: 'Une pénombre autour de l’ombre : la lumière d’une partie de la source contourne le disque.' },
     ],
   },
-  simulation: { id: 'light-propagation-pc4', titre: 'Propagation rectiligne de la lumière' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : ombre et pénombre d’un disque',

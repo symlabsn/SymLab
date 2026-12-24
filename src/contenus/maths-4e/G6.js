@@ -152,7 +152,7 @@ Exemple : A(−3 ; 1) et B(5 ; 3). Abscisse : (−3 + 5) ÷ 2 = 2 ÷ 2 = 1. Ordo
     ],
   },
   simulation: null,
-  sansSimulation: 'La projection orthogonale se construit sur la planche de géométrie de la partie 6 ; une simulation 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Le projeté orthogonal sur (d) d’un point de (d) est :',

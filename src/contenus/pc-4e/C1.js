@@ -154,7 +154,8 @@ L’eau a été décomposée en deux corps purs : c’est un **corps pur compos�
       { question: 'Quelle technique donne de l’eau pure à partir d’eau salée ?', reponse: 'La distillation : le distillat est de l’eau pure, le sel reste dans le ballon.' },
     ],
   },
-  simulation: { id: 'mixture-separation-sim', titre: 'Mélanges et corps purs' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : séparer les constituants d’une eau boueuse et salée',

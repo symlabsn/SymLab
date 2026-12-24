@@ -134,7 +134,8 @@ La masse volumique **caractérise une substance pure** : si la valeur mesurée n
       { question: 'Pourquoi le bouchon flotte-t-il ?', reponse: 'Le liège a une masse volumique de 0,24 g/cm³ : sa densité est inférieure à 1.' },
     ],
   },
-  simulation: { id: 'density-explorer', titre: 'Masse volumique et densité' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : masse volumique d’un solide et d’un liquide',

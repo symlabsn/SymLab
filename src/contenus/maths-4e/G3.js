@@ -146,7 +146,7 @@ Pour le tracer, on construit I, puis le pied K de la perpendiculaire à un côt�
     ],
   },
   simulation: null,
-  sansSimulation: 'Les droites remarquables se construisent et se déforment sur la planche de géométrie de la partie 6 ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'La médiane issue de A passe par A et par :',

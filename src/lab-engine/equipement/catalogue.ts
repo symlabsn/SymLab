@@ -9,6 +9,9 @@
  * Un même instrument est décrit une seule fois et partagé par toutes les expériences.
  */
 
+import { EQUIPEMENTS_MATHS_4E } from './maths-4e';
+import { EQUIPEMENTS_PC_4E } from './pc-4e';
+import { EQUIPEMENTS_SVT_4E } from './svt-4e';
 import { EQUIPEMENTS_SVT_5E } from './svt-5e';
 
 export type Domaine = 'physique' | 'chimie' | 'svt' | 'maths';
@@ -1509,6 +1512,9 @@ export const EQUIPEMENTS: Equipement[] = [
     modele: null,
   })),
   ...EQUIPEMENTS_SVT_5E,
+  ...EQUIPEMENTS_MATHS_4E,
+  ...EQUIPEMENTS_PC_4E,
+  ...EQUIPEMENTS_SVT_4E,
 ];
 
 export const equipement = (id: string) => EQUIPEMENTS.find((e) => e.id === id) ?? null;

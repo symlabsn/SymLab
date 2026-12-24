@@ -6,12 +6,12 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Box, FileText, X } from 'lucide-react';
-import { REMPLACANTS } from './remplacants';
+import { remplacantDe } from './remplacants';
 
 
-export default function CollegeSimViewer({ simId, title, onClose, backLabel = 'Fermer' }) {
+export default function CollegeSimViewer({ simId, classe, title, onClose, backLabel = 'Fermer' }) {
   const router = useRouter();
-  const remplacant = REMPLACANTS[simId];
+  const remplacant = remplacantDe(simId, classe);
   const href = remplacant ? `/laboratoire/experiences/${remplacant}` : null;
   useEffect(() => {
     if (href) router.push(href);

@@ -92,6 +92,45 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `genese-sol-5e` | 5e | SVT 5e, L10 | genese-sol 1.0.0 | brouillon |
 | `roches-sedimentaires-5e` | 5e | SVT L11 Origine des roches sédimentaires | roches-sedimentaires 1.0.0 | brouillon |
 | `carriere-5e` | 5e | SVT 5e L12 | carriere-calcaire 1.0.0 | brouillon |
+| `rationnels-fleuve-4e` | 4e | Maths A1 Nombres rationnels | echelle-rationnels 1.0.0 | brouillon |
+| `carreleur-algebre-4e` | 4e | Maths A2 Calcul algébrique | carreaux-algebriques 1.0.0 | brouillon |
+| `balance-equations-4e` | 4e | Maths A3 Équations à une inconnue | balance-equations 1.0.0 | brouillon |
+| `pirogue-inequations-4e` | 4e | Maths A4 Inéquations et systèmes | inequations-chargement 1.0.0 | brouillon |
+| `pompe-lineaire-4e` | 4e | Maths A5 Applications linéaires | application-lineaire 1.0.0 | brouillon |
+| `enquete-statistique-4e` | 4e | Maths A6 Statistique | enquete-statistique 1.0.0 | brouillon |
+| `terrain-distances-4e` | 4e | Maths G1 Distance | distances-terrain 1.0.0 | brouillon |
+| `droites-milieux-4e` | 4e | Maths G2 Droites des milieux | droites-milieux 1.0.0 | brouillon |
+| `droites-remarquables-4e` | 4e | Maths G3 Droites remarquables | droites-remarquables 1.0.0 | brouillon |
+| `triangle-rectangle-4e` | 4e | Maths G4 Triangle rectangle | triangle-rectangle 1.0.0 | brouillon |
+| `translations-vecteurs-4e` | 4e | Maths G5 Translations et vecteurs | translations-vecteurs 1.0.0 | brouillon |
+| `projection-orthogonale-4e` | 4e | Maths G6 Projection orthogonale | projection-orthogonale 1.0.0 | brouillon |
+| `rotations-polygones-4e` | 4e | Maths G7 Rotations et polygones réguliers | rotations-polygones 1.0.0 | brouillon |
+| `geometrie-espace-4e` | 4e | Maths G8 Géométrie dans l'espace | geometrie-espace 1.0.0 | brouillon |
+| `changements-etat-4e` | 4e | PC P1 · Introduction aux sciences physiques | changements-etat 1.0.0 | brouillon |
+| `metrologie-4e` | 4e | P2 · Grandeurs physiques et mesures | metrologie 1.0.0 | brouillon |
+| `masse-volumique-4e` | 4e | P3 · Masse, masse volumique et densité | masse-volumique 1.0.0 | brouillon |
+| `poids-dynamometre-4e` | 4e | P4 · Poids, relation entre poids et masse | poids-masse 1.0.0 | brouillon |
+| `circuit-courant-4e` | 4e | P5 Introduction à l’électricité | circuit-simple 1.0.0 | brouillon |
+| `sources-lumiere-4e` | 4e | PC 4e, P6 | sources-lumiere 1.0.0 | brouillon |
+| `propagation-ombres-4e` | 4e | PC 4e, P7 | propagation-ombres 1.0.0 | brouillon |
+| `reflexion-refraction-4e` | 4e | PC 4e, P8 | reflexion-refraction 1.0.0 | brouillon |
+| `separation-melanges-4e` | 4e | PC 4e, C1 | separation-melanges 1.0.0 | brouillon |
+| `structure-matiere-4e` | 4e | PC 4e, C2 | structure-matiere 1.0.0 | brouillon |
+| `mole-4e` | 4e | PC 4e, C3 | mole 1.0.0 | brouillon |
+| `reaction-chimique-4e` | 4e | PC 4e, C4 | reaction-chimique 1.0.0 | brouillon |
+| `ressources-naturelles-4e` | 4e | SVT 4e, L1 | ressources-naturelles 1.0.0 | brouillon |
+| `digestion-absorption-4e` | 4e | SVT 4e, L2 | digestion-absorption 1.0.0 | brouillon |
+| `sang-composition-4e` | 4e | SVT 4e, L3 | sang-composition 1.0.0 | brouillon |
+| `circulation-sang-4e` | 4e | SVT 4e, L4 | circulation-sang 1.0.0 | brouillon |
+| `pression-arterielle-4e` | 4e | SVT 4e, L5 | pression-arterielle 1.0.0 | brouillon |
+| `puberte-organes-4e` | 4e | SVT 4e, L6 | puberte 1.0.0 | brouillon |
+| `fecondation-naissance-4e` | 4e | SVT 4e, L7 | grossesse 1.0.0 | brouillon |
+| `eviter-grossesse-4e` | 4e | SVT 4e, L8 | contraception 1.0.0 | brouillon |
+| `heredite-4e` | 4e | SVT 4e, L9 | heredite 1.0.0 | brouillon |
+| `contamination-microbes-4e` | 4e | SVT 4e, L10 | microbes 1.0.0 | brouillon |
+| `volcanisme-4e` | 4e | SVT 4e, L11 | volcan 1.0.0 | brouillon |
+| `roches-magmatiques-4e` | 4e | SVT 4e, L12 | magma 1.0.0 | brouillon |
+| `seismes-globe-4e` | 4e | SVT 4e, L13 | seisme 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

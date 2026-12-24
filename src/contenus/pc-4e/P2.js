@@ -167,7 +167,8 @@ Les **chiffres significatifs** d’un résultat sont les chiffres connus avec ce
       { question: 'Quel instrument permet la mesure la plus précise de la longueur de la feuille ?', reponse: 'La règle graduée en millimètres, plus précise que le mètre ruban gradué en centimètres.' },
     ],
   },
-  simulation: { id: 'measurement-tools-sim', titre: 'Grandeurs et mesures' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : mesurer une longueur et un volume',

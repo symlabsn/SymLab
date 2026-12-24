@@ -165,7 +165,8 @@ Si l’on met plus d’un réactif que ces proportions ne le demandent, une part
       { question: 'Dans quel cas reste-t-il du soufre ?', reponse: 'Avec 10 g de soufre : 2 g sont en excès. Avec 8 g, tout réagit.' },
     ],
   },
-  simulation: { id: 'mass-conservation', titre: 'Conservation de la masse' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : la masse se conserve-t-elle quand un gaz se forme ?',

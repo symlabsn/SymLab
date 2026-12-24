@@ -1556,3 +1556,10 @@
 .cq-barre { width: 54px; height: 7px; border-radius: 4px; background: #dbe4ef; overflow: hidden; }
 .cq-barre > span { display: block; height: 100%; background: #2f9e58; }
 .cq-note--bas .cq-barre > span { background: #d9482f; }
+
+/* ——— Ateliers de 4e : fractions écrites avec leur barre ——— */
+.at-f { display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; vertical-align: middle; }
+.at-f-pile { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.02; }
+.at-f-pile > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.at-frac { display: inline-flex; flex-direction: column; gap: 3px; }
+.at-frac input { width: 4.2em; text-align: center; }

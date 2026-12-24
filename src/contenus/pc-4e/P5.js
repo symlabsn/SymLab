@@ -164,7 +164,8 @@ Aux bornes d’un interrupteur ouvert, on mesure la tension du générateur ; au
       { question: 'En dérivation, que vaut la tension aux bornes de chaque lampe ?', reponse: 'La tension du générateur : toutes les branches ont la même tension.' },
     ],
   },
-  simulation: { id: 'intro-electricity-sim', titre: 'Introduction à l’électricité' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : intensité et tension dans un circuit en série',

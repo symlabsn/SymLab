@@ -30,10 +30,12 @@ export const TP_COLLEGE = [
   },
   {
     id: 'densite', classe: '4e', matiere: 'pc', titre: 'L’objet mystère (masse volumique)',
+    experience: 'masse-volumique-4e',
     chapitre: chapitre('pc-4e:P3', 'P3', 'Masse, masse volumique et densité', '/bibliotheque/4e/physique-chimie/p3-masse-masse-volumique-et-densite'),
   },
   {
     id: 'pythagore', classe: '4e', matiere: 'ma', titre: 'Le problème de l’échelle (Pythagore)',
+    experience: 'triangle-rectangle-4e',
     chapitre: chapitre('maths-4e:G4', 'G4', 'Triangle rectangle', '/bibliotheque/4e/mathematiques/g4-triangle-rectangle'),
   },
   {
@@ -59,7 +61,7 @@ export const lienTP = (t) =>
  * Classes du collège dont tous les chapitres ont leur page et leur atelier du nouveau laboratoire :
  * l'ancien module « cours » n'y est plus utilisé (demande du 10 décembre 2026).
  */
-export const NIVEAUX_COMPLETS = ['6e', '5e'];
+export const NIVEAUX_COMPLETS = ['6e', '5e', '4e'];
 const MATIERE_V2 = { ma: 'mathematiques', pc: 'physique-chimie', svt: 'svt' };
 /** Liste des chapitres (nouvelle bibliothèque) d'une classe et d'une matière. */
 export const lienChapitres = (classe, matiere) => `/bibliotheque/${classe}/${MATIERE_V2[matiere] || matiere}`;

@@ -89,6 +89,7 @@ function MarkdownBlock({ content }) {
 export default function CollegeCourseReader({
   course,
   classLabel,
+  classe,
   subjKey,
   subjLabel,
   chapterId,
@@ -316,6 +317,7 @@ export default function CollegeCourseReader({
               ) : (
                 <CollegeSimViewer
                   simId={activeChapter.simulation.id}
+                  classe={classe}
                   title={activeChapter.simulation.title}
                   showDetails={false}
                   backLabel="Fermer la vue 3D"

@@ -132,7 +132,8 @@ Un astronaute de masse 70 kg a la même masse sur la Lune, mais son poids y est 
       { question: 'Que change le passage de la Terre à la Lune ?', reponse: 'Le quotient P ÷ m (l’intensité g) devient 1,6 N/kg : les poids sont plus faibles, les masses ne changent pas.' },
     ],
   },
-  simulation: { id: 'weight-mass-sim', titre: 'Poids et masse' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : la relation entre le poids et la masse',

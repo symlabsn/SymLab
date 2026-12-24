@@ -45,7 +45,7 @@ const masse = (c, r, tourner = 0, creux = null) => {
 };
 
 // Face vers +x ; la droite du corps est vers +z. Taille de l'enfant sculpté (1,26 m).
-const anses = () => {
+export const anses = () => {
   const l = [[0.012, 0.79, -0.02], [0.03, 0.785, -0.045]];
   for (let j = 0; j < 5; j++) {
     const s = j % 2 ? -1 : 1;

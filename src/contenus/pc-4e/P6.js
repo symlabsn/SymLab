@@ -134,7 +134,8 @@ Un même objet peut être récepteur et source secondaire : un panneau solaire r
       { question: 'Cite deux récepteurs de lumière et l’effet de la lumière sur chacun.', reponse: 'Par exemple : l’œil (vision) et le panneau solaire (production d’électricité).' },
     ],
   },
-  simulation: { id: 'light-sources-sim', titre: 'Sources de lumière' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'observation',
     titre: 'Fiche d’observation : sources et récepteurs de lumière autour de moi',
