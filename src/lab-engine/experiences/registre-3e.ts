@@ -20,5 +20,6 @@ import { electrisation3e } from './electrisation-3e';
 import { energie3e } from './energie-3e';
 import { solutions3e } from './solutions-3e';
 import { acides3e } from './acides-3e';
+import { metaux3e } from './metaux-3e';
 
-export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e, energie3e, solutions3e, acides3e];
+export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e, energie3e, solutions3e, acides3e, metaux3e];

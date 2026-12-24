@@ -127,6 +127,22 @@ const GROUPES: GroupeMateriel[] = [
       ['tube-chaux', 'Tube d’eau de chaux', 'Eau de chaux', 'Une solution limpide d’hydroxyde de calcium.', 'Elle se trouble en présence de dioxyde de carbone.', 'Elle se trouble aussi peu à peu à l’air libre.', ['Fais arriver le gaz au fond du tube.'], ['L’eau de chaux est basique : évite le contact avec les yeux.']],
     ],
   },
+  {
+    dossier: 'metaux',
+    modele: 'metaux-usuels',
+    categorie: 'Métaux',
+    lignes: [
+      ['lames-metaux', 'Cinq lames de métal', 'Lames', 'Aluminium, zinc, fer, plomb et cuivre, chacune de 10 cm sur 20 cm et de 1 mm d’épaisseur.', 'Elles ont le même volume, 20 cm³ : on compare leur couleur, leur masse et leur tenue à l’air.', 'Les métaux du commerce contiennent un peu d’autres éléments.', ['Clique sur une lame pour la choisir.', 'Pèse-la, approche l’aimant, gratte sa surface.'], ['Les bords coupent : porte des gants.', 'Le plomb est toxique : lave-toi les mains.']],
+      ['presentoir-air', 'Présentoir d’exposition', 'Présentoir', 'Un cadre incliné avec des isolateurs de porcelaine, placé à l’air libre.', 'Il expose les cinq lames au même air, à la même pluie et au même soleil.', 'Les vitesses d’usure affichées sont des ordres de grandeur.', ['Choisis la côte ou l’intérieur du pays.', 'Fais passer du temps et compare les lames.']],
+      ['aimant-metaux', 'Aimant droit', 'Aimant', 'Un barreau aimanté, pôle nord rouge et pôle sud bleu.', 'Parmi les cinq métaux, il n’attire que le fer.', 'Il attire aussi le nickel, le cobalt et la plupart des aciers.', ['Choisis une lame, puis approche l’aimant.']],
+      ['balance-metaux', 'Balance électronique', 'Balance', 'Elle affiche la masse posée sur son plateau.', 'Elle donne la masse d’une lame de 20 cm³, ou suit la masse d’un métal qui s’oxyde.', 'La plaque réfractaire est déduite : la balance est tarée.', ['Pose une lame et lis la masse.', 'Regarde l’affichage pendant la combustion.']],
+      ['chalumeau-metaux', 'Chalumeau', 'Chalumeau', 'Un brûleur à gaz à flamme bleue, très chaude.', 'Il chauffe le bord du métal : l’oxydation démarre et avance.', 'Il ne chauffe pas tout le métal en même temps.', ['Choisis le métal et sa masse, puis chauffe.'], ['Flamme : éloigne les papiers et les vêtements flottants.', 'Manipulation réservée au professeur.']],
+      ['dioxygene-metaux', 'Bouteille de dioxygène', 'Dioxygène', 'Une bouteille à ogive blanche, avec un manomètre et un tuyau souple.', 'Dans le dioxygène pur, les métaux brûlent bien plus vite que dans l’air.', 'Le débit est supposé suffisant pour toute la réaction.', ['Ouvre le robinet avant de chauffer.'], ['Jamais de graisse ni de flamme près du robinet.']],
+      ['tubes-metaux', 'Cinq tubes d’acide', 'Tubes', 'Un ruban de 0,1 g de métal dans chaque tube, avec 15 mL d’acide dilué.', 'Ils montrent d’un seul coup d’œil quels métaux sont attaqués.', 'Le plomb est attaqué si lentement que l’on ne voit rien.', ['Verse l’acide, attends et compare les bulles.', 'Clique sur un tube pour voir sa surface dans la loupe.'], ['Lunettes et gants : l’acide brûle la peau et les yeux.']],
+      ['allumette-metaux', 'Allumette et bougie', 'Allumette', 'Une petite flamme que l’on approche de l’ouverture d’un tube.', 'Le dihydrogène brûle avec une petite détonation, un « aboiement ».', 'Il faut quelques millilitres de gaz pour l’entendre.', ['Attends que le gaz se dégage, puis présente l’allumette.'], ['Seulement avec un tube à essai, jamais avec un grand flacon.']],
+      ['cuve-gaz', 'Éprouvette sur la cuve à eau', 'Cuve à eau', 'Une éprouvette de 250 mL pleine d’eau, retournée dans une cuve.', 'Le gaz chasse l’eau : son volume se lit sur la graduation, zéro en haut.', 'Au-delà de 250 mL, le gaz s’échappe de l’éprouvette.', ['Fais tomber le métal dans l’acide et bouche.', 'Lis le volume quand les bulles s’arrêtent.'], ['Pas de flamme près du flacon.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);
