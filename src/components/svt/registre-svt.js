@@ -13,6 +13,7 @@ export const WIDGETS_SVT = {
   'sol-labo': () => import('./SolLabo'),
   'roches-labo': () => import('./RochesLabo'),
   'aliments-labo': () => import('./AlimentsLabo'),
+  'labo-svt-3e': () => import('./Labo3e'),
 };
 
 export const WIDGET_IDS_SVT = Object.keys(WIDGETS_SVT);
@@ -113,5 +114,11 @@ export const DEMOS_SVT = {
     description: 'Eau iodée, liqueur de Fehling, papier, biuret et nitrate d’argent sur six échantillons, dont un témoin.',
     consigne: 'Teste d’abord l’eau distillée (témoin), puis chaque aliment.',
     props: { mode: 'tests' },
+  },
+  'labo-svt-3e': {
+    titre: 'Mesurer son temps de réaction',
+    description: 'Toucher l’écran dès que le feu passe au vert, puis comparer cinq essais.',
+    consigne: 'Attends le vert : si tu touches trop tôt, l’essai ne compte pas.',
+    props: { mode: 'reaction' },
   },
 };

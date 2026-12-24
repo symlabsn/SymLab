@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import { ACTIVITES, AIRES, nerveuxDepart, preparer, reponse, trajet, verifierSuite } from '@/lab-engine/models/nerveux/modele';
+import { jouer } from './outils-4e';
+
+describe('système nerveux (SVT 3e, L1)', () => {
+  it('trajet : durées et ordre des organes', () => {
+    const [a, b] = [trajet('epine'), trajet('ballon')];
+    expect(a.etapes.map((e) => e.id)).toEqual(['peau', 'nerf-sensitif', 'moelle', 'nerf-moteur', 'muscle']);
+    expect([a.fin, a.conscience, b.fin, b.conscience]).toEqual([80, 220, 250, 190]);
+    expect(b.etapes.map((e) => e.id)).toContain('cerveau');
+    for (const t of [a, b]) t.etapes.forEach((e, i) => expect(e.de).toBe(i ? t.etapes[i - 1].a : 0));
+    expect(verifierSuite('epine', ['peau', 'moelle']).erreur).toBe('moelle');
+    expect(verifierSuite('epine', ['peau']).suivant).toBe('nerf-sensitif');
+  });
+  it('grenouille : un seul élément manque, la réponse disparaît', () => {
+    const e = { ether: false, coupe: false, detruite: false };
+    expect(reponse(e, 'pince-g')).toMatchObject({ gauche: true, droite: false });
+    for (const q of ['ether', 'coupe', 'detruite'] as const) expect(reponse({ ...e, [q]: true }, 'pince-g').gauche).toBe(false);
+    expect(reponse({ ...e, ether: true, coupe: true }, 'pince-d').droite).toBe(true);
+    // Le bout relié aux muscles répond toujours ; l'autre bout a besoin de la moelle.
+    expect(reponse({ ether: true, coupe: true, detruite: true }, 'choc-pied').gauche).toBe(true);
+    expect(reponse({ ...e, coupe: true }, 'choc-moelle')).toMatchObject({ gauche: false, droite: true });
+    expect(reponse({ ...e, coupe: true, detruite: true }, 'choc-moelle').droite).toBe(false);
+    const m = preparer(nerveuxDepart('grenouille'), 'coupe');
+    expect(preparer(m, 'coupe')).toBe(m);
+  });
+  it('cerveau : dix aires, activités cohérentes', () => {
+    expect(Object.keys(AIRES)).toHaveLength(10);
+    for (const a of Object.values(ACTIVITES)) a.aires.forEach((x) => expect(AIRES[x]).toBeTruthy());
+    expect(ACTIVITES.lire.aires).toContain('vue');
+    expect(ACTIVITES.toucher.aires).not.toContain('moteur-main');
+  });
+  it('protocole et défis', async () => {
+    const j = await jouer('systeme-nerveux-3e');
+    j.voirTout();
+    j.a.stimuler();
+    j.a.avancer(10);
+    expect(j.r().etape!.id).toBe('nerf-sensitif');
+    j.a.tracer('moelle');
+    expect(j.message()).toContain('récepteur');
+    j.a.avancer(300);
+    expect(j.r().message).toContain('Aïe');
+    j.a.avancer(10);
+    expect(j.message()).toContain('terminé');
+    for (const e of ['peau', 'nerf-sensitif', 'moelle', 'nerf-moteur', 'muscle']) j.a.tracer(e);
+    expect(j.message()).toContain('complet');
+    j.mesurer();
+    j.a.situation('ballon');
+    expect(j.m().suite).toEqual([]);
+    j.a.avancer(300);
+    for (const e of ['oeil', 'nerf-optique', 'cerveau', 'moelle', 'nerf-moteur', 'muscle']) j.a.tracer(e);
+    j.mesurer();
+    j.a.poste('grenouille');
+    j.a.tester('choc-pied');
+    expect(j.message()).toContain('Coupe');
+    j.a.tester('pince-g');
+    expect(j.r().patte!.gauche).toBe(true);
+    j.mesurer();
+    for (const q of ['ether', 'coupe', 'detruite']) {
+      j.a.neuve();
+      j.a.preparer(q);
+      j.a.tester('pince-g');
+      expect(j.r().patte!.gauche).toBe(false);
+      j.mesurer();
+    }
+    j.a.neuve();
+    j.a.preparer('coupe');
+    j.a.tester('choc-pied');
+    j.mesurer();
+    j.a.tester('choc-moelle');
+    j.mesurer();
+    j.a.poste('cerveau');
+    j.a.zone('moteur-main');
+    j.mesurer();
+    j.a.zone('vue');
+    j.mesurer();
+    j.a.activite('lire');
+    expect(j.r().aires).toHaveLength(2);
+    j.mesurer();
+    j.a.outil('lesion');
+    j.a.zone('parole');
+    j.mesurer();
+    expect(j.reste()).toEqual([]);
+    j.affichage();
+    const a = j.defi('arc');
+    j.a.tester('pince-g');
+    j.mesurer();
+    expect(a().ok).toBe(false);
+    j.a.tester('choc-pied');
+    j.mesurer();
+    expect(a().ok).toBe(true);
+    const p = j.defi('patient');
+    expect(j.r().message).toContain('Ndiaye');
+    j.a.zone('comprehension');
+    j.mesurer();
+    expect(p().ok).toBe(false);
+    j.a.zone('parole');
+    j.mesurer();
+    expect(p().ok).toBe(true);
+    const i = j.defi('instant');
+    j.a.avancer(50);
+    j.mesurer();
+    expect(i().ok).toBe(false);
+    j.a.avancer(50);
+    j.mesurer();
+    expect(i().ok).toBe(true);
+  });
+});

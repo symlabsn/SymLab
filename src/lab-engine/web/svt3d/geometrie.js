@@ -350,3 +350,37 @@ export function revolution(profil, segments = 40) {
     segments,
   );
 }
+
+/** Sphère sans pôle : cube gonflé à `n` divisions par arête, sommets partagés (aucun pincement des reliefs). */
+export function spherePleine(n = 64) {
+  const pas = Array.from({ length: n + 1 }, (_, i) => Math.tan(((i / n) * 2 - 1) * (Math.PI / 4)));
+  const pos = [];
+  const index = [];
+  const vus = new Map();
+  const sommet = (i, j, k) => {
+    const cle = (i * (n + 1) + j) * (n + 1) + k;
+    let q = vus.get(cle);
+    if (q === undefined) {
+      const [x, y, z] = [pas[i], pas[j], pas[k]];
+      const l = Math.hypot(x, y, z);
+      q = pos.length / 3;
+      pos.push(x / l, y / l, z / l);
+      vus.set(cle, q);
+    }
+    return q;
+  };
+  for (const [a, b, c] of [[0, 1, 2], [1, 2, 0], [2, 0, 1]])
+    for (const bout of [0, n])
+      for (let u = 0; u < n; u++)
+        for (let v = 0; v < n; v++) {
+          const s = (i, j) => { const t = [0, 0, 0]; t[a] = i; t[b] = j; t[c] = bout; return sommet(...t); };
+          const [p, q, r, w] = [s(u, v), s(u + 1, v), s(u + 1, v + 1), s(u, v + 1)];
+          if (bout) index.push(p, q, r, p, r, w);
+          else index.push(p, r, q, p, w, r);
+        }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(index);
+  return g;
+}

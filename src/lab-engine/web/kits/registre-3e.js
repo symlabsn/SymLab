@@ -23,4 +23,5 @@ export const CHARGEURS_3E = {
   'acides-bases': () => import('./acides'),
   'metaux-usuels': () => import('./metaux'),
   'hydrocarbures': () => import('./hydrocarbures'),
+  'nerveux': () => import('./nerveux'),
 };

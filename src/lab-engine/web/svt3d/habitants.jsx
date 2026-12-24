@@ -3,7 +3,7 @@
 // articulés, habillés de tissus unis ou à motifs. Chaque habitant a son teint, ses couleurs, sa
 // taille et une attitude (debout, marche, assis, couché, gestes d'hygiène) ; il passe de l'une à
 // l'autre en douceur. De loin ou sur un appareil modeste, un maillage léger prend le relais.
-import { useFrame, useThree } from '@react-three/fiber';
+import { createPortal, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { TEMPS, useAmbiance } from './Ambiance';
@@ -181,12 +181,21 @@ export const ATTITUDES = {
   // À moto : assis, cuisses écartées, mains au guidon.
   conduire: { bas: 0.225, cuisseG: [0.3, 0, 1.02], cuisseD: [-0.3, 0, 1.02], jambeG: [-0.12, 0, -1.3], jambeD: [0.12, 0, -1.3], piedG: [0, 0, 0.25], piedD: [0, 0, 0.25], jupe: [0, 0, 1], jupe2: [0, 0, -1], torse: [0, 0, -0.12], ...bras([[0.12, 0, 0.95], [-0.05, 0, 0.35]], [[-0.12, 0, 0.95], [0.05, 0, 0.35]]) },
   montrer: { ...bras([[0.02, 0, 0.03], [0, 0, 0.15]], [[-0.25, 0, 1.35], [0, 0, 0.12]]) },
+  // Main levée à hauteur d'épaule, pied levé (droite) ; jambe gauche : pied posé devant, retrait, tir.
+  mainLevee: { ...bras([[0.02, 0, 0.02], [0, 0, 0.14]], [[-0.3, 0, 0.7], [-0.15, 0, 1.75]]) },
+  piedLeve: { cuisseD: [-0.05, 0, 0.75], jambeD: [0, 0, -0.55], piedD: [0, 0, 0.1], ...bras([[0.02, 0, 0.02], [0, 0, 0.14]]) },
+  pas: { cuisseG: [0.03, 0, 0.3], jambeG: [0, 0, -0.12], piedG: [0, 0, -0.18], cuisseD: [0, 0, -0.16], jambeD: [0, 0, -0.06], piedD: [0, 0, 0.22], ...bras([[0.02, 0, -0.18], [0, 0, 0.25]], [[-0.02, 0, 0.3], [0, 0, 0.35]]) },
+  retrait: { cuisseG: [0.05, 0, 1.25], jambeG: [0, 0, -1.6], piedG: [0, 0, 0.1], cuisseD: [0, 0, -0.04], torse: [0, 0, -0.1], ...bras([[0.25, 0, 0.3], [0, 0, 0.9]], [[-0.25, 0, 0.35], [0, 0, 0.9]]) },
+  elan: { cuisseG: [0.03, 0, -0.5], jambeG: [0, 0, -0.75], piedG: [0, 0, -0.2], cuisseD: [0, 0, 0.06], jambeD: [0, 0, -0.08], torse: [0, 0, -0.06], ...bras([[0.2, 0, 0.45], [0, 0, 0.4]], [[-0.3, 0, -0.45], [0, 0, 0.3]]) },
+  tir: { cuisseG: [0.03, 0, 0.95], jambeG: [0, 0, -0.05], piedG: [0, 0, -0.35], cuisseD: [0, 0, -0.05], torse: [0, 0, 0.08], ...bras([[0.35, 0, -0.45], [0, 0, 0.3]], [[-0.3, 0, 0.6], [0, 0, 0.4]]) },
   // Tirer une corde qui descend d'une poulie, une main après l'autre.
   tirer: { torse: [0, 0, 0.1], cuisseG: [0, 0, 0.25], jambeG: [0, 0, -0.2], cuisseD: [0, 0, -0.2], ...bras([[0.02, 0, 2.15], [0, 0, 0.35]], [[-0.02, 0, 1.0], [0, 0, 1.15]]) },
   tirer2: { torse: [0, 0, 0.16], cuisseG: [0, 0, 0.25], jambeG: [0, 0, -0.2], cuisseD: [0, 0, -0.2], ...bras([[0.02, 0, 1.0], [0, 0, 1.15]], [[-0.02, 0, 2.15], [0, 0, 0.35]]) },
   // Bras tendus vers l'avant, corps penché, une jambe en arrière.
   pousser: { torse: [0, 0, -0.3], tete: [0, 0, 0.2], cuisseG: [0, 0, 0.35], jambeG: [0, 0, -0.3], cuisseD: [0, 0, -0.45], jambeD: [0, 0, -0.12], piedD: [0, 0, -0.3], jupe: [0, 0, 0.2], jupe2: [0, 0, -0.2], ...bras([[0.06, 0, 1.62], [0, 0, 0.2]], [[-0.06, 0, 1.62], [0, 0, 0.2]]) },
 };
+/** Éléments entraînés par un os, donnés dans le repère de repos du corps. */
+const SurOs = ({ os, abs, children }) => createPortal(<group position={abs.map((x) => -x)}>{children}</group>, os);
 /** Hauteur du corps couché : rayon du dos (m, pour une taille de 1,7 m). */
 const DOS = 0.115;
 
@@ -196,9 +205,11 @@ const DOS = 0.115;
  * `matiere` : matériau de remplacement (corps transparent d'une maquette) ;
 * `fige` : ni respiration ni regard qui bouge (des organes sont posés dedans) ;
  * `manches` : vêtements longs qui couvrent bras et jambes ;
+ * `onModele` : reçoit { groupe, os, abs } quand la sculpture est prête ;
+ * `surOs` : { os: éléments } dessinés dans le repère de repos du corps et entraînés par cet os ;
  * `suivre(groupe, temps)` : déplacement, renvoie la vitesse de marche (m/s) s'il y en a une.
  */
-export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'debout', taille = 1, detail = 'auto', manches = false, matiere = null, fige = false, phase = 0, suivre = null, children = null, ...props }) {
+export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'debout', taille = 1, detail = 'auto', manches = false, matiere = null, fige = false, phase = 0, suivre = null, surOs = null, raideur = 5, onModele = null, children = null, ...props }) {
   const { anime, qualite } = useAmbiance();
   const { invalidate } = useThree();
   const loin = detail === 'loin' || (detail === 'auto' && qualite === 'basse');
@@ -236,16 +247,17 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
       m.rotation.y = -0.16 * s;
       o.par.tete.add(m);
     }
-    return { groupe: g, os: o.par, base: def.articulations.bassin[1] };
+    return { groupe: g, os: o.par, abs: o.abs, base: def.articulations.bassin[1] };
   }, [donnees, nom, allure, teint, manches, matiere, def, loin]);
   useEffect(() => invalidate(), [pose, modele, invalidate]);
+  useEffect(() => { onModele?.(modele); }, [modele, onModele]);
   useFrame((_, dt) => {
     if (!modele || !ref.current) return;
     const t = (anime ? TEMPS.value : 0) + phase * 7;
     const e = etat.current;
     const v = suivre ? (suivre(ref.current, t) ?? 0) : pose === 'marche' ? 0.9 : 0;
     const att = ATTITUDES[pose] ?? ATTITUDES.debout;
-    const k = anime && e.poids ? 1 - Math.exp(-Math.min(dt, 0.1) * 5) : 1;
+    const k = anime && e.poids ? 1 - Math.exp(-Math.min(dt, 0.1) * raideur) : 1;
     e.poids ??= {};
     e.marche += ((v > 0.05 ? 1 : 0) - e.marche) * k;
     e.cycle += v * Math.min(dt, 0.1) * (4.4 / def.H);
@@ -284,6 +296,7 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
     <group {...props}>
       <group ref={ref} scale={taille}>
         {modele && <primitive object={modele.groupe} />}
+        {modele && surOs && Object.entries(surOs).map(([n, c]) => <SurOs key={n} os={modele.os[n]} abs={modele.abs[n]}>{c}</SurOs>)}
         {children}
       </group>
     </group>
