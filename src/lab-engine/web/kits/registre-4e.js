@@ -14,4 +14,5 @@ export const CHARGEURS_4E = {
   'projection-orthogonale': () => import('./projection'),
   'rotations-polygones': () => import('./rotation'),
   'geometrie-espace': () => import('./espace'),
+  'changements-etat': () => import('./etats'),
 };
