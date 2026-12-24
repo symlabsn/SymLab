@@ -303,8 +303,8 @@ export default function InvestigationWorkspace({ id }) {
   }, [id]);
 
   useEffect(() => {
-    if (topRef.current && hydrated) topRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // Défile en haut à chaque changement d'étape.
+    if (topRef.current && hydrated) topRef.current.scrollIntoView({ block: 'start' });
+    // Défile en haut à chaque changement d'étape ; l'animation vient de globals.css, qui respecte « réduire les animations ».
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
