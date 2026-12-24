@@ -389,3 +389,7 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   des continents : Natural Earth (domaine public), par le paquet npm world-atlas 2.0.2.
 - P8 (`reflexion-refraction-4e`) : indices eau 1,33, plexiglas 1,49, verre flint 1,62 : valeurs usuelles, non revérifiées. Dimensions de
   la bassine et place de l'œil : **choisies** pour que la pièce apparaisse vers 7 à 8 cm d'eau.
+- C1 (`separation-melanges-4e`) : sel 35 g/L (ordre de grandeur de l'eau de mer) ; élévation de la température d'ébullition par la loi des
+  solutions diluées (environ 0,6 °C au départ, 3 °C quand il reste 20 mL), non mesurée. Durées de décantation, de filtration, de chauffe
+  et de séparation de l'huile : **choisies**. Le rapport 2 : 1 des volumes de gaz est celui du programme ; la petite perte de dioxygène
+  dissous n'est pas modélisée.
