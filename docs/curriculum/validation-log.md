@@ -400,3 +400,7 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - C3 (`mole-4e`) : grain de riz de 25 mg (ordre de grandeur usuel, valeur moyenne choisie) ; masses volumiques des tas de poudre et de
   granulés (sel 1,2 ; fer 4,2 ; cuivre 4,8 ; aluminium 1,5 ; soufre 1,1 ; carbone 0,6 ; sucre 0,85 g/cm³) : valeurs approchées choisies pour
   le dessin, sans effet sur les calculs. Volume molaire 22,4 L/mol à 0 °C, proportionnel à la température absolue ; masse molaire de l'air 29 g/mol.
+- C4 (`reaction-chimique-4e`) : 84 g de bicarbonate de sodium donnent 44 g de dioxyde de carbone (stœchiométrie, réaction supposée
+  totale) ; 7 g de fer pour 4 g de soufre (cours). **Air de la chambre** : loi et durées choisies pour l'illustration, à ne jamais lire comme
+  des durées sûres ; un fourneau allumé, fenêtre fermée, n'est jamais annoncé « air sain ». Fait stable enseigné : la combustion du charbon qui
+  manque d'air produit du monoxyde de carbone, incolore, inodore et mortel. Seuil de 19 % de dioxygène : choix de modèle.

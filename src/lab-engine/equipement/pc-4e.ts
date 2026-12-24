@@ -186,6 +186,23 @@ const GROUPES: GroupeMateriel[] = [
       ['ballon-lache', 'Ballon attaché', 'Ballon', 'Ballon rempli du gaz choisi, tenu par un fil.', 'Comparer le gaz à l’air.', 'La masse de l’enveloppe est négligée.', ['Prévois d’abord, le fil est coupé ensuite'], ['Ne respire jamais le gaz d’un ballon']],
     ],
   },
+  {
+    dossier: 'reaction',
+    modele: 'reaction',
+    categorie: 'Réactions chimiques',
+    lignes: [
+      ['bouteille-reaction', 'Bouteille et vinaigre', 'Bouteille', 'Bouteille en plastique, 100 mL de vinaigre, bouchon à vis, sur la balance.', 'Enfermer le gaz formé et peser le tout.', 'Au plus 2 g de bicarbonate ici.', ['Pèse avant de mélanger', 'Attends la fin des bulles pour peser à nouveau'], ['Ne remplis jamais trop : la pression monte', 'Dévisse lentement, loin du visage']],
+      ['dose-bicarbonate', 'Bicarbonate en pincées', 'Bicarbonate', 'Papier avec une à quatre pincées de 0,5 g.', 'Fournir le réactif solide.', 'Réaction supposée complète avec le vinaigre.', ['Choisis le nombre de pincées, puis mélange'], ['Porte des lunettes : le mélange mousse']],
+      ['eau-de-chaux', 'Eau de chaux', 'Eau de chaux', 'Tube d’eau de chaux limpide et son tuyau.', 'Reconnaître le dioxyde de carbone.', 'Le trouble apparaît en deux secondes ici.', ['Attends la fin des bulles, puis fais passer le gaz'], ['Liquide irritant : gants et lunettes']],
+      ['poudres-fer-soufre', 'Flacons de fer et de soufre', 'Poudres', 'Limaille de fer grise et fleur de soufre jaune.', 'Doser les deux réactifs.', 'De 0 à 28 g de fer et de 0 à 20 g de soufre.', ['Règle les masses au gramme près'], ['Réactifs virtuels : jamais sans enseignant']],
+      ['coupelle-reaction', 'Coupelle en porcelaine', 'Coupelle', 'Coupelle blanche posée sur une plaque et une balance.', 'Contenir le mélange pendant le chauffage.', 'Le produit refroidit aussitôt dans le modèle.', ['Prévois la masse formée avant de chauffer'], ['Ne touche jamais la coupelle chaude']],
+      ['bec-amorce', 'Flamme d’amorçage', 'Flamme', 'Petite flamme sur support.', 'Démarrer la réaction en un point.', 'Elle s’éteint dès que le mélange rougit.', ['Chauffe un seul point, puis observe'], ['Cheveux attachés, rien d’inflammable autour', 'Sous hotte seulement']],
+      ['aimant-test', 'Aimant de contrôle', 'Aimant', 'Aimant enveloppé dans un film.', 'Séparer ou repérer le fer.', 'Seul le fer est attiré dans ce modèle.', ['Essaie avant et après le chauffage']],
+      ['plateaux-atomes', 'Plateaux d’atomes', 'Atomes', 'Deux balances : les réactifs à gauche, les produits à droite.', 'Équilibrer une équation et voir les atomes se regrouper.', 'Les masses affichées valent pour les coefficients en moles.', ['Change les coefficients', 'Lance quand les deux côtés sont égaux']],
+      ['fourneau-charbon', 'Fourneau à charbon', 'Fourneau', 'Fourneau en métal posé dans une chambre.', 'Montrer une combustion qui manque d’air.', 'Durées indicatives : aucune durée n’est sûre.', ['Compare fenêtre ouverte et fenêtre fermée'], ['Jamais de fourneau allumé dans une pièce fermée', 'Éteins-le avant de dormir']],
+      ['detecteur-co', 'Détecteur de monoxyde de carbone', 'Détecteur', 'Boîtier mural avec écran et alarme.', 'Signaler un gaz que l’on ne voit pas et que l’on ne sent pas.', 'Il affiche ici un niveau, pas une mesure exacte.', ['Surveille la couleur de l’écran'], ['Si l’alarme sonne : ouvre, sors, appelle les secours']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);
