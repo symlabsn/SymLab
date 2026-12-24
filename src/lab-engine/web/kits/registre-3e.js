@@ -17,4 +17,5 @@ export const CHARGEURS_3E = {
   'dispersion-lumiere': () => import('./dispersion'),
   'forces-equilibre': () => import('./forces'),
   'travail-puissance': () => import('./travail'),
+  'electrisation-courant': () => import('./electrisation'),
 };

@@ -63,6 +63,22 @@ const GROUPES: GroupeMateriel[] = [
       ['tableau-mesures', 'Tableau de mesures', 'Mesures', 'Afficheur relié aux capteurs de l’essai.', 'Lire la distance, la durée et la force pendant le mouvement.', 'Le film des longs trajets est accéléré ; l’afficheur donne les vraies valeurs.', ['Lis les valeurs à la fin de l’essai', 'Enregistre la mesure']],
     ],
   },
+  {
+    dossier: 'electrisation',
+    modele: 'electrisation-courant',
+    categorie: 'Électricité',
+    lignes: [
+      ['baguettes-essai', 'Baguettes d’essai', 'Baguettes', 'Baguettes d’ébonite, de PVC, de verre et barre d’acier.', 'S’électriser par frottement : gagner ou perdre des électrons.', 'Une barre de métal tenue à la main ne garde pas sa charge.', ['Choisis une baguette', 'Frotte-la avec un chiffon', 'Approche-la des confettis'], ['Le verre peut se briser : ne le serre pas trop']],
+      ['chiffons-essai', 'Chiffons de laine et de soie', 'Chiffons', 'Deux carrés de tissu, propres et bien secs.', 'Échanger des électrons avec la baguette frottée.', 'Un chiffon humide ne permet presque pas de garder la charge.', ['Choisis le tissu', 'Fais plusieurs allers-retours, toujours sur la même moitié']],
+      ['confettis-papier', 'Confettis de papier', 'Confettis', 'Quarante bouts de papier fin.', 'Montrer qu’un objet chargé attire à distance des objets légers.', 'Au-delà de quarante, on ne compte plus.', ['Charge la baguette', 'Approche-la : compte les confettis collés'], ['Ramasse-les après l’expérience']],
+      ['etrier-fil', 'Étrier suspendu à un fil', 'Étrier', 'Fil fin et étrier métallique portant une baguette.', 'Laisser la baguette tourner sous l’effet d’une petite force.', 'Le moindre courant d’air la fait bouger.', ['Choisis la baguette suspendue et la baguette approchée', 'Fais glisser le support pour changer la distance']],
+      ['electroscopes-paire', 'Deux électroscopes', 'Électroscopes', 'Tige métallique, plateau et deux feuilles d’or, dans une cage vitrée.', 'Détecter une charge : les feuilles, de même signe, s’écartent.', 'Il ne donne pas le signe de la charge.', ['Touche le plateau de gauche avec une baguette chargée', 'Observe les feuilles', 'Décharge avec le doigt'], ['Ne touche pas les feuilles, très fragiles']],
+      ['barreaux-essai', 'Barreaux d’essai', 'Barreaux', 'Cuivre, acier, verre, bois sec et PVC, de même longueur.', 'Comparer des matériaux : laissent-ils passer les charges ?', 'Le bois humide conduit un peu.', ['Pose un barreau sur les deux plateaux', 'Regarde les feuilles de droite']],
+      ['cuve-electrodes', 'Circuit et électrodes', 'Circuit', 'Pile plate, interrupteur, ampèremètre, DEL et deux électrodes de graphite.', 'Faire passer un courant dans une solution et mesurer son intensité.', 'L’intensité dépend aussi de la distance entre les électrodes, gardée fixe.', ['Ferme l’interrupteur', 'Lis l’ampèremètre', 'Règle la durée'], ['N’utilise jamais la prise du secteur', 'Rince les électrodes entre deux solutions']],
+      ['solutions-essai', 'Solutions à tester', 'Solutions', 'Eau distillée, sucrée ou salée, eau du robinet, jus de citron, huile d’arachide.', 'Comparer les liquides conducteurs et isolants.', 'L’eau distillée conduit en réalité un tout petit peu, mais la DEL ne s’allume pas.', ['Touche le bécher pour changer de solution', 'Relève l’intensité'], ['Ne goûte pas les solutions du laboratoire']],
+      ['loupe-charges', 'Vue des charges', 'Charges', 'Vue agrandie : charges positives en rouge, négatives en bleu, ions nommés.', 'Montrer ce qui se déplace.', 'Dessin symbolique : le nombre et la taille des charges ne sont pas à l’échelle.', ['Affiche ou masque la vue avec le bouton « Vue des charges »']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

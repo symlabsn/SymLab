@@ -16,5 +16,6 @@ import { lentilles3e } from './lentilles-3e';
 import { dispersion3e } from './dispersion-3e';
 import { forces3e } from './forces-3e';
 import { travail3e } from './travail-3e';
+import { electrisation3e } from './electrisation-3e';
 
-export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e];
+export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e];
