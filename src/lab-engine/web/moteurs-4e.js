@@ -33,5 +33,6 @@ import { moteurTension } from '@/lab-engine/models/tension/moteur';
 import { moteurPuberte } from '@/lab-engine/models/puberte/moteur';
 import { moteurGrossesse } from '@/lab-engine/models/grossesse/moteur';
 import { moteurContraception } from '@/lab-engine/models/contraception/moteur';
+import { moteurHeredite } from '@/lab-engine/models/heredite/moteur';
 
-export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol, moteurPoids, moteurElectricite, moteurLumiere, moteurOmbres, moteurReflexion, moteurSeparation, moteurMatiere, moteurMole, moteurReaction, moteurRessources, moteurDigestion, moteurSang, moteurCirculation, moteurTension, moteurPuberte, moteurGrossesse, moteurContraception];
+export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol, moteurPoids, moteurElectricite, moteurLumiere, moteurOmbres, moteurReflexion, moteurSeparation, moteurMatiere, moteurMole, moteurReaction, moteurRessources, moteurDigestion, moteurSang, moteurCirculation, moteurTension, moteurPuberte, moteurGrossesse, moteurContraception, moteurHeredite];
