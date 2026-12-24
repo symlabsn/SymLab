@@ -381,3 +381,6 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - P5 (`circuit-courant-4e`) : lampes, moteur, DEL (seuil 1,9 V, 120 Ω) et résistances des objets testés : **valeurs choisies**, typiques.
   Champ magnétique terrestre horizontal à Dakar, environ 30 µT : ordre de grandeur, **non retrouvé** dans la recherche (à vérifier avec
   le calculateur du modèle magnétique mondial).
+- P6 (`sources-lumiere-4e`) : lampe de 40 cd, plafonnier de 150 lx, panneau à 1,5 µA/lx, seuil de 50 lx du lampadaire et bulles de
+  l'élodée : **valeurs choisies**, d'un ordre de grandeur réaliste, **à relire**. Pupille : formule de Moon et Spencer citée de mémoire,
+  non vérifiée dans une source.

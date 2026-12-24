@@ -111,6 +111,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `masse-volumique-4e` | 4e | P3 · Masse, masse volumique et densité | masse-volumique 1.0.0 | brouillon |
 | `poids-dynamometre-4e` | 4e | P4 · Poids, relation entre poids et masse | poids-masse 1.0.0 | brouillon |
 | `circuit-courant-4e` | 4e | P5 Introduction à l’électricité | circuit-simple 1.0.0 | brouillon |
+| `sources-lumiere-4e` | 4e | PC 4e, P6 | sources-lumiere 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
