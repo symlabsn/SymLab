@@ -175,6 +175,21 @@ const GROUPES: GroupeMateriel[] = [
       ['bacs-protection', 'Trois bacs de protection', 'Bacs', 'Bacs vert, bleu et orange.', 'Classer barrières naturelles, asepsie et antisepsie', 'Huit exemples seulement', ['Choisis un objet', 'Pose-le dans le bon bac'], ['Les instruments stériles ne se touchent pas à main nue']],
     ],
   },
+  {
+    dossier: 'volcan',
+    modele: 'modele',
+    categorie: 'Géologie',
+    lignes: [
+      ['maquette-volcan', 'Maquette de volcan', 'Maquette', 'Cône de plâtre percé d’une cheminée, posé sur un plateau.', 'Comparer un liquide fluide et un liquide épais, avec ou sans gaz', 'Ni la chaleur ni l’échelle d’un vrai volcan', ['Choisis le liquide', 'Ajoute les comprimés puis lance'], ['Lunettes de protection', 'Ne te penche pas au-dessus de la cheminée']],
+      ['comprimes-gaz', 'Comprimés effervescents', 'Comprimés', 'Comprimés qui libèrent du gaz dans un liquide.', 'Remplacer les gaz du magma dans la maquette', 'Le gaz est du dioxyde de carbone, sans danger ici', ['Prends un à trois comprimés', 'Compare avec la maquette sans gaz'], ['Ne les avale pas']],
+      ['volcan-paysage', 'Volcan suivi pendant 30 jours', 'Volcan', 'Paysage avec un volcan et un village.', 'Observer les signes, l’éruption et ses effets', 'Trente jours seulement;règle simplifiée', ['Règle la silice et le gaz', 'Lance ou avance de trois jours'], ['En vrai, on évacue dès l’ordre des autorités']],
+      ['station-volcan', 'Station de surveillance', 'Surveillance', 'Écran relié à un sismographe et à une mesure du sol.', 'Compter les séismes et mesurer le gonflement du sol', 'Deux signes seulement ; on surveille aussi les gaz', ['Lis la courbe rouge des séismes', 'Lis la courbe bleue du sol'], ['Aucun danger']],
+      ['volcan-ouvert', 'Volcan ouvert', 'Coupe', 'Grand modèle de volcan dont un quart est enlevé.', 'Trouver la chambre, la cheminée, le cratère, le cône et les coulées', 'Les profondeurs sont réduites', ['Lis la partie demandée', 'Touche-la sur le modèle'], ['Aucun danger']],
+      ['bacs-produits', 'Bacs des produits volcaniques', 'Bacs', 'Bacs brun, orange et bleu.', 'Classer les produits en solides, liquides et gazeux', 'Huit produits seulement', ['Choisis un produit', 'Pose-le dans le bon bac'], ['Les gaz sont sous cloche', 'Ne touche jamais une lave']],
+      ['carte-volcans', 'Carte des volcans', 'Carte', 'Carte du monde avec les volcans et les limites des plaques.', 'Situer les volcans et voir leurs alignements', 'Une partie des volcans actifs;positions arrondies', ['Touche un volcan jaune', 'Affiche les limites des plaques'], ['Aucun danger']],
+      ['modele-volcans', 'Modèle du volcan choisi', 'Modèle', 'Petit volcan animé qui montre la bonne forme quand le type est juste.', 'Relier la forme du volcan et le type d’éruption', 'Deux formes seulement', ['Choisis effusif ou explosif', 'Compare les pentes'], ['Aucun danger']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);
