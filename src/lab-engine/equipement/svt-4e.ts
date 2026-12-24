@@ -158,6 +158,23 @@ const GROUPES: GroupeMateriel[] = [
       ['courbes-naissances', 'Courbes des naissances', 'Courbes', 'Part des filles et des enfants sans goût du PTC.', 'Voir l’effet d’une grande série.', 'Résultat pour 100 naissances.', ['Compare 10 et 200 naissances']],
     ],
   },
+  {
+    dossier: 'microbes',
+    modele: 'modele',
+    categorie: 'Microbes',
+    lignes: [
+      ['loupe-microbes', 'Loupe géante des microbes', 'Loupe', 'Grande fenêtre ronde qui montre en relief ce que l’on verrait au microscope.', 'Observer la forme, le noyau, les cils ou les pointes d’un microbe', 'Couleurs ajoutées ; l’échelle change d’un prélèvement à l’autre', ['Choisis un prélèvement', 'Cherche un noyau et regarde la forme'], ['Ne prélève jamais de pus ou de sang toi-même']],
+      ['mannequin-entrees', 'Corps transparent et portes d’entrée', 'Portes d’entrée', 'Maquette du corps où s’allume l’endroit choisi.', 'Situer les portes d’entrée : peau, nez, bouche, muqueuses génitales', 'Un seul point est montré pour toute la peau', ['Lis la situation', 'Choisis la porte d’entrée, puis le mode de contagion'], ['Lave-toi les mains avant de toucher ton visage']],
+      ['panneau-ist', 'Tableau des IST', 'Tableau IST', 'Panneau qui présente quatre infections sexuellement transmissibles.', 'Lire le microbe, les signes et les moyens d’agir', 'Quatre infections seulement ; il en existe d’autres', ['Ouvre le tableau', 'Compare les signes et les moyens d’agir'], ['Une IST peut être sans signe : seul un test permet de savoir']],
+      ['boite-culture', 'Boîte de culture', 'Boîte', 'Boîte ronde remplie d’une gelée nutritive.', 'Laisser dix bactéries se multiplier en colonies visibles', 'La nourriture ne manque jamais dans la simulation', ['Choisis la température', 'Lance dix heures'], ['N’ouvre jamais une vraie boîte de culture']],
+      ['etuve-culture', 'Étuve réglable', 'Étuve', 'Armoire qui garde une température constante.', 'Comparer la multiplication à 4, 20, 30, 37, 45 et 70 °C', 'La température de la boîte est atteinte tout de suite', ['Règle la température', 'Compare les bilans après dix heures'], ['Attention à la surface chaude']],
+      ['courbe-culture', 'Courbe de prolifération', 'Courbe', 'Écran qui trace le nombre de bactéries.', 'Lire la prolifération au cours du temps', 'L’échelle verticale change quand le nombre augmente', ['Lis l’unité de l’axe vertical', 'Repère quand le nombre double'], ['Aucun danger']],
+      ['coupe-plaie', 'Peau coupée avec une plaie', 'Plaie', 'Maquette de la peau : épiderme, derme, graisse et vaisseau sanguin.', 'Suivre les microbes, les globules blancs et la toxine', 'Un point représente un million de microbes', ['Choisis le microbe', 'Lance vingt-quatre heures et observe le vaisseau'], ['Ne touche jamais une plaie avec des mains sales']],
+      ['flacon-antiseptique', 'Flacon d’antiseptique', 'Antiseptique', 'Solution iodée dans un flacon compte-gouttes.', 'Détruire les microbes déposés sur la plaie', 'Il ne remplace ni le lavage ni le vaccin', ['Lave d’abord la plaie', 'Mets l’antiseptique au moment choisi'], ['Usage externe seulement', 'Demande à un adulte']],
+      ['courbe-plaie', 'Courbe de l’infection', 'Suivi de la plaie', 'Écran qui trace les microbes et les globules blancs.', 'Comparer une plaie soignée et une plaie non soignée', 'Résultats d’un calcul simplifié', ['Repère le maximum', 'Compare avec et sans soin'], ['Aucun danger']],
+      ['bacs-protection', 'Trois bacs de protection', 'Bacs', 'Bacs vert, bleu et orange.', 'Classer barrières naturelles, asepsie et antisepsie', 'Huit exemples seulement', ['Choisis un objet', 'Pose-le dans le bon bac'], ['Les instruments stériles ne se touchent pas à main nue']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

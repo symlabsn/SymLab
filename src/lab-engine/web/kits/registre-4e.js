@@ -35,4 +35,5 @@ export const CHARGEURS_4E = {
   'grossesse': () => import('./grossesse'),
   'contraception': () => import('./contraception'),
   'heredite': () => import('./heredite'),
+  'microbes': () => import('./microbes'),
 };
