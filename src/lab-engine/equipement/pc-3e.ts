@@ -111,6 +111,22 @@ const GROUPES: GroupeMateriel[] = [
       ['becher-agitateur', 'Bécher et agitateur magnétique', 'Agitateur', 'Un bécher posé sur un agitateur ; un barreau aimanté tourne au fond.', 'Brasser l’eau pour dissoudre plus vite.', 'Agiter accélère la dissolution, mais ne change pas la solubilité.', ['Pose le barreau au fond et règle la vitesse.', 'Attends que le liquide soit immobile avant d’observer le dépôt.']],
     ],
   },
+  {
+    dossier: 'acides',
+    modele: 'acides',
+    categorie: 'Acides et bases',
+    lignes: [
+      ['solutions-maison', 'Solutions à tester', 'Solutions', 'Neuf solutions courantes et une plaque de porcelaine à neuf godets.', 'Comparer plusieurs solutions avec une seule goutte de chacune.', 'Leur pH varie d’un produit à l’autre.', ['Dépose une goutte dans un godet, jamais de réactif dans le flacon.', 'Rince la plaque après usage.'], ['On ne goûte rien au laboratoire.']],
+      ['bbt-gouttes', 'Bleu de bromothymol (BBT)', 'BBT', 'Un indicateur coloré dans un flacon compte-gouttes.', 'Il est jaune dans un acide, vert dans une solution neutre, bleu dans une base.', 'Il ne donne pas la valeur du pH et se voit mal dans un liquide déjà coloré.', ['Une ou deux gouttes suffisent.', 'Compare la couleur sur un fond blanc.']],
+      ['papier-ph-3e', 'Papier pH et son échelle', 'Papier pH', 'Une bandelette de papier et une échelle de 14 couleurs.', 'Estimer le pH d’une solution à une unité près.', 'La lecture dépend de l’œil et de l’éclairage.', ['Trempe le bout de la bandelette une seconde.', 'Compare tout de suite avec l’échelle.']],
+      ['phmetre-3e', 'pH-mètre', 'pH-mètre', 'Un boîtier et une électrode de verre.', 'Mesurer le pH au dixième.', 'Il faut l’étalonner ; son électrode est fragile.', ['Rince l’électrode à l’eau distillée entre deux mesures.', 'Attends que la valeur soit stable.']],
+      ['burette-dosage', 'Burette graduée', 'Burette', 'Un tube gradué de 25 mL fermé par un robinet, tenu par un statif.', 'Verser un volume précis, jusqu’à la goutte.', 'Le zéro est en haut : on lit le volume versé.', ['Remplis-la jusqu’au zéro.', 'Ouvre peu le robinet près de l’équivalence.'], ['Porte des lunettes : la soude est corrosive.']],
+      ['becher-dosage', 'Bécher sur agitateur', 'Bécher', 'La solution à doser et du BBT, brassés par un barreau aimanté.', 'Mélanger tout de suite chaque goutte versée.', 'Le changement de couleur est brusque : une goutte suffit.', ['Mesure le volume de départ à la pipette.', 'Pose une feuille blanche dessous pour mieux voir la couleur.']],
+      ['loupe-ions', 'Loupe d’ions', 'Loupe d’ions', 'Une vue imaginaire des ions du bécher.', 'Montrer que H⁺ et OH⁻ disparaissent ensemble, et que Na⁺ et Cl⁻ restent.', 'Les ions sont bien trop petits pour être vus, même au microscope.', ['Compte les pastilles avant et après l’équivalence.']],
+      ['pierre-calcaire', 'Morceau de calcaire', 'Calcaire', 'Un calcaire à coquilles, formé de carbonate de calcium CaCO₃.', 'Montrer l’attaque d’une roche par un acide.', 'Un calcaire naturel contient aussi un peu d’argile et de sable.', ['Pose-le doucement au fond du flacon.', 'Rebouche aussitôt pour recueillir le gaz.']],
+      ['tube-chaux', 'Tube d’eau de chaux', 'Eau de chaux', 'Une solution limpide d’hydroxyde de calcium.', 'Elle se trouble en présence de dioxyde de carbone.', 'Elle se trouble aussi peu à peu à l’air libre.', ['Fais arriver le gaz au fond du tube.'], ['L’eau de chaux est basique : évite le contact avec les yeux.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

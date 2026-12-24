@@ -482,7 +482,7 @@ function texRond() {
  * Nuage de particules. `init(i, p, r)` place la particule p ({x, y, z, vx, vy, vz, age, vie});
  * `maj(p, dt, r)` la fait évoluer et renvoie false pour la faire renaître (init rappelé).
  */
-export function Particules({ nombre = 100, init, maj, taille = 0.05, couleur = '#ffffff', opacite = 0.8, additif = false, graine = 1, actif = true }) {
+export function Particules({ nombre = 100, init, maj, taille = 0.05, couleur = '#ffffff', opacite = 0.8, additif = false, graine = 1, actif = true, ordre = 0 }) {
   const r = useMemo(() => alea(graine), [graine]);
   const { anime } = useAmbiance();
   const etat = useMemo(() => {
@@ -508,7 +508,7 @@ export function Particules({ nombre = 100, init, maj, taille = 0.05, couleur = '
     geo.current.attributes.position.needsUpdate = true;
   });
   return (
-    <points frustumCulled={false}>
+    <points frustumCulled={false} renderOrder={ordre}>
       <bufferGeometry ref={geo}>
         <bufferAttribute attach="attributes-position" args={[etat.pos, 3]} />
       </bufferGeometry>

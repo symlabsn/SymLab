@@ -151,6 +151,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `electrisation-3e` | 3e | pc-3e:P5 | electrisation-courant 1.0.0 | brouillon |
 | `energie-rendement-3e` | 3e | pc-3e:P7 | energie-rendement 1.0.0 | brouillon |
 | `solutions-aqueuses-3e` | 3e | pc-3e:C1 | solutions-aqueuses 1.0.0 | brouillon |
+| `acides-bases-3e` | 3e | pc-3e:C2 | acides-bases 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

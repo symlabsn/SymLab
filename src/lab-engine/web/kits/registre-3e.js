@@ -20,4 +20,5 @@ export const CHARGEURS_3E = {
   'electrisation-courant': () => import('./electrisation'),
   'energie-rendement': () => import('./energie'),
   'solutions-aqueuses': () => import('./solutions'),
+  'acides-bases': () => import('./acides'),
 };

@@ -211,6 +211,7 @@ export function PosteSaturer({ m, r, actions, sel }) {
             <Particules
               nombre={80}
               graine={9}
+              ordre={5}
               taille={0.026}
               couleur={x.couleur}
               opacite={0.95}
