@@ -15,7 +15,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 |---|---|---|---|
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
-| 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 à venir |
+| 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
 | 3e | 13 : 13 à venir | 11 : 10 à venir, 1 brouillon interactif | 15 : 15 à venir |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
 | 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
@@ -23,7 +23,7 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 253 à venir, 85 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 240 à venir, 98 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -162,19 +162,19 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| L1 | Les ressources naturelles et leur gestion durable | À venir | non | non | - | - |
-| L2 | Digestion et absorption intestinale chez l’espèce humaine | À venir | non | non | - | - |
-| L3 | Le sang : composition et maladies | À venir | non | non | - | - |
-| L4 | La circulation et le rôle du sang | À venir | non | non | - | - |
-| L5 | Pression artérielle et maladies cardiovasculaires | À venir | non | non | - | - |
-| L6 | La puberté et le rôle des organes génitaux | À venir | non | non | - | - |
-| L7 | De la fécondation à la naissance | À venir | non | non | - | - |
-| L8 | Comment éviter la grossesse ? | À venir | non | non | - | - |
-| L9 | La transmission des caractères héréditaires | À venir | non | non | - | - |
-| L10 | La contamination par les micro-organismes | À venir | non | non | - | - |
-| L11 | Le volcanisme | À venir | non | non | - | - |
-| L12 | La formation des roches magmatiques | À venir | non | non | - | - |
-| L13 | Les séismes et la structure du globe terrestre | À venir | non | non | - | - |
+| L1 | Les ressources naturelles et leur gestion durable | Brouillon interactif | oui | oui | - | - |
+| L2 | Digestion et absorption intestinale chez l’espèce humaine | Brouillon interactif | oui | oui | - | - |
+| L3 | Le sang : composition et maladies | Brouillon interactif | oui | oui | - | - |
+| L4 | La circulation et le rôle du sang | Brouillon interactif | oui | oui | - | - |
+| L5 | Pression artérielle et maladies cardiovasculaires | Brouillon interactif | oui | oui | - | - |
+| L6 | La puberté et le rôle des organes génitaux | Brouillon interactif | oui | oui | - | - |
+| L7 | De la fécondation à la naissance | Brouillon interactif | oui | oui | - | - |
+| L8 | Comment éviter la grossesse ? | Brouillon interactif | oui | oui | - | - |
+| L9 | La transmission des caractères héréditaires | Brouillon interactif | oui | oui | - | - |
+| L10 | La contamination par les micro-organismes | Brouillon interactif | oui | oui | - | - |
+| L11 | Le volcanisme | Brouillon interactif | oui | oui | - | - |
+| L12 | La formation des roches magmatiques | Brouillon interactif | oui | oui | - | - |
+| L13 | Les séismes et la structure du globe terrestre | Brouillon interactif | oui | oui | - | - |
 
 ### Mathématiques, 3e (`maths-3e`)
 

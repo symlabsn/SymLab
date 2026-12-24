@@ -9,6 +9,7 @@ import pc4e from './pc-4e/index.js';
 import pc3e from './pc-3e/index.js';
 import svt6e from './svt-6e/index.js';
 import svt5e from './svt-5e/index.js';
+import svt4e from './svt-4e/index.js';
 import { COMPLEMENTS, completer } from './complements/index.js';
 
 const BRUTS = {
@@ -19,6 +20,7 @@ const BRUTS = {
   ...svt5e,
   ...maths4e,
   ...pc4e,
+  ...svt4e,
   ...pc3e,
 };
 
