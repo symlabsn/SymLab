@@ -19,6 +19,7 @@ import { Microscope } from '../svt3d/microscope';
 import { Anophele } from '../svt3d/moustiques';
 import { Cailloux, Eau } from '../svt3d/objets';
 import { bois, repeter } from '../svt3d/textures';
+import { Pastille, TableTri } from '../svt3d/tri';
 import { FlaconCompteGouttes } from '../svt3d/verrerie';
 import { Maison, Natte } from '../svt3d/village';
 import { Ecriteau, Moniteur, dessinerGraphe } from '../paillasse/appareils';
@@ -28,7 +29,6 @@ import { Flacon, inox, useToile } from '../paillasse/verres';
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const planche = (x, y) => <meshStandardMaterial {...repeter(bois('clair'), x, y)} roughness={0.8} />;
 const teinte = (ok) => (ok === undefined ? '#fdfbf4' : ok ? '#dff5e5' : '#fde0d8');
-const Pastille = ({ ok, ...p }) => <mesh {...p}><sphereGeometry args={[0.07, 16, 12]} /><meshStandardMaterial color={ok ? '#2fbf6b' : '#e2572b'} emissive={ok ? '#2fbf6b' : '#e2572b'} emissiveIntensity={0.5} /></mesh>;
 /** Nuée d'objets identiques : `poser(o, t, i)` règle chaque copie. */
 function Copies({ n, geo, poser, children }) {
   const ref = useRef();
@@ -352,38 +352,11 @@ const MODELES = {
 };
 const BACS = Object.keys(PROTECTIONS);
 const TEINTE_BAC = { naturelle: '#3f9d6c', asepsie: '#2f6fd0', antisepsie: '#c0742a' };
-function Proteger({ m, actions, sel }) {
-  const rang = (id) => OBJETS.filter((x) => m.bacs[x.id] === m.bacs[id]).findIndex((x) => x.id === id);
-  const taille = (b) => Math.max(1, OBJETS.filter((x) => m.bacs[x.id] === b).length);
-  return (
-    <group position={[-0.35, 0, 0]}>
-      <mesh position={[0, 1.55, -1.95]} castShadow receiveShadow><boxGeometry args={[6.2, 3.3, 0.08]} />{planche(3, 1.6)}</mesh>
-      {[0.32, 1.72].map((y) => <mesh key={y} position={[0, y, -1.5]} castShadow receiveShadow><boxGeometry args={[6.2, 0.07, 0.95]} />{planche(3, 0.5)}</mesh>)}
-      <Interactif nom="Trois bacs" onSelect={() => actions.auMateriel('bacs-protection')} actif={sel === 'bacs-protection'} halo={false} hauteurNom={1}>
-        {BACS.map((b, i) => (
-          <group key={b} position={[(i - 1) * 2.55, 0, 1.1]} onClick={(e) => { e.stopPropagation(); actions.ranger(b); }}>
-            <mesh position={[0, 0.05, 0]} castShadow receiveShadow><boxGeometry args={[2.35, 0.1, 1.35]} /><meshPhysicalMaterial color={TEINTE_BAC[b]} roughness={0.45} clearcoat={0.4} /></mesh>
-            {[[0, 0.68, 2.35, 0.06], [0, -0.68, 2.35, 0.06], [1.17, 0, 0.06, 1.35], [-1.17, 0, 0.06, 1.35]].map(([x, z, a, c], k) => <mesh key={k} position={[x, 0.17, z]} castShadow><boxGeometry args={[a, 0.24, c]} /><meshPhysicalMaterial color={TEINTE_BAC[b]} roughness={0.45} clearcoat={0.4} /></mesh>)}
-            <Ecriteau texte={PROTECTIONS[b].split(' : ')[0]} sous={PROTECTIONS[b].split(' : ')[1] ?? 'du corps'} l={2.1} h={0.42} position={[0, 0.02, 0.74]} />
-          </group>
-        ))}
-      </Interactif>
-      {OBJETS.map((x, i) => {
-        const b = m.bacs[x.id];
-        const n = b ? taille(b) : 1;
-        const p = b ? [(BACS.indexOf(b) - 1) * 2.55 + (rang(x.id) - (n - 1) / 2) * Math.min(0.78, 2 / n), 0.1, 1.0] : [-2.3 + (i % 4) * 1.53, i < 4 ? 1.76 : 0.36, -1.45];
-        const M = MODELES[x.id];
-        return (
-          <Interactif key={x.id} nom={cap(x.nom)} onSelect={() => actions.objetProtection(x.id)} actif={m.objet === x.id} halo={false} hauteurNom={1} position={p}>
-            <group scale={b ? Math.min(0.95, 2.35 / n) : 1.25}><M /><mesh position={[0, 0.42, 0]}><boxGeometry args={[0.95, 0.9, 0.7]} /><meshBasicMaterial color="#ffd166" transparent opacity={m.objet === x.id ? 0.2 : 0.001} depthWrite={false} /></mesh></group>
-            {b && <Pastille ok={b === x.bac} position={[0, 0.95, 0.1]} />}
-            {!b && <Ecriteau texte={x.nom.replace('cils et mucus du nez', 'cils et mucus')} l={1.2} h={0.2} position={[0, -0.17, 0.48]} />}
-          </Interactif>
-        );
-      })}
-    </group>
-  );
-}
+const Proteger = ({ m, actions, sel }) => (
+  <TableTri nomBacs="Trois bacs" modeles={MODELES} choix={m.objet} ranges={m.bacs} actif={sel === 'bacs-protection'} onBacs={() => actions.auMateriel('bacs-protection')} onObjet={actions.objetProtection} onRanger={actions.ranger}
+    objets={OBJETS.map((x) => ({ ...x, court: x.nom.replace('cils et mucus du nez', 'cils et mucus') }))}
+    bacs={BACS.map((b) => ({ id: b, titre: PROTECTIONS[b].split(' : ')[0], sous: PROTECTIONS[b].split(' : ')[1] ?? 'du corps', couleur: TEINTE_BAC[b] }))} />
+);
 
 const e = (a, d, f) => (a < 1 ? f / a : d);
 const CADRES = {
