@@ -242,3 +242,21 @@ export function Plateau({ l = 1.6, p = 0.9, teinte = '#c79a55', ...props }) {
     </group>
   );
 }
+/** Cagette en lattes de bois, ouverte sur le dessus ; `l` × `h` × `p`. */
+export function Cagette({ l = 0.6, h = 0.26, p = 0.42, ...props }) {
+  const g = useMemo(() => {
+    const t = [];
+    const b = (x, y, z, a, c, d) => t.push(new THREE.BoxGeometry(a, c, d).translate(x, y, z));
+    for (const y of [0.06, h / 2, h - 0.05]) {
+      for (const s of [-1, 1]) b(0, y, (s * p) / 2, l, h * 0.22, 0.012), b((s * l) / 2, y, 0, 0.012, h * 0.22, p);
+    }
+    for (let i = 0; i < 5; i++) b(0, 0.012, (i - 2) * (p / 5), l, 0.012, p / 6.5);
+    for (const x of [-1, 1]) for (const z of [-1, 1]) b((x * (l - 0.03)) / 2, h / 2 + 0.02, (z * (p - 0.03)) / 2, 0.03, h + 0.05, 0.03);
+    return mergeGeometries(t);
+  }, [l, h, p]);
+  return (
+    <group {...props}>
+      <mesh geometry={g} material={matBois('clair')} castShadow receiveShadow />
+    </group>
+  );
+}

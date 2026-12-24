@@ -46,6 +46,17 @@ const GROUPES: GroupeMateriel[] = [
       ['ardoise-regles', 'Ardoise des contraintes', 'Ardoise', 'Ardoise où chaque phrase devient une inéquation.', 'Afficher le calcul pour le couple choisi.', 'Deux contraintes au plus à la fois.', ['Lis l’inéquation, puis le calcul.', 'Vert : vrai ', ' rouge : faux.']],
     ],
   },
+  {
+    dossier: 'calibre',
+    modele: 'mangues-calibre',
+    categorie: 'Statistique',
+    lignes: [
+      ['lot-mangues', 'Lot de mangues', 'Lot', 'Cagette de 40 mangues toutes différentes.', 'La population étudiée : chaque mangue est un individu.', 'Les masses sont inventées, de 200 g à 500 g.', ['Choisis le lot dans les réglages.', 'Pèse les mangues une à une ou toutes ensemble.']],
+      ['balance-tri', 'Balance électronique de tri', 'Balance', 'Balance à plateau en acier et afficheur vert.', 'Mesurer la masse de chaque mangue en grammes.', 'Lecture au gramme près.', ['Pose une mangue.', 'Lis la masse, puis cherche la classe qui la contient.']],
+      ['casier-classes', 'Casier des classes', 'Casier', 'Casier en bois dont chaque colonne correspond à une classe.', 'Construire un histogramme avec de vrais fruits.', 'Colonnes de même largeur pour une même amplitude.', ['Regarde quelle colonne monte le plus haut.', 'Change l’amplitude : les colonnes se regroupent.']],
+      ['tableau-stat', 'Tableau statistique', 'Tableau', 'Tableau quadrillé : masse en abscisse, effectif en ordonnée.', 'Montrer l’histogramme ou le polygone des effectifs cumulés croissants.', 'Entre deux bornes, le polygone suppose une répartition régulière.', ['Choisis le graphique.', 'Sur les effectifs cumulés, fais glisser le point pour lire médiane et quartiles.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

@@ -4,4 +4,5 @@ export const CHARGEURS_3E = {
   'route-solutions': () => import('./signes'),
   'commandes-marche': () => import('./systeme'),
   'jardin-contraintes': () => import('./demiplans'),
+  'mangues-calibre': () => import('./calibre'),
 };

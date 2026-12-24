@@ -16,14 +16,14 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
-| 3e | 13 : 9 à venir, 4 brouillons interactifs | 11 : 10 à venir, 1 brouillon interactif | 15 : 15 à venir |
+| 3e | 13 : 8 à venir, 5 brouillons interactifs | 11 : 10 à venir, 1 brouillon interactif | 15 : 15 à venir |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
 | 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | 1re S2 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 236 à venir, 102 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 235 à venir, 103 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -186,7 +186,7 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 | A2 | Équations et inéquations à une inconnue | Brouillon interactif | oui | non | - | - |
 | A3 | Équations et systèmes d’équations à deux inconnues | Brouillon interactif | oui | non | - | - |
 | A4 | Inéquations et systèmes d’inéquations à deux inconnues | Brouillon interactif | oui | non | - | - |
-| A5 | Statistique | À venir | non | non | - | - |
+| A5 | Statistique | Brouillon interactif | oui | non | - | - |
 | A6 | Applications affines et applications affines par intervalles | À venir | non | non | - | - |
 | G1 | Théorème de Thalès | À venir | non | non | - | - |
 | G2 | Angles inscrits | À venir | non | non | - | - |
