@@ -9,9 +9,10 @@ import { Etiquette, Interactif, SceneSVT } from '../svt3d/Ambiance';
 import { bois, enduit, repeter } from '../svt3d/textures';
 import Fleches from '../commun/Fleches';
 import { Moniteur, dessinerGraphe } from '../paillasse/appareils';
-import { inox, plastiqueNoir, useToile } from '../paillasse/verres';
+import { inox, plastiqueNoir } from '../paillasse/verres';
 import { ChambreNoire, Faisceau, Projecteur } from '../optique/Penombre';
 import { Oeil3D } from '../optique/Oeil3D';
+import { RailGradue } from '../optique/Rail';
 import { Ballon, LUEURS, ObjetLumiere, Torche } from './Objets';
 import { Afficheur, Recepteur } from './Recepteurs';
 
@@ -182,35 +183,9 @@ const X0 = -2.75;
 const PAR_CM = 0.052;
 function Rail({ m, r, actions, sel }) {
   const x = X0 + 0.18 + m.d * PAR_CM;
-  const L = 100 * PAR_CM;
-  const regle = useToile(
-    (g, l, h) => {
-      g.fillStyle = '#f5e7bf';
-      g.fillRect(0, 0, l, h);
-      g.fillStyle = '#16203a';
-      g.textAlign = 'center';
-      for (let c = 0; c <= 100; c += 5) {
-        const X = (c / 100) * (l - 40) + 20;
-        g.fillRect(X - 1.5, 0, 3, c % 10 ? h * 0.22 : h * 0.38);
-        if (c % 10 === 0) {
-          g.font = `800 ${h * 0.42}px system-ui`;
-          g.fillText(String(c), X, h * 0.84);
-        }
-      }
-    },
-    'rail',
-    1400,
-    96,
-  );
   return (
     <>
-      <mesh position={[X0 + 0.18 + L / 2, 0.06, 0.35]} castShadow receiveShadow material={inox()}>
-        <boxGeometry args={[L + 0.5, 0.1, 0.3]} />
-      </mesh>
-      <mesh position={[X0 + 0.18 + L / 2, 0.075, 0.72]} rotation={[-0.9, 0, 0]}>
-        <planeGeometry args={[(L * 1400) / 1360, 0.3]} />
-        <meshStandardMaterial map={regle} roughness={0.7} emissive="#ffffff" emissiveMap={regle} emissiveIntensity={0.12} />
-      </mesh>
+      <RailGradue x0={X0 + 0.18} k={PAR_CM} max={100} />
       <Interactif nom={`Lampe à ${m.d} cm`} position={[x, 0, 0.35]} rayon={0.55} hauteurNom={2.2} actif={sel === 'lampe-rail'} onSelect={() => actions.toucherLampe()}>
         <mesh position={[0, 0.17, 0]} material={plastiqueNoir()} castShadow>
           <boxGeometry args={[0.34, 0.2, 0.46]} />

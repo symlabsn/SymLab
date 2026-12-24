@@ -101,6 +101,23 @@ const GROUPES: GroupeMateriel[] = [
       ['luxmetre-ecran', 'Luxmètre et écran', 'Luxmètre', 'Appareil qui mesure l’éclairement, en lux, relié à un écran.', 'Comparer des éclairements.', 'Mesure au niveau du récepteur.', ['Lis la valeur en lux ', 'Note plusieurs points pour voir la courbe']],
     ],
   },
+  {
+    dossier: 'ombres',
+    modele: 'propagation-ombres',
+    categorie: 'Ombres et éclipses',
+    lignes: [
+      ['echantillons-plaques', 'Huit plaques', 'Échantillons', 'Vitre, calque, bois, eau, verre dépoli, carton, papier et aluminium.', 'Comparer des milieux devant la lumière.', 'Valeurs du luxmètre choisies, réalistes.', ['Place une plaque dans le cadre ', 'Regarde la lettre à travers'], ['Une vitre peut couper']],
+      ['support-plaque', 'Cadre porte-plaque', 'Cadre', 'Cadre devant une lettre rouge et une torche, avec un luxmètre.', 'Montrer ce qui traverse une plaque.', '1 000 lx sans plaque.', ['Touche le cadre pour retirer la plaque ', 'Lis le luxmètre']],
+      ['cartons-perces', 'Trois cartons percés', 'Cartons percés', 'Cartons dont le petit trou se règle en hauteur.', 'Montrer le trajet de la lumière.', 'Trous réglables de −4 à 4 cm, cartons à 10, 20 et 30 cm.', ['Choisis un carton ', 'Monte ou descends son trou']],
+      ['fil-tendu', 'Fil à tendre', 'Fil', 'Bobine de fil rouge.', 'Vérifier un alignement.', 'Un fil tendu ne peut être que droit.', ['Tends-le de la lampe à l’écran ', 'Regarde s’il fait un coude']],
+      ['lampe-banc', 'Lampe du banc', 'Lampe', 'Boîte à lumière avec deux ouvertures.', 'Servir de source ponctuelle ou étendue.', 'Ouverture étendue de 6 cm.', ['Touche-la pour changer d’ouverture'], ['Elle chauffe : ne la touche pas en vrai']],
+      ['disque-opaque', 'Disques opaques', 'Disque', 'Trois disques de 4, 6 et 8 cm sur un pied.', 'Arrêter la lumière et former une ombre.', 'Distances de 20 à 80 cm.', ['Touche-le pour changer de taille ', 'Déplace-le sur le rail']],
+      ['ecran-ombre', 'Écran gradué', 'Écran', 'Écran blanc gradué en centimètres et filmé de face.', 'Mesurer l’ombre et la pénombre.', 'Diamètres au millimètre près.', ['Lis les deux diamètres ', 'Éloigne l’écran et compare']],
+      ['soleil-maquette', 'Soleil de la maquette', 'Soleil', 'Source étendue de la maquette.', 'Éclairer la Terre et la Lune.', 'Taille et distance non respectées.', ['Repère de quel côté vient la lumière'], ['Ne regarde jamais le vrai Soleil']],
+      ['terre-maquette', 'Terre de la maquette', 'Terre', 'Globe éclairé d’un seul côté.', 'Montrer le jour, la nuit et l’ombre reçue.', 'Continents simplifiés, nuages imaginés.', ['Regarde le ciel depuis la Terre ', 'Observe son cône d’ombre']],
+      ['lune-maquette', 'Lune de la maquette', 'Lune', 'Boule qui tourne autour de la Terre sur une orbite inclinée.', 'Produire phases et éclipses.', 'Inclinaison exagérée : 36° au lieu d’environ 5°.', ['Touche-la pour l’avancer ', 'Nomme la situation']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);
