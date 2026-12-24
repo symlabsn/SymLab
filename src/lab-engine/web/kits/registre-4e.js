@@ -25,4 +25,5 @@ export const CHARGEURS_4E = {
   'separation-melanges': () => import('./separation'),
   'structure-matiere': () => import('./matiere'),
   'mole': () => import('./mole'),
+  'reaction-chimique': () => import('./reaction'),
 };

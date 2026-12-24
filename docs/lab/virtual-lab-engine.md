@@ -117,6 +117,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `separation-melanges-4e` | 4e | PC 4e, C1 | separation-melanges 1.0.0 | brouillon |
 | `structure-matiere-4e` | 4e | PC 4e, C2 | structure-matiere 1.0.0 | brouillon |
 | `mole-4e` | 4e | PC 4e, C3 | mole 1.0.0 | brouillon |
+| `reaction-chimique-4e` | 4e | PC 4e, C4 | reaction-chimique 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
