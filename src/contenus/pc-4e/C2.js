@@ -135,7 +135,8 @@ Un solide ionique est électriquement **neutre** : il contient autant de charges
       { question: 'Pourquoi le fer est-il représenté par un empilement et non par une molécule ?', reponse: 'Le fer, comme les autres métaux, est formé d’atomes empilés, sans molécules.' },
     ],
   },
-  simulation: { id: 'atom-builder-sim', titre: 'Structure de la matière' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : construire des modèles moléculaires',

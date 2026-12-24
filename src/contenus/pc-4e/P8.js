@@ -147,7 +147,8 @@ Pour tracer le chemin de la lumière qui va de A à l’œil en passant par le m
       { question: 'Que remarques-tu pour la réfraction de l’air vers l’eau ?', reponse: 'r est toujours plus petit que i (sauf pour i = 0°) : le rayon se rapproche de la normale.' },
     ],
   },
-  simulation: { id: 'refraction-simulator', titre: 'Réfraction de la lumière' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : les lois de la réflexion',

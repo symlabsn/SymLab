@@ -164,7 +164,8 @@ Au cours d’un changement d’état, la **masse se conserve** : 100 g de glace 
       { question: 'Que vaut la température pendant l’ébullition ?', reponse: 'Elle reste voisine de 100 °C (sous la pression atmosphérique normale) tant que l’eau bout.' },
     ],
   },
-  simulation: { id: 'states-of-matter', titre: 'États de la matière' },
+  simulation: null,
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : la température pendant la fusion et l’ébullition de l’eau',

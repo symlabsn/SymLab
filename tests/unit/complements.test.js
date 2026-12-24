@@ -7,9 +7,9 @@ describe('compléments de cours détaillés', () => {
     for (const ref of Object.keys(COMPLEMENTS)) expect(CONTENUS[ref], ref).toBeTruthy();
   });
 
-  it('tous les chapitres de 6e, de 5e et de Maths 4e sont détaillés', () => {
-    const refs = Object.keys(CONTENUS).filter((r) => r.startsWith('maths-6e:') || r.startsWith('svt-6e:') || r.startsWith('maths-5e:') || r.startsWith('svt-5e:') || r.startsWith('maths-4e:'));
-    expect(refs.length).toBe(72);
+  it('tous les chapitres de 6e, de 5e, de Maths 4e et de PC 4e sont détaillés', () => {
+    const refs = Object.keys(CONTENUS).filter((r) => r.startsWith('maths-6e:') || r.startsWith('svt-6e:') || r.startsWith('maths-5e:') || r.startsWith('svt-5e:') || r.startsWith('maths-4e:') || r.startsWith('pc-4e:'));
+    expect(refs.length).toBe(84);
     for (const ref of refs) expect(COMPLEMENTS[ref], ref).toBeTruthy();
   });
 
