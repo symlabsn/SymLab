@@ -27,4 +27,5 @@ export const CHARGEURS_3E = {
   'vision': () => import('./vision'),
   'plaques': () => import('./plaques'),
   'metamorphisme': () => import('./metamorphisme'),
+  'cycle-roches': () => import('./cycle-roches'),
 };

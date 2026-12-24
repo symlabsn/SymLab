@@ -29,6 +29,8 @@ export const ASPECTS = {
   'schiste-tachete': def({ grain: 0.022, fin: 0.9, feuillet: 0.35, mica: 0.2, pateC: C('#6f6b63'), tache: 1, tacheC: C('#2c2926'), joint: 0.2 }),
   corneenne: def({ grain: 0.022, fin: 0.35, mica: 0.45, feld: 0.2, micaC: C('#2b2a2c'), quartzC: C('#6a6866'), feldC: C('#57524e'), pateC: C('#3a383a'), eclat: 0.2, joint: 0.3 }),
   migmatite: def({ grain: 0.072, plat: 0.55, bande: 0.9, pli: 0.24, mica: 0.3, feld: 0.55, fondu: 0.7, eclat: 0.35, quartzC: C('#cdbfb2'), feldC: C('#e5b79c'), micaC: C('#5a4437'), joint: 0.4 }),
+  basalte: def({ grain: 0.02, fin: 0.62, mica: 0.42, feld: 0.25, eclat: 0.12, tache: 0.22, tacheC: C('#6b7a3c'), pateC: C('#46484d'), micaC: C('#2a2c31'), quartzC: C('#6f7276'), feldC: C('#8f949a'), joint: 0.25 }),
+  amphibolite: def({ grain: 0.042, plat: 0.8, bande: 0.45, pli: 0.06, mica: 0.7, feld: 0.4, eclat: 0.5, micaC: C('#2f3a36'), quartzC: C('#aeb2a8'), feldC: C('#cfccbe'), joint: 0.35 }),
 };
 /** Mélange de deux aspects, pour suivre une transformation. */
 export function meler(a, b, t, o = {}) {
@@ -36,9 +38,8 @@ export function meler(a, b, t, o = {}) {
   return o;
 }
 
-const COMMUN = /* glsl */ `
-  uniform float uGrain, uPlat, uBande, uPli, uFin, uFeuillet, uMica, uFeld, uTache, uFondu, uEclat, uJoint, uChaud, uEch, uDec;
-  uniform vec3 uQuartzC, uFeldC, uMicaC, uPateC, uTacheC;
+/** Hasard, brume et plus proche cristal, en trois dimensions (GLSL). */
+export const BRUIT_3D = /* glsl */ `
   vec3 h33(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453); }
   float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); 
     return mix(mix(mix(h33(i).x,h33(i+vec3(1,0,0)).x,f.x),mix(h33(i+vec3(0,1,0)).x,h33(i+vec3(1,1,0)).x,f.x),f.y),mix(mix(h33(i+vec3(0,0,1)).x,h33(i+vec3(1,0,1)).x,f.x),mix(h33(i+vec3(0,1,1)).x,h33(i+vec3(1,1,1)).x,f.x),f.y),f.z); }
@@ -47,6 +48,11 @@ const COMMUN = /* glsl */ `
   void cellule(vec3 p, out float d, out float e, out vec3 h){ vec3 i = floor(p), f = fract(p); float a = 9., b = 9.; h = vec3(0.);
     for (int x=-1;x<=1;x++) for (int y=-1;y<=1;y++) for (int z=-1;z<=1;z++){ vec3 g = vec3(float(x),float(y),float(z)); vec3 o = h33(i+g); vec3 r = g+o*.86-f; float q = dot(r,r); if (q<a){ b=a; a=q; h=h33(i+g+17.3); } else if (q<b) b=q; }
     d = sqrt(a); e = sqrt(b)-d; }
+`;
+const COMMUN = /* glsl */ `
+  uniform float uGrain, uPlat, uBande, uPli, uFin, uFeuillet, uMica, uFeld, uTache, uFondu, uEclat, uJoint, uChaud, uEch, uDec;
+  uniform vec3 uQuartzC, uFeldC, uMicaC, uPateC, uTacheC;
+  ${BRUIT_3D}
   // couleur, brillance, relief
   vec4 roche(vec3 P, out float brille, out vec3 hasard, out float feu){
     vec3 q = P; q.y += uPli*(sin(P.x*2.7+P.z*1.4+vn(P*1.6)*2.4)*.55 + (brume(P*1.9)-.5)*1.5);
