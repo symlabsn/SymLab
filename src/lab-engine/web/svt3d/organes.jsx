@@ -40,9 +40,10 @@ export const Cerveau = (p) => <mesh geometry={cerveau()} material={mat()} castSh
 export const Muscle = (p) => <mesh geometry={muscle()} material={mat()} castShadow {...p} />;
 export const Intestin = (p) => <mesh geometry={intestin()} castShadow {...p}><meshPhysicalMaterial color="#e0917f" roughness={0.4} clearcoat={0.55} clearcoatRoughness={0.3} /></mesh>;
 /** Paire de poumons qui respirent (`parMinute`). */
-export function Poumons({ parMinute = 15, ...props }) {
+export function Poumons({ parMinute = 15, ample = 0.035, ...props }) {
   const g = useRef();
-  useAnime((t) => { const s = 1 + 0.035 * Math.sin((t * parMinute * Math.PI * 2) / 60); g.current.children.forEach((m) => m.scale.set(s, 1 + (s - 1) * 0.6, s)); });
+  const phase = useRef(0);
+  useAnime((_, dt) => { phase.current += (Math.min(dt, 0.1) * parMinute * Math.PI * 2) / 60; const s = 1 + ample * Math.sin(phase.current); g.current.children.forEach((m) => m.scale.set(s, 1 + (s - 1) * 0.6, s)); });
   const tr = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ece3d2', roughness: 0.45, clearcoat: 0.3 }), []);
   return (
     <group {...props}>

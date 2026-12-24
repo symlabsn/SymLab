@@ -26,7 +26,7 @@ function toileTissu() {
   g.filter = 'none'; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.set(2, 1);
   return (decor = t);
 }
-export function Tissu() {
+export function Tissu({ devant = true }) {
   const t = toileTissu();
   const fibres = useMemo(() => { const r = alea(6); return Array.from({ length: 30 }, (_, i) => { const z = -1.4 - r() * 3.2; const y = i < 11 ? -0.35 - r() * 0.55 : -0.2 + r() * 4.4; const e = i < 11 ? 0.06 + r() * 0.1 : 0.03 + r() * 0.07; const zz = i < 11 ? -2.2 + r() * 4.4 : z; const p = Array.from({ length: 7 }, (_, k) => [-7 + k * 2.33, y + (r() - 0.5) * 0.55, zz + (r() - 0.5) * 0.5]); return [boyau(p, (u) => e * (0.85 + 0.3 * Math.sin(u * 9 + i)), 90, 10), i % 3]; }); }, []);
   const hem = useRef();
@@ -37,7 +37,7 @@ export function Tissu() {
       <Soleil direction={[-0.4, 0.75, 0.6]} intensite={2} etendue={4} couleur="#fff3ea" /><hemisphereLight args={['#ffe9e0', '#a9565c', 0.6]} />
       <mesh position={[0, 2, 0]} rotation={[0, Math.PI, 0]}><cylinderGeometry args={[9, 9, 11, 48, 1, true]} /><meshBasicMaterial map={t} toneMapped={false} side={THREE.BackSide} /></mesh>
       {fibres.map(([g, k], i) => <mesh key={i} geometry={g} castShadow receiveShadow raycast={() => null}><meshPhysicalMaterial color={['#f6cabb', '#e39d8f', '#efb5a5'][k]} roughness={0.55} clearcoat={0.3} /></mesh>)}
-      <group ref={hem}>{[[-3.2, -1.6], [-2.7, -1.2], [3.3, -2], [0.9, 0.7]].map(([x, z], i) => <mesh key={i} geometry={globule()} material={matHematie('#cf2f27')} position={[x, 0, z]} scale={0.42} castShadow raycast={() => null} />)}</group>
+      <group ref={hem}>{[[-3.2, -1.6], [-2.7, -1.2], [3.3, -2], [0.9, 0.7]].slice(0, devant ? 4 : 3).map(([x, z], i) => <mesh key={i} geometry={globule()} material={matHematie('#cf2f27')} position={[x, 0, z]} scale={0.42} castShadow raycast={() => null} />)}</group>
       <Leucocyte type="polynucleaire" position={[-3.4, 3.4, -3.4]} scale={0.8} />
     </>
   );

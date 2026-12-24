@@ -13,6 +13,7 @@ const FICHES = {
   L9: { statut: 'interactive_draft', contenu: true },
   L10: { statut: 'interactive_draft', contenu: true },
   L11: { statut: 'interactive_draft', contenu: true },
+  L4: { statut: 'interactive_draft', contenu: true },
 };
 
 export default FICHES;

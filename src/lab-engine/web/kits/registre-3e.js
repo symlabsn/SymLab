@@ -36,4 +36,5 @@ export const CHARGEURS_3E = {
   'groupes-sanguins': () => import('./groupes'),
   'aide-immunite': () => import('./aide'),
   'vih-immunite': () => import('./vih'),
+  'energie-effort': () => import('./effort'),
 };

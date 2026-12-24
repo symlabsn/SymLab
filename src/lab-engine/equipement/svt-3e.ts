@@ -210,6 +210,22 @@ const GROUPES: GroupeMateriel[] = [
       ['affiche-protections', 'Affiches de prévention', 'Protections', 'Quatre affiches : matériel neuf, contrôle du sang, protection des rapports, suivi de la mère.', 'Associer une protection à chaque risque.', 'Un soignant peut donner d’autres conseils.', ['situations'], ['En cas de doute, parler à un soignant ou à un adulte de confiance.']],
     ],
   },
+  {
+    dossier: 'effort',
+    modele: 'energie-effort',
+    categorie: 'SVT : énergie et effort',
+    lignes: [
+      ['tapis-roulant', 'Tapis roulant', 'Tapis', 'Tapis de course réglable, avec un jeune coureur en tenue de sport.', 'Faire marcher ou courir le coureur de 0 à 14 km/h.', 'La vitesse avance par pas de 1 km/h.', ['Choisis la vitesse dans les réglages ou avec les boutons.', 'Attends que le coureur trouve son rythme, puis note.'], ['Dans la réalité, une épreuve d’effort se fait avec un médecin.']],
+      ['masque-mesure', 'Masque et analyseur de gaz', 'Masque', 'Masque souple relié à un petit boîtier porté sur la poitrine.', 'Mesurer l’air respiré, le dioxygène consommé et le dioxyde de carbone rejeté.', 'Les volumes sont donnés pour une minute, une fois l’effort bien installé.', ['Lis les litres de dioxygène par minute sur les cartes et sur l’écran.']],
+      ['ecran-effort', 'Écran de l’épreuve', 'Écran', 'Écran avec deux graphiques, dioxygène consommé et rythme du cœur.', 'Placer chaque relevé et voir la forme des courbes.', 'Seules les vitesses que le coureur peut tenir sont notées.', ['Change la vitesse, puis appuie sur « Noter ».', 'Change l’altitude pour comparer deux séries de points.']],
+      ['bras-muscle', 'Bras anatomique', 'Bras', 'Bras ouvert avec les os, le biceps, le triceps, une artère et une veine.', 'Voir le biceps se raccourcir et le sang circuler plus vite pendant l’effort.', 'Les autres muscles et les nerfs ne sont pas montrés.', ['Choisis repos, effort léger ou effort intense.']],
+      ['seringues-sang', 'Prélèvements de sang', 'Seringues', 'Deux seringues posées sur l’artère et sur la veine du muscle.', 'Prélever 100 mL de sang virtuel avant et après le muscle.', 'Le volume réel d’une prise de sang est beaucoup plus petit.', ['Touche la seringue de l’artère, puis celle de la veine.'], ['En vrai, un prélèvement est fait par un soignant, avec du matériel neuf.']],
+      ['analyseur-sang', 'Analyseur de sang', 'Analyseur', 'Appareil à écran qui dose le dioxygène, le dioxyde de carbone et le glucose.', 'Comparer le sang avant et après le muscle.', 'Les valeurs sont données pour 100 mL de sang.', ['Complète les deux colonnes, puis lis ce que le muscle prend et rejette en une minute.']],
+      ['fibre-musculaire', 'Fibre musculaire', 'Fibre', 'Maquette géante d’une fibre ouverte, avec une mitochondrie et un petit vaisseau.', 'Montrer l’oxydation du glucose et la libération d’énergie.', 'Une vraie fibre contient des centaines de mitochondries, et la réaction se fait en de nombreuses étapes.', ['Apporte du glucose et du dioxygène.', 'Lance l’oxydation et suis les molécules.']],
+      ['flacons-isolants', 'Flacons isolants', 'Flacons', 'Deux flacons à double paroi, ouverts sur le devant, avec un thermomètre chacun.', 'Garder la chaleur pour mesurer l’échauffement de graines de niébé.', 'Dans l’atelier, un flacon ne perd presque pas de chaleur.', ['Choisis les graines des flacons A et B.', 'Laisse passer 48 heures et compare les thermomètres.'], ['Laisse un petit passage d’air : un bouchon trop serré pourrait sauter.']],
+      ['eau-chaux-graines', 'Eau de chaux', 'Eau de chaux', 'Deux tubes d’eau de chaux reliés à l’air des flacons.', 'Repérer le dioxyde de carbone : l’eau de chaux devient blanche.', 'Le test dit s’il y a du dioxyde de carbone, sans donner la quantité.', ['Attends au moins douze heures, puis fais passer l’air des flacons dans les tubes.'], ['L’eau de chaux irrite les yeux et la peau : porte des lunettes.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

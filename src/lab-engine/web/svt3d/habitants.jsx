@@ -45,6 +45,9 @@ export const TENUES = {
   ],
 };
 
+/** Tenue de sport (allure 'sport') : maillot rayé, bas uni. */
+const SPORT = ['#1d8a4e', '#1f3a63', '#f2c93a', 4];
+
 // ——— Matériau : peau, étoffes à motifs ————————————————————————————————————————————————————————
 
 let materiau = null;
@@ -117,7 +120,7 @@ function habiller(donnees, nom, i, teint, manches = false) {
   if (q?.donnees === donnees) return q.geo;
   const type = nom.split('-')[0];
   const def = MODELES[type];
-  const [haut, bas, motifC, motifN] = TENUES[type][i % TENUES[type].length];
+  const [haut, bas, motifC, motifN] = i === 'sport' ? SPORT : TENUES[type][i % TENUES[type].length];
   const ordre = ['racine', ...def.os];
   const geo = lierOs(donnees, (n) => ordre.indexOf(n));
   const lin = (h) => new THREE.Color(h);
@@ -277,7 +280,10 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
       modele.os[n].rotation.set(...w[n]);
     }
     // Pas : jambes et bras en opposition, genou plié quand la jambe avance ; la jupe suit.
-    const am = qui === 'femme' ? 0.3 : 0.45;
+    // Course (au-delà de 2 m/s) : grandes foulées, talon qui remonte, coudes pliés, buste penché, temps de suspension.
+    e.course = (e.course ?? 0) + (Math.min(1, Math.max(0, (v - 1.8) / 0.5)) - (e.course ?? 0)) * k;
+    const q = e.course * e.marche;
+    const am = (qui === 'femme' ? 0.3 : 0.45) + 0.27 * q;
     const { os } = modele;
     os.cuisseG.rotation.z += s * am;
     os.cuisseD.rotation.z -= s * am;
@@ -287,6 +293,14 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
     const ba = pose === 'pousser' ? 0 : 0.32;
     os.brasG.rotation.z -= s * ba;
     os.brasD.rotation.z += s * ba;
+    if (q > 0.001) {
+      os.cuisseG.rotation.z += 0.16 * q;
+      os.cuisseD.rotation.z += 0.16 * q;
+      os.jambeG.rotation.z -= q * (0.22 + 0.55 * Math.max(0, c));
+      os.jambeD.rotation.z -= q * (0.22 + 0.55 * Math.max(0, -c));
+      os.torse.rotation.z -= 0.13 * q;
+      for (const [b, a, w2] of [[os.brasG, os.avbG, -s], [os.brasD, os.avbD, s]]) { b.rotation.z += w2 * 0.3 * q; a.rotation.z += 1.4 * q; }
+    }
     os.jupe.rotation.x += s * 0.04;
     os.jupe2.rotation.z += Math.abs(s) * 0.05;
     // Respiration, regard.
@@ -296,7 +310,7 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
     e.couche = (e.couche ?? (att.couche ? 1 : 0)) + ((att.couche ? 1 : 0) - (e.couche ?? 0)) * k;
     const r = os.racine;
     r.rotation.z = (Math.PI / 2) * e.couche;
-    r.position.set(modele.base * e.couche, -e.bas * def.H + DOS * (def.H / 1.7) * e.couche + Math.abs(c) * 0.012 * e.marche, 0);
+    r.position.set(modele.base * e.couche, -e.bas * def.H + DOS * (def.H / 1.7) * e.couche + Math.abs(c) * (0.012 + 0.05 * q) * e.marche - 0.03 * q, 0);
   });
   return (
     <group {...props}>
