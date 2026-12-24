@@ -38,6 +38,22 @@ const GROUPES: GroupeMateriel[] = [
       ['dosage-sang', 'Écran de la surface et du sang', 'Écran', 'Surface de la paroi, puis nutriments du sang après le repas.', 'Relier la surface et l’absorption.', 'Ordres de grandeur.', ['Compare avant et après le repas']],
     ],
   },
+  {
+    dossier: 'sang',
+    modele: 'sang-composition',
+    categorie: 'Nutrition',
+    lignes: [
+      ['vaisseau-ouvert', 'Petit vaisseau ouvert', 'Vaisseau', 'Tube de paroi rose, ouvert devant, où coulent les cellules du sang.', 'Voir le sang en mouvement.', 'Très agrandi et ralenti ; paroi simplifiée.', ['Change de patient ', 'Observe la forme et le nombre des cellules']],
+      ['robinet-o2', 'Réglage du dioxygène', 'Dioxygène', 'Commande qui diminue le dioxygène du sang, comme en altitude.', 'Montrer la déformation des hématies drépanocytaires.', 'Deux niveaux seulement.', ['Choisis le patient C ', 'Diminue le dioxygène']],
+      ['microscope-sang', 'Microscope optique', 'Microscope', 'Microscope à trois objectifs utilisables ici.', 'Agrandir le frottis de 100 à 1 000 fois.', 'Le ×100 demande une goutte d’huile.', ['Choisis un objectif ', 'Règle la mise au point'], ['Se porte à deux mains']],
+      ['lames-frottis', 'Lames de frottis colorées', 'Lames', 'Quatre gouttes de sang étalées, séchées et colorées.', 'Observer les cellules une par une.', 'Globules blancs plus nombreux qu’en vrai.', ['Touche une lame pour la poser ', 'Déplace-la pour chercher'], ['Jamais de sang frais en classe']],
+      ['oculaire-frottis', 'Vue dans l’oculaire', 'Oculaire', 'Grand disque qui montre ce que l’œil voit.', 'Reconnaître les cellules du sang.', 'Couleurs du colorant, pas du sang vivant.', ['Touche une cellule ', 'Lis son nom et son rôle']],
+      ['tube-sedimentation', 'Tube avec anticoagulant', 'Sédimentation', 'Sang qui reste liquide ; les cellules tombent lentement.', 'Séparer le plasma et les cellules.', 'Chute plus lente ou plus rapide selon les personnes.', ['Laisse passer les heures ', 'Lis la hauteur du plasma']],
+      ['tube-coagulation', 'Tube sans anticoagulant', 'Coagulation', 'Sang qui prend en gelée, puis laisse sortir un liquide jaune.', 'Montrer le caillot et le sérum.', 'Durées arrondies.', ['Compare avec l’autre tube']],
+      ['cube-sang', 'Millimètre cube de sang', 'Cube', 'Cube transparent d’un millimètre de côté, très agrandi, rempli de cellules.', 'Comparer un patient et un témoin.', 'Chaque objet représente beaucoup de cellules.', ['Compare les deux cubes ', 'Cherche ce qui manque ou ce qui est en trop']],
+      ['fiche-analyse', 'Fiche d’analyse de sang', 'Analyse', 'Écran avec les nombres de cellules et les zones normales en vert.', 'Conclure à partir de valeurs.', 'Patients inventés ; ne remplace pas un médecin.', ['Repère ce qui sort de la zone verte ', 'Choisis une conclusion']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);
