@@ -11,7 +11,8 @@ import L14 from './L14.js';
 import L15 from './L15.js';
 import L9 from './L9.js';
 import L10 from './L10.js';
+import L11 from './L11.js';
 
-const SVT_3E = Object.fromEntries([L1, L2, L5, L6, L7, L8, L12, L13, L14, L15, L9, L10].map((c) => [c.ref, c]));
+const SVT_3E = Object.fromEntries([L1, L2, L5, L6, L7, L8, L12, L13, L14, L15, L9, L10, L11].map((c) => [c.ref, c]));
 
 export default SVT_3E;

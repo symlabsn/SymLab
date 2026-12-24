@@ -194,6 +194,22 @@ const GROUPES: GroupeMateriel[] = [
       ['thermometre-malade', 'Thermomètre médical', 'Thermomètre', 'Grand thermomètre électronique relié au malade.', 'Suivre la fièvre.', 'La fièvre est calculée à partir du nombre de microbes.', ['traitement'], ['Nettoyer le thermomètre après chaque usage.']],
     ],
   },
+  {
+    dossier: 'vih',
+    modele: 'vih-immunite',
+    categorie: 'Santé et immunité',
+    lignes: [
+      ['maquette-vih', 'Maquette du VIH', 'Virus', 'Maquette géante du virus : une enveloppe couverte de boutons, une capsule et deux brins d’information.', 'Montrer comment le virus reconnaît sa cellule.', 'Le vrai virus mesure un dix-millième de millimètre.', ['cellule'], ['Maquette sans danger.']],
+      ['lymphocyte-t4', 'Lymphocyte T4', 'T4', 'Grande cellule transparente, avec son noyau et ses récepteurs à la surface.', 'Suivre ce que devient une cellule infectée.', 'Taille et nombre de récepteurs simplifiés.', ['cellule'], ['Modèle virtuel.']],
+      ['cellules-temoins', 'Cellules témoins', 'Témoins', 'Globule rouge, cellule de la peau et lymphocyte B.', 'Vérifier que le virus ne se fixe pas sur n’importe quelle cellule.', 'Trois exemples seulement.', ['cellule'], ['Modèles virtuels.']],
+      ['ecran-suivi', 'Écran de suivi', 'Écran', 'Écran qui trace les T4, les virus et les anticorps d’une personne pendant douze ans.', 'Relier les trois courbes.', 'Évolution moyenne : chaque personne est différente.', ['evolution'], ['Un vrai suivi est confidentiel.']],
+      ['boite-traitement', 'Traitement antirétroviral', 'Traitement', 'Boîte de comprimés à prendre chaque jour.', 'Bloquer la copie du virus.', 'Il ne guérit pas : le virus reste caché dans des cellules.', ['evolution'], ['Il se prend tous les jours, avec un suivi médical.']],
+      ['cassette-test', 'Cassette de dépistage', 'Cassette', 'Petite boîte de plastique avec un puits et une fenêtre de lecture, bandes C et T.', 'Chercher des anticorps anti-VIH dans une goutte de sang.', 'Un résultat positif est toujours confirmé par un autre test.', ['depistage'], ['Une cassette et une lancette neuves pour chaque personne.']],
+      ['minuteur-test', 'Minuteur', 'Minuteur', 'Minuteur réglé sur quinze minutes.', 'Lire le test au bon moment.', 'Le temps est accéléré.', ['depistage'], ['Appareil virtuel.']],
+      ['presentoir-situations', 'Présentoir des situations', 'Situations', 'Neuf objets qui représentent des gestes de la vie ou des soins.', 'Séparer les vrais risques des idées fausses.', 'Des exemples, pas une liste complète.', ['situations'], ['On ne ramasse jamais une aiguille trouvée par terre : on prévient un adulte.']],
+      ['affiche-protections', 'Affiches de prévention', 'Protections', 'Quatre affiches : matériel neuf, contrôle du sang, protection des rapports, suivi de la mère.', 'Associer une protection à chaque risque.', 'Un soignant peut donner d’autres conseils.', ['situations'], ['En cas de doute, parler à un soignant ou à un adulte de confiance.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

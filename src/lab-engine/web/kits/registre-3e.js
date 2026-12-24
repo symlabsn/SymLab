@@ -35,4 +35,5 @@ export const CHARGEURS_3E = {
   'systeme-immunitaire': () => import('./defense'),
   'groupes-sanguins': () => import('./groupes'),
   'aide-immunite': () => import('./aide'),
+  'vih-immunite': () => import('./vih'),
 };

@@ -34,5 +34,6 @@ import { immunite3e } from './immunite-3e';
 import { systemeImmunitaire3e } from './systeme-immunitaire-3e';
 import { groupesSanguins3e } from './groupes-sanguins-3e';
 import { aideImmunite3e } from './aide-immunite-3e';
+import { vihImmunite3e } from './vih-immunite-3e';
 
-export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e, energie3e, solutions3e, acides3e, metaux3e, hydrocarbures3e, nerveux3e, vision3e, plaques3e, metamorphisme3e, cycleRoches3e, chronologie3e, fermentation3e, rein3e, immunite3e, systemeImmunitaire3e, groupesSanguins3e, aideImmunite3e];
+export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e, energie3e, solutions3e, acides3e, metaux3e, hydrocarbures3e, nerveux3e, vision3e, plaques3e, metamorphisme3e, cycleRoches3e, chronologie3e, fermentation3e, rein3e, immunite3e, systemeImmunitaire3e, groupesSanguins3e, aideImmunite3e, vihImmunite3e];

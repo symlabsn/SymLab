@@ -14,15 +14,15 @@ import { dessinerVaccin } from './Vaccin';
 
 const ptr = { cursor: 'pointer' };
 /** Écran de courbes dessiné par la même fonction que dans la scène 3D, puis montré comme une image. */
-function Ecran({ x, y, l, h, dessiner, cle }) {
+export function Ecran({ x, y, l, h, dessiner, cle }) {
   const [url, setUrl] = useState(null); const f = useRef(); f.current = dessiner; const toile = useRef(null);
   useEffect(() => { const c = (toile.current ??= Object.assign(document.createElement('canvas'), { width: 1000, height: Math.round((1000 * h) / l) })); f.current(c.getContext('2d'), c.width, c.height); setUrl(c.toDataURL('image/jpeg', 0.9)); }, [cle, h, l]);
   return <g><rect x={x} y={y} width={l} height={h} rx="0.15" fill="#0d1b2e" />{url && <image href={url} x={x} y={y} width={l} height={h} />}</g>;
 }
-const Bouton = ({ x, y, l, h, t, on, c = '#1553c1', f, taille = 0.32 }) => <g onClick={f} style={f ? ptr : undefined}><rect x={x} y={y} width={l} height={h} rx={h * 0.28} fill={on ? c : '#e8edf4'} stroke={c} strokeWidth="0.05" /><T x={x + l / 2} y={y + h / 2 + taille * 0.36} t={taille} c={on ? '#fff' : '#33445e'}>{t}</T></g>;
-const Anticorps = ({ x, y, s, a, c }) => <path transform={`translate(${x} ${y}) rotate(${a})`} d={`M0 ${s}V0L${-s * 0.75} ${-s * 0.8}M0 0L${s * 0.75} ${-s * 0.8}`} fill="none" stroke={c} strokeWidth={s * 0.32} strokeLinecap="round" />;
+export const Bouton = ({ x, y, l, h, t, on, c = '#1553c1', f, taille = 0.32 }) => <g onClick={f} style={f ? ptr : undefined}><rect x={x} y={y} width={l} height={h} rx={h * 0.28} fill={on ? c : '#e8edf4'} stroke={c} strokeWidth="0.05" /><T x={x + l / 2} y={y + h / 2 + taille * 0.36} t={taille} c={on ? '#fff' : '#33445e'}>{t}</T></g>;
+export const Anticorps = ({ x, y, s, a, c }) => <path transform={`translate(${x} ${y}) rotate(${a})`} d={`M0 ${s}V0L${-s * 0.75} ${-s * 0.8}M0 0L${s * 0.75} ${-s * 0.8}`} fill="none" stroke={c} strokeWidth={s * 0.32} strokeLinecap="round" />;
 /** Places réparties dans un disque, les mêmes à chaque dessin. */
-const places = (n, R, graine) => { const r = alea(graine); return Array.from({ length: n }, (_, i) => { const a = i * 2.39996 + r(); const d = R * Math.sqrt((i + 0.6) / n) * 0.88; return [Math.cos(a) * d, Math.sin(a) * d, r() * 360, r()]; }).sort((a, b) => a[3] - b[3]); };
+export const places = (n, R, graine) => { const r = alea(graine); return Array.from({ length: n }, (_, i) => { const a = i * 2.39996 + r(); const d = R * Math.sqrt((i + 0.6) / n) * 0.88; return [Math.cos(a) * d, Math.sin(a) * d, r() * 360, r()]; }).sort((a, b) => a[3] - b[3]); };
 function Loupe({ x, y, R, couches }) {
   return <g><circle cx={x} cy={y} r={R} fill="#f7e8c0" stroke="#7a6a4a" strokeWidth={R * 0.035} />{places(8, R, 5).map(([a, b], i) => <g key={i}><circle cx={x + a} cy={y + b} r={R * 0.13} fill="#d0332b" /><circle cx={x + a} cy={y + b} r={R * 0.06} fill="#e2675e" /></g>)}{couches.map(([forme, n, max, c], k) => places(max, R, 11 + k * 7).slice(0, n).map(([a, b, o], i) => { const [X, Y] = [x + a, y + b]; if (forme === 'anticorps') return <Anticorps key={`${k}${i}`} x={X} y={Y} s={R * 0.075} a={o} c={c} />; if (forme === 'chaine') return <g key={`${k}${i}`} transform={`translate(${X} ${Y}) rotate(${o})`}>{[-1.5, -0.5, 0.5, 1.5].map((u) => <circle key={u} cx={u * R * 0.05} r={R * 0.03} fill={c} />)}</g>; if (forme === 'virus') return <circle key={`${k}${i}`} cx={X} cy={Y} r={R * 0.045} fill={c} stroke="#7a2140" strokeWidth={R * 0.022} strokeDasharray={`${R * 0.02} ${R * 0.02}`} />; if (forme === 'lymphocyte') return <g key={`${k}${i}`}><circle cx={X} cy={Y} r={R * 0.12} fill="#dfe3ff" /><circle cx={X} cy={Y} r={R * 0.09} fill="#6a37a8" /></g>; return <path key={`${k}${i}`} d={`M${X} ${Y - R * 0.05}l${R * 0.045} ${R * 0.05}l${-R * 0.045} ${R * 0.05}l${-R * 0.045} ${-R * 0.05}z`} fill={c} />; }))}</g>;
 }

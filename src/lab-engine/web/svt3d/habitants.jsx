@@ -184,6 +184,9 @@ export const ATTITUDES = {
   // À moto : assis, cuisses écartées, mains au guidon.
   conduire: { bas: 0.225, cuisseG: [0.3, 0, 1.02], cuisseD: [-0.3, 0, 1.02], jambeG: [-0.12, 0, -1.3], jambeD: [0.12, 0, -1.3], piedG: [0, 0, 0.25], piedD: [0, 0, 0.25], jupe: [0, 0, 1], jupe2: [0, 0, -1], torse: [0, 0, -0.12], ...bras([[0.12, 0, 0.95], [-0.05, 0, 0.35]], [[-0.12, 0, 0.95], [0.05, 0, 0.35]]) },
   montrer: { ...bras([[0.02, 0, 0.03], [0, 0, 0.15]], [[-0.25, 0, 1.35], [0, 0, 0.12]]) },
+  // Tendre la main droite pour saluer ; tenir un nourrisson contre soi.
+  saluer: { ...bras([[0.02, 0, 0.03], [0, 0, 0.15]], [[0.12, 0, 0.7], [0.1, 0, 0.62]]) },
+  bercer: { tete: [0, 0, -0.16], ...bras([[-0.08, 0, 0.42], [-0.8, 0, 1.25]], [[0.08, 0, 0.42], [0.8, 0, 1.25]]) },
   // Main levée à hauteur d'épaule, pied levé (droite) ; jambe gauche : pied posé devant, retrait, tir.
   mainLevee: { ...bras([[0.02, 0, 0.02], [0, 0, 0.14]], [[-0.3, 0, 0.7], [-0.15, 0, 1.75]]) },
   piedLeve: { cuisseD: [-0.05, 0, 0.75], jambeD: [0, 0, -0.55], piedD: [0, 0, 0.1], ...bras([[0.02, 0, 0.02], [0, 0, 0.14]]) },

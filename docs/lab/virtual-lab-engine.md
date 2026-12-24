@@ -166,6 +166,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `systeme-immunitaire-3e` | 3e | svt-3e:L8 | systeme-immunitaire 1.0.0 | brouillon |
 | `groupes-sanguins-3e` | 3e | svt-3e:L9 | groupes-sanguins 1.0.0 | brouillon |
 | `aide-immunite-3e` | 3e | svt-3e:L10 | aide-immunite 1.0.0 | brouillon |
+| `vih-immunite-3e` | 3e | svt-3e:L11 | vih-immunite 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.
