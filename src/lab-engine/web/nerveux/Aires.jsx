@@ -70,7 +70,7 @@ function Imageur({ m }) {
 }
 export function PosteCerveau({ m, r, actions, sel }) {
   const I = prises(actions, sel);
-  const force = Object.fromEntries([...m.reperees.map((a) => [a, 0.42]), ...(m.outil === 'lesion' ? [] : r.aires.map((a) => [a, 1]))]);
+  const force = Object.fromEntries([...m.reperees.map((a) => [a, 0.68]), ...(m.outil === 'lesion' ? [] : r.aires.map((a) => [a, 1]))]);
   const bouge = m.outil === 'imagerie' ? (m.activite === 'lever' ? 'mainLevee' : 'debout') : m.outil === 'electrode' ? { 'moteur-main': 'mainLevee', 'moteur-pied': 'piedLeve' }[m.aire] ?? 'debout' : 'debout';
   const dit = bulle(m);
   const noms = [...new Set([...m.reperees, ...r.aires])];

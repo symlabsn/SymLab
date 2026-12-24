@@ -1,6 +1,7 @@
 // Leçons de SVT 3e : pages écrites dans src/contenus/svt-3e, atelier 3D dans le laboratoire virtuel.
 const FICHES = {
   L1: { statut: 'interactive_draft', contenu: true },
+  L2: { statut: 'interactive_draft', contenu: true },
 };
 
 export default FICHES;

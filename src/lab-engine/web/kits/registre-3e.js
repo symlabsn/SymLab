@@ -24,4 +24,5 @@ export const CHARGEURS_3E = {
   'metaux-usuels': () => import('./metaux'),
   'hydrocarbures': () => import('./hydrocarbures'),
   'nerveux': () => import('./nerveux'),
+  'vision': () => import('./vision'),
 };

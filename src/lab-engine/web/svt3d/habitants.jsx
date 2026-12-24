@@ -15,6 +15,8 @@ import HOMME from './sculpture/homme';
 import { PARENTS } from './sculpture/personne';
 
 const MODELES = { femme: FEMME, homme: HOMME, enfant: ENFANT };
+/** Place des yeux au repos (centre du globe, rayon) : lunettes, larmes, masque. */
+export const yeuxDe = (qui) => MODELES[qui].yeux;
 export const TEINTS = ['#754a31', '#8a5a3d', '#633c27', '#976548', '#7d5036'];
 /** Étoffes : couleur du haut, du bas, couleur et numéro du motif (0 : uni). */
 export const TENUES = {
