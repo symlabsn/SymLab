@@ -3,6 +3,7 @@
 // d'enseignant : voir docs/curriculum/validation-log.md.
 const FICHES = {
   A1: { statut: 'interactive_draft', contenu: true },
+  A2: { statut: 'interactive_draft', contenu: true },
 };
 
 export default FICHES;

@@ -833,3 +833,58 @@
     width: 2.8rem;
   }
 }
+
+/* --- Droites du plan et histogramme (3e) --------------------------------------- */
+
+.nb-dr-ligne {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.nb-dr-ligne.nb-dr-0 {
+  stroke: var(--lab);
+}
+
+.nb-dr-ligne.nb-dr-1 {
+  stroke: var(--sun);
+}
+
+.nb-dr-nom {
+  font: 700 1rem var(--mono);
+  padding-left: 0.5rem;
+  border-left: 5px solid var(--lab);
+}
+
+.nb-dr-nom.nb-dr-1 {
+  border-left-color: var(--sun);
+}
+
+.nb-dr-plan {
+  opacity: 0.28;
+}
+
+.nb-dr-plan-0 {
+  fill: var(--lab);
+}
+
+.nb-dr-plan-1 {
+  fill: var(--sun);
+}
+
+.nb-histo {
+  fill: var(--lab-soft);
+  stroke: var(--lab);
+  stroke-width: 1.5;
+}
+
+.nb-histo-mode {
+  fill: var(--sun-soft);
+  stroke: var(--sun);
+}
+
+.nb-histo-ligne {
+  fill: none;
+  stroke: var(--bad);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}

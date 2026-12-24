@@ -1,4 +1,4 @@
-// Scènes de la planche de géométrie (6e ; celles de la 5e et de la 4e sont dans ./scenes-5e.jsx et ./scenes-4e.jsx). Chaque
+// Scènes de la planche de géométrie (6e ; celles des autres classes sont dans ./scenes-5e.jsx, ./scenes-4e.jsx et ./scenes-3e.jsx). Chaque
 // scène donne ses points de départ (en cm, planche de 12 × 8), ses options (boutons), son
 // dessin SVG et ses phrases de constat. Tous les calculs viennent de src/lib/maths/geometrie.js.
 import {
@@ -42,6 +42,7 @@ import {
   Rapporteur,
   Seg,
 } from './dessin';
+import { SCENES_3E } from './scenes-3e';
 import { SCENES_4E } from './scenes-4e';
 import { SCENES_5E } from './scenes-5e';
 
@@ -540,5 +541,5 @@ const aire = {
   },
 };
 
-export const SCENES = { droites, cercle, perpendiculaires, mediatrice, paralleles, symetrie, angle, triangle, quadrilatere, aire, ...SCENES_5E, ...SCENES_4E };
+export const SCENES = { droites, cercle, perpendiculaires, mediatrice, paralleles, symetrie, angle, triangle, quadrilatere, aire, ...SCENES_5E, ...SCENES_4E, ...SCENES_3E };
 export const NOMS_SCENES = Object.keys(SCENES);

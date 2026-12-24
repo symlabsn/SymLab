@@ -434,3 +434,4 @@ Notions lues dans le fascicule ADEM Maths 3e ; textes, exemples et exercices ori
 recalculées par `tests/unit/contenus-calculs.test.js`. Aucune relecture par un professeur pour l'instant.
 
 - A1 (`potager-racine-3e`) : aires de parcelles inventées ; aucune donnée extérieure.
+- A2 (`route-solutions-3e`) : portée de la radio, positions et phrases inventées ; conservation des vaccins entre 2 °C et 8 °C (Organisation mondiale de la santé, règle générale citée de mémoire).

@@ -13,6 +13,17 @@ const GROUPES: GroupeMateriel[] = [
       ['cordeaux-partage', 'Cordeaux de partage', 'Partage', 'Cordes jaunes tendues à intervalles réguliers dans les deux sens.', 'Couper un carré en n × n petits carrés égaux.', 'De 1 à 6 parts sur chaque côté.', ['Choisis le nombre de parts.', 'Regarde si l’aire d’une part est un nombre entier.']],
     ],
   },
+  {
+    dossier: 'signes',
+    modele: 'route-solutions',
+    categorie: 'Équations et inéquations',
+    lignes: [
+      ['moto-x', 'Moto sur la route', 'Moto x', 'Moto de livraison qui roule sur une route droite.', 'Sa position, en kilomètres, est la valeur de x.', 'De −9 à 9, par pas de 0,5.', ['Fais-la glisser, ou utilise « Avancer » et « Reculer ».', 'Arrête-toi pour lire si la phrase est vraie.'], ['Sur une vraie route : casque et vitesse adaptée.']],
+      ['bornes-km', 'Bornes kilométriques', 'Bornes', 'Pierres blanches et rouges, une par kilomètre ; la borne 0 est verte.', 'Graduer la route comme une droite graduée.', 'Une borne par nombre entier.', ['Lis la position de la moto entre deux bornes.', 'Plante un drapeau quand les deux membres sont égaux.']],
+      ['balance-membres', 'Balance des deux membres', 'Balance', 'Balance de Roberval ; pour un produit, une tuile colorée la remplace.', 'Comparer le membre de gauche et celui de droite pour la valeur de x choisie.', 'Elle ne pèse que des nombres positifs.', ['À l’équilibre, les deux membres sont égaux.', 'Tuile verte : produit positif ', ' tuile rouge : produit négatif.']],
+      ['tableau-signes', 'Tableau de signes', 'Tableau', 'Ardoise où s’écrivent le calcul, les signes et l’ensemble S.', 'Garder une trace de chaque intervalle essayé.', 'Il se remplit quand tous les drapeaux sont plantés.', ['Essaie un nombre dans chaque intervalle.', 'Décide enfin si les bornes conviennent.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

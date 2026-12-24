@@ -1,7 +1,7 @@
 // Visualisations « nombres et calculs » (collège) : opérations posées, division, aire
 // d'un produit, arbre de calcul, proportionnalité, repère du plan ; en 5e, multiples et
 // diviseurs, fractions ; en 4e, identités remarquables, balance (équations), inéquations,
-// statistique.
+// statistique ; en 3e, droites du plan et histogramme.
 // Contrat : docs/math/math-visualization-plan.md (section « Nombres et calculs »).
 export const WIDGETS_NOMBRES = {
   'operation-posee': () => import('./OperationPosee'),
@@ -16,6 +16,8 @@ export const WIDGETS_NOMBRES = {
   balance: () => import('./Balance'),
   intervalles: () => import('./Intervalles'),
   statistique: () => import('./Statistique'),
+  'droites-plan': () => import('./DroitesPlan'),
+  histogramme: () => import('./Histogramme'),
 };
 
 export const DEMOS_NOMBRES = {
@@ -78,5 +80,15 @@ export const DEMOS_NOMBRES = {
     titre: 'Statistique : tableaux et diagrammes',
     description: 'Effectifs, fréquences, effectifs cumulés, mode et moyenne d’une série fictive, en diagramme en bâtons ou en diagramme circulaire.',
     props: { serie: 'notes', graphique: 'batons' },
+  },
+  'droites-plan': {
+    titre: 'Droites, systèmes et demi-plans',
+    description: 'Une ou deux droites y = ax + b à régler, leur point commun, les demi-plans solutions d’une inéquation à deux inconnues, et les applications affines par intervalles.',
+    props: { droites: [{ a: 1, b: -1 }, { a: -0.5, b: 2 }] },
+  },
+  histogramme: {
+    titre: 'Histogramme et effectifs cumulés',
+    description: 'Une série regroupée en classes : histogramme, polygone des effectifs, effectifs cumulés, classe modale, moyenne, médiane et quartiles.',
+    props: {},
   },
 };

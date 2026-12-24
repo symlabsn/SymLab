@@ -75,6 +75,22 @@ Deux conducteurs ohmiques en série partagent la tension du générateur proport
 
 Règles de sécurité : ne jamais toucher un appareil électrique ou une prise avec les mains mouillées ou les pieds dans l’eau ; ne pas utiliser d’appareil branché sur le secteur près d’un point d’eau ; ne jamais introduire d’objet dans une prise ; débrancher un appareil avant de l’ouvrir ou de le nettoyer ; ne jamais s’approcher d’un câble tombé à terre. Au laboratoire, on travaille uniquement avec les générateurs basse tension ou des piles, **jamais avec le secteur**.`,
     },
+    {
+      titre: '7. Méthode et erreurs fréquentes',
+      texte: `**Méthode pour exploiter une caractéristique** :
+- vérifier que les points sont alignés avec l’origine : le dipôle est alors un conducteur ohmique ;
+- choisir un point de la droite, assez loin de l’origine, et lire U et I avec leurs unités ;
+- convertir I en ampères (150 mA, c’est 0,15 A), puis calculer R = U ÷ I ;
+- vérifier l’ordre de grandeur avec le code des couleurs ou un ohmmètre.
+
+**Méthode pour une association** : remplacer d’abord les résistances en dérivation par leur résistance équivalente, puis additionner les résistances en série.
+
+**Erreurs fréquentes** :
+- laisser l’intensité en milliampères dans R = U ÷ I : la résistance trouvée est mille fois trop petite ;
+- brancher un ohmmètre sur un circuit sous tension : on débranche toujours le conducteur ohmique d’abord ;
+- additionner deux résistances montées en dérivation : la résistance équivalente est plus petite que chacune d’elles ;
+- croire que tous les dipôles suivent la loi d’Ohm : la caractéristique d’une lampe n’est pas une droite.`,
+    },
   ],
   essentiel: [
     { type: 'definition', titre: 'Résistance', texte: 'La **résistance** R d’un dipôle mesure son opposition au passage du courant. Unité : l’**ohm (Ω)** ; 1 kΩ = 1 000 Ω ; 1 MΩ = 1 000 000 Ω.' },
