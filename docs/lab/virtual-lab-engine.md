@@ -115,6 +115,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `propagation-ombres-4e` | 4e | PC 4e, P7 | propagation-ombres 1.0.0 | brouillon |
 | `reflexion-refraction-4e` | 4e | PC 4e, P8 | reflexion-refraction 1.0.0 | brouillon |
 | `separation-melanges-4e` | 4e | PC 4e, C1 | separation-melanges 1.0.0 | brouillon |
+| `structure-matiere-4e` | 4e | PC 4e, C2 | structure-matiere 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

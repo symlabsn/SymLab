@@ -22,5 +22,6 @@ import { moteurLumiere } from '@/lab-engine/models/lumiere/moteur';
 import { moteurOmbres } from '@/lab-engine/models/ombres/moteur';
 import { moteurReflexion } from '@/lab-engine/models/reflexion/moteur';
 import { moteurSeparation } from '@/lab-engine/models/separation/moteur';
+import { moteurMatiere } from '@/lab-engine/models/matiere/moteur';
 
-export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol, moteurPoids, moteurElectricite, moteurLumiere, moteurOmbres, moteurReflexion, moteurSeparation];
+export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol, moteurPoids, moteurElectricite, moteurLumiere, moteurOmbres, moteurReflexion, moteurSeparation, moteurMatiere];
