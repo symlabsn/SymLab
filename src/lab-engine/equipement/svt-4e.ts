@@ -107,6 +107,24 @@ const GROUPES: GroupeMateriel[] = [
       ['thermometre-cycle', 'Thermomètre et courbe', 'Température', 'Température prise chaque matin au réveil.', 'Repérer l’ovulation.', 'Une fièvre ou une mauvaise nuit changent la courbe.', ['Cherche la montée de température']],
     ],
   },
+  {
+    dossier: 'grossesse',
+    modele: 'grossesse',
+    categorie: 'Reproduction humaine',
+    lignes: [
+      ['boites-culture', 'Trois boîtes de culture', 'Boîtes', 'Boîtes A, B et C : ovules, spermatozoïdes, puis les deux.', 'Prouver que les deux gamètes sont nécessaires.', 'Expérience simplifiée, faite seulement en laboratoire médical.', ['Choisis une boîte ', 'Attends 36 heures']],
+      ['loupe-gametes', 'Loupe sur les gamètes', 'Loupe des gamètes', 'Ovule et spermatozoïdes très grossis.', 'Voir un spermatozoïde entrer dans l’ovule.', 'Couleurs ajoutées.', ['Compare les trois boîtes']],
+      ['trajet-embryon', 'Trajet de l’embryon', 'Trajet', 'Appareil féminin ouvert, avec l’embryon en jaune.', 'Situer la fécondation et la nidation.', 'Embryon très agrandi : en vrai, il est à peine visible.', ['Avance jour après jour']],
+      ['loupe-embryon', 'Loupe sur l’embryon', 'Embryon', 'Montre les divisions, la boule creuse et la nidation.', 'Suivre les premières divisions.', 'Le nombre de cellules est simplifié à la fin.', ['Compte les cellules']],
+      ['uterus-grossesse', 'Utérus pendant la grossesse', 'Utérus de grossesse', 'Utérus ouvert avec placenta, cordon, poche des eaux et bébé.', 'Voir grandir le bébé.', 'À la même échelle, avec une règle de 40 cm.', ['Fais passer un mois ', 'Lis la règle']],
+      ['courbes-foetus', 'Courbes de croissance', 'Courbes', 'Longueur en centimètres et masse en kilogrammes.', 'Relever la croissance.', 'Moyennes arrondies.', ['Compare les deux courbes']],
+      ['sang-mere', 'Sang de la mère', 'Sang maternel', 'Vaisseau du haut, riche en dioxygène et en nutriments.', 'Apporter au bébé ce dont il a besoin.', 'Forme du vaisseau simplifiée.', ['Regarde partir les grains']],
+      ['barriere-placenta', 'Placenta en coupe', 'Placenta', 'Tissu rose, en dents, entre les deux sangs.', 'Laisser passer certaines substances seulement.', 'Épaisseur très agrandie.', ['Choisis une substance ', 'Donne ta réponse']],
+      ['sang-bebe', 'Sang du bébé', 'Sang du bébé', 'Vaisseau du bas, relié au bébé par le cordon.', 'Porter le dioxygène et ramener les déchets.', 'Forme du vaisseau simplifiée.', ['Regarde arriver les grains']],
+      ['uterus-naissance', 'Utérus à la naissance', 'Naissance', 'Utérus et passage ouverts, bébé la tête vers la sortie.', 'Suivre les étapes de la naissance.', 'Modèle accéléré.', ['Choisis l’étape suivante'], ['Un accouchement se fait avec une sage-femme ou un médecin']],
+      ['ecran-naissance', 'Écran de la naissance', 'Étapes', 'Ouverture du col, de 0 à 10 cm, et liste des étapes.', 'Vérifier l’ordre.', 'Durées non respectées.', ['Lis l’ouverture du col']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

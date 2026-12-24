@@ -1,6 +1,7 @@
 'use client';
 // Vue 2D : schéma du tube digestif, tableau des tubes, surface et sang.
 import { useStore } from 'zustand';
+import { useTic } from '../paillasse/horloge';
 import { fr } from '@/lab-engine/core/atelier';
 import { ETAPES, NIVEAUX, NOM_ALIMENT, NOM_ENZYME, NOM_ETAT, NUTRIMENTS, REPAS_MAX, concentration, coupe, fehling, iode, surfaceA } from '@/lab-engine/models/digestion/modele';
 
@@ -94,6 +95,7 @@ function Paroi({ m }) {
 }
 export default function Vue2D({ store, actions }) {
   const m = useStore(store, (s) => s.montage);
+  useTic(m.marche, (dt) => actions.passer(dt * 7.5));
   const V = { voyage: Voyage, tubes: Tubes, paroi: Paroi }[m.poste];
   return (
     <div className="fg2">

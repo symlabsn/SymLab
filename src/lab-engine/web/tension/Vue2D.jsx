@@ -1,6 +1,7 @@
 'use client';
 // Vue 2D : manomètre et artère, artère et veine, artère bouchée selon l'âge, dossiers.
 import { useStore } from 'zustand';
+import { useTic } from '../paillasse/horloge';
 import { fr } from '@/lab-engine/core/atelier';
 import { DOSSIERS, HABS, MALADIES, SEUIL_CAILLOT, retrecissement, vraie } from '@/lab-engine/models/tension/modele';
 
@@ -68,8 +69,9 @@ function Dossiers({ m }) {
     </>
   );
 }
-export default function Vue2D({ store }) {
+export default function Vue2D({ store, actions }) {
   const m = useStore(store, (s) => s.montage);
+  useTic(m.marche, (dt) => actions.passer(dt));
   const r = useStore(store, (s) => s.resultat);
   const V = { mesure: Mesure, vaisseaux: Vaisseaux, habitudes: Habitudes, dossiers: Dossiers }[m.poste];
   return (
