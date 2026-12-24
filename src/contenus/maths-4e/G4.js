@@ -153,7 +153,7 @@ Avec AB = 6 cm, AC = 8 cm et BC = 10 cm : AH = 6 × 8 : 10 = 4,8 cm.`,
     ],
   },
   simulation: null,
-  sansSimulation: 'Le théorème de Pythagore se vérifie avec les carrés de la planche de géométrie de la partie 6 ; une scène 3D n’apporterait rien de plus pour ce chapitre.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Dans un triangle rectangle, l’hypoténuse est :',

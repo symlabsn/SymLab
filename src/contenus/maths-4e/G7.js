@@ -165,7 +165,7 @@ Pour l’**hexagone** régulier, l’angle au centre mesure 360° ÷ 6 = 60° : 
     ],
   },
   simulation: null,
-  sansSimulation: 'Les rotations et les polygones réguliers se construisent sur la planche de géométrie de la partie 6 ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Une rotation conserve :',

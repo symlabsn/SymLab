@@ -146,7 +146,7 @@ Exemple : *On sait que* I est le milieu de [AB] et J le milieu de [AC] dans le t
     ],
   },
   simulation: null,
-  sansSimulation: 'La droite des milieux s’observe sur la planche de géométrie de la partie 6, en déformant le triangle ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Dans un triangle ABC, I milieu de [AB] et J milieu de [AC]. Alors :',

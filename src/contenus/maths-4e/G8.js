@@ -165,7 +165,7 @@ Exemple : R = 5 cm et d = 3 cm. On calcule 5² − 3² = 25 − 9 = 16, donc r =
     ],
   },
   simulation: null,
-  sansSimulation: 'Le pavé droit et le prisme droit se manipulent déjà en perspective dans les visualisations de la partie 6 ; une simulation 3D séparée n’est pas prévue pour ce chapitre.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Dans l’espace, deux droites non coplanaires :',
