@@ -79,6 +79,17 @@ const GROUPES: GroupeMateriel[] = [
       ['etal-pliant', 'Étal pliant à crans', 'Étal', 'Plateau de bois posé sur deux pieds qui se croisent en O.', 'Vérifier la réciproque : deux rapports égaux donnent un plateau parallèle au sol.', 'Les longueurs sont en centimètres ; le bois ne plie pas.', ['Choisis un cran pour OC.', 'Observe si la mangue reste au milieu du plateau.'], ['Attention aux doigts quand on déplie un étal réel.']],
     ],
   },
+  {
+    dossier: 'inscrits',
+    modele: 'angle-inscrit',
+    categorie: 'Cercle et angles',
+    lignes: [
+      ['arene-lutte', 'Arène de lutte', 'Arène', 'Cercle de sable de 5 m de rayon, bordé de sacs, avec des gradins.', 'Fournir un cercle de centre O sur lequel on place des points.', 'Le bord est supposé parfaitement circulaire.', ['Repère le centre O.', 'Repère l’arc jaune : c’est l’arc intercepté.']],
+      ['camera-bord', 'Caméra du bord', 'Caméra M', 'Caméra de reportage à bande orange, sur trépied.', 'Montrer l’angle inscrit AMB : son sommet est sur le cercle.', 'La caméra est assimilée à un point.', ['Fais-la glisser le long du cercle.', 'Éloigne-la ou rapproche-la du centre avec le curseur.']],
+      ['camera-centre', 'Caméra du centre', 'Caméra O', 'Caméra de reportage à bande bleue, posée au centre de l’arène.', 'Montrer l’angle au centre AOB.', 'Son angle de vue peut dépasser 180° quand M est sur le petit arc.', ['Compare son angle à celui de la caméra du bord.']],
+      ['fanions-arc', 'Fanions A et B', 'Fanions', 'Deux mâts avec un drapeau vert (A) et un drapeau rouge (B).', 'Marquer les extrémités de l’arc à cadrer.', 'Ils restent symétriques par rapport à l’axe de l’arène.', ['Règle l’arc AB avec le curseur.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

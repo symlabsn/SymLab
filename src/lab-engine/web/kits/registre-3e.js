@@ -7,4 +7,5 @@ export const CHARGEURS_3E = {
   'mangues-calibre': () => import('./calibre'),
   'chateau-eau': () => import('./chateau'),
   'thales-terrain': () => import('./thales'),
+  'angle-inscrit': () => import('./inscrits'),
 };

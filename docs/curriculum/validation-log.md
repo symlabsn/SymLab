@@ -440,3 +440,4 @@ recalculées par `tests/unit/contenus-calculs.test.js`. Aucune relecture par un 
 - A5 (`pesee-mangues-3e`) : masses de mangues, tailles, trajets, notes et ampoules sont des séries fictives construites pour des calculs simples ; aucune donnée réelle d’élève. Moyennes, médianes et quartiles recalculés par les tests.
 - A6 (`chateau-eau-3e`) : cuve de 60 m³, débits, tarifs de l’eau et relevés inventés pour l’activité ; ce ne sont pas les tarifs réels d’un distributeur.
 - G1 (`thales-terrain-3e`) : hauteurs (9, 12 et 15 m), largeur du fleuve (24 m) et longueurs d’ombre inventées ; l’ombre réelle dépend du lieu et de la date.
+- G2 (`cameras-arene-3e`) : arène de 5 m de rayon, valeurs choisies pour donner des angles entiers ; angles calculés à partir des coordonnées des points, puis comparés à la propriété. Vérifié par `tests/unit/labo-inscrits.test.ts`.

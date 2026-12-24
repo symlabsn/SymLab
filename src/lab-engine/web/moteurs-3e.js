@@ -6,5 +6,6 @@ import { moteurDemiplans } from '@/lab-engine/models/demiplans/moteur';
 import { moteurCalibre } from '@/lab-engine/models/calibre/moteur';
 import { moteurChateau } from '@/lab-engine/models/chateau/moteur';
 import { moteurThales } from '@/lab-engine/models/thales/moteur';
+import { moteurInscrits } from '@/lab-engine/models/inscrits/moteur';
 
-export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales];
+export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits];
