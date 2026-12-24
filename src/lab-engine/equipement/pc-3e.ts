@@ -31,6 +31,22 @@ const GROUPES: GroupeMateriel[] = [
       ['pluie-soleil', 'Pluie et Soleil', 'Averse', 'Paysage où l’on règle la hauteur du Soleil et la pluie.', 'Reproduit les conditions d’apparition d’un arc-en-ciel.', 'Gouttes parfaitement rondes ; l’arc est dessiné un peu plus large qu’en réalité.', ['arc'], ['Ne regarde jamais le Soleil en face. Abrite-toi en cas d’orage.']],
     ],
   },
+  {
+    dossier: 'forces',
+    modele: 'forces-equilibre',
+    categorie: 'Mécanique',
+    lignes: [
+      ['dynamometre-50', 'Dynamomètre de 50 N', 'Dynamo 50 N', 'Dynamomètre à ressort gradué de 0 à 50 N, accroché à un support réglable en hauteur.', 'Mesure la valeur de la force exercée par le fil.', 'Le ressort s’arrête après une petite oscillation ; frottements négligés.', ['suspendre'], ['N’accroche jamais plus de 50 N : le ressort resterait déformé.']],
+      ['balance-newtons', 'Balance graduée en newtons', 'Balance (N)', 'Balance dont l’affichage est converti en newtons.', 'Indique la force que le plateau exerce sur l’objet.', 'Une vraie balance affiche des kilogrammes : elle divise cette force par g.', ['suspendre']],
+      ['objets-peser', 'Objets à suspendre', 'Objets', 'Pastèque de 3 kg, sac de riz de 4 kg, marmite de 2 kg et pierre mystère.', 'Subissent leur poids, la force du fil et celle du plateau.', 'Masses arrondies ; g = 10 N/kg.', ['suspendre'], ['Ne laisse ni la main ni le pied sous un objet suspendu.']],
+      ['plaque-polystyrene', 'Plaque de polystyrène', 'Plaque', 'Plaque très légère percée de six trous.', 'Solide soumis à deux forces, celles des deux fils.', 'Son poids est négligé devant la force des fils.', ['plaque']],
+      ['poulies-masses', 'Poulies, fils et masses', 'Poulies', 'Deux poulies, deux fils et des masses marquées de 50 à 300 g.', 'Chaque fil tire la plaque avec une force égale au poids de sa masse.', 'Poulies sans frottement, fils sans masse.', ['plaque']],
+      ['armoire-livres', 'Armoire et livres', 'Armoire', 'Armoire de classe de 40 kg, haute de 190 cm et large de 90 cm, à charger de livres.', 'Glisse ou bascule selon la poussée.', 'Charge répartie de façon régulière.', ['pousser'], ['Une armoire se déplace vide, à deux, en poussant assez bas.']],
+      ['sols-essai', 'Sols d’essai', 'Sols', 'Carrelage, ciment et sable.', 'Exercent une force de frottement qui s’oppose au glissement.', 'Un seul coefficient de frottement par sol : 0,3 ; 0,5 et 0,7.', ['pousser']],
+      ['aimants-bille', 'Aimants, bille et ressort', 'Aimants', 'Deux aimants droits, une bille d’acier et un ressort de 8 cm.', 'Exercent une action l’un sur l’autre, à distance ou au contact.', 'Force qui diminue avec la distance selon une loi simplifiée.', ['aimants'], ['Tiens les aimants loin des téléphones et des cartes bancaires.']],
+      ['capteurs-force', 'Chariots à capteur de force', 'Capteurs', 'Deux chariots calés sur un rail, chacun relié à un afficheur en newtons.', 'Mesurent la force subie par chaque objet.', 'Affichage au centième de newton, sans erreur de mesure.', ['aimants']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

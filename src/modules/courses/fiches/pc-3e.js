@@ -8,6 +8,7 @@ const FICHES = {
   P6: { statut: 'interactive_draft', contenu: true, ancienCours: ancien('phys-3e-06'), simulations: ['resistance-ohm-3e'] },
   P1: { statut: 'interactive_draft', contenu: true },
   P2: { statut: 'interactive_draft', contenu: true },
+  P3: { statut: 'interactive_draft', contenu: true },
 };
 
 export default FICHES;

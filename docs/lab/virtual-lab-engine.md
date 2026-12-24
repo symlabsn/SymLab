@@ -146,6 +146,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `pagne-pochoir-3e` | 3e | maths-3e:G7 | transformations-plan 1.0.0 | brouillon |
 | `banc-lentilles-3e` | 3e | pc-3e:P1 | lentilles-minces 1.0.0 | brouillon |
 | `prisme-couleurs-3e` | 3e | pc-3e:P2 | dispersion-lumiere 1.0.0 | brouillon |
+| `forces-equilibre-3e` | 3e | pc-3e:P3 | forces-equilibre 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

@@ -181,6 +181,8 @@ export const ATTITUDES = {
   // À moto : assis, cuisses écartées, mains au guidon.
   conduire: { bas: 0.225, cuisseG: [0.3, 0, 1.02], cuisseD: [-0.3, 0, 1.02], jambeG: [-0.12, 0, -1.3], jambeD: [0.12, 0, -1.3], piedG: [0, 0, 0.25], piedD: [0, 0, 0.25], jupe: [0, 0, 1], jupe2: [0, 0, -1], torse: [0, 0, -0.12], ...bras([[0.12, 0, 0.95], [-0.05, 0, 0.35]], [[-0.12, 0, 0.95], [0.05, 0, 0.35]]) },
   montrer: { ...bras([[0.02, 0, 0.03], [0, 0, 0.15]], [[-0.25, 0, 1.35], [0, 0, 0.12]]) },
+  // Bras tendus vers l'avant, corps penché, une jambe en arrière.
+  pousser: { torse: [0, 0, -0.3], tete: [0, 0, 0.2], cuisseG: [0, 0, 0.35], jambeG: [0, 0, -0.3], cuisseD: [0, 0, -0.45], jambeD: [0, 0, -0.12], piedD: [0, 0, -0.3], jupe: [0, 0, 0.2], jupe2: [0, 0, -0.2], ...bras([[0.06, 0, 1.62], [0, 0, 0.2]], [[-0.06, 0, 1.62], [0, 0, 0.2]]) },
 };
 /** Hauteur du corps couché : rayon du dos (m, pour une taille de 1,7 m). */
 const DOS = 0.115;

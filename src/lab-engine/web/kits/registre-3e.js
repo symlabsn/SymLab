@@ -15,4 +15,5 @@ export const CHARGEURS_3E = {
   'transformations-plan': () => import('./pagne'),
   'lentilles-minces': () => import('./lentilles'),
   'dispersion-lumiere': () => import('./dispersion'),
+  'forces-equilibre': () => import('./forces'),
 };
