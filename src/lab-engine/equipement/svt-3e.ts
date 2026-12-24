@@ -114,6 +114,22 @@ const GROUPES: GroupeMateriel[] = [
       ['cellule-comptage', 'Cellule de comptage', 'Comptage', 'Une lame quadrillée. Un rectangle contient un volume connu de culture diluée.', 'Permet de compter les levures sous le microscope.', 'Un seul rectangle est montré : en vrai, on fait la moyenne de plusieurs.', ['Compte rangée par rangée.', 'Une levure et son bourgeon comptent pour une.'], ['La lame est fragile et coupante.']],
     ],
   },
+  {
+    dossier: 'rein',
+    modele: 'epuration-rein',
+    categorie: 'Rein et milieu intérieur',
+    lignes: [
+      ['torse-urinaire', 'Torse transparent', 'Torse', 'Un torse transparent d’enfant avec les reins, les uretères, la vessie et les gros vaisseaux.', 'Montre où se trouve l’appareil urinaire et suit le traceur.', 'Les autres organes ne sont pas montrés, et les reins sont un peu agrandis.', ['Touche un organe pour lire son rôle.', 'Injecte le traceur et suis-le.']],
+      ['rein-ouvert', 'Rein géant ouvert', 'Rein', 'Un rein coupé dans la longueur : cortex, pyramides, bassinet, artère, veine et uretère.', 'Montre l’intérieur du rein.', 'Agrandi environ quinze fois. Un vrai rein mesure 12 cm chez l’adulte.', ['Touche chaque partie pour lire son rôle.']],
+      ['traceur-urinaire', 'Seringue de traceur', 'Traceur', 'Une seringue qui contient un produit visible à la caméra, en vert.', 'Permet de suivre le trajet du sang vers la vessie.', 'En vrai, seul un médecin peut faire cet examen.', ['Appuie sur « Injecter ».', 'Avance minute par minute.'], ['Une seringue ne se partage jamais et se jette dans une boîte spéciale.']],
+      ['nephron-geant', 'Néphron géant', 'Néphron', 'Un des petits tubes du rein, agrandi et déroulé, avec ses vaisseaux.', 'Fabrique l’urine en deux étapes : filtration, puis réabsorption.', 'Un rein contient environ un million de néphrons.', ['Suis les billes de couleur.', 'Compare le début et la fin du tube.']],
+      ['sonde-nephron', 'Micropipette', 'Sonde', 'Une pipette très fine reliée à un analyseur.', 'Prélève un peu de liquide dans le tube et donne sa composition.', 'Les valeurs sont données pour les deux reins et pour un jour.', ['Déplace-la avec le curseur.', 'Lis le volume et les concentrations.']],
+      ['tubes-analyse', 'Plasma et urine', 'Tubes', 'Un tube de plasma et un tube d’urine par patient.', 'Permettent de comparer le liquide qui entre dans le rein et celui qui en sort.', 'Patients inventés.', ['Choisis un patient.', 'Lance les dosages et compare les colonnes.'], ['En classe, on remplace le sang et l’urine par de l’eau colorée.']],
+      ['bandelettes-urine', 'Bandelettes urinaires', 'Bandelettes', 'Des bandelettes à deux tampons, un pour le glucose et un pour les protéines.', 'Détectent ce qui ne devrait pas être dans l’urine.', 'Elles alertent, mais ne suffisent pas pour poser un diagnostic.', ['Trempe la bandelette, puis compare les couleurs.']],
+      ['colonnes-eau', 'Colonnes d’eau', 'Eau', 'Des colonnes graduées en litres : eau reçue, sueur et urine d’une journée.', 'Montrent que l’eau qui entre est égale à l’eau qui sort.', 'Un adulte de 70 kg contient environ 42 L d’eau.', ['Règle la boisson et la sueur.', 'Compare la couleur de l’urine.']],
+      ['rein-artificiel', 'Rein artificiel', 'Dialyse', 'Un appareil qui fait passer le sang dans un filtre, puis le rend au patient.', 'Remplace le travail des reins malades.', 'Il faut trois séances de quatre heures par semaine. Une greffe de rein est l’autre solution.', ['Choisis « rein artificiel » et laisse passer les jours.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

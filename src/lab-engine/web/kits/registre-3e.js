@@ -30,4 +30,5 @@ export const CHARGEURS_3E = {
   'cycle-roches': () => import('./cycle-roches'),
   'chronologie-roches': () => import('./chronologie'),
   'fermentation-levures': () => import('./fermentation'),
+  'epuration-rein': () => import('./rein'),
 };
