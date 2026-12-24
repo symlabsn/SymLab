@@ -8,6 +8,9 @@ import * as math5e from '../../src/app/courses/data/math5e.js';
 import * as math4e from '../../src/app/courses/data/math4e.js';
 import * as pc4e from '../../src/app/courses/data/pc4e.js';
 import * as svt4e from '../../src/app/courses/data/svt4e.js';
+import * as math3e from '../../src/app/courses/data/math3e.js';
+import * as pc3e from '../../src/app/courses/data/pc3e.js';
+import * as svt3e from '../../src/app/courses/data/svt3e.js';
 
 
 describe.each([['6e', svt6e], ['5e', svt5e]])('« Lancer en 3D » en SVT %s', (classe, donnees) => {
@@ -52,19 +55,20 @@ describe('« Lancer en 3D » en Maths 5e', () => {
   });
 });
 
-describe('« Lancer en 3D » en 4e', () => {
-  it.each([['maths', math4e, 3], ['pc', pc4e, 12], ['svt', svt4e, 8]])('%s : chaque ancienne simulation ouvre l’atelier 4e de son chapitre', (matiere, donnees, n) => {
+describe('« Lancer en 3D » en 4e et en 3e', () => {
+  it.each([['maths', '4e', math4e, 3], ['pc', '4e', pc4e, 12], ['svt', '4e', svt4e, 8], ['maths', '3e', math3e, 4], ['pc', '3e', pc3e, 11], ['svt', '3e', svt3e, 6]])('%s %s : chaque ancienne simulation ouvre l’atelier de sa classe', (matiere, classe, donnees, n) => {
     const ids = [...JSON.stringify(donnees).matchAll(/"simulation":\{"id":"([^"]+)"/g)].map((m) => m[1]);
     expect(ids.length).toBe(n);
     for (const id of ids) {
-      const exp = Object.values(EXPERIENCES).find((e) => e.id === remplacantDe(id, '4e'));
+      const exp = Object.values(EXPERIENCES).find((e) => e.id === remplacantDe(id, classe));
       expect(exp, id).toBeTruthy();
-      expect(JSON.stringify(exp.chapitres || exp.chapitre), id).toContain(`${matiere}-4e:`);
+      expect(JSON.stringify(exp.chapitres || exp.chapitre), id).toContain(`${matiere}-${classe}:`);
     }
   });
-  it('une simulation partagée ne mène pas une autre classe à l’atelier de 4e', () => {
-    expect(remplacantDe('plate-tectonics', '3e')).toBeNull();
-    expect(remplacantDe('geometric-shapes', '3e')).toBeNull();
+  it('une simulation partagée ouvre l’atelier de la classe', () => {
+    expect(remplacantDe('plate-tectonics', '3e')).toBe('plaques-3e');
+    expect(remplacantDe('geometric-shapes', '3e')).toBe('bougies-3e');
+    expect(remplacantDe('immune-system', '4e')).toBe('contamination-microbes-4e');
     expect(remplacantDe('geometric-shapes', '5e')).toBe('symetrie-centrale-5e');
   });
 });
@@ -74,11 +78,17 @@ const NIVEAU_4E = [
   ...['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'C1', 'C2', 'C3', 'C4'].map((c) => `pc-4e:${c}`),
   ...Array.from({ length: 13 }, (_, i) => `svt-4e:L${i + 1}`),
 ];
+// SVT 3e : la leçon L3 n'a pas encore sa page ni son atelier.
+const NIVEAU_3E = [
+  ...['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'].map((c) => `maths-3e:${c}`),
+  ...['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'C1', 'C2', 'C3', 'C4'].map((c) => `pc-3e:${c}`),
+  ...Array.from({ length: 15 }, (_, i) => `svt-3e:L${i + 1}`).filter((r) => r !== 'svt-3e:L3'),
+];
 const MATHS_5E = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9'].map((c) => `maths-5e:${c}`);
 describe('chaque chapitre terminé a sa simulation 3D visible dans le cours', async () => {
   const { existsSync } = await import('node:fs');
   const { experiencesDuChapitre } = await import('../../src/lab-engine/experiences/index.ts');
-  it.each(Array.from({ length: 12 }, (_, i) => `svt-6e:L${i + 1}`).concat(MATHS_5E, Array.from({ length: 12 }, (_, i) => `svt-5e:L${i + 1}`), NIVEAU_4E))('%s', (ref) => {
+  it.each(Array.from({ length: 12 }, (_, i) => `svt-6e:L${i + 1}`).concat(MATHS_5E, Array.from({ length: 12 }, (_, i) => `svt-5e:L${i + 1}`), NIVEAU_4E, NIVEAU_3E))('%s', (ref) => {
     const exps = experiencesDuChapitre(ref);
     expect(exps.length).toBeGreaterThan(0);
     for (const e of exps) expect(existsSync(`public/images/labo/apercus/${e.id}.webp`), e.id).toBe(true);

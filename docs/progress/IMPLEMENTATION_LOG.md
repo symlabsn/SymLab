@@ -304,3 +304,15 @@ Les heures sont celles de Dakar (UTC).
 - Ancien module de cours, TP guidés et activités de physique-chimie de 4e redirigés vers les nouvelles pages
   (`NIVEAUX_COMPLETS`, `ACTIVITES_REMPLACEES`). `REMPLACANTS_CLASSE` choisit l'atelier selon la classe, car une même ancienne
   simulation servait dans plusieurs classes.
+
+## 2026-12-24 — 3e (mathématiques, physique-chimie et SVT, 38 chapitres sur 39)
+- Un atelier 3D pour 38 chapitres de 3e (13 de mathématiques, 11 de physique-chimie, 14 leçons de SVT), avec vue 2D, fiche de
+  TP, défis, questions et limites écrites. Modèles documentés dans `docs/lab/modeles/`, points à relire par un enseignant dans
+  `docs/curriculum/validation-log.md`.
+- Cours, exercices corrigés, fiches, quiz et schémas interactifs de chaque chapitre (`src/contenus/{maths,pc,svt}-3e/`).
+- Leçon L3 de SVT (la respiration chez l'espèce humaine) : pas encore écrite. L'ancien cours de SVT 3e reste lisible en
+  attendant (`ANCIEN_COURS_GARDE` dans `src/app/bibliotheque/classes.js`) et le chapitre l'indique dans la liste.
+- Ancien module de cours, TP guidés et dernières activités de physique-chimie (caractéristique d'un dipôle, lentille) redirigés
+  vers les nouveaux ateliers (`NIVEAUX_COMPLETS`, `REMPLACANTS_CLASSE['3e']`, `ACTIVITES_REMPLACEES`).
+- Page Laboratoire : ateliers rangés dans l'ordre du programme (classe, matière, chapitre) ; section « Matériel de
+  physique-chimie » retirée, tout est dans les ateliers.

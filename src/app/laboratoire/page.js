@@ -12,8 +12,6 @@ import {
 import Footer from "@/components/Footer";
 import { SUBJECTS, publishedInvestigations } from "@/modules/lab";
 import { TP_COLLEGE, lienTP } from "@/app/bibliotheque/classes";
-import { DEMOS_PC } from "@/components/pc/registre-pc";
-import { ACTIVITES_REMPLACEES } from "@/components/college/remplacants";
 import { EXPERIENCES } from "@/lab-engine/experiences";
 import { MODES } from "@/lab-engine/core/types";
 
@@ -33,13 +31,14 @@ const MOTEURS = [
     teinte: "pc",
     existe: [
       "Enquêtes : loi d’Ohm, pendule, ressort, bissap",
-      "TP guidés : masse volumique, lentille, pH",
-      "Matériel de la 4e : balance et éprouvette, dynamomètre, circuits, optique, mélanges, chimie",
+      "Un atelier 3D pour chaque chapitre de 4e et de 3e",
+      "Instruments et verrerie à manipuler : balance, dynamomètre, multimètre, banc d’optique, pH-mètre",
     ],
     prevu:
-      "Matériel à manipuler (piles, fils, résistances, interrupteurs, multimètres), verrerie, instruments (balance, thermomètre, pH-mètre, chronomètre) et montages interactifs, chapitre par chapitre, en commençant par le collège.",
+      "Les montages et les expériences du lycée, chapitre par chapitre.",
     liens: [
-      { href: "#pc-materiel", label: "Matériel de physique-chimie" },
+      { href: "/laboratoire?classe=3e&matiere=pc", label: "Ateliers de PC 3e" },
+      { href: "/laboratoire?classe=4e&matiere=pc", label: "Ateliers de PC 4e" },
       { href: "/labo", label: "Labo d’investigation" },
     ],
   },
@@ -48,17 +47,15 @@ const MOTEURS = [
     Icon: Leaf,
     teinte: "svt",
     existe: [
-      "Un atelier 3D pour chaque leçon de 6e et de 5e",
+      "Un atelier 3D pour les leçons de la 6e à la 3e",
       "Enquêtes : le cœur pendant l’effort, le temps de réaction",
       "Modèles 3D du vivant (cellule, ADN, organes)",
     ],
     prevu:
-      "Cellules, tissus et organes en 3D, dissections virtuelles, écosystèmes et expériences guidées pour les autres classes, en continuant par la 4e.",
-    liens: [
-      { href: "/laboratoire?classe=5e&matiere=svt", label: "Ateliers de SVT 5e" },
-      { href: "/laboratoire?classe=6e&matiere=svt", label: "Ateliers de SVT 6e" },
+      "Cellules, tissus et organes en 3D, écosystèmes et expériences guidées pour les classes du lycée.",
+    liens: ["6e", "5e", "4e", "3e"].map((c) => ({ href: `/laboratoire?classe=${c}&matiere=svt`, label: `Ateliers de SVT ${c}` })).concat([
       { href: "/labo", label: "Labo d’investigation" },
-    ],
+    ]),
   },
   {
     titre: "Mathématiques 2D/3D",
@@ -81,6 +78,15 @@ const NOM_DISCIPLINE = {
   maths: "Mathématiques",
 };
 
+// Dans l'ordre du programme : classe, matière, puis chapitre (A1, G2, P3, C1, L12…).
+const CLASSES_ORDRE = ["6e", "5e", "4e", "3e"];
+const PARTIES_ORDRE = "AGPCL";
+function rangExperience(e) {
+  const [, partie = "", n = "0"] = /:([A-Z])(\d+)/.exec(String(e.chapitre)) || [];
+  const rang = (liste, x) => (liste.indexOf(x) + 99) % 99;
+  return rang(CLASSES_ORDRE, e.classe) * 1e5 + rang(["maths", "pc", "svt"], e.discipline) * 1e4 + PARTIES_ORDRE.indexOf(partie) * 100 + Number(n);
+}
+
 export default async function LaboratoirePage({ searchParams }) {
   const sp = (await searchParams) || {};
   // Vue d'un niveau (lien « Expériences et TP guidés » de la Bibliothèque) : seulement ses éléments.
@@ -93,7 +99,7 @@ export default async function LaboratoirePage({ searchParams }) {
     (e) =>
       (!classe || e.classe === classe) &&
       (!discipline || e.discipline === discipline),
-  );
+  ).sort((a, b) => rangExperience(a) - rangExperience(b));
   const tps = TP_COLLEGE.filter(
     (t) =>
       (!classe || t.classe === classe) &&
@@ -248,34 +254,6 @@ export default async function LaboratoirePage({ searchParams }) {
                     </article>
                   ),
                 )}
-              </div>
-            </section>
-
-            <section
-              className="rub-section"
-              id="pc-materiel"
-              aria-labelledby="labo-pc"
-            >
-              <h2 id="labo-pc">Matériel de physique-chimie</h2>
-              <p>
-                Mesures sur des dipôles (conducteur ohmique, lampe), utilisées
-                en 3e. Le matériel de 4e est maintenant dans les ateliers 3D de
-                chaque chapitre.
-              </p>
-              <div className="rub-grille">
-                {Object.entries(DEMOS_PC).filter(([id]) => !ACTIVITES_REMPLACEES[id]).map(([id, d]) => (
-                  <Link
-                    key={id}
-                    href={`/laboratoire/activites/${id}`}
-                    className="rub-lien"
-                  >
-                    <span>
-                      {d.titre}
-                      <small>{d.description}</small>
-                    </span>
-                    <ChevronRight size={18} aria-hidden="true" />
-                  </Link>
-                ))}
               </div>
             </section>
           </>

@@ -63,7 +63,9 @@ export const lienTP = (t) =>
  * Classes du collège dont tous les chapitres ont leur page et leur atelier du nouveau laboratoire :
  * l'ancien module « cours » n'y est plus utilisé (demande du 10 décembre 2026).
  */
-export const NIVEAUX_COMPLETS = ['6e', '5e', '4e'];
+export const NIVEAUX_COMPLETS = ['6e', '5e', '4e', '3e'];
+/** Matières d'un niveau complet où il manque encore une leçon : l'ancien cours y reste lisible (SVT 3e : la leçon L3). */
+export const ANCIEN_COURS_GARDE = { '3e': ['svt'] };
 const MATIERE_V2 = { ma: 'mathematiques', pc: 'physique-chimie', svt: 'svt' };
 /** Liste des chapitres (nouvelle bibliothèque) d'une classe et d'une matière. */
 export const lienChapitres = (classe, matiere) => `/bibliotheque/${classe}/${MATIERE_V2[matiere] || matiere}`;
@@ -121,6 +123,7 @@ export function trouverClasse(cycle, id) {
 export function nouvellePage({ cycle, classe, matiere, vue, tp }) {
   const c = trouverClasse(cycle, classe);
   if (cycle !== 'college' || !NIVEAUX_COMPLETS.includes(c.id) || !(vue === 'cours' || tp)) return null;
+  if (!tp && ANCIEN_COURS_GARDE[c.id]?.includes(matiere)) return null;
   if (!tp) return lienChapitres(c.id, c.matieres.includes(matiere) ? matiere : c.matieres[0]);
   const t = TP_COLLEGE.find((x) => x.id === tp);
   return t?.experience ? lienTP(t) : null;

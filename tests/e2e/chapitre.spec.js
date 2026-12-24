@@ -313,7 +313,23 @@ test('4e : l’ancien module de cours mène aux nouvelles pages et aux ateliers'
   await expect(page).toHaveURL(/\/laboratoire\/experiences\/reaction-chimique-4e$/);
 });
 
-for (const [classe, matiere, n] of [['5e', 'svt', 12], ['5e', 'mathematiques', 15], ['4e', 'mathematiques', 14], ['4e', 'physique-chimie', 12], ['4e', 'svt', 13]])
+test('3e : l’ancien module de cours mène aux nouvelles pages et aux ateliers', async ({ page }) => {
+  for (const [m, nom] of [['ma', 'mathematiques'], ['pc', 'physique-chimie']]) {
+    await page.goto(`/bibliotheque?cycle=college&classe=3e&matiere=${m}&vue=cours`);
+    await expect(page).toHaveURL(new RegExp(`/bibliotheque/3e/${nom}$`));
+  }
+  // SVT : la leçon L3 n'a pas encore sa page, l'ancien cours reste lisible.
+  await page.goto('/bibliotheque/3e/svt');
+  await expect(page.getByText('l’ancien cours reste lisible')).toHaveCount(1);
+  await page.goto('/bibliotheque?cycle=college&classe=3e&matiere=svt&vue=cours');
+  await expect(page).toHaveURL(/vue=cours/);
+  await page.goto('/bibliotheque?cycle=college&classe=3e&matiere=pc&tp=lentille');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/banc-lentilles-3e$/);
+  await page.goto('/laboratoire/activites/caracteristique-dipole');
+  await expect(page).toHaveURL(/\/laboratoire\/experiences\/loi-ohm-3e$/);
+});
+
+for (const [classe, matiere, n] of [['5e', 'svt', 12], ['5e', 'mathematiques', 15], ['4e', 'mathematiques', 14], ['4e', 'physique-chimie', 12], ['4e', 'svt', 13], ['3e', 'mathematiques', 13], ['3e', 'physique-chimie', 11], ['3e', 'svt', 14]])
   test(`${classe} : chaque chapitre (${matiere}) montre sa simulation 3D à lancer`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto(`/bibliotheque/${classe}/${matiere}`);

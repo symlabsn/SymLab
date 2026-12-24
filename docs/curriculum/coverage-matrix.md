@@ -222,7 +222,7 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 |---|---|---|---|---|---|---|
 | L1 | Le fonctionnement du système nerveux | Brouillon interactif | oui | non | - | - |
 | L2 | Étude de la vision | Brouillon interactif | oui | non | - | - |
-| L3 | La respiration chez l’espèce humaine | À venir | non | non | - | - |
+| L3 | La respiration chez l’espèce humaine | À venir | non | oui | - | - |
 | L4 | Phénomènes énergétiques accompagnant la respiration | Brouillon interactif | oui | non | - | - |
 | L5 | La fermentation, un autre moyen de se procurer de l’énergie | Brouillon interactif | oui | non | - | - |
 | L6 | Le rôle du rein dans l’excrétion urinaire et la régulation du milieu intérieur | Brouillon interactif | oui | non | - | - |

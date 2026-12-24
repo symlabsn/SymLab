@@ -18,7 +18,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 | 3 | Collège 6e | ✅ | Maths : 19 chapitres, 11 visualisations ; PC : pas de programme, 6 simulations rattachées ailleurs ; SVT : 12 leçons, matériel virtuel (microscope, amidon, germination), fiches à remplir et imprimer |
 | 4 | Collège 5e | ✅ | Maths : 15 chapitres, 3 nouvelles visualisations et 4 scènes de la planche ; PC : pas de programme ; SVT : 12 leçons avec fiches, 4 paillasses (dioxyde de carbone, sol, roches, aliments) |
 | 5 | Collège 4e | ✅ | Un atelier 3D par chapitre : maths 14, PC 12 (premier niveau avec un programme de sciences physiques), SVT 13 leçons avec fiches |
-| 6 | Collège 3e | ⏳ | |
+| 6 | Collège 3e | 🔄 | Un atelier 3D par chapitre : maths 13, PC 11, SVT 14 leçons sur 15 avec fiches. Reste la leçon L3 de SVT (respiration chez l'espèce humaine) |
 | 7 | Lycée Seconde S | ⏳ | |
 | 8 | Lycée Première S1 | ⏳ | |
 | 9 | Lycée Première S2 | ⏳ | |
@@ -35,7 +35,7 @@ et pédagogique par une personne habilitée reste à faire (voir
 | 6e | ✅ 19/19 (brouillons non relus) | ➖ à confirmer (6 simulations rattachées ailleurs) | ✅ 12/12 avec fiches (brouillons non relus) |
 | 5e | ✅ 15/15 (brouillons non relus) | ➖ à confirmer | ✅ 12/12 avec fiches (brouillons non relus) |
 | 4e | ✅ 14/14 | ✅ 12/12 avec fiches | ✅ 13/13 avec fiches |
-| 3e | ⏳ | ⏳ | ⏳ |
+| 3e | ✅ 13/13 | ✅ 11/11 avec fiches | 🔄 14/15 avec fiches (reste L3) |
 | Seconde S | ⏳ | ⏳ | ⏳ |
 | Première S1 | ⏳ | ⏳ | ⏳ |
 | Première S2 | ⏳ | ⏳ | ⏳ |

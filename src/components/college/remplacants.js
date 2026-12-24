@@ -65,7 +65,31 @@ export const REMPLACANTS_CLASSE = {
     'volcano-eruption': 'volcanisme-4e',
     'plate-tectonics': 'seismes-globe-4e',
   },
-  '3e': { 'geometric-shapes': null },
+  '3e': {
+    // Maths 3e (src/app/courses/data/math3e.js)
+    'linear-equations': 'chateau-eau-3e',
+    'thales-theorem': 'thales-terrain-3e',
+    'trig-circle': 'phare-echelle-3e',
+    'geometric-shapes': 'bougies-3e',
+    // PC 3e (src/app/courses/data/pc3e.js)
+    'lens-optics-3e': 'banc-lentilles-3e',
+    'light-dispersion-3e': 'prisme-couleurs-3e',
+    'forces-vectors-3e': 'forces-equilibre-3e',
+    'work-power-3e': 'travail-puissance-3e',
+    'electrostatics-3e': 'electrisation-3e',
+    'resistance-ohm-3e': 'loi-ohm-3e',
+    'energy-transformations-3e': 'energie-rendement-3e',
+    'aqueous-solutions-3e': 'solutions-aqueuses-3e',
+    'acids-bases-ph-3e': 'acides-bases-3e',
+    'metals-properties-3e': 'metaux-usuels-3e',
+    'hydrocarbons-3e': 'hydrocarbures-3e',
+    // SVT 3e (src/app/courses/data/svt3e.js) ; la leçon L3 n'a pas encore son atelier, celui de L4 montre déjà la ventilation.
+    'nervous-system': 'systeme-nerveux-3e',
+    'respiration-human': 'energie-effort-3e',
+    'immune-system': 'systeme-immunitaire-3e',
+    'blood-groups': 'groupes-sanguins-3e',
+    'plate-tectonics': 'plaques-3e',
+  },
 };
 
 /** Atelier qui remplace une ancienne simulation dans une classe, ou null. */
@@ -74,7 +98,7 @@ export const remplacantDe = (simId, classe) => {
   return (parClasse && simId in parClasse ? parClasse[simId] : REMPLACANTS[simId]) ?? null;
 };
 
-/** Anciennes activités de SVT (6e, 5e) et de physique-chimie (4e) (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
+/** Anciennes activités de SVT (6e, 5e) et de physique-chimie (4e, 3e) (/laboratoire/activites/<id>) remplacées par un atelier (next.config.mjs). */
 export const ACTIVITES_REMPLACEES = {
   'tri-categories': 'inventaire-milieu-6e',
   'cle-determination': 'boite-choix-6e',
@@ -92,4 +116,6 @@ export const ACTIVITES_REMPLACEES = {
   'optique-labo': 'reflexion-refraction-4e',
   'separation-labo': 'separation-melanges-4e',
   'chimie-labo': 'reaction-chimique-4e',
+  'caracteristique-dipole': 'loi-ohm-3e',
+  'labo-3e': 'banc-lentilles-3e',
 };

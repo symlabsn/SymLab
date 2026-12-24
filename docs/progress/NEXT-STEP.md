@@ -2,13 +2,13 @@
 
 **Règle du 10 décembre 2026 (porteur du projet)** : un niveau doit être complet avant de passer au suivant.
 
-La **6e**, la **5e** et la **4e** sont complètes : chaque chapitre a son cours détaillé, ses exercices corrigés, sa fiche de TP
-et son atelier 3D. La mise en ligne de la 4e a été demandée le 23 décembre 2026. Toute autre mise en ligne demande un nouvel
-accord du porteur du projet.
+La **6e**, la **5e** et la **4e** sont complètes et en ligne. La **3e** a ses 13 chapitres de mathématiques, ses 11 chapitres de
+physique-chimie et 14 leçons de SVT sur 15, en local seulement : la mise en ligne demande l'accord du porteur du projet.
 
-Suite, dans l'ordre des directives : **3e** (mathématiques, physique-chimie, SVT). Même recette pour chaque leçon : modèle et
-tests, scène 3D, vue 2D, fiche, défis, image d'aperçu, puis compléments de cours. Fin de niveau : `NIVEAUX_COMPLETS`,
-`REMPLACANTS_CLASSE['3e']`, activités restantes de `src/components/pc` (caractéristique d'un dipôle), tests de bout en bout.
+Suite :
+1. SVT 3e, leçon L3 « La respiration chez l'espèce humaine » : page et atelier à écrire. Ensuite, retirer `ANCIEN_COURS_GARDE`
+   de `src/app/bibliotheque/classes.js` et ajuster `tests/unit/college-sims.test.js` et `tests/e2e/chapitre.spec.js`.
+2. Lycée : seulement sur demande du porteur du projet, avec ses directives.
 
 ---
 
