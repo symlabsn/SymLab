@@ -355,3 +355,75 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Bruit (112 dB à 1 m, moins 20 × log de la distance), poussière, baisse du puits, coûts, notes, rythme du retour des plantes, part des
   gravats : **valeurs choisies, à relire**. Elles respectent le sens des effets, pas une mesure de terrain.
 - Densité du calcaire en place : 2,4 t/m³, dans la fourchette courante des calcaires (environ 2,0 à 2,7).
+
+## 2026-12-23 : Maths 4e G6, soleil au zénith à Dakar (atelier `projection-orthogonale-4e`)
+
+- Dates « vers le 30 avril et vers le 12 août » : **calculées**, pas lues dans une source. Déclinaison du Soleil (formule de position
+  approchée, précision d'environ 0,01°) comparée à la latitude de Dakar, 14,69° N : passages entre le 29 et le 30 avril et entre le 12
+  et le 13 août en 2026 et 2027. Une recherche n'a donné aucune page qui publie ces dates : à confirmer avec une éphéméride.
+
+## 2026-12-24 : PC 4e, valeurs physiques des ateliers
+
+- P1 (`changements-etat-4e`) : point de fusion de l'acide stéarique 69 à 72 °C selon la fiche Avantor, 69,5 °C et 68,45 kJ/mol (soit
+  environ 240 J/g) selon le NIST WebBook ; naphtalène 80,05 °C et 18,8 à 19,6 kJ/mol (147 à 153 J/g) selon le NIST WebBook. Eau : chaleur
+  latente de fusion 334 kJ/kg et de vaporisation 2 256 kJ/kg (manuel de physique UCF), glace 2,1 kJ/(kg·K) (Engineering ToolBox).
+  Soufre, 115 °C : valeur courante, **non retrouvée** dans la recherche. Capacités thermiques des cires : arrondies, à relire.
+- P2 (`metrologie-4e`) : objets, écarts de déclenchement du chronomètre (au plus 0,22 s) et précision des instruments : **valeurs
+  choisies**. Période du pendule reliée à sa longueur par T = 2π√(l/g), utilisée seulement pour le dessin.
+- P3 (`masse-volumique-4e`) : aluminium 2,70, plomb 11,35, fer 7,87, cuivre 8,96, laiton 7,3 à 8,8 selon l'alliage (8,5 retenu), verre à
+  vitres 2,53 (2,5 retenu), huiles végétales 0,89 à 0,92, éthanol 0,789 g/cm³ : tables de masses volumiques lues dans les résultats de
+  recherche. Or 19,3, argent 10,5, glycérine 1,26, eau de mer 1,03, liège 0,24, sirop 1,30, polyéthylène 0,95, paraffine 0,90 et grain
+  de raisin 1,08 : valeurs usuelles arrondies, **à relire**. Les masses et volumes des objets sont **choisis**.
+- P4 (`poids-dynamometre-4e`) : g = 9,83 N/kg au pôle et 9,78 à l'équateur, 1,62 sur la Lune (résultats de recherche) ; 3,71 sur Mars
+  (fiche « Mars Fact Sheet » du NSSDC de la NASA) ; 24,79 pour Jupiter (reprise de la fiche de la NASA par Universe Today, valeur au
+  niveau où la pression vaut 1 bar). Une fiche d'exercices trouvée donne 25,9 pour Jupiter : non retenue. À Dakar (14,7° N), la formule
+  normale de la pesanteur donne 9,78 N/kg.
+- P5 (`circuit-courant-4e`) : lampes, moteur, DEL (seuil 1,9 V, 120 Ω) et résistances des objets testés : **valeurs choisies**, typiques.
+  Champ magnétique terrestre horizontal à Dakar, environ 30 µT : ordre de grandeur, **non retrouvé** dans la recherche (à vérifier avec
+  le calculateur du modèle magnétique mondial).
+- P6 (`sources-lumiere-4e`) : lampe de 40 cd, plafonnier de 150 lx, panneau à 1,5 µA/lx, seuil de 50 lx du lampadaire et bulles de
+  l'élodée : **valeurs choisies**, d'un ordre de grandeur réaliste, **à relire**. Pupille : formule de Moon et Spencer citée de mémoire,
+  non vérifiée dans une source.
+- P7 (`propagation-ombres-4e`) : part de lumière transmise par les plaques : **valeurs choisies**, à relire. Soleil environ 109 fois plus
+  large que la Terre, Lune à environ 30 diamètres terrestres, orbite inclinée d'environ 5° : valeurs usuelles, non revérifiées. Contours
+  des continents : Natural Earth (domaine public), par le paquet npm world-atlas 2.0.2.
+- P8 (`reflexion-refraction-4e`) : indices eau 1,33, plexiglas 1,49, verre flint 1,62 : valeurs usuelles, non revérifiées. Dimensions de
+  la bassine et place de l'œil : **choisies** pour que la pièce apparaisse vers 7 à 8 cm d'eau.
+- C1 (`separation-melanges-4e`) : sel 35 g/L (ordre de grandeur de l'eau de mer) ; élévation de la température d'ébullition par la loi des
+  solutions diluées (environ 0,6 °C au départ, 3 °C quand il reste 20 mL), non mesurée. Durées de décantation, de filtration, de chauffe
+  et de séparation de l'huile : **choisies**. Le rapport 2 : 1 des volumes de gaz est celui du programme ; la petite perte de dioxygène
+  dissous n'est pas modélisée.
+- C2 (`structure-matiere-4e`) : tailles du zoom (verre 12 cm, grain de sable 0,5 mm, cheveu 0,07 mm, algue 10 µm, bactérie 2 µm, virus
+  0,1 µm, protéine 6 nm, molécule d'eau 0,3 nm, atome 0,1 nm) : **ordres de grandeur usuels**, non revérifiés. Longueurs de liaison et
+  angles des quatorze molécules : valeurs usuelles arrondies ; conformations du butane et de l'éthanol simplifiées. Environ 33
+  molécules d'eau par nm³ : calculé (1 000 g/L, 18 g/mol, 6,02 × 10²³ par mole).
+- C3 (`mole-4e`) : grain de riz de 25 mg (ordre de grandeur usuel, valeur moyenne choisie) ; masses volumiques des tas de poudre et de
+  granulés (sel 1,2 ; fer 4,2 ; cuivre 4,8 ; aluminium 1,5 ; soufre 1,1 ; carbone 0,6 ; sucre 0,85 g/cm³) : valeurs approchées choisies pour
+  le dessin, sans effet sur les calculs. Volume molaire 22,4 L/mol à 0 °C, proportionnel à la température absolue ; masse molaire de l'air 29 g/mol.
+- C4 (`reaction-chimique-4e`) : 84 g de bicarbonate de sodium donnent 44 g de dioxyde de carbone (stœchiométrie, réaction supposée
+  totale) ; 7 g de fer pour 4 g de soufre (cours). **Air de la chambre** : loi et durées choisies pour l'illustration, à ne jamais lire comme
+  des durées sûres ; un fourneau allumé, fenêtre fermée, n'est jamais annoncé « air sain ». Fait stable enseigné : la combustion du charbon qui
+  manque d'air produit du monoxyde de carbone, incolore, inodore et mortel. Seuil de 19 % de dioxygène : choix de modèle.
+
+## SVT 4e, ateliers
+
+- L1 (`ressources-naturelles-4e`) : parc éolien de Taïba Ndiaye (46 éoliennes, 158,7 MW), centrale solaire de Bokhol (20 MW, 2016), pétrole de
+  Sangomar (depuis juin 2024), gaz au large de Saint-Louis (depuis début 2025) : recherche web du 24 décembre 2026. Baisse des stocks de
+  thiof par la surpêche : idem. Emplacements de l'or (Sabodala), du fer (Falémé), des phosphates (Matam) et du marbre (Ibel) : connaissances
+  générales, positions arrondies, **à vérifier**. Paramètres de la pêche, du gisement et du village : **choisis** pour l'atelier.
+  Frontières : Natural Earth (domaine public).
+- L2 (`digestion-absorption-4e`) : surface de 200 m² et facteurs 3, 10, 20 : valeurs classiques des manuels, reprises du programme ; des
+  mesures plus récentes donnent environ 30 à 40 m² (connaissance générale, non revérifiée, signalée dans les limites). Durées de transit et
+  nutriments du sang : **ordres de grandeur**, à relire. Vitesses des enzymes : choisies.
+- L3 (`sang-composition-4e`) : normes d'adulte arrondies (hématies 4,6 à 6 millions par mm³, leucocytes 4 000 à 10 000, plaquettes 150 000 à 400 000, hémoglobine 12 à 17 g pour 100 mL), patients fictifs. À relire par un professeur ou un soignant.
+- L4 (`circulation-sang-4e`) : 70 battements par minute et 80 mL par battement (valeurs du programme) ; débits par organe et teneurs du sang choisis, ordres de grandeur d'un adulte, à relire. Le tableau du fascicule n'est pas repris.
+- L5 (atelier `pression-arterielle-4e`) : 12 / 8 cmHg de l'adulte au repos et définitions des cinq troubles d'après le programme ; tensions des autres personnes et situations, loi de rétrécissement selon l'âge et seuil de 70 % = choix pédagogiques à relire ; dossiers inventés.
+- L6 (atelier `puberte-organes-4e`) : contenus du programme (changements, organes, ablation, cycle, exemple 32 jours vérifié avec 32 − 14 = 18) ; tailles moyennes 9–17 ans arrondies (référence OMS 2007, à relire sur la table officielle) ; dimensions de crête et d'utérus, épaisseur de muqueuse = ordres de grandeur à relire.
+- L7 (fécondation, grossesse, naissance) : longueurs et masses mensuelles du fœtus, dates des premières divisions et de la nidation = valeurs moyennes de manuel, à relire par un enseignant ou une sage-femme ; statistiques des exercices inventées et annoncées comme telles.
+- L8 (contraception) : taux d’échec en usage courant lus sur https://www.cdc.gov/contraception/about/ (préservatif 13, pilule 7, implant 0,1, stérilet au cuivre 0,8, diaphragme 17, spermicide 21) ; sans méthode 85 (MMWR rr6304a5) ; stérilisation 0,5 de mémoire, à relire ; vies de l’ovule (48 h) et des spermatozoïdes (72 h) = valeurs du programme ; situations inventées ; ton et contenu à relire par un enseignant ou une sage-femme.
+- L9 (hérédité) : longueurs relatives des chromosomes humains = ordres de grandeur du génome de référence, de mémoire ; goût du PTC présenté comme un caractère à un gène (simplification du fascicule et des manuels) ; famille et tirages inventés ; formulation sur la trisomie 21 à relire.
+- L10 (contamination par les microbes) : atelier `contamination-microbes-4e`. Durées de division et suivi de la plaie choisis pour donner un ordre de grandeur (une division par demi-heure à 37 °C, pic d'environ 110 millions vers 9 h, valeurs inventées), signes des quatre IST de mémoire : à relire par un professeur ou un soignant.
+- L11 (volcanisme) : éruption de Fogo du 23 novembre 2014 au 8 février 2015, Portela et Bangaeira presque entièrement détruits (https://en.wikipedia.org/wiki/2014%E2%80%9315_Fogo_eruption, Smithsonian GVP 384010) ; Mamelles de Dakar, dernière activité il y a environ 700 000 à 800 000 ans (AFES EGS 2024, d'après Crevola et al. 1994) ; classes de silice (glossaire USGS https://volcanoes.usgs.gov/vsc/glossary/silica.html) ; températures (https://volcanoes.sdsu.edu/Controls.html). À relire : montagne Pelée, Pinatubo, Krakatoa, Vésuve, Nyiragongo, Kilauea, mont Cameroun, positions des volcans et limites des plaques (de mémoire) ; séismes par jour, gonflement et durées de la simulation inventés pour l'activité.
+- L12 (roches magmatiques) : expérience du soufre (eau froide : masse non cristallisée ; refroidissement lent : grands cristaux) d'après la fiche https://dyrassa.com/wp-content/uploads/2022/08/fiche-technique-8-conditions-de-cristallisation-exemple-fusion-et-refroidissement-du-soufre.pdf ; vitesse de croissance du plagioclase de 10⁻¹¹ à 10⁻¹⁰ mm/s (Billon et al. 2025, https://orbi.uliege.be/bitstream/2268/329526/1/Billon%20et%20al.%202025_CMP.pdf), soit environ 3 mm pour 1 000 ans ; basalte de Diack, région de Thiès (article SCIRP et ARCSMGE2024). À relire : fusion du soufre à 115 °C (de mémoire), composition du granite (30/55/15 %), durée d'altération de 200 000 ans et longueur des aiguilles choisies pour l'activité.
+- L13 (séismes et structure du globe) : modèle PREM, vitesse P de 8,06 km/s et vitesse S nulle juste sous la limite manteau-noyau, noyau externe de 2 891 à 5 150 km (https://www.soest.hawaii.edu/GG/FACULTY/smithkonter/GG631/problemsets/PS14_PREM.pdf, https://www.wikipedia.org/wiki/PREM) ; échelle MSK de I à XII, remplacée en 1998 par EMS-98 (https://fr.vikidia.org/wiki/%C3%89chelle_Medvedev-Sponheuer-Karnik) ; un degré de magnitude = énergie multipliée par 30 environ (https://www.futura-sciences.com/planete/definitions/terre-magnitude-intensite-4975/) ; séismes rares près de Dakar (https://quakefyi.com/fr/nearby/dakar-sn/). À relire par un professeur : autres vitesses, formules d'intensité et de décalage (ordres de grandeur), vitesses 6 ; 3,5 ; 3 km/s des ondes P, S, L près de la surface, magnitudes des séismes cités (Japon 2011, Chili 1960, Népal 2015, Turquie 2023, Haïti 2010).
+- Leçons SVT 4e L1 à L13 (24 décembre 2026) : pages de cours, exercices, fiches et quiz écrits à partir des objectifs du fascicule ADEM ; toutes les égalités numériques sont recalculées par les tests. Valeurs écrites de mémoire, à relire par un professeur ou un soignant : âges de la puberté, repères de tension (14 / 9 cmHg), 8 contacts de suivi de grossesse et moins de 5 g de sel par jour (Organisation mondiale de la santé), durée d'action des contraceptifs, tailles et températures volcaniques, profondeur des couches du globe.

@@ -198,7 +198,7 @@ Pour $a$ et $b$ non nuls et des entiers relatifs $m$ et $n$ :
     ],
   },
   simulation: null,
-  sansSimulation: 'Les rationnels se placent sur la droite graduée et se comparent avec les barres de fractions de la partie 6 : une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Quelle écriture n’est PAS celle d’un nombre rationnel ?',

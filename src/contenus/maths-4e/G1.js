@@ -135,7 +135,7 @@ Pour construire la tangente au cercle en un point T du cercle, on trace la perpe
     ],
   },
   simulation: null,
-  sansSimulation: 'Les distances se mesurent sur la planche de géométrie de la partie 6 ; une scène 3D n’apporterait rien de plus.',
+  sansSimulation: 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.',
   quiz: [
     {
       question: 'Pour trois points A, B, C, on a toujours :',

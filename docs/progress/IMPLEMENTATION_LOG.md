@@ -294,3 +294,13 @@ Les heures sont celles de Dakar (UTC).
 - Compléments de cours et d'exercices pour les 27 chapitres (`src/contenus/complements/maths-5e-*.js`, `svt-5e-*.js`).
 - Ancien module de cours, TP guidé et activités de 5e redirigés vers les nouvelles pages (`NIVEAUX_COMPLETS`,
   `ACTIVITES_REMPLACEES`).
+
+## 2026-12-24 — 4e complète (mathématiques, physique-chimie et SVT)
+- Un atelier 3D pour chacun des 39 chapitres de 4e (14 de mathématiques, 12 de physique-chimie, 13 de SVT), avec vue 2D, fiche
+  de TP, défis, questions et limites écrites. Modèles documentés dans `docs/lab/modeles/`, valeurs et sources dans
+  `docs/curriculum/validation-log.md` (valeurs à relire par un enseignant).
+- SVT 4e : cours, exercices corrigés, fiches et quiz des 13 leçons (`src/contenus/svt-4e/`) ; compléments de cours et
+  d'exercices pour les 39 chapitres.
+- Ancien module de cours, TP guidés et activités de physique-chimie de 4e redirigés vers les nouvelles pages
+  (`NIVEAUX_COMPLETS`, `ACTIVITES_REMPLACEES`). `REMPLACANTS_CLASSE` choisit l'atelier selon la classe, car une même ancienne
+  simulation servait dans plusieurs classes.
