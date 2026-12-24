@@ -14,7 +14,7 @@ import { Ecoulement, ParoiVaisseau } from '../svt3d/cellules-sang';
 import { boyau } from '../svt3d/corps';
 import { Bebe, Cordon, K_BEBE, Placenta, PocheDesEaux, UterusOuvert } from '../svt3d/grossesse';
 import { Bulle } from '../svt3d/loupe';
-import { AppareilFeminin, Ovule, Support } from '../svt3d/reproducteurs';
+import { AppareilFeminin, Nageurs, Ovule, Support } from '../svt3d/reproducteurs';
 import { courbe } from '../svt3d/sculpture/anatomie/outils';
 import { TROMPE } from '../svt3d/sculpture/anatomie/reproduction-trajets';
 import { useSculpture } from '../svt3d/sculpture/charger';
@@ -77,34 +77,10 @@ function Horloge({ h, ...props }) {
 
 // ——— Voyage
 const versUterus = courbe([...[...TROMPE].reverse().map(([x, y, z]) => [x, y, z + 0.15]), [0.9, 3.75, 0.2]]);
-const montee = courbe([[0, -7, 0.3], [0, -3.4, 0.3], [0, -1, 0.2], [0, 1.6, 0.2], [0.5, 3.2, 0.2], [1.8, 3.95, 0.15], ...TROMPE.slice(1, 5).map(([x, y, z]) => [x, y, z + 0.12])]);
 function placeEmbryon(j) {
   if (j < 4.3) return versUterus.pos(avanceeTrompe(j));
   const u = lisse(4.3, 7, j);
   return [0.9 - 0.45 * u, 3.75 - 0.75 * Math.sin(u * Math.PI) + 0.12 * u, 0.25];
-}
-function Nageurs({ part }) {
-  const ref = useRef();
-  const l = useMemo(() => { const r = alea(7); return Array.from({ length: 60 }, () => [r(), r(), r(), r()]); }, []);
-  const o = useMemo(() => new THREE.Object3D(), []);
-  useAnime((t) => {
-    l.forEach(([a, b, c, d], i) => {
-      // peu de spermatozoïdes arrivent jusqu'à la trompe
-      const fin = a < 0.12 ? 1 : 0.25 + 0.55 * a;
-      const u = ((b + t * (0.045 + 0.02 * c)) % 1) * fin;
-      const p = montee.pos(u);
-      const q = montee.dir(u);
-      const w = u < 0.3 ? 0.65 : 0.16;
-      o.position.set(p[0] + (c - 0.5) * w, p[1] + (d - 0.5) * 0.12 + Math.sin(t * 8 + i) * 0.02, p[2] + 0.1);
-      o.rotation.set(0, 0, Math.atan2(q[1], q[0]) + Math.sin(t * 9 + i) * 0.25);
-      const s = i / 60 < part ? 1 : 0.0001;
-      o.scale.set(0.15 * s, 0.05 * s, 0.05 * s);
-      o.updateMatrix();
-      ref.current.setMatrixAt(i, o.matrix);
-    });
-    ref.current.instanceMatrix.needsUpdate = true;
-  });
-  return <instancedMesh ref={ref} args={[undefined, undefined, 60]} frustumCulled={false}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color="#f4f8ff" emissive="#9fc2ff" emissiveIntensity={0.7} /></instancedMesh>;
 }
 /** Embryon en boule creuse, puis fixé dans la muqueuse (zoom). */
 function Boule({ nide }) {
