@@ -12,6 +12,9 @@ async function attendreChapitre(page) {
   await expect(page.locator('#visualisations figure [data-pret]')).toHaveCount(2);
 }
 
+// Le défilement animé du site déplace la cible pendant le toucher sur une machine lente.
+test.use({ reducedMotion: 'reduce' });
+
 test('de la Bibliothèque au chapitre, par la liste des chapitres', async ({ page }) => {
   await page.goto('/bibliotheque');
   await page.getByRole('link', { name: /Chapitres du programme/ }).first().click();

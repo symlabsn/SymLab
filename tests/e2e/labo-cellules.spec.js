@@ -125,9 +125,11 @@ test('scène 3D : oculaire en grand, maquettes à annoter', async ({ page }, tes
   await expect(page.locator('[data-station="maquette"]')).toBeVisible();
   // La caméra rejoint la maquette : on touche le numéro jusqu'à ce que la palette s'ouvre.
   await expect(async () => {
-    await page.locator('[data-repere="vegetale-noyau"]').click({ force: true, timeout: 4000 });
-    await expect(page.locator('.cm-palette')).toBeVisible({ timeout: 1500 });
-  }).toPass({ timeout: 45_000 });
+    // Un second toucher refermerait la palette : on ne retouche que si elle est restée fermée.
+    const palette = page.locator('.cm-palette');
+    if (!(await palette.isVisible())) await page.locator('[data-repere="vegetale-noyau"]').click({ force: true, timeout: 4000 });
+    await expect(palette).toBeVisible({ timeout: 10_000 });
+  }).toPass({ timeout: 90_000 });
   await page.locator('.cm-palette').getByRole('button', { name: 'Noyau' }).click({ force: true });
   await onglet(page, testInfo, 'Mesures');
   await expect(page.locator('[data-mesure="annotations"] output')).toHaveText('1 / 8');

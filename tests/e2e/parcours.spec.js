@@ -11,6 +11,9 @@ const Q_L = 'Quand la longueur L du fil augmente, la période T…';
 const Q_M = 'Quand la masse m accrochée augmente, la période T…';
 const Q_THETA = 'Quand l’angle de lâcher θ augmente (jusqu’à 30°), la période T…';
 
+// Le défilement animé du site déplace la cible pendant le toucher sur une machine lente.
+test.use({ reducedMotion: 'reduce' });
+
 test('l’accueil du labo présente toutes les investigations publiées (et toutes sont testées ici)', async ({ page }) => {
   await page.goto('/labo');
   await waitForLab(page);
