@@ -436,3 +436,4 @@ recalculées par `tests/unit/contenus-calculs.test.js`. Aucune relecture par un 
 - A1 (`potager-racine-3e`) : aires de parcelles inventées ; aucune donnée extérieure.
 - A2 (`route-solutions-3e`) : portée de la radio, positions et phrases inventées ; conservation des vaccins entre 2 °C et 8 °C (Organisation mondiale de la santé, règle générale citée de mémoire).
 - A3 (`commandes-marche-3e`) : prix, billets et animaux inventés ; aucune donnée extérieure.
+- A4 (`jardin-contraintes-3e`) : besoins en eau (3 m³ et 2 m³ par planche et par semaine), bassin de 24 m³ et recettes choisis pour l'activité, ordre de grandeur à relire par un agronome ou un professeur.

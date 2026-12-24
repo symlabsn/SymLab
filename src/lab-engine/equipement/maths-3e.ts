@@ -35,6 +35,17 @@ const GROUPES: GroupeMateriel[] = [
       ['tableau-droites', 'Tableau des droites', 'Tableau', 'Tableau quadrillé : le prix d’une bouteille en abscisse, celui d’une mangue en ordonnée.', 'Représenter chaque commande par une droite.', 'De 0 à 1 000 F, par pas de 50 F.', ['Fais glisser le point.', 'Un point sur une droite convient à la commande de cette couleur.', 'Le point commun convient aux deux.']],
     ],
   },
+  {
+    dossier: 'demiplans',
+    modele: 'jardin-contraintes',
+    categorie: 'Inéquations à deux inconnues',
+    lignes: [
+      ['planches', 'Planches cultivées', 'Planches', 'Buttes de terre plantées de tomates ou d’oignons.', 'Montrer le couple (x ; y) avec de vraies cultures.', 'Dix planches au plus ; celles de trop apparaissent en rouge.', ['Règle x et y, ou déplace le point du tableau.', 'Essaie la plantation pour comparer avec les contraintes.']],
+      ['bassin-eau', 'Bassin d’irrigation', 'Bassin', 'Bassin rond en ciment, contenance 24 m³.', 'Montrer l’eau qui reste chaque semaine.', 'Le niveau ne tient pas compte de l’évaporation.', ['Lis le niveau après chaque changement.', 'Étiquette rouge : il manque de l’eau.'], ['Un vrai bassin se couvre ou se clôture : risque de noyade.']],
+      ['tableau-zones', 'Tableau des contraintes', 'Tableau', 'Quadrillage : tomates en abscisse, oignons en ordonnée.', 'Colorier les demi-plans et repérer la partie commune.', 'Seuls les points à coordonnées entières représentent une plantation.', ['Fais glisser le point.', 'Colorie le côté du point ou l’autre côté.', 'Décide si la frontière est comprise.']],
+      ['ardoise-regles', 'Ardoise des contraintes', 'Ardoise', 'Ardoise où chaque phrase devient une inéquation.', 'Afficher le calcul pour le couple choisi.', 'Deux contraintes au plus à la fois.', ['Lis l’inéquation, puis le calcul.', 'Vert : vrai ', ' rouge : faux.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

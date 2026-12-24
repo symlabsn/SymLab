@@ -21,6 +21,27 @@ export const echelles = ({ axeX, axeY, l, h }) => ({
 });
 const ecrireN = (n) => `${n < 0 ? '−' : ''}${String(Math.round(Math.abs(n) * 1000) / 1000).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}`;
 
+/** Polygone convexe colorié sur le tableau. */
+function Zone({ pts, couleur, opacite = 0.3, z }) {
+  const geo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap(([x, y]) => [x, y, 0]), 3));
+    g.setIndex(pts.slice(2).flatMap((_, i) => [0, i + 1, i + 2]));
+    return g;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(pts)]);
+  return (
+    <mesh geometry={geo} position={[0, 0, z]}>
+      <meshBasicMaterial color={couleur} transparent opacity={opacite} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
+/** Coupe un segment en tirets. */
+const tirets = ([x0, y0], [x1, y1], pas = 0.16) => {
+  const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / pas));
+  const p = (t) => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+  return Array.from({ length: n }, (_, i) => [p((i + 0.2) / n), p((i + 0.8) / n)]);
+};
 /** Trait épais entre deux points du tableau. */
 export function Cordon({ de, vers, rayon = 0.018, couleur = '#d2422f', z = 0.04 }) {
   const [dx, dy] = [vers[0] - de[0], vers[1] - de[1]];
@@ -34,9 +55,10 @@ export function Cordon({ de, vers, rayon = 0.018, couleur = '#d2422f', z = 0.04 
 }
 /**
  * `points` : [{ x, y, couleur?, label? }] ; `droites` : [{ de: [x, y], vers: [x, y], couleur }] ;
- * `poignee` : { x, y, onGlisse(x, y), onTouche } ; `pieds` : hauteur des poteaux sous le tableau.
+ * une droite `pointille` est tracée en tirets ; `zones` : [{ points: [[x, y], …], couleur, opacite }]
+ * (polygones convexes coloriés) ; `poignee` : { x, y, onGlisse(x, y), onTouche } ; `pieds` : hauteur des poteaux sous le tableau.
  */
-export function TableauGraphique({ axeX, axeY, l = 3, h = 2.4, titreX, titreY, points = [], droites = [], courbes = [], poignee = null, pieds = 0, onTouche, children, monde = null, fond = '#fdfcf6', marge = M, ...props }) {
+export function TableauGraphique({ axeX, axeY, l = 3, h = 2.4, titreX, titreY, points = [], droites = [], courbes = [], zones = [], poignee = null, pieds = 0, onTouche, children, monde = null, fond = '#fdfcf6', marge = M, ...props }) {
   const e = useMemo(() => echelles({ axeX, axeY, l, h }), [axeX, axeY, l, h]);
   const [W, H] = [l + M + marge, h + 2 * M];
   const dx = (M - marge) / 2; // centre du panneau par rapport au centre du quadrillage
@@ -106,9 +128,13 @@ export function TableauGraphique({ axeX, axeY, l = 3, h = 2.4, titreX, titreY, p
             </mesh>
           ))}
       </group>
-      {droites.map((d, i) => (
-        <Cordon key={i} de={[e.X(d.de[0]), e.Y(d.de[1])]} vers={[e.X(d.vers[0]), e.Y(d.vers[1])]} couleur={d.couleur} rayon={d.rayon} />
+      {zones.map((q, i) => (
+        <Zone key={i} pts={q.points.map(([x, y]) => [e.X(x), e.Y(y)])} couleur={q.couleur} opacite={q.opacite} z={0.006 + i * 0.002} />
       ))}
+      {droites.flatMap((d, i) => {
+        const [de, vers] = [[e.X(d.de[0]), e.Y(d.de[1])], [e.X(d.vers[0]), e.Y(d.vers[1])]];
+        return (d.pointille ? tirets(de, vers) : [[de, vers]]).map(([u, v], j) => <Cordon key={`${i}-${j}`} de={u} vers={v} couleur={d.couleur} rayon={d.rayon} />);
+      })}
       {courbes.map((c, i) => c.points.slice(1).map((p, j) => <Cordon key={`${i}-${j}`} de={[e.X(c.points[j][0]), e.Y(c.points[j][1])]} vers={[e.X(p[0]), e.Y(p[1])]} couleur={c.couleur} rayon={c.rayon ?? 0.014} />))}
       {points.map((p, i) => (
         <group key={i} position={[e.X(p.x), e.Y(p.y), 0.05]}>

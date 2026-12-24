@@ -2,7 +2,7 @@
 // Graphique 2D (SVG) : axes gradués, points, droites et poignée. Même vocabulaire que
 // TableauGraphique. `onPoint(x, y)` : toucher le quadrillage.
 const ecrireN = (n) => `${n < 0 ? '−' : ''}${String(Math.round(Math.abs(n) * 1000) / 1000).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ')}`;
-export default function Graphique2D({ axeX, axeY, titreX, titreY, points = [], droites = [], courbes = [], poignee, onPoint, label, pied }) {
+export default function Graphique2D({ axeX, axeY, titreX, titreY, points = [], droites = [], courbes = [], zones = [], poignee, onPoint, label, pied }) {
   const [W, H, g, b] = [16, 12, 2.4, 1.1];
   const X = (x) => g + ((x - axeX.min) / (axeX.max - axeX.min)) * (W - g - 1);
   const Y = (y) => H - b - ((y - axeY.min) / (axeY.max - axeY.min)) * (H - b - 1.2);
@@ -52,8 +52,11 @@ export default function Graphique2D({ axeX, axeY, titreX, titreY, points = [], d
         <text x="0.2" y="0.65" fontSize="0.5" fontWeight="700" fill="#1553c1">
           {titreY}
         </text>
+        {zones.map((q, i) => (
+          <polygon key={i} points={q.points.map((p) => `${X(p[0])},${Y(p[1])}`).join(' ')} fill={q.couleur} fillOpacity={q.opacite ?? 0.3} />
+        ))}
         {droites.map((d, i) => (
-          <line key={i} x1={X(d.de[0])} y1={Y(d.de[1])} x2={X(d.vers[0])} y2={Y(d.vers[1])} stroke={d.couleur} strokeWidth="0.13" />
+          <line key={i} x1={X(d.de[0])} y1={Y(d.de[1])} x2={X(d.vers[0])} y2={Y(d.vers[1])} stroke={d.couleur} strokeWidth="0.13" strokeDasharray={d.pointille ? '0.35 0.25' : undefined} />
         ))}
         {courbes.map((c, i) => (
           <polyline key={i} points={c.points.map((p) => `${X(p[0])},${Y(p[1])}`).join(' ')} fill="none" stroke={c.couleur} strokeWidth="0.12" strokeLinejoin="round" />
