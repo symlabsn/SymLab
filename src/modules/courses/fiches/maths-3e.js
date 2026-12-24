@@ -8,6 +8,7 @@ const FICHES = {
   A4: { statut: 'interactive_draft', contenu: true },
   A5: { statut: 'interactive_draft', contenu: true },
   A6: { statut: 'interactive_draft', contenu: true },
+  G1: { statut: 'interactive_draft', contenu: true },
 };
 
 export default FICHES;

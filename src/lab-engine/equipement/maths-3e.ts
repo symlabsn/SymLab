@@ -68,6 +68,17 @@ const GROUPES: GroupeMateriel[] = [
       ['tableau-volume', 'Tableau du volume', 'Tableau', 'Tableau quadrillé : temps en abscisse, volume en ordonnée.', 'Représenter l’application x ↦ ax + b et les relevés.', 'Dans le mode mystère, la droite est cachée : seuls les relevés sont marqués.', ['Fais glisser le point jaune pour changer l’heure.', 'Fais un relevé pour marquer un point rouge.']],
     ],
   },
+  {
+    dossier: 'thales',
+    modele: 'thales-terrain',
+    categorie: 'Mesures de terrain',
+    lignes: [
+      ['jalon-thales', 'Jalon de 1,50 m', 'Jalon', 'Bâton droit rayé de rouge et de blanc, planté verticalement.', 'Servir de petit objet de hauteur connue, parallèle au tronc ou au mur.', 'Il doit rester bien vertical ; ici, il l’est toujours.', ['Fais-le glisser dans l’ombre de l’objet.', 'Arrête-toi quand les deux ombres finissent au même point.']],
+      ['metre-ruban', 'Mètre ruban', 'Mètre', 'Long ruban jaune gradué, posé sur le sol.', 'Mesurer les distances OM et OA.', 'Précision de 5 cm environ sur un sol plat.', ['Tends-le depuis le point O.', 'Lis la distance au pied du jalon, puis au pied de l’objet.']],
+      ['piquets-visee', 'Piquets de visée', 'Piquets', 'Piquets de bois à fanion plantés sur la rive.', 'Marquer les points B, O, D et E pour viser l’arbre A sur l’autre rive.', 'La visée suppose des angles droits en B et en D.', ['Règle OB et OD.', 'Déplace E jusqu’à ce que la visée passe par O et A.'], ['Reste à plus de deux mètres du bord de l’eau.']],
+      ['etal-pliant', 'Étal pliant à crans', 'Étal', 'Plateau de bois posé sur deux pieds qui se croisent en O.', 'Vérifier la réciproque : deux rapports égaux donnent un plateau parallèle au sol.', 'Les longueurs sont en centimètres ; le bois ne plie pas.', ['Choisis un cran pour OC.', 'Observe si la mangue reste au milieu du plateau.'], ['Attention aux doigts quand on déplie un étal réel.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

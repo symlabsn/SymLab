@@ -137,6 +137,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `jardin-contraintes-3e` | 3e | Maths A4, inéquations à deux inconnues | jardin-contraintes 1.0.0 | brouillon |
 | `pesee-mangues-3e` | 3e | maths-3e:A5 | mangues-calibre 1.0.0 | brouillon |
 | `chateau-eau-3e` | 3e | maths-3e:A6 | chateau-eau 1.0.0 | brouillon |
+| `thales-terrain-3e` | 3e | maths-3e:G1 | thales-terrain 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

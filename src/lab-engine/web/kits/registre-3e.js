@@ -6,4 +6,5 @@ export const CHARGEURS_3E = {
   'jardin-contraintes': () => import('./demiplans'),
   'mangues-calibre': () => import('./calibre'),
   'chateau-eau': () => import('./chateau'),
+  'thales-terrain': () => import('./thales'),
 };
