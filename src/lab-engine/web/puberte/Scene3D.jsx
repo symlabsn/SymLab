@@ -15,7 +15,7 @@ import { Herbes, Neem } from '../svt3d/flore';
 import { Habitant } from '../svt3d/habitants';
 import { Bulle } from '../svt3d/loupe';
 import { Cailloux } from '../svt3d/objets';
-import { AppareilFeminin, AppareilMasculin, Ovule, ZONES_FEMININ, ZONES_MASCULIN } from '../svt3d/reproducteurs';
+import { AppareilFeminin, AppareilMasculin, Ovule, Support, ZONES_FEMININ, ZONES_MASCULIN, Zones } from '../svt3d/reproducteurs';
 import { Poule, Souris } from '../svt3d/savane';
 import { DEFERENT, EPIDIDYME } from '../svt3d/sculpture/anatomie/reproduction-trajets';
 import { courbe } from '../svt3d/sculpture/anatomie/outils';
@@ -104,23 +104,6 @@ function OvuleVoyage() {
   return <group ref={ref}><Ovule t={0} r={0.24} position={[0, 0, 0.12]} /></group>;
 }
 const voieF = courbe([[5.3, 0.95, 0.4], [5.9, 1.5, 0.5], [5.95, 2.2, 0.2], [6.5, 2.8, 0.15], [6.3, 3.75, 0.1], [5.2, 4.5, 0.1], [3.9, 4.65, 0.1], [2.7, 4.35, 0.1], [1.7, 3.95, 0.1], [0.5, 3.5, 0.1]]);
-export function Support({ l = 4.6, h = 5.1 }) {
-  return (
-    <>
-      <mesh position={[0, h / 2 + 0.12, -0.75]} castShadow receiveShadow><boxGeometry args={[l, h, 0.08]} /><meshStandardMaterial color="#1b2f55" roughness={0.75} /></mesh>
-      <mesh position={[0, 0.07, -0.35]} castShadow receiveShadow><boxGeometry args={[l + 0.2, 0.14, 1.5]} /><meshStandardMaterial {...repeter(bois('clair'), 3, 0.8)} roughness={0.7} /></mesh>
-      {[-1, 1].map((s) => <mesh key={s} position={[s * l * 0.46, h / 2, -0.7]} material={inox()} castShadow><cylinderGeometry args={[0.05, 0.05, h, 14]} /></mesh>)}
-    </>
-  );
-}
-/** Zones invisibles à toucher, regroupées par organe. */
-export function Zones({ zones, noms, choisi, trouves = [], onSelect, etiquettes }) {
-  return Object.entries(zones).map(([id, l]) => (
-    <Interactif key={id} nom={noms[id]} onSelect={() => onSelect(id)} actif={choisi === id} halo={false} hauteurNom={etiquettes?.[id]?.[1] ?? l[0][1]} position={etiquettes?.[id]?.[0] ?? l[0][0]}>
-      {l.map(([c, r], i) => { const o = etiquettes?.[id]?.[0] ?? l[0][0]; return <mesh key={i} position={[c[0] - o[0], c[1] - o[1], c[2] - o[2]]}><sphereGeometry args={[r, 14, 10]} /><meshBasicMaterial color={trouves.includes(id) ? '#7ee0a4' : '#ffd166'} transparent opacity={choisi === id ? 0.26 : 0.001} depthWrite={false} /></mesh>; })}
-    </Interactif>
-  ));
-}
 const NOMS_ORG = Object.fromEntries(ORGANES.map((o) => [o.id, o.nom]));
 function Organes({ m, actions }) {
   const f = m.appareil === 'feminin';

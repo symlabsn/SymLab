@@ -1,6 +1,7 @@
 'use client';
 // Vue 2D : courbes de taille, organes et rôles, ablation, cycle sexuel.
 import { useStore } from 'zustand';
+import { useTic } from '../paillasse/horloge';
 import { fr } from '@/lab-engine/core/atelier';
 import { BETES, CHANGEMENTS, ORGANES, QUI, caractere, jourDuCycle, jourFin, muqueuse, taille, temperature } from '@/lab-engine/models/puberte/modele';
 
@@ -81,6 +82,7 @@ function Cycle({ m, r }) {
 }
 export default function Vue2D({ store, actions }) {
   const m = useStore(store, (s) => s.montage);
+  useTic(m.marche, (dt) => actions.passer(dt));
   const r = useStore(store, (s) => s.resultat);
   const V = { croissance: Croissance, organes: Organes, ablation: Ablation, cycle: Cycle }[m.poste];
   return (

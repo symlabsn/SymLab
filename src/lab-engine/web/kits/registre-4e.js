@@ -32,4 +32,5 @@ export const CHARGEURS_4E = {
   'circulation-sang': () => import('./circulation'),
   'pression-arterielle': () => import('./tension'),
   'puberte': () => import('./puberte'),
+  'grossesse': () => import('./grossesse'),
 };

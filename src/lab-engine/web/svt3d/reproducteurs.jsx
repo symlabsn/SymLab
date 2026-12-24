@@ -4,11 +4,13 @@
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useAnime } from '../figures/Objets3D';
-import { useToile } from '../paillasse/verres';
+import { inox, useToile } from '../paillasse/verres';
+import { Interactif } from './Ambiance';
 import { alea, lisse } from './bruit';
 import { courbe } from './sculpture/anatomie/outils';
 import { TROMPE } from './sculpture/anatomie/reproduction-trajets';
 import { useSculpture } from './sculpture/charger';
+import { bois, repeter } from './textures';
 
 /** Zones à toucher (cm) : [centre, rayon]. */
 export const ZONES_FEMININ = { ovaire: [[[4.75, 0.95, 0.1], 1.25], [[-4.75, 0.95, 0.1], 1.25]], trompe: [[[3.9, 4.6, 0], 1.0], [[-3.9, 4.6, 0], 1.0], [[6.3, 3.3, 0], 0.9], [[-6.3, 3.3, 0], 0.9], [[2.7, 4.35, 0], 0.7], [[-2.7, 4.35, 0], 0.7]], uterus: [[[0, 3, 0.1], 1.75], [[0, 0.9, 0.1], 1.1], [[0, -1.3, 0.1], 1.1]], vagin: [[[0, -4, 0.1], 1.3], [[0, -6.2, 0.1], 1.3]] };
@@ -99,3 +101,21 @@ function TrancheTesticule() {
 }
 export const AppareilFeminin = ({ grand = 9, jaune = 0, mm = 0, regles = 0, children }) => <group><Sculpture nom="appareil-feminin" /><Follicules grand={grand} jaune={jaune} />{mm > 0 && <Muqueuse mm={mm} />}{regles > 0 && <Regles force={regles} />}{children}</group>;
 export const AppareilMasculin = ({ children }) => <group><Sculpture nom="appareil-masculin" /><TrancheTesticule />{children}</group>;
+/** Panneau bleu sur socle de bois qui porte un modèle. */
+export function Support({ l = 4.6, h = 5.1 }) {
+  return (
+    <>
+      <mesh position={[0, h / 2 + 0.12, -0.75]} castShadow receiveShadow><boxGeometry args={[l, h, 0.08]} /><meshStandardMaterial color="#1b2f55" roughness={0.75} /></mesh>
+      <mesh position={[0, 0.07, -0.35]} castShadow receiveShadow><boxGeometry args={[l + 0.2, 0.14, 1.5]} /><meshStandardMaterial {...repeter(bois('clair'), 3, 0.8)} roughness={0.7} /></mesh>
+      {[-1, 1].map((s) => <mesh key={s} position={[s * l * 0.46, h / 2, -0.7]} material={inox()} castShadow><cylinderGeometry args={[0.05, 0.05, h, 14]} /></mesh>)}
+    </>
+  );
+}
+/** Zones invisibles à toucher, regroupées par organe. */
+export function Zones({ zones, noms, choisi, trouves = [], onSelect, etiquettes }) {
+  return Object.entries(zones).map(([id, l]) => (
+    <Interactif key={id} nom={noms[id]} onSelect={() => onSelect(id)} actif={choisi === id} halo={false} hauteurNom={etiquettes?.[id]?.[1] ?? l[0][1]} position={etiquettes?.[id]?.[0] ?? l[0][0]}>
+      {l.map(([c, r], i) => { const o = etiquettes?.[id]?.[0] ?? l[0][0]; return <mesh key={i} position={[c[0] - o[0], c[1] - o[1], c[2] - o[2]]}><sphereGeometry args={[r, 14, 10]} /><meshBasicMaterial color={trouves.includes(id) ? '#7ee0a4' : '#ffd166'} transparent opacity={choisi === id ? 0.26 : 0.001} depthWrite={false} /></mesh>; })}
+    </Interactif>
+  ));
+}
