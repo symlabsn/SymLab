@@ -25,5 +25,6 @@ import { separation4e } from './separation-4e';
 import { matiere4e } from './matiere-4e';
 import { mole4e } from './mole-4e';
 import { reactionChimique4e } from './reaction-4e';
+import { ressources4e } from './ressources-4e';
 
-export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e, rotation4e, espace4e, etats4e, metrologie4e, massevol4e, poids4e, electricite4e, lumiere4e, ombres4e, reflexion4e, separation4e, matiere4e, mole4e, reactionChimique4e];
+export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e, rotation4e, espace4e, etats4e, metrologie4e, massevol4e, poids4e, electricite4e, lumiere4e, ombres4e, reflexion4e, separation4e, matiere4e, mole4e, reactionChimique4e, ressources4e];
