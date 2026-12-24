@@ -95,6 +95,22 @@ const GROUPES: GroupeMateriel[] = [
       ['compteur-energie', 'Compteur électrique', 'Compteur', 'Compteur mural qui affiche l’heure, la puissance et l’énergie.', 'Il additionne l’énergie consommée depuis minuit, en kWh.', '1 kWh vaut 3 600 000 J.', ['Lance la journée.', 'Repère les moments où le compteur avance vite.'], ['N’ouvre jamais un compteur.']],
     ],
   },
+  {
+    dossier: 'solutions',
+    modele: 'solutions',
+    categorie: 'Solutions',
+    lignes: [
+      ['balance-solutions', 'Balance électronique', 'Balance', 'Balance au dixième de gramme avec un plateau et un écran.', 'Peser le soluté ; la touche « Tare » remet l’écran à zéro avec la coupelle posée.', 'Précision de 0,1 g.', ['Pose la coupelle vide et appuie sur « Tare ».', 'Ajoute le solide peu à peu, puis lis la masse.']],
+      ['flacons-solutes', 'Flacons de solutés', 'Solutés', 'Sulfate de cuivre bleu, sel et sucre blancs, et une solution mère de sulfate de cuivre.', 'Fournir le corps à dissoudre : le soluté.', 'Le sulfate de cuivre contient de l’eau : sa formule est CuSO₄·5H₂O.', ['Lis l’étiquette : nom, formule, danger.', 'Referme le flacon après usage.'], ['Le sulfate de cuivre est nocif et irritant.']],
+      ['spatule-coupelle', 'Spatule et coupelle', 'Spatule', 'Une spatule en acier et un verre de montre.', 'Prendre le solide sans le toucher et le porter sur la balance.', 'Une spatule ne donne pas une masse exacte : c’est la balance qui mesure.', ['Prends peu de solide à la fois.', 'Essuie la spatule avant de changer de produit.']],
+      ['entonnoir-solutions', 'Entonnoir', 'Entonnoir', 'Un entonnoir en verre posé sur le col de la fiole.', 'Conduire le solide dans la fiole sans en perdre.', 'Il faut le rincer avec un peu d’eau : des grains restent collés.', ['Pose-le sur le col et verse doucement.', 'Rince-le avec la pissette, puis retire-le.']],
+      ['fiole-jaugee', 'Fiole jaugée', 'Fiole', 'Fiole à fond plat et à long col, avec un seul trait. 50, 100 ou 250 mL.', 'Obtenir un volume précis de solution.', 'Un seul volume possible par fiole, à 20 °C.', ['Remplis aux trois quarts et agite pour dissoudre.', 'Complète goutte à goutte : le bas du ménisque touche le trait.', 'Bouche et retourne pour mélanger.']],
+      ['pissette-eau', 'Pissette d’eau distillée', 'Pissette', 'Un flacon souple avec un tube fin.', 'Ajouter de l’eau distillée en jet ou goutte à goutte.', 'On ne peut pas retirer l’eau ajoutée en trop.', ['Presse doucement près du trait.']],
+      ['pipette-jaugee', 'Pipette jaugée et poire', 'Pipette', 'Un tube de verre renflé avec un trait, et une poire en caoutchouc pour aspirer.', 'Prélever un volume précis de solution : 5, 10 ou 20 mL.', 'Un seul volume par pipette.', ['Aspire avec la poire jusqu’au trait.', 'Vide la pipette contre la paroi de la fiole.'], ['N’aspire jamais à la bouche.']],
+      ['echelle-teintes', 'Échelle de teintes', 'Teintes', 'Des tubes de solution de sulfate de cuivre, de 0,5 à 0,02 mol/L.', 'Estimer une concentration en comparant deux couleurs.', 'Elle ne marche qu’avec une solution colorée, et l’estimation reste approchée.', ['Place la solution à côté des tubes, sur un fond blanc.']],
+      ['becher-agitateur', 'Bécher et agitateur magnétique', 'Agitateur', 'Un bécher posé sur un agitateur ; un barreau aimanté tourne au fond.', 'Brasser l’eau pour dissoudre plus vite.', 'Agiter accélère la dissolution, mais ne change pas la solubilité.', ['Pose le barreau au fond et règle la vitesse.', 'Attends que le liquide soit immobile avant d’observer le dépôt.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

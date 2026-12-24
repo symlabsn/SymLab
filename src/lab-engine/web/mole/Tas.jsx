@@ -19,7 +19,7 @@ export function formeTas(v, R = COUPE.r) {
   const pic = R * PENTE * 0.75;
   return { r: R, plat: (v - (Math.PI * R * R * pic) / 3) / (Math.PI * R * R), pic };
 }
-const hauteurEn = (f, d) => f.plat + f.pic * Math.max(0, 1 - d / f.r) ** 1.05;
+export const hauteurEn = (f, d) => f.plat + f.pic * Math.max(0, 1 - d / f.r) ** 1.05;
 const ECLATS = {
   grains: { n: 900, t: 0.013, rough: 0.35 },
   metal: { n: 800, t: 0.024, rough: 0.32 },

@@ -16,14 +16,14 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
-| 3e | 13 : 13 brouillons interactifs | 11 : 4 à venir, 7 brouillons interactifs | 15 : 15 à venir |
+| 3e | 13 : 13 brouillons interactifs | 11 : 3 à venir, 8 brouillons interactifs | 15 : 15 à venir |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
 | 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | 1re S2 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 221 à venir, 117 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 220 à venir, 118 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -209,7 +209,7 @@ Source : Manuel de physique et de chimie, classe de 3e. Confiance : officiel.
 | P5 | Électrisation par frottement, le courant électrique | Brouillon interactif | oui | non | - | - |
 | P6 | Résistance électrique | Brouillon interactif | oui | oui | 1 | - |
 | P7 | Énergie et rendement (transformations d’énergie) | Brouillon interactif | oui | non | - | - |
-| C1 | Solutions aqueuses | À venir | non | non | - | - |
+| C1 | Solutions aqueuses | Brouillon interactif | oui | non | - | - |
 | C2 | Acides et bases | À venir | non | non | - | - |
 | C3 | Propriétés chimiques des métaux usuels | À venir | non | non | - | - |
 | C4 | Les hydrocarbures | À venir | non | non | - | - |

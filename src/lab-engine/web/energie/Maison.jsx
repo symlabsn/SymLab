@@ -93,14 +93,16 @@ const matMur = (c) => une(`m-mur${c}`, () => new THREE.MeshStandardMaterial({ ..
 /** Murs, sol, fenêtre dont le ciel change avec l'heure, porte. */
 function Piece({ film }) {
   const ciel = useRef();
+  const jardin = useRef();
   const soleil = useRef();
   const ambiance = useRef();
-  const [nuit, jour, soir] = useMemo(() => ['#16213f', '#a9d3f2', '#f0a25a'].map((c) => new THREE.Color(c)), []);
+  const [nuit, jour, soir, vert, sombre] = useMemo(() => ['#16213f', '#a9d3f2', '#f0a25a', '#6f8f4e', '#10201c'].map((c) => new THREE.Color(c)), []);
   useFrame(() => {
     const t = film.current.t;
     const k = clarte(t);
     const s = Math.max(0, 1 - Math.abs(t - 18.8) / 0.9, 1 - Math.abs(t - 6.7) / 0.9);
     ciel.current?.color.copy(nuit).lerp(jour, k).lerp(soir, s * 0.75);
+    jardin.current?.color.copy(sombre).lerp(vert, k);
     if (soleil.current) soleil.current.intensity = 0.25 + 2.1 * k;
     if (ambiance.current) ambiance.current.intensity = 0.3 + 0.55 * k;
   });
@@ -138,7 +140,7 @@ function Piece({ film }) {
       </mesh>
       <mesh position={[-0.45, 1.32, -P / 2 - 0.42]}>
         <planeGeometry args={[2.4, 0.5]} />
-        <meshStandardMaterial color="#5f7f45" roughness={1} />
+        <meshBasicMaterial ref={jardin} toneMapped={false} />
       </mesh>
       {/* Cadre et grille de la fenêtre */}
       {[[-0.45, 1.13, 1.32, 0.07], [-0.45, 2.22, 1.32, 0.07]].map(([x, y, l, h]) => (
