@@ -17,5 +17,6 @@ import { moteurDispersion } from '@/lab-engine/models/dispersion/moteur';
 import { moteurForces } from '@/lab-engine/models/forces/moteur';
 import { moteurTravail } from '@/lab-engine/models/travail/moteur';
 import { moteurElectrisation } from '@/lab-engine/models/electrisation/moteur';
+import { moteurEnergie } from '@/lab-engine/models/energie/moteur';
 
-export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo, moteurBougies, moteurDrone, moteurFouille, moteurPagne, moteurLentilles, moteurDispersion, moteurForces, moteurTravail, moteurElectrisation];
+export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo, moteurBougies, moteurDrone, moteurFouille, moteurPagne, moteurLentilles, moteurDispersion, moteurForces, moteurTravail, moteurElectrisation, moteurEnergie];

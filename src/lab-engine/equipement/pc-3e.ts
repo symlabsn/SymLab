@@ -79,6 +79,22 @@ const GROUPES: GroupeMateriel[] = [
       ['loupe-charges', 'Vue des charges', 'Charges', 'Vue agrandie : charges positives en rouge, négatives en bleu, ions nommés.', 'Montrer ce qui se déplace.', 'Dessin symbolique : le nombre et la taille des charges ne sont pas à l’échelle.', ['Affiche ou masque la vue avec le bouton « Vue des charges »']],
     ],
   },
+  {
+    dossier: 'energie',
+    modele: 'energie-rendement',
+    categorie: 'Énergie et rendement',
+    lignes: [
+      ['objet-chute', 'Objet à lâcher', 'Objet', 'Mangue de 0,4 kg, noix de coco de 1,5 kg ou seau de sable de 10 kg.', 'Il perd de la hauteur et gagne de la vitesse.', 'Dessiné plus gros que dans la réalité. Les frottements de l’air sont négligés.', ['Choisis l’objet dans les réglages.', 'Lâche-le, ou arrête-le en chemin avec le curseur « Hauteur actuelle ».'], ['Ne te place jamais sous un objet suspendu.']],
+      ['mat-gradue', 'Mât gradué', 'Mât', 'Mât de 10 m, une bande de couleur par mètre, avec une pince coulissante.', 'Il donne la hauteur de départ et la hauteur actuelle.', 'Hauteur mesurée depuis le sol, de 1 à 10 m.', ['Règle la hauteur de départ.', 'Lis les nombres peints sur les bandes.']],
+      ['colonnes-energie', 'Colonnes d’énergie', 'Colonnes', 'Trois tubes transparents : énergie potentielle, énergie cinétique, énergie passée dans le choc.', 'Leur niveau montre où se trouve l’énergie à chaque instant.', 'Un tube plein représente toute l’énergie de départ.', ['Compare les niveaux pendant la chute.', 'Vérifie que leur somme ne change pas.']],
+      ['sources-energie', 'Source de 12 V', 'Source', 'Batterie au plomb, panneau solaire ou dynamo à manivelle.', 'Elle transforme une autre forme d’énergie en énergie électrique.', 'Rendements moyens : 90 %, 20 % et 60 %.', ['Choisis la source.', 'Ferme l’interrupteur pour fournir de l’énergie.'], ['Une batterie contient de l’acide : garde-la droite.']],
+      ['recepteurs-energie', 'Récepteur de 12 V', 'Récepteur', 'Lampe à incandescence, lampe à DEL, moteur ou résistance chauffante.', 'Il transforme l’énergie électrique en lumière, en mouvement ou en chaleur.', 'Rendements moyens : 5 %, 40 %, 70 % et 85 %.', ['Choisis le récepteur.', 'Compare l’énergie reçue et l’énergie utile.'], ['Une lampe et une résistance chaudes brûlent.']],
+      ['joulemetre', 'Joulemètre', 'Joulemètre', 'Appareil placé dans le circuit, avec un écran à trois lignes.', 'Il mesure la puissance et l’énergie reçues par le récepteur.', 'Énergie en joules ; 1 Wh vaut 3 600 J.', ['Règle la durée.', 'Ferme le circuit et suis l’énergie qui augmente.']],
+      ['flux-energie', 'Rubans d’énergie', 'Rubans', 'Rubans de couleur posés sur la table, devant les appareils.', 'Leur largeur est proportionnelle à l’énergie, pour 100 J pris à la source.', 'Un ruban très fin garde une largeur minimale pour rester visible.', ['Suis le ruban utile jusqu’à la flèche.', 'Repère les rubans rouges : ce sont les pertes.']],
+      ['appareils-maison', 'Appareils de la maison', 'Appareils', 'Quatre lampes, deux ventilateurs, un réfrigérateur, une télévision, un fer à repasser.', 'Ils consomment de l’énergie pendant leurs heures de marche.', 'Puissances moyennes ; elles sont écrites sur chaque appareil réel.', ['Règle les heures de marche.', 'Fais défiler la journée.'], ['230 V : ne touche jamais un fil dénudé.']],
+      ['compteur-energie', 'Compteur électrique', 'Compteur', 'Compteur mural qui affiche l’heure, la puissance et l’énergie.', 'Il additionne l’énergie consommée depuis minuit, en kWh.', '1 kWh vaut 3 600 000 J.', ['Lance la journée.', 'Repère les moments où le compteur avance vite.'], ['N’ouvre jamais un compteur.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

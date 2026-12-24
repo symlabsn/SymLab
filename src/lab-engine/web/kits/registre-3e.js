@@ -18,4 +18,5 @@ export const CHARGEURS_3E = {
   'forces-equilibre': () => import('./forces'),
   'travail-puissance': () => import('./travail'),
   'electrisation-courant': () => import('./electrisation'),
+  'energie-rendement': () => import('./energie'),
 };
