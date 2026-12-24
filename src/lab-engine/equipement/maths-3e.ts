@@ -101,6 +101,17 @@ const GROUPES: GroupeMateriel[] = [
       ['phare-cote', 'Phare', 'Phare', 'Tour de maçonnerie à bandes rouges et blanches, avec une galerie et une lanterne.', 'Servir d’objet inaccessible à mesurer, puis de poste d’observation.', 'Sa hauteur est choisie pour l’exercice.', ['Mesure sa hauteur depuis la plage.', 'Depuis la galerie, vise la pirogue.']],
     ],
   },
+  {
+    dossier: 'bougies',
+    modele: 'cone-pyramide',
+    categorie: 'Solides',
+    lignes: [
+      ['moule-pointu', 'Moule pointu', 'Moule pointu', 'Moule transparent en forme de cône ou de pyramide, tenu la pointe en bas.', 'Donner sa forme à la bougie et mesurer un volume de cire.', 'Son épaisseur est négligée.', ['Choisis une forme et des dimensions.', 'Verse son contenu dans le moule droit.'], ['La cire fondue brûle : un adulte la manipule.']],
+      ['moule-droit', 'Moule droit', 'Moule droit', 'Cylindre ou prisme droit de même base et de même hauteur que le moule pointu.', 'Comparer les volumes.', 'Gradué seulement au tiers et aux deux tiers.', ['Compte les moules pointus versés.']],
+      ['feuille-emballage', 'Feuille d’emballage', 'Emballage', 'Feuille cartonnée dorée, ajustée à la bougie.', 'Montrer le patron du solide.', 'Sans languettes de collage.', ['Déplie-la, puis calcule l’aire latérale.']],
+      ['fil-chaud', 'Fil chaud', 'Fil chaud', 'Fil métallique chauffé, tendu entre deux poignées de bois.', 'Couper la cire parallèlement à la base.', 'La coupe est supposée parfaitement plane.', ['Règle sa hauteur, puis coupe.', 'Compare la pointe et le tronc.'], ['Un vrai fil chaud brûle : ne le touche jamais.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

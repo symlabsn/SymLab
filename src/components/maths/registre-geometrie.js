@@ -6,6 +6,7 @@ export const WIDGETS_GEOMETRIE = {
   solides: () => import('./Solides'),
   'sphere-reperage': () => import('./SphereReperage'),
   'prisme-cylindre': () => import('./PrismeCylindre'),
+  'cone-pyramide': () => import('./ConePyramide'),
 };
 
 export const DEMOS_GEOMETRIE = {
@@ -28,5 +29,10 @@ export const DEMOS_GEOMETRIE = {
     titre: 'Prisme droit et cylindre',
     description: 'Un prisme droit à base triangulaire ou un cylindre en perspective, son patron, et les calculs de l’aire latérale et du volume avec les valeurs choisies.',
     props: { solide: 'cylindre', dimensions: { r: 2, h: 5 } },
+  },
+  'cone-pyramide': {
+    titre: 'Cône et pyramide',
+    description: 'Un cône ou une pyramide régulière en perspective, son patron et sa section par un plan parallèle à la base, avec les aires et les volumes.',
+    props: { vue: 'section', solide: 'carree', base: 6, h: 8 },
   },
 };

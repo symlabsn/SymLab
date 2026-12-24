@@ -38,9 +38,10 @@ export const WIDGET_IDS = [
   'balance',
   'intervalles',
   'statistique',
-  // 3e : droites et demi-plans, série en classes.
+  // 3e : droites et demi-plans, série en classes, cône et pyramide.
   'droites-plan',
   'histogramme',
+  'cone-pyramide',
   // Activités et matériel de SVT (démonstrations dans src/components/svt/registre-svt.js).
   ...WIDGET_IDS_SVT,
   // Matériel de physique-chimie (démonstrations dans src/components/pc/registre-pc.js).

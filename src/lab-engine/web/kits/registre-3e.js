@@ -9,4 +9,5 @@ export const CHARGEURS_3E = {
   'thales-terrain': () => import('./thales'),
   'angle-inscrit': () => import('./inscrits'),
   'trigonometrie-terrain': () => import('./trigo'),
+  'cone-pyramide': () => import('./bougies'),
 };

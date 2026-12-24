@@ -264,6 +264,7 @@ Calculs : `src/lib/maths/sphere.js` (`projeterOrthographique`, `ecrireLatLon`,
   ou « 3^2 ») : priorité après les parenthèses, avant × et :. Une base négative doit être
   entre parenthèses ((−2)², et non −2²).
 - `prisme-cylindre` : `{ solide = 'prisme' | 'cylindre', dimensions, patron = true }`.
+- `cone-pyramide` (3e) : `{ vue = 'solide' | 'patron' | 'section', solide = 'cone' | 'carree' | 'hexa', base, h, k, choixSolide = true }`. Longueurs en cm ; calculs partagés avec l'atelier `bougies-3e`.
   Prisme droit à base triangle rectangle (a, b, h) ou cylindre (r, h) en perspective
   cavalière, patron, aire de la base, aire latérale et volume avec les valeurs (π ≈ 3,14).
   Calculs : `src/lib/maths/solides.js` (`prismeTriangle`, `cylindre`). Le cylindre n'est
