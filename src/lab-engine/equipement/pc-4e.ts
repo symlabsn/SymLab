@@ -37,6 +37,21 @@ const GROUPES: GroupeMateriel[] = [
       ['carnet-mesures', 'Carnet de mesures', 'Carnet', 'Tableau de toutes les durées relevées.', 'Garder les résultats, même douteux.', 'Huit mesures au plus par série.', ['Cherche la valeur éloignée des autres ', 'Barre-la dans les réglages']],
     ],
   },
+  {
+    dossier: 'massevol',
+    modele: 'masse-volumique',
+    categorie: 'Masse volumique et densité',
+    lignes: [
+      ['objets-solides', 'Huit objets à identifier', 'Objets', 'Cylindre, écrou, barreau, olive de pêche, bille, bouchon, bracelet et couronne.', 'Fournir des matières différentes à reconnaître.', 'Tous les objets sont pleins, sans bulle d’air.', ['Touche un objet pour le prendre ', 'Pèse-le avant de le mouiller']],
+      ['balance-tare', 'Balance de précision à touche tare', 'Balance', 'Balance électronique au dixième de gramme.', 'Mesurer une masse, avec ou sans le récipient.', 'La tare doit être faite avec le récipient vide.', ['Pose l’objet au centre du plateau ', 'Appuie sur Tare avant de verser un liquide']],
+      ['eprouvette-deplacement', 'Éprouvette pour déplacement d’eau', 'Éprouvette', 'Éprouvette de 100 mL remplie de 50 mL d’eau.', 'Mesurer le volume d’un solide de forme quelconque.', 'L’objet doit entrer dans l’éprouvette et être entièrement sous l’eau.', ['Lis le niveau avant, puis après ', 'Fais la différence : 1 mL vaut 1 cm³'], ['Descendre l’objet avec un fil']],
+      ['aiguille-fine', 'Aiguille fine', 'Aiguille', 'Tige d’acier très fine.', 'Maintenir sous l’eau un objet qui flotte.', 'Son propre volume est négligé.', ['Plonge l’objet ', 'Enfonce-le juste sous la surface'], ['Piquante : la tenir par le haut']],
+      ['table-rho', 'Table des masses volumiques', 'Table ρ', 'Tableau de valeurs usuelles, en g/cm³.', 'Identifier une matière pure.', 'Valeurs arrondies ; un mélange de métaux n’y figure pas toujours.', ['Compare ta valeur à toute la colonne ', 'Garde la plus proche si l’écart est petit']],
+      ['liquides-a-peser', 'Flacons de liquides', 'Liquides', 'Huile d’arachide, alcool, eau, eau de mer et liquide X.', 'Mesurer la masse volumique d’un liquide.', 'Volume versé : toujours 50 mL.', ['Choisis un flacon ', 'Bécher vide, tare, puis verse'], ['L’alcool est inflammable']],
+      ['colonne-liquides', 'Colonne à liquides', 'Colonne', 'Grand cylindre de verre où l’on verse quatre liquides colorés.', 'Montrer l’ordre des liquides selon leur densité.', 'Sirop et eau finiraient par se mélanger si l’on attendait longtemps.', ['Verse doucement, dans un ordre qui sépare l’eau et l’alcool ', 'Observe la place de chaque liquide']],
+      ['objets-a-lacher', 'Cinq objets à lâcher', 'Objets à lâcher', 'Vis, grain de raisin, bille de polyéthylène, morceau de bougie, rondelle de liège.', 'Vérifier une prévision de flottaison.', 'Masses volumiques approchées pour le raisin et la bougie.', ['Prévois d’abord la place de l’objet ', 'Lâche-le et compare']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);
