@@ -393,3 +393,7 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   solutions diluées (environ 0,6 °C au départ, 3 °C quand il reste 20 mL), non mesurée. Durées de décantation, de filtration, de chauffe
   et de séparation de l'huile : **choisies**. Le rapport 2 : 1 des volumes de gaz est celui du programme ; la petite perte de dioxygène
   dissous n'est pas modélisée.
+- C2 (`structure-matiere-4e`) : tailles du zoom (verre 12 cm, grain de sable 0,5 mm, cheveu 0,07 mm, algue 10 µm, bactérie 2 µm, virus
+  0,1 µm, protéine 6 nm, molécule d'eau 0,3 nm, atome 0,1 nm) : **ordres de grandeur usuels**, non revérifiés. Longueurs de liaison et
+  angles des quatorze molécules : valeurs usuelles arrondies ; conformations du butane et de l'éthanol simplifiées. Environ 33
+  molécules d'eau par nm³ : calculé (1 000 g/L, 18 g/mol, 6,02 × 10²³ par mole).

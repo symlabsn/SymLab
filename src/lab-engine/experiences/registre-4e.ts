@@ -22,5 +22,6 @@ import { lumiere4e } from './lumiere-4e';
 import { ombres4e } from './ombres-4e';
 import { reflexion4e } from './reflexion-4e';
 import { separation4e } from './separation-4e';
+import { matiere4e } from './matiere-4e';
 
-export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e, rotation4e, espace4e, etats4e, metrologie4e, massevol4e, poids4e, electricite4e, lumiere4e, ombres4e, reflexion4e, separation4e];
+export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e, rotation4e, espace4e, etats4e, metrologie4e, massevol4e, poids4e, electricite4e, lumiere4e, ombres4e, reflexion4e, separation4e, matiere4e];

@@ -23,4 +23,5 @@ export const CHARGEURS_4E = {
   'propagation-ombres': () => import('./ombres'),
   'reflexion-refraction': () => import('./reflexion'),
   'separation-melanges': () => import('./separation'),
+  'structure-matiere': () => import('./matiere'),
 };
