@@ -66,6 +66,24 @@ const GROUPES: GroupeMateriel[] = [
       ['carte-lieux', 'Lieux de mesure', 'Lieux', 'Panneau du lieu : Dakar, pôle Nord, Lune, Mars ou Jupiter.', 'Changer l’intensité de la pesanteur.', 'Valeurs moyennes de g, à la surface.', ['Choisis un lieu dans les réglages ', 'Note g quand tu l’as calculé']],
     ],
   },
+  {
+    dossier: 'electricite',
+    modele: 'circuit-simple',
+    categorie: 'Circuits électriques de 4e',
+    lignes: [
+      ['pile-plate', 'Pile plate', 'Pile 4,5 V', 'Pile de 4,5 V à deux languettes de laiton : la courte est la borne +, la longue la borne −.', 'Faire circuler le courant.', 'Supposée parfaite : sa tension ne baisse pas quand elle débite.', ['Repère les bornes ', 'Retourne-la pour inverser le courant'], ['Ne jamais relier directement les deux languettes']],
+      ['inter-couteau', 'Interrupteur à couteau', 'Interrupteur', 'Lame de cuivre qui s’abaisse entre deux mâchoires.', 'Ouvrir ou fermer le circuit.', 'Réservé aux très basses tensions : ses contacts sont nus.', ['Touche-le pour l’ouvrir ou le fermer ', 'Ouvre-le avant de changer un fil']],
+      ['fils-croco', 'Fils de connexion', 'Fils', 'Fils de cuivre gainés de plastique.', 'Relier deux bornes.', 'Leur résistance est négligée.', ['Touche une borne, puis une autre ', 'Avec la pince, touche un fil pour le retirer']],
+      ['lampe-douille', 'Lampe sur douille', 'Lampe', 'Ampoule à filament vissée sur un socle, marquée 4,5 V.', 'Montrer le passage du courant.', 'Résistance supposée constante.', ['Compare l’éclat des lampes ', 'Dévisse-la pour couper sa branche'], ['Le verre chauffe : attends avant de la dévisser']],
+      ['objets-pinces', 'Pinces et objets à tester', 'Objets à tester', 'Clou, cuivre, aluminium, mine de crayon, eau salée, règle, verre, bois et gomme.', 'Reconnaître un conducteur ou un isolant.', 'Valeurs typiques ; le bois humide, lui, conduit un peu.', ['Touche un objet pour le serrer entre les pinces ', 'Ferme l’interrupteur et regarde la lampe']],
+      ['moteur-helice', 'Petit moteur à hélice', 'Moteur', 'Moteur à courant continu qui entraîne une hélice à trois pales.', 'Montrer le sens du courant.', 'Représenté par une simple résistance.', ['Repère le sens de rotation ', 'Retourne la pile et compare'], ['Ne pas toucher l’hélice en marche']],
+      ['del-protegee', 'DEL et sa résistance', 'DEL', 'Diode électroluminescente rouge, protégée par une résistance.', 'Montrer que le courant a un sens.', 'Elle s’allume à partir d’environ 1,9 V.', ['La patte longue va du côté de la borne + ', 'Retourne la pile : elle s’éteint'], ['Sans résistance, une DEL grille']],
+      ['boussole-fil', 'Boussole sous un fil', 'Boussole', 'Boussole posée sous le fil qui relie le moteur à la DEL.', 'Montrer l’effet magnétique du courant.', 'Fil placé à 4 mm de l’aiguille.', ['Regarde l’aiguille quand tu fermes l’interrupteur ', 'Retourne la pile : elle dévie de l’autre côté']],
+      ['ampere-serie', 'Ampèremètre', 'Ampèremètre', 'Multimètre réglé en ampèremètre, calibres 10 A, 2 A et 200 mA.', 'Mesurer l’intensité du courant dans un fil.', 'Sa résistance est négligée.', ['Touche un fil pour l’y insérer ', 'Commence par le plus grand calibre'], ['Ne jamais le brancher aux bornes de la pile']],
+      ['volt-derivation', 'Voltmètre', 'Voltmètre', 'Multimètre réglé en voltmètre, calibre 20 V.', 'Mesurer la tension aux bornes d’un dipôle.', 'Le courant qui le traverse est négligé.', ['Branche-le sans ouvrir le circuit ', 'Borne V du côté de la borne +']],
+      ['carnet-elec', 'Carnet de mesures à l’écran', 'Carnet', 'Écran qui garde les intensités et les tensions notées, série d’un côté, dérivation de l’autre.', 'Comparer des mesures.', 'Une mesure refaite au même endroit remplace l’ancienne.', ['Appuie sur « Noter la mesure » ', 'Compare les colonnes']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);

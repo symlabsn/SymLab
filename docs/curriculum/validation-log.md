@@ -378,3 +378,6 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   (fiche « Mars Fact Sheet » du NSSDC de la NASA) ; 24,79 pour Jupiter (reprise de la fiche de la NASA par Universe Today, valeur au
   niveau où la pression vaut 1 bar). Une fiche d'exercices trouvée donne 25,9 pour Jupiter : non retenue. À Dakar (14,7° N), la formule
   normale de la pesanteur donne 9,78 N/kg.
+- P5 (`circuit-courant-4e`) : lampes, moteur, DEL (seuil 1,9 V, 120 Ω) et résistances des objets testés : **valeurs choisies**, typiques.
+  Champ magnétique terrestre horizontal à Dakar, environ 30 µT : ordre de grandeur, **non retrouvé** dans la recherche (à vérifier avec
+  le calculateur du modèle magnétique mondial).
