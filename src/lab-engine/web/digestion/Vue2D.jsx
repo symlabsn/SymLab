@@ -99,7 +99,7 @@ export default function Vue2D({ store, actions }) {
   const V = { voyage: Voyage, tubes: Tubes, paroi: Paroi }[m.poste];
   return (
     <div className="fg2">
-      <svg className="gf-feuille" viewBox="0 0 16 12" role="img" aria-label={{ voyage: 'Schéma du tube digestif', tubes: 'Tubes à essai', paroi: 'Surface et nutriments dans le sang' }[m.poste]}><V m={m} actions={actions} /></svg>
+      <svg className="gf-feuille" viewBox="0 -0.7 18 14.8" role="img" aria-label={{ voyage: 'Schéma du tube digestif', tubes: 'Tubes à essai', paroi: 'Surface et nutriments dans le sang' }[m.poste]}><V m={m} actions={actions} /></svg>
     </div>
   );
 }
