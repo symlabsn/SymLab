@@ -361,3 +361,10 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - Dates « vers le 30 avril et vers le 12 août » : **calculées**, pas lues dans une source. Déclinaison du Soleil (formule de position
   approchée, précision d'environ 0,01°) comparée à la latitude de Dakar, 14,69° N : passages entre le 29 et le 30 avril et entre le 12
   et le 13 août en 2026 et 2027. Une recherche n'a donné aucune page qui publie ces dates : à confirmer avec une éphéméride.
+
+## 2026-12-24 : PC 4e, valeurs physiques des ateliers
+
+- P1 (`changements-etat-4e`) : point de fusion de l'acide stéarique 69 à 72 °C selon la fiche Avantor, 69,5 °C et 68,45 kJ/mol (soit
+  environ 240 J/g) selon le NIST WebBook ; naphtalène 80,05 °C et 18,8 à 19,6 kJ/mol (147 à 153 J/g) selon le NIST WebBook. Eau : chaleur
+  latente de fusion 334 kJ/kg et de vaporisation 2 256 kJ/kg (manuel de physique UCF), glace 2,1 kJ/(kg·K) (Engineering ToolBox).
+  Soufre, 115 °C : valeur courante, **non retrouvée** dans la recherche. Capacités thermiques des cires : arrondies, à relire.
