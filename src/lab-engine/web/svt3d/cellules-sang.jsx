@@ -23,6 +23,8 @@ const NOYAUX = {
   monocyte: () => unique('n-mono', () => boyau([[-0.4, -0.28, 0], [-0.46, 0.18, 0], [0, 0.42, 0.05], [0.46, 0.18, 0], [0.4, -0.28, 0]], (u) => 0.33 * Math.pow(Math.sin(Math.PI * (0.06 + 0.88 * u)), 0.4), 36, 14)),
   blaste: () => unique('n-bla', () => bosses(0.84, 0.16, 2)),
 };
+/** Géométrie du noyau d'un globule blanc de rayon 1. */
+export const noyau = (type) => NOYAUX[type]();
 const mats = () => unique('mats', () => ({
   cytoplasme: new THREE.MeshPhysicalMaterial({ color: '#dfe3ff', roughness: 0.3, clearcoat: 0.7, transparent: true, opacity: 0.4, depthWrite: false }),
   noyau: new THREE.MeshPhysicalMaterial({ color: '#6a37a8', roughness: 0.5, clearcoat: 0.3 }),

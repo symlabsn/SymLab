@@ -130,6 +130,22 @@ const GROUPES: GroupeMateriel[] = [
       ['rein-artificiel', 'Rein artificiel', 'Dialyse', 'Un appareil qui fait passer le sang dans un filtre, puis le rend au patient.', 'Remplace le travail des reins malades.', 'Il faut trois séances de quatre heures par semaine. Une greffe de rein est l’autre solution.', ['Choisis « rein artificiel » et laisse passer les jours.']],
     ],
   },
+  {
+    dossier: 'immunite',
+    modele: 'reponse-immunitaire',
+    categorie: 'Réponse immunitaire',
+    lignes: [
+      ['peau-coupee', 'Bloc de peau', 'Peau', 'Un morceau de peau coupé et agrandi environ 200 fois, avec une écharde, un poil et un petit vaisseau ouvert.', 'Montre ce qui se passe sous la peau autour d’une plaie.', 'Un point représente mille microbes. Les couches sont simplifiées.', ['Lance le temps et observe le vaisseau.', 'Touche les étiquettes dans l’ordre des étapes.']],
+      ['antiseptique-plaie', 'Savon et antiseptique', 'Antiseptique', 'Un flacon de solution antiseptique, à utiliser après l’eau et le savon.', 'Élimine presque tous les microbes d’une plaie.', 'Il agit en surface. Une plaie profonde ou très sale doit être vue par un soignant.', ['Lave la plaie, puis compare avec une plaie non lavée.'], ['Ne touche pas une plaie avec des mains sales.']],
+      ['polynucleaire-geant', 'Polynucléaire géant', 'Globule blanc', 'Un globule blanc au noyau en plusieurs lobes, agrandi environ 20 000 fois.', 'Entoure les microbes et les digère : c’est la phagocytose.', 'Dans le corps, il change de forme sans arrêt et ne vit que quelques jours.', ['Avance le film étape par étape.', 'Donne un nom à chaque étape.']],
+      ['staphylocoque-geant', 'Staphylocoques', 'Staphylocoques', 'Des bactéries rondes, groupées en grappe.', 'Représentent les microbes qui infectent une plaie.', 'Il existe beaucoup d’autres microbes, et beaucoup sont inoffensifs.', ['Suis la grappe pendant le film.']],
+      ['plaque-serums', 'Plaque à huit puits', 'Plaque', 'Une plaque blanche avec un puits pour chaque mélange de sérum et de microbe.', 'Permet de voir si des amas se forment.', 'Les microbes sont agrandis dans la grande goutte pour que l’on voie les anticorps.', ['Choisis un sérum et un microbe, puis mélange.', 'Compare avec le sérum témoin.']],
+      ['serums-souris', 'Flacons de sérum', 'Sérums', 'Quatre flacons de sérum : témoin, anti-X, anti-Y et un sérum mystère.', 'Le sérum est le liquide du sang sans les cellules : il contient les anticorps.', 'Les sérums sont simulés. Aucun animal n’a été utilisé.', ['Touche un flacon pour le choisir.']],
+      ['anticorps-geant', 'Anticorps et antigènes', 'Anticorps', 'Un modèle d’anticorps en forme de Y, avec deux antigènes de formes différentes.', 'Montre que l’anticorps et son antigène s’emboîtent comme une clé et sa serrure.', 'Les formes sont symboliques. Un anticorps est environ cent fois plus petit qu’une bactérie.', ['Change de sérum ou de microbe et regarde si les formes s’emboîtent.']],
+      ['souris-immunisee', 'Souris de laboratoire', 'Souris', 'Une souris blanche dans sa cage, suivie pendant 90 jours.', 'Fabrique des anticorps après chaque injection.', 'La souris est simulée. Les réactions varient d’un animal à l’autre.', ['Injecte, laisse passer les jours, puis prélève une goutte de sang.']],
+      ['seringues-antigenes', 'Antigènes X et Y', 'Antigènes', 'Deux petites seringues d’antigènes rendus inoffensifs.', 'Mettent l’organisme en contact avec un antigène, comme le fait un vaccin.', 'Les antigènes X et Y sont inventés.', ['Fais la première injection avec X.', 'Choisis le contenu de la deuxième.'], ['Seuls les soignants font des injections.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);
