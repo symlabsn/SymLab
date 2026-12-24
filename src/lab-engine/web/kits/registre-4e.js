@@ -38,4 +38,5 @@ export const CHARGEURS_4E = {
   'microbes': () => import('./microbes'),
   'volcan': () => import('./volcan'),
   'magma': () => import('./magma'),
+  'seisme': () => import('./seisme'),
 };
