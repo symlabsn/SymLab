@@ -40,11 +40,13 @@ export const TP_COLLEGE = [
   },
   {
     id: 'lentille', classe: '3e', matiere: 'pc', titre: 'Les images d’une lentille convergente',
-    chapitre: chapitre('pc-3e:P1', 'P1', 'Lentilles minces'),
+    experience: 'banc-lentilles-3e',
+    chapitre: chapitre('pc-3e:P1', 'P1', 'Lentilles minces', '/bibliotheque/3e/physique-chimie/p1-lentilles-minces'),
   },
   {
     id: 'ph', classe: '3e', matiere: 'pc', titre: 'Solutions acides, neutres ou basiques (pH)',
-    chapitre: chapitre('pc-3e:C2', 'C2', 'Acides et bases'),
+    experience: 'acides-bases-3e',
+    chapitre: chapitre('pc-3e:C2', 'C2', 'Acides et bases', '/bibliotheque/3e/physique-chimie/c2-acides-et-bases'),
   },
 ];
 
