@@ -370,3 +370,7 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   Soufre, 115 °C : valeur courante, **non retrouvée** dans la recherche. Capacités thermiques des cires : arrondies, à relire.
 - P2 (`metrologie-4e`) : objets, écarts de déclenchement du chronomètre (au plus 0,22 s) et précision des instruments : **valeurs
   choisies**. Période du pendule reliée à sa longueur par T = 2π√(l/g), utilisée seulement pour le dessin.
+- P3 (`masse-volumique-4e`) : aluminium 2,70, plomb 11,35, fer 7,87, cuivre 8,96, laiton 7,3 à 8,8 selon l'alliage (8,5 retenu), verre à
+  vitres 2,53 (2,5 retenu), huiles végétales 0,89 à 0,92, éthanol 0,789 g/cm³ : tables de masses volumiques lues dans les résultats de
+  recherche. Or 19,3, argent 10,5, glycérine 1,26, eau de mer 1,03, liège 0,24, sirop 1,30, polyéthylène 0,95, paraffine 0,90 et grain
+  de raisin 1,08 : valeurs usuelles arrondies, **à relire**. Les masses et volumes des objets sont **choisis**.

@@ -108,6 +108,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `geometrie-espace-4e` | 4e | Maths G8 Géométrie dans l'espace | geometrie-espace 1.0.0 | brouillon |
 | `changements-etat-4e` | 4e | PC P1 · Introduction aux sciences physiques | changements-etat 1.0.0 | brouillon |
 | `metrologie-4e` | 4e | P2 · Grandeurs physiques et mesures | metrologie 1.0.0 | brouillon |
+| `masse-volumique-4e` | 4e | P3 · Masse, masse volumique et densité | masse-volumique 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

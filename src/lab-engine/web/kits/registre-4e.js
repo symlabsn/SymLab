@@ -16,4 +16,5 @@ export const CHARGEURS_4E = {
   'geometrie-espace': () => import('./espace'),
   'changements-etat': () => import('./etats'),
   'metrologie': () => import('./metrologie'),
+  'masse-volumique': () => import('./massevol'),
 };

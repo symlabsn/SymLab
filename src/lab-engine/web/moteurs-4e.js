@@ -15,5 +15,6 @@ import { moteurRotation } from '@/lab-engine/models/rotation/moteur';
 import { moteurEspace } from '@/lab-engine/models/espace/moteur';
 import { moteurEtats } from '@/lab-engine/models/etats/moteur';
 import { moteurMetrologie } from '@/lab-engine/models/metrologie/moteur';
+import { moteurMasseVol } from '@/lab-engine/models/massevol/moteur';
 
-export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie];
+export const MOTEURS_4E = [moteurRationnels, moteurTuiles, moteurBalance, moteurInequations, moteurLineaire, moteurEnquete, moteurDistance, moteurMilieux, moteurRemarquables, moteurRectangle, moteurTranslation, moteurProjection, moteurRotation, moteurEspace, moteurEtats, moteurMetrologie, moteurMasseVol];
