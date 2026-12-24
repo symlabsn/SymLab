@@ -397,3 +397,6 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   0,1 µm, protéine 6 nm, molécule d'eau 0,3 nm, atome 0,1 nm) : **ordres de grandeur usuels**, non revérifiés. Longueurs de liaison et
   angles des quatorze molécules : valeurs usuelles arrondies ; conformations du butane et de l'éthanol simplifiées. Environ 33
   molécules d'eau par nm³ : calculé (1 000 g/L, 18 g/mol, 6,02 × 10²³ par mole).
+- C3 (`mole-4e`) : grain de riz de 25 mg (ordre de grandeur usuel, valeur moyenne choisie) ; masses volumiques des tas de poudre et de
+  granulés (sel 1,2 ; fer 4,2 ; cuivre 4,8 ; aluminium 1,5 ; soufre 1,1 ; carbone 0,6 ; sucre 0,85 g/cm³) : valeurs approchées choisies pour
+  le dessin, sans effet sur les calculs. Volume molaire 22,4 L/mol à 0 °C, proportionnel à la température absolue ; masse molaire de l'air 29 g/mol.

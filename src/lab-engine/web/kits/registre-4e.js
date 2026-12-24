@@ -24,4 +24,5 @@ export const CHARGEURS_4E = {
   'reflexion-refraction': () => import('./reflexion'),
   'separation-melanges': () => import('./separation'),
   'structure-matiere': () => import('./matiere'),
+  'mole': () => import('./mole'),
 };
