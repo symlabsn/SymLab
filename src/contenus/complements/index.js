@@ -13,6 +13,7 @@ import pc4eC from './pc-4e-c.js';
 import svt6e from './svt-6e.js';
 import svt5eA from './svt-5e-a.js';
 import svt5eB from './svt-5e-b.js';
+import svt4e from './svt-4e.js';
 
 export const COMPLEMENTS = {
   ...maths6eA,
@@ -27,6 +28,7 @@ export const COMPLEMENTS = {
   ...maths4eG,
   ...pc4eP,
   ...pc4eC,
+  ...svt4e,
 };
 
 const CHAMPS = ['cours', 'exemples', 'exercices', 'questions', 'quiz'];
