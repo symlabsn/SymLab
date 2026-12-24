@@ -374,3 +374,7 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   vitres 2,53 (2,5 retenu), huiles végétales 0,89 à 0,92, éthanol 0,789 g/cm³ : tables de masses volumiques lues dans les résultats de
   recherche. Or 19,3, argent 10,5, glycérine 1,26, eau de mer 1,03, liège 0,24, sirop 1,30, polyéthylène 0,95, paraffine 0,90 et grain
   de raisin 1,08 : valeurs usuelles arrondies, **à relire**. Les masses et volumes des objets sont **choisis**.
+- P4 (`poids-dynamometre-4e`) : g = 9,83 N/kg au pôle et 9,78 à l'équateur, 1,62 sur la Lune (résultats de recherche) ; 3,71 sur Mars
+  (fiche « Mars Fact Sheet » du NSSDC de la NASA) ; 24,79 pour Jupiter (reprise de la fiche de la NASA par Universe Today, valeur au
+  niveau où la pression vaut 1 bar). Une fiche d'exercices trouvée donne 25,9 pour Jupiter : non retenue. À Dakar (14,7° N), la formule
+  normale de la pesanteur donne 9,78 N/kg.

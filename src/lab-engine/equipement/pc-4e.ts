@@ -52,6 +52,20 @@ const GROUPES: GroupeMateriel[] = [
       ['objets-a-lacher', 'Cinq objets à lâcher', 'Objets à lâcher', 'Vis, grain de raisin, bille de polyéthylène, morceau de bougie, rondelle de liège.', 'Vérifier une prévision de flottaison.', 'Masses volumiques approchées pour le raisin et la bougie.', ['Prévois d’abord la place de l’objet ', 'Lâche-le et compare']],
     ],
   },
+  {
+    dossier: 'poids',
+    modele: 'poids-masse',
+    categorie: 'Poids et masse',
+    lignes: [
+      ['dynamo-ressort', 'Dynamomètre à ressort', 'Dynamomètre', 'Ressort dans un tube transparent, avec un index rouge devant une graduation en newtons.', 'Mesurer la valeur d’un poids.', 'Chaque appareil a un calibre à ne pas dépasser.', ['Choisis le plus petit calibre qui convient ', 'Attends que l’index s’arrête, puis lis'], ['Dépasser le calibre déforme le ressort']],
+      ['masses-marquees', 'Masses marquées à crochet', 'Masses', 'Cylindres de laiton de 50 g, 100 g, 200 g, 500 g et 1 kg.', 'Fournir des masses connues.', 'Elles sont supposées exactes.', ['Touche une masse pour l’accrocher ou l’enlever ', 'Tu peux en accrocher plusieurs']],
+      ['support-inclinable', 'Support et fil à plomb', 'Support', 'Tige d’acier sur un socle, avec une cale pour le pencher.', 'Montrer la direction du poids.', 'Inclinaison fixe d’environ 7°.', ['Incline le support ', 'Compare le dynamomètre et le fil à plomb']],
+      ['pierre-mystere', 'Pierre à peser', 'Pierre', 'Bloc de basalte de masse inconnue.', 'Servir d’objet à mesurer.', 'Sa masse est la même partout.', ['Équilibre-la sur la balance ', 'Ou accroche-la au dynamomètre']],
+      ['balance-plateaux', 'Balance à plateaux', 'Balance', 'Balance de Roberval : deux plateaux reliés par un fléau.', 'Comparer deux masses.', 'Précise ici à 50 g près, la plus petite masse marquée.', ['Pose des masses à droite ', 'Cherche l’équilibre']],
+      ['ecran-poids', 'Écran du graphique', 'Graphique', 'Écran qui place le poids en fonction de la masse.', 'Montrer la proportionnalité.', 'Seules les lectures justes servent à tracer la droite.', ['Note tes lectures ', 'Compare les droites des différents lieux']],
+      ['carte-lieux', 'Lieux de mesure', 'Lieux', 'Panneau du lieu : Dakar, pôle Nord, Lune, Mars ou Jupiter.', 'Changer l’intensité de la pesanteur.', 'Valeurs moyennes de g, à la surface.', ['Choisis un lieu dans les réglages ', 'Note g quand tu l’as calculé']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);

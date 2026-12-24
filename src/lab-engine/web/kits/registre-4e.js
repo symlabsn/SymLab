@@ -17,4 +17,5 @@ export const CHARGEURS_4E = {
   'changements-etat': () => import('./etats'),
   'metrologie': () => import('./metrologie'),
   'masse-volumique': () => import('./massevol'),
+  'poids-masse': () => import('./poids'),
 };
