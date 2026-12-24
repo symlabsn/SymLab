@@ -1,0 +1,8 @@
+// Fiches des chapitres de mathématiques 3e (programme « maths-3e » du référentiel).
+// `contenu` : page de chapitre V2 (src/contenus/maths-3e). Aucun chapitre n'a de relecture
+// d'enseignant : voir docs/curriculum/validation-log.md.
+const FICHES = {
+  A1: { statut: 'interactive_draft', contenu: true },
+};
+
+export default FICHES;

@@ -9,6 +9,9 @@
  * Un même instrument est décrit une seule fois et partagé par toutes les expériences.
  */
 
+import { EQUIPEMENTS_MATHS_3E } from './maths-3e';
+import { EQUIPEMENTS_PC_3E } from './pc-3e';
+import { EQUIPEMENTS_SVT_3E } from './svt-3e';
 import { EQUIPEMENTS_MATHS_4E } from './maths-4e';
 import { EQUIPEMENTS_PC_4E } from './pc-4e';
 import { EQUIPEMENTS_SVT_4E } from './svt-4e';
@@ -1515,6 +1518,9 @@ export const EQUIPEMENTS: Equipement[] = [
   ...EQUIPEMENTS_MATHS_4E,
   ...EQUIPEMENTS_PC_4E,
   ...EQUIPEMENTS_SVT_4E,
+  ...EQUIPEMENTS_MATHS_3E,
+  ...EQUIPEMENTS_PC_3E,
+  ...EQUIPEMENTS_SVT_3E,
 ];
 
 export const equipement = (id: string) => EQUIPEMENTS.find((e) => e.id === id) ?? null;

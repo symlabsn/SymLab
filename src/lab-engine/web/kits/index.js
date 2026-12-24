@@ -1,5 +1,6 @@
 // Kits d'interface du laboratoire, un par moteur de simulation. Chaque kit n'est chargé que pour
 // son atelier : l'élève ne télécharge pas le code des autres.
+import { CHARGEURS_3E } from './registre-3e';
 import { CHARGEURS_4E } from './registre-4e';
 
 const CHARGEURS = {
@@ -49,6 +50,7 @@ const CHARGEURS = {
   'angles-droites': () => import('./angles'),
   'prisme-droit': () => import('./prisme'),
   ...CHARGEURS_4E,
+  ...CHARGEURS_3E,
 };
 
 const promesses = new Map();

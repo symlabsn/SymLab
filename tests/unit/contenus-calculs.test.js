@@ -31,10 +31,13 @@ const normaliser = (t) =>
     // Le signe « ÷ » (écrit en SVT) est la même division que « : ».
     .replace(/÷/g, ':')
     .replace(/\\[,;!]/g, ' ')
-    .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' ($1 : $2) ')
+    // Radicaux (3e) : « \\sqrt{5} » et « √5 » ; « 10√5/5 » se lit (10√5) : 5.
+    .replace(/\\sqrt\{([^{}]*)\}/g, (_, x) => (/^[\d,]+$/.test(x.trim()) ? `√${x.trim()}` : `√(${x})`))
+    .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, n, d) => (/√/.test(n + d) ? ` ((${n}) : (${d})) ` : ` (${n} : ${d}) `))
     .replace(/\\text\{[^}]*\}/g, ' ')
     // Fractions écrites en ligne (4e) : « 3/4 » vaut 3 : 4.
-    .replace(/(\d+)\/(\d+)/g, ' ($1 : $2) ')
+    .replace(/(√[\d,]+|\))\s*\/\s*(?=\d)/g, '$1 : ')
+    .replace(/(?<![√\d,])(\d+)\/(\d+)/g, ' ($1 : $2) ')
     .replace(/(\d|\s|\(|\$|\{|=)-(?=\s|\d|\()/g, '$1−')
     .replace(/\*\*/g, '')
     // Les degrés se calculent comme des nombres : « 130° : 2 = 65° ».
@@ -45,7 +48,7 @@ const normaliser = (t) =>
 // Suite de nombres, exposants, opérations, parenthèses et signes « = < > ≤ ≥ », commençant
 // et finissant par un nombre.
 // Une virgule décimale est toujours suivie d'un chiffre (« 3, 2 » est une énumération).
-const MOTIF = /[0-9(−](?:\d|,(?=\d)|[ ()+−×:=<>≤≥⁰¹²³⁴⁵⁶⁷⁸⁹])*[=<>≤≥](?:\d|,(?=\d)|[ ()+−×:=<>≤≥⁰¹²³⁴⁵⁶⁷⁸⁹])*[0-9)⁰¹²³⁴⁵⁶⁷⁸⁹]/g;
+const MOTIF = /[0-9(−√](?:\d|,(?=\d)|[ ()+−×:=<>≤≥√⁰¹²³⁴⁵⁶⁷⁸⁹])*[=<>≤≥](?:\d|,(?=\d)|[ ()+−×:=<>≤≥√⁰¹²³⁴⁵⁶⁷⁸⁹])*[0-9)⁰¹²³⁴⁵⁶⁷⁸⁹]/g;
 const RELATIONS = {
   '=': (a, b) => Math.abs(a - b) <= 1e-9,
   '<': (a, b) => a < b - 1e-9,
@@ -73,7 +76,7 @@ function analyser(texte) {
     // « f(3) = 2 × 3 » : f(3) est une valeur de fonction, pas un calcul ; « 4x − 4 = 7 × 4 − 12 » :
     // le premier membre est une expression littérale. Dans les deux cas, on ne vérifie que la suite.
     const fonction = chaine.startsWith('(') && /\p{L}/u.test(t.charAt(m.index - 1));
-    const litteral = chaine.startsWith('−') && /[\p{L})²³⁰¹⁴⁵⁶⁷⁸⁹]/u.test(avant);
+    const litteral = /^[−√]/.test(chaine) && /[\p{L})²³⁰¹⁴⁵⁶⁷⁸⁹]/u.test(chaine.startsWith('√') ? t.charAt(m.index - 1) : avant);
     if (fonction || litteral) {
       chaine = chaine.slice(chaine.search(/[=<>≤≥]/) + 1);
       if (!/[=<>≤≥]/.test(chaine)) continue;
@@ -93,12 +96,40 @@ function analyser(texte) {
   return { fautes, verifiees };
 }
 
+const EXPOSANTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Valeur approchée d'un calcul qui contient des radicaux, écrit à la française ; null si illisible. */
+function valeurRadicaux(x) {
+  const js = x
+    .replace(/(\d) (?=\d{3})/g, '$1')
+    .replace(/,/g, '.')
+    .replace(/−/g, '-')
+    .replace(/:/g, '/')
+    .replace(/([\d)])\s*(?=[√(])/g, '$1*')
+    .replace(/×\s*\*?/g, '*')
+    .replace(/√\s*([\d.]+)/g, 'R($1)')
+    .replace(/√\s*\(/g, 'R(')
+    .replace(/(R\([\d.]+\)|[\d.]+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, b, e) => `(${b}**${[...e].map((c) => EXPOSANTS.indexOf(c)).join('')})`)
+    .replace(/\)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, e) => `)**${[...e].map((c) => EXPOSANTS.indexOf(c)).join('')}`);
+  if (!/^[\dR().*/+\- ]+$/.test(js)) return null;
+  try {
+    const v = new Function('R', `return (${js});`)(Math.sqrt);
+    return Number.isFinite(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 // Vérifie une suite « calcul relation calcul … » ; null si elle n'est pas purement numérique.
 function verifier(chaine) {
   const parties = chaine.split(/([=<>≤≥])/);
   const morceaux = parties.filter((_, i) => i % 2 === 0).map((x) => x.trim().replace(/,$/, ''));
   const liens = parties.filter((_, i) => i % 2 === 1);
   if (morceaux.length < 2 || morceaux.some((x) => !/\d/.test(x))) return null;
+  if (chaine.includes('√')) {
+    const v = morceaux.map(valeurRadicaux);
+    if (v.some((x) => x === null)) return null;
+    return { juste: v.every((x, i) => i === 0 || RELATIONS[liens[i - 1]](v[i - 1], x)) };
+  }
   const valeurs = morceaux.map((x) => valeurExpression(x));
   if (valeurs.some((v) => !v.ok)) return null;
   return { juste: valeurs.every((v, i) => i === 0 || RELATIONS[liens[i - 1]](valeurs[i - 1].nombre, v.nombre)) };
@@ -128,6 +159,14 @@ describe('Égalités numériques des chapitres', () => {
     expect(egalitesFausses('Faux : 1/8 = 0,8.')).toHaveLength(1);
     expect(egalitesFausses('$7x^2 + 4x - 4 = 7 \\times 4 - 8 - 4 = 16$ et 3x/4 = 15')).toEqual([]);
     expect(egalitesFausses('$4x - 4 = 7 \\times 4 - 1 = 26$')).toEqual(['7 × 4 − 1 = 26']);
+  });
+
+  it('vérifie aussi les calculs avec des radicaux (3e)', () => {
+    expect(egalitesFausses('√49 = 7, $\\sqrt{72} = 6\\sqrt{2}$ et $\\frac{6}{\\sqrt{3}} = \\frac{6\\sqrt{3}}{3} = 2\\sqrt{3}$')).toEqual([]);
+    expect(egalitesFausses('2,23 < √5 < 2,24 et 10√5/5 = 2√5, (√7)² − 2² = 3')).toEqual([]);
+    expect(egalitesFausses('√(9 + 16) = 5')).toEqual([]);
+    expect(egalitesFausses('√9 + √16 = √25')).toHaveLength(1);
+    expect(egalitesFausses('√50 = 2√5')).toHaveLength(1);
   });
 
   let total = 0;

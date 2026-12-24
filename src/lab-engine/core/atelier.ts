@@ -1,5 +1,5 @@
 /**
- * Fabriques des ateliers de 4e : un atelier s'écrit en données (moteur, matériel, fiche), les
+ * Fabriques des ateliers de 4e et de 3e : un atelier s'écrit en données (moteur, matériel, fiche), les
  * champs communs à tous sont remplis ici.
  */
 import type { DefinitionExperience, EtatSession, MoteurSimulation } from './session';
@@ -70,7 +70,7 @@ export const equiper = (domaine: Equipement['domaine'], groupes: GroupeMateriel[
   );
 
 type Etat<M, R, D> = EtatSession<M, R, D>;
-/** Fiche courte d'un atelier de 4e. */
+/** Fiche courte d'un atelier de 4e ou de 3e. */
 export interface Fiche<M, R, D> {
   id: string;
   version?: string;
@@ -143,10 +143,55 @@ export const CHAPITRES_4E: Record<string, [string, string]> = {
   'svt-4e:L12': ['L12 · La formation des roches magmatiques', 'svt/l12-la-formation-des-roches-magmatiques'],
   'svt-4e:L13': ['L13 · Les séismes et la structure du globe terrestre', 'svt/l13-les-seismes-et-la-structure-du-globe-terrestre'],
 };
+/** Chapitres de 3e : titre affiché et adresse dans la bibliothèque. */
+export const CHAPITRES_3E: Record<string, [string, string]> = {
+  'maths-3e:A1': ['A1 · Racine carrée', 'mathematiques/a1-racine-carree'],
+  'maths-3e:A2': ['A2 · Équations et inéquations à une inconnue', 'mathematiques/a2-equations-et-inequations-a-une-inconnue'],
+  'maths-3e:A3': ['A3 · Équations et systèmes d’équations à deux inconnues', 'mathematiques/a3-equations-et-systemes-d-equations-a-deux-inconnues'],
+  'maths-3e:A4': ['A4 · Inéquations et systèmes d’inéquations à deux inconnues', 'mathematiques/a4-inequations-et-systemes-d-inequations-a-deux-inconnues'],
+  'maths-3e:A5': ['A5 · Statistique', 'mathematiques/a5-statistique'],
+  'maths-3e:A6': ['A6 · Applications affines et applications affines par intervalles', 'mathematiques/a6-applications-affines-et-applications-affines-par-intervalles'],
+  'maths-3e:G1': ['G1 · Théorème de Thalès', 'mathematiques/g1-theoreme-de-thales'],
+  'maths-3e:G2': ['G2 · Angles inscrits', 'mathematiques/g2-angles-inscrits'],
+  'maths-3e:G3': ['G3 · Relations trigonométriques dans un triangle rectangle', 'mathematiques/g3-relations-trigonometriques-dans-un-triangle-rectangle'],
+  'maths-3e:G4': ['G4 · Géométrie dans l’espace', 'mathematiques/g4-geometrie-dans-l-espace'],
+  'maths-3e:G5': ['G5 · Vecteurs', 'mathematiques/g5-vecteurs'],
+  'maths-3e:G6': ['G6 · Repérage dans le plan', 'mathematiques/g6-reperage-dans-le-plan'],
+  'maths-3e:G7': ['G7 · Transformations du plan', 'mathematiques/g7-transformations-du-plan'],
+  'pc-3e:P1': ['P1 · Lentilles minces', 'physique-chimie/p1-lentilles-minces'],
+  'pc-3e:P2': ['P2 · Dispersion de la lumière blanche', 'physique-chimie/p2-dispersion-de-la-lumiere-blanche'],
+  'pc-3e:P3': ['P3 · Forces', 'physique-chimie/p3-forces'],
+  'pc-3e:P4': ['P4 · Travail et puissance mécaniques', 'physique-chimie/p4-travail-et-puissance-mecaniques'],
+  'pc-3e:P5': ['P5 · Électrisation par frottement, le courant électrique', 'physique-chimie/p5-electrisation-par-frottement-le-courant-electrique'],
+  'pc-3e:P6': ['P6 · Résistance électrique', 'physique-chimie/p6-resistance-electrique'],
+  'pc-3e:P7': ['P7 · Énergie et rendement (transformations d’énergie)', 'physique-chimie/p7-energie-et-rendement-transformations-d-energie'],
+  'pc-3e:C1': ['C1 · Solutions aqueuses', 'physique-chimie/c1-solutions-aqueuses'],
+  'pc-3e:C2': ['C2 · Acides et bases', 'physique-chimie/c2-acides-et-bases'],
+  'pc-3e:C3': ['C3 · Propriétés chimiques des métaux usuels', 'physique-chimie/c3-proprietes-chimiques-des-metaux-usuels'],
+  'pc-3e:C4': ['C4 · Les hydrocarbures', 'physique-chimie/c4-les-hydrocarbures'],
+  'svt-3e:L1': ['L1 · Le fonctionnement du système nerveux', 'svt/l1-le-fonctionnement-du-systeme-nerveux'],
+  'svt-3e:L2': ['L2 · Étude de la vision', 'svt/l2-etude-de-la-vision'],
+  'svt-3e:L3': ['L3 · La respiration chez l’espèce humaine', 'svt/l3-la-respiration-chez-l-espece-humaine'],
+  'svt-3e:L4': ['L4 · Phénomènes énergétiques accompagnant la respiration', 'svt/l4-phenomenes-energetiques-accompagnant-la-respiration'],
+  'svt-3e:L5': ['L5 · La fermentation, un autre moyen de se procurer de l’énergie', 'svt/l5-la-fermentation-un-autre-moyen-de-se-procurer-de-l-energie'],
+  'svt-3e:L6': ['L6 · Le rôle du rein dans l’excrétion urinaire et la régulation du milieu intérieur', 'svt/l6-le-role-du-rein-dans-l-excretion-urinaire-et-la-regulation-du-milieu-interieu'],
+  'svt-3e:L7': ['L7 · L’immunité et la réponse immunitaire', 'svt/l7-l-immunite-et-la-reponse-immunitaire'],
+  'svt-3e:L8': ['L8 · Le système immunitaire', 'svt/l8-le-systeme-immunitaire'],
+  'svt-3e:L9': ['L9 · Un autre exemple de spécificité immunologique : les groupes sanguins', 'svt/l9-un-autre-exemple-de-specificite-immunologique-les-groupes-sanguins'],
+  'svt-3e:L10': ['L10 · Aide à l’immunité', 'svt/l10-aide-a-l-immunite'],
+  'svt-3e:L11': ['L11 · Dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida', 'svt/l11-dysfonctionnement-du-systeme-immunitaire-cas-de-l-infection-au-vih-sida'],
+  'svt-3e:L12': ['L12 · La tectonique des plaques', 'svt/l12-la-tectonique-des-plaques'],
+  'svt-3e:L13': ['L13 · La formation des roches métamorphiques', 'svt/l13-la-formation-des-roches-metamorphiques'],
+  'svt-3e:L14': ['L14 · Le cycle des roches', 'svt/l14-le-cycle-des-roches'],
+  'svt-3e:L15': ['L15 · La chronologie en géologie', 'svt/l15-la-chronologie-en-geologie'],
+};
+const CHAPITRES = { ...CHAPITRES_4E, ...CHAPITRES_3E };
 const DISCIPLINES = { maths: 'Mathématiques', pc: 'Physique-chimie', svt: 'Sciences de la vie et de la Terre' } as const;
 
-export function atelier4e<M, R, D>(f: Fiche<M, R, D>): DefinitionExperience<M, R, D> {
-  const [chapitreTitre, url] = CHAPITRES_4E[f.chapitre];
+/** Atelier complet à partir de sa fiche ; la classe se lit dans la référence du chapitre. */
+function atelier<M, R, D>(f: Fiche<M, R, D>): DefinitionExperience<M, R, D> {
+  const [chapitreTitre, url] = CHAPITRES[f.chapitre];
+  const classe = f.chapitre.split(':')[0].split('-')[1];
   const discipline = f.chapitre.split('-')[0] as keyof typeof DISCIPLINES;
   return {
     id: f.id,
@@ -157,10 +202,10 @@ export function atelier4e<M, R, D>(f: Fiche<M, R, D>): DefinitionExperience<M, R
     modele: { id: f.moteur.id, version: f.moteur.version, documentation: `docs/lab/modeles/${f.moteur.id}.md` },
     discipline,
     disciplineLabel: DISCIPLINES[discipline],
-    classe: '4e',
+    classe,
     chapitre: f.chapitre,
     chapitreTitre,
-    chapitreUrl: `/bibliotheque/4e/${url}`,
+    chapitreUrl: `/bibliotheque/${classe}/${url}`,
     titre: f.titre,
     dureeMinutes: f.duree ?? 55,
     modes: ['guide', 'libre', 'defi'],
@@ -183,6 +228,9 @@ export function atelier4e<M, R, D>(f: Fiche<M, R, D>): DefinitionExperience<M, R
     boite: () => ({ ajoutables: [], restrictions: [] }),
   };
 }
+
+export const atelier4e = atelier;
+export const atelier3e = atelier;
 
 /** Question à réponse numérique ; `tol` : écart relatif accepté. */
 export const qNombre = (id: string, question: string, valeur: number, unite: string, explication: string, tolerance = 0): QuestionAnalyse<any> => ({ id, question, type: 'nombre', unite, tolerance, attendu: () => valeur, explication });

@@ -56,6 +56,7 @@ import Commandes from './Commandes';
 import useMonte from '@/components/useMonte';
 import './labo.css';
 import './icones-4e.css';
+import './icones-3e.css';
 
 const ONGLETS = [
   { id: 'guide', label: 'Guide', Icon: ListChecks },
