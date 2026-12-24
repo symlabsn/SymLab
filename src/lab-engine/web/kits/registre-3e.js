@@ -29,4 +29,5 @@ export const CHARGEURS_3E = {
   'metamorphisme': () => import('./metamorphisme'),
   'cycle-roches': () => import('./cycle-roches'),
   'chronologie-roches': () => import('./chronologie'),
+  'fermentation-levures': () => import('./fermentation'),
 };

@@ -1,11 +1,12 @@
 // SVT 3e : leçons L1 à L15 (contenu original SymLab, chacune avec sa fiche d'activité).
 import L1 from './L1.js';
 import L2 from './L2.js';
+import L5 from './L5.js';
 import L12 from './L12.js';
 import L13 from './L13.js';
 import L14 from './L14.js';
 import L15 from './L15.js';
 
-const SVT_3E = Object.fromEntries([L1, L2, L12, L13, L14, L15].map((c) => [c.ref, c]));
+const SVT_3E = Object.fromEntries([L1, L2, L5, L12, L13, L14, L15].map((c) => [c.ref, c]));
 
 export default SVT_3E;

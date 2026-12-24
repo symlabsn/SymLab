@@ -98,6 +98,22 @@ const GROUPES: GroupeMateriel[] = [
       ['piquets-temps', 'Piquets des événements', 'Piquets', 'Dix piquets à fanion : formation de la Terre, premiers êtres vivants, dinosaures, humains.', 'Marquent la date de chaque grand événement.', 'Dates arrondies : les scientifiques les précisent encore.', ['Choisis un événement, règle la distance, puis plante.', 'Vert : bien placé. Rouge : à déplacer.'], ['Garder la pointe vers le sol.']],
     ],
   },
+  {
+    dossier: 'fermentation',
+    modele: 'fermentation-levures',
+    categorie: 'Fermentation',
+    lignes: [
+      ['flacon-levures', 'Flacon de levures', 'Flacon', 'Un flacon de 200 mL d’eau tiède. On y met du glucose et des levures vivantes, mortes, ou rien.', 'Montre ce que deviennent le glucose et les levures au fil des heures.', 'Avec beaucoup de sucre, de vraies levures fermentent un peu même avec de l’air.', ['Choisis le contenu et la température.', 'Lance l’horloge et observe les bulles.'], ['Ne jamais goûter le contenu.']],
+      ['chaux-ballon', 'Eau de chaux et ballon', 'Eau de chaux', 'Le gaz du flacon traverse un tube d’eau de chaux, puis gonfle un ballon.', 'Révèle le gaz carbonique et permet de comparer les volumes de gaz.', 'Le gaz dissous dans l’eau n’est pas compté.', ['Regarde l’eau de chaux : limpide ou trouble ?', 'Compare la taille du ballon.'], ['L’eau de chaux irrite les yeux : porter des lunettes.']],
+      ['pompe-bulles', 'Pompe à air', 'Pompe', 'Une petite pompe, comme celle d’un aquarium, qui envoie de l’air dans le flacon.', 'Donne du dioxygène aux levures.', 'On suppose qu’elle apporte toujours assez de dioxygène.', ['Choisis « avec air » pour la brancher.'], ['Garder la pompe au sec.']],
+      ['bandelettes-levures', 'Bandelettes de test', 'Bandelettes', 'Deux bandelettes : l’une brunit avec le glucose, l’autre passe du jaune au vert avec l’alcool.', 'Montrent si le glucose et l’alcool sont présents.', 'Elles disent oui ou non, pas la quantité exacte.', ['Trempe une bandelette, puis lis sa couleur.'], ['Porter des gants : les réactifs sont irritants.']],
+      ['bains-pate', 'Pâtes au bain', 'Pâtes', 'Cinq éprouvettes de la même pâte à pain, à 5, 20, 35, 45 et 60 °C.', 'Montre l’effet de la température sur les levures.', 'Une vraie pâte finit par retomber.', ['Lance l’horloge.', 'Lis le volume de chaque pâte.'], ['Attention au bain à 60 °C : l’eau brûle.']],
+      ['planche-pains', 'Planche à pain', 'Pains', 'Les cinq pains sortis du four, coupés en deux.', 'Relie le volume de la pâte aux trous de la mie.', 'Les pains sont réduits.', ['Laisse lever au moins un quart d’heure, puis mets au four.'], ['Le four se manipule avec un adulte et des gants.']],
+      ['pots-lait', 'Pots de lait', 'Lait', 'Deux pots du même lait dans une étuve. Seul le pot A reçoit des ferments.', 'Montre la transformation du lait en yaourt.', 'Dans la vraie vie, un lait oublié finit aussi par cailler à cause des microbes de l’air.', ['Ajoute les ferments dans le pot A.', 'Penche les pots pour voir si le lait coule.'], ['Utiliser du lait bouilli puis refroidi.']],
+      ['sonde-lait', 'pH-mètre à deux sondes', 'pH-mètre', 'Un appareil qui mesure l’acidité des deux pots.', 'Suit la production d’acide lactique : plus le pH baisse, plus le lait est acide.', 'Précision de 0,1 unité de pH.', ['Lis les deux valeurs et la courbe.'], ['Rincer la sonde avant de changer de pot.']],
+      ['cellule-comptage', 'Cellule de comptage', 'Comptage', 'Une lame quadrillée. Un rectangle contient un volume connu de culture diluée.', 'Permet de compter les levures sous le microscope.', 'Un seul rectangle est montré : en vrai, on fait la moyenne de plusieurs.', ['Compte rangée par rangée.', 'Une levure et son bourgeon comptent pour une.'], ['La lame est fragile et coupante.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);
