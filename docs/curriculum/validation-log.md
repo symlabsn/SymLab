@@ -368,3 +368,5 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   environ 240 J/g) selon le NIST WebBook ; naphtalène 80,05 °C et 18,8 à 19,6 kJ/mol (147 à 153 J/g) selon le NIST WebBook. Eau : chaleur
   latente de fusion 334 kJ/kg et de vaporisation 2 256 kJ/kg (manuel de physique UCF), glace 2,1 kJ/(kg·K) (Engineering ToolBox).
   Soufre, 115 °C : valeur courante, **non retrouvée** dans la recherche. Capacités thermiques des cires : arrondies, à relire.
+- P2 (`metrologie-4e`) : objets, écarts de déclenchement du chronomètre (au plus 0,22 s) et précision des instruments : **valeurs
+  choisies**. Période du pendule reliée à sa longueur par T = 2π√(l/g), utilisée seulement pour le dessin.

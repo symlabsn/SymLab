@@ -18,6 +18,25 @@ const GROUPES: GroupeMateriel[] = [
       ['essai-controle', 'Essais de contrôle', 'Contrôle', 'Congélateur, évaporation, vitre froide, eau de chaux ou filtre, selon le phénomène.', 'Savoir si l’on retrouve la substance de départ.', 'Un seul essai par phénomène.', ['Déclenche d’abord le phénomène ', 'Lis le résultat avant de classer']],
     ],
   },
+  {
+    dossier: 'metrologie',
+    modele: 'metrologie',
+    categorie: 'Mesures et instruments',
+    lignes: [
+      ['ruban-cm', 'Mètre ruban', 'Ruban', 'Ruban de couturière ou de menuisier, ici gradué en centimètres seulement.', 'Mesurer une longueur au centimètre près.', 'Simplifié : un ruban réel porte aussi des millimètres.', ['Le crochet marque le zéro ', 'Lis la graduation la plus proche du bout de la tige']],
+      ['regle-mm', 'Règle graduée', 'Règle', 'Règle transparente de 12 cm graduée en millimètres.', 'Mesurer une longueur au millimètre près.', 'Il faut poser le zéro exactement au bord de l’objet.', ['Compte les petits traits après le nombre entier ', 'Un petit trait vaut 0,1 cm']],
+      ['pied-coulisse', 'Pied à coulisse numérique', 'Coulisse', 'Deux mâchoires d’acier serrent l’objet ; un afficheur donne l’écart.', 'Mesurer une longueur au dixième de millimètre.', 'L’affichage est en millimètres.', ['Lis l’écran ', 'Convertis en centimètres avant de noter']],
+      ['balance-menage', 'Balance de cuisine', 'Balance cuisine', 'Balance à bol, qui affiche de 5 g en 5 g.', 'Peser rapidement des aliments.', 'Trop peu précise pour quelques grammes.', ['Pose l’objet dans le bol ', 'Lis la masse en grammes']],
+      ['balance-precision', 'Balance de précision', 'Balance fine', 'Balance de laboratoire protégée des courants d’air.', 'Peser au dixième de gramme.', 'Masse maximale plus faible que celle d’une balance de cuisine.', ['Recopie toutes les décimales ', 'Attends que l’affichage se stabilise']],
+      ['becher-gradue', 'Bécher gradué', 'Bécher', 'Bécher de 250 mL avec un trait tous les 25 mL.', 'Contenir et verser un liquide.', 'Ses graduations donnent seulement un ordre de grandeur.', ['Repère les deux traits qui encadrent le niveau ', 'Pour mesurer, choisis plutôt l’éprouvette']],
+      ['eprouvette-graduee', 'Éprouvette graduée', 'Éprouvette', 'Éprouvette de 100 mL avec un trait par millilitre.', 'Mesurer le volume d’un liquide.', 'La surface du liquide est courbe : on lit le bas du ménisque.', ['Pose-la sur la table ', 'Place l’œil en face du niveau']],
+      ['thermo-cadran', 'Thermomètre à cadran', 'Cadran', 'Aiguille sur un cadran gradué tous les 5 °C.', 'Lire vite une température.', 'Peu précis.', ['Repère la graduation la plus proche de l’aiguille']],
+      ['thermo-verre', 'Thermomètre en verre', 'Thermomètre', 'Thermomètre à alcool gradué de 0 à 100 °C, un trait par degré.', 'Mesurer une température au degré près.', 'Il faut attendre que la colonne ne bouge plus.', ['Lis le haut de la colonne rouge'], ['Fragile : ne jamais remuer avec']],
+      ['pendule-simple', 'Pendule', 'Pendule', 'Bille d’acier suspendue à un fil, avec un repère rouge au passage le plus bas.', 'Donner un phénomène qui se répète régulièrement.', 'Une oscillation est un aller-retour complet.', ['Compte un aller et un retour ', 'Déclenche au passage devant le repère']],
+      ['chrono-main', 'Chronomètre', 'Chronomètre', 'Chronomètre à main, au centième de seconde.', 'Mesurer une durée.', 'Le doigt appuie toujours un peu trop tôt ou trop tard.', ['Choisis une ou dix oscillations ', 'Recommence plusieurs fois']],
+      ['carnet-mesures', 'Carnet de mesures', 'Carnet', 'Tableau de toutes les durées relevées.', 'Garder les résultats, même douteux.', 'Huit mesures au plus par série.', ['Cherche la valeur éloignée des autres ', 'Barre-la dans les réglages']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);
