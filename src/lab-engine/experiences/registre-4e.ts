@@ -37,5 +37,6 @@ import { heredite4e } from './heredite-4e';
 import { contaminationMicrobes4e } from './contamination-microbes-4e';
 import { volcanisme4e } from './volcanisme-4e';
 import { rochesMagmatiques4e } from './roches-magmatiques-4e';
+import { seismesGlobe4e } from './seismes-globe-4e';
 
-export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e, rotation4e, espace4e, etats4e, metrologie4e, massevol4e, poids4e, electricite4e, lumiere4e, ombres4e, reflexion4e, separation4e, matiere4e, mole4e, reactionChimique4e, ressources4e, digestion4e, sang4e, circulation4e, tension4e, puberte4e, grossesse4e, contraception4e, heredite4e, contaminationMicrobes4e, volcanisme4e, rochesMagmatiques4e];
+export const EXPERIENCES_4E = [rationnels4e, tuiles4e, balance4e, inequations4e, lineaire4e, enquete4e, distance4e, milieux4e, remarquables4e, rectangle4e, translation4e, projection4e, rotation4e, espace4e, etats4e, metrologie4e, massevol4e, poids4e, electricite4e, lumiere4e, ombres4e, reflexion4e, separation4e, matiere4e, mole4e, reactionChimique4e, ressources4e, digestion4e, sang4e, circulation4e, tension4e, puberte4e, grossesse4e, contraception4e, heredite4e, contaminationMicrobes4e, volcanisme4e, rochesMagmatiques4e, seismesGlobe4e];

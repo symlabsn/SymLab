@@ -207,6 +207,24 @@ const GROUPES: GroupeMateriel[] = [
       ['tamis-arene', 'Tamis et eau', 'Tamis', 'Tamis posé sur un bécher, sous un filet d’eau.', 'Séparer le quartz et l’argile', 'L’argile se dépose ensuite très lentement', ['Attends que l’arène se forme', 'Lave-la'], ['Aucun danger']],
     ],
   },
+  {
+    dossier: 'seisme',
+    modele: 'modele',
+    categorie: 'Géologie',
+    lignes: [
+      ['bloc-faille', 'Bloc de roches et faille', 'Faille', 'Bloc de roches coupé en deux par une faille, avec un village dessus.', 'Montrer la tension, la rupture et le décalage des roches', 'Décalage très agrandi;temps très accéléré', ['Règle la magnitude', 'Pousse les roches jusqu’à la rupture'], ['Aucun danger']],
+      ['reperes-foyer', 'Foyer et épicentre', 'Foyer', 'Point rouge en profondeur et drapeau en surface.', 'Distinguer le foyer et l’épicentre', 'Le vrai foyer est une surface de rupture', ['Change la profondeur', 'Observe le drapeau'], ['Aucun danger']],
+      ['sismographe', 'Sismographe', 'Sismographe', 'Lourde masse suspendue à un ressort, stylo et tambour de papier.', 'Enregistrer les mouvements du sol', 'Un seul sens de mouvement', ['Choisis une station', 'Lance l’enregistrement'], ['Ne touche pas la masse pendant la mesure']],
+      ['sismogramme', 'Sismogramme', 'Sismogramme', 'Tracé des ondes reçues par la station.', 'Repérer les ondes P, S et L', 'Trois groupes bien séparés, plus nets qu’en vrai', ['Attends la fin du tracé', 'Nomme chaque groupe'], ['Aucun danger']],
+      ['ressort-ondes', 'Long ressort', 'Ressort', 'Ressort tendu entre deux supports.', 'Voir le mouvement des ondes P et S', 'Un seul ressort, une seule direction', ['Choisis P ou S', 'Envoie l’onde'], ['Un vrai ressort tendu peut fouetter']],
+      ['cuve-grains', 'Cuve à grains', 'Grains', 'Cuve vitrée remplie de grains liés ou libres.', 'Comparer le passage des ondes dans un solide et un liquide', 'Grains très agrandis', ['Choisis solide ou liquide', 'Envoie l’onde'], ['Aucun danger']],
+      ['ville-secouee', 'Ville secouée', 'Ville', 'Trois constructions : briques sans attaches, béton ordinaire, parasismique.', 'Observer les dégâts selon la distance et la construction', 'Aucun habitant dans la scène', ['Choisis une ville', 'Lance la secousse'], ['En vrai, reste loin des bâtiments fissurés']],
+      ['echelle-msk', 'Échelle d’intensité MSK', 'Échelle MSK', 'Tableau des effets, de I à XII.', 'Donner une intensité à partir des dégâts', 'Degrés regroupés en cinq classes', ['Compare les dégâts', 'Choisis la classe'], ['Aucun danger']],
+      ['globe-ouvert', 'Globe ouvert', 'Globe', 'Terre coupée en deux, avec le trajet des ondes.', 'Trouver les couches du globe', 'Reliefs invisibles à cette échelle', ['Lance les ondes', 'Touche la couche demandée'], ['Aucun danger']],
+      ['courbe-vitesses', 'Courbes de vitesse', 'Vitesses', 'Vitesse des ondes P et S de la surface au centre.', 'Repérer les limites entre les couches', 'Valeurs arrondies', ['Déplace la sonde', 'Note les sauts de vitesse'], ['Aucun danger']],
+      ['carte-seismes', 'Carte des séismes', 'Carte', 'Carte du monde avec des épicentres et les limites des plaques.', 'Situer les zones où les séismes sont fréquents', 'Épicentres placés par calcul', ['Choisis un lieu', 'Affiche les plaques'], ['Aucun danger']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

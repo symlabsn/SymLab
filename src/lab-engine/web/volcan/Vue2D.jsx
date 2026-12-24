@@ -76,7 +76,7 @@ function Produits({ m, r, actions }) {
     </>
   );
 }
-const [LX, LY] = [(l) => 7.4 + (l / 360) * 13.2, (l) => 4.4 - (l / 180) * 6.6];
+export const [LX, LY] = [(l) => 7.4 + (l / 360) * 13.2, (l) => 4.4 - (l / 180) * 6.6];
 const CONTINENTS = TERRES.map((t) => { let s = ''; for (let i = 0; i < t.length; i += 2) s += `${i && Math.abs(t[i] - t[i - 2]) < 180 ? 'L' : 'M'}${LX(t[i]).toFixed(2)} ${LY(t[i + 1]).toFixed(2)}`; return s; }).join('');
 export const Continents = () => <><rect x="0.8" y="1.1" width="13.2" height="6.6" fill="#cfe4f1" /><path d={CONTINENTS} fill="#b9cc94" stroke="#6f8457" strokeWidth="0.025" /></>;
 export const Plaques = () => <path d={LIMITES_PLAQUES.map((l) => l.map(([a, b], i) => `${i ? 'L' : 'M'}${LX(a)} ${LY(b)}`).join('')).join('')} fill="none" stroke="#d11f4a" strokeWidth="0.07" />;
