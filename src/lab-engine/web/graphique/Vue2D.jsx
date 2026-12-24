@@ -95,8 +95,13 @@ function Point({ g, p, serie, choisi, svg, actions }) {
   };
   const q = vers ?? p;
   const [X, Y] = versTableau(g, q);
-  const fin = () => {
-    if (geste.current?.bouge && vers) actions.glisser(p.x, vers);
+  const visee = (e) => {
+    const c = lire(e);
+    return G.viser(g, c.x, c.y);
+  };
+  // La position finale est lue au relâchement : un geste rapide ne perd pas son dernier déplacement.
+  const fin = (e) => {
+    if (geste.current.bouge) actions.glisser(p.x, visee(e));
     else actions.choisir(choisi === p.x ? null : p.x);
     geste.current = null;
     setVers(null);
@@ -119,10 +124,9 @@ function Point({ g, p, serie, choisi, svg, actions }) {
         const s = geste.current;
         if (!s || (!s.bouge && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 4)) return;
         s.bouge = true;
-        const c = lire(e);
-        setVers(G.viser(g, c.x, c.y));
+        setVers(visee(e));
       }}
-      onPointerUp={() => geste.current && fin()}
+      onPointerUp={(e) => geste.current && fin(e)}
       onPointerCancel={() => {
         geste.current = null;
         setVers(null);

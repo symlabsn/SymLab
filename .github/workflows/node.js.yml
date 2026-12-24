@@ -64,7 +64,13 @@ jobs:
     name: Tests de bout en bout
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Les ateliers 3D sont dessinés sans carte graphique ici : la suite est partagée entre
+    # plusieurs machines, sinon elle dépasse la durée permise.
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v4
 
@@ -83,13 +89,13 @@ jobs:
         run: npm run build
 
       - name: Parcours, mobile, hors connexion, accessibilité, performance, sécurité
-        run: npx playwright test
+        run: npx playwright test --shard=${{ matrix.part }}/${{ strategy.job-total }}
 
       - name: Rapport Playwright (captures d'écran comprises)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rapport-playwright
+          name: rapport-playwright-${{ matrix.part }}
           path: test-results
           if-no-files-found: ignore
           retention-days: 14

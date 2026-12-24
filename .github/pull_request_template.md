@@ -6,7 +6,7 @@
 
 - [ ] La CI « Qualité » est verte (compilation, tests unitaires et scientifiques, bout en bout, sécurité).
 - [ ] J'ai ouvert l'adresse de test Vercel sur un téléphone et parcouru ce qui change.
-- [ ] J'ai regardé les captures d'écran du rapport Playwright (artefact `rapport-playwright`).
+- [ ] J'ai regardé les captures d'écran du rapport Playwright (artefacts `rapport-playwright-…`).
 
 ## Circuit éditorial (si un contenu scientifique ou pédagogique change)
 
