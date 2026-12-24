@@ -34,6 +34,22 @@ const GROUPES: GroupeMateriel[] = [
       ['vue-patient', 'Écran « ce que voit le patient »', 'Vue', 'Image telle que la personne la voit, nette ou floue.', 'Vérifier l’effet d’un verre.', 'Le cerveau du patient n’est pas simulé.', ['Compare le tableau, le message et le cadran rayé.']],
     ],
   },
+  {
+    dossier: 'plaques',
+    modele: 'plaques',
+    categorie: 'Tectonique des plaques',
+    lignes: [
+      ['globe-actif', 'Globe terrestre animé', 'Globe', 'Une Terre vue de l’espace, avec ses continents et ses océans.', 'Il montre la place des continents, aujourd’hui et jusqu’à 200 millions d’années en arrière.', 'Sept blocs rigides seulement ; les côtes d’autrefois étaient différentes.', ['Fais tourner le globe avec le doigt ou la souris.', 'Touche une région pour lire le nom de sa plaque.']],
+      ['calques-globe', 'Calques du globe', 'Calques', 'Trois feuilles transparentes à poser sur le globe : séismes, volcans, limites.', 'Superposer deux informations pour voir si elles coïncident.', 'Les points des séismes sont tirés au hasard le long des limites réelles.', ['Pose un calque à la fois, puis superpose-les.', 'Compare le tour du Pacifique et le centre de l’Afrique.']],
+      ['curseur-temps', 'Curseur du temps', 'Temps', 'Une frise de 200 millions d’années.', 'Remonter le temps jusqu’à la Pangée, puis revenir à aujourd’hui.', 'Les dates d’ouverture des océans sont arrondies.', ['Déplace le curseur ou lance le film.', 'Arrête-toi quand deux côtes se touchent.']],
+      ['indices-wegener', 'Fossiles et roches de Wegener', 'Indices', 'Trois médaillons : un reptile, une plante et de vieilles montagnes.', 'Montrer que des continents séparés ont eu une histoire commune.', 'Seuls quelques lieux de découverte sont placés.', ['Touche un médaillon pour lire son histoire.', 'Remonte le temps et regarde les médaillons se rapprocher.']],
+      ['bloc-plaques', 'Tranche de Terre', 'Tranche', 'Une coupe de la surface jusque dans l’asthénosphère.', 'Voir ce qui se passe au bord de deux plaques.', 'Relief exagéré ; temps accéléré des milliards de fois.', ['Choisis écartement, subduction ou collision.', 'Lance le temps, puis touche une partie pour lire son nom.']],
+      ['tableau-plaques', 'Écran de mesure des plaques', 'Écran', 'Un écran relié à la tranche de Terre.', 'Il donne le temps écoulé, le déplacement et l’altitude ou la profondeur des séismes.', 'Valeurs calculées par un modèle simple.', ['Règle la vitesse des plaques.', 'Lis les trois nombres avant d’enregistrer.']],
+      ['cuve-convection', 'Cuve chauffée', 'Cuve', 'Une cuve de verre remplie d’un liquide qui contient des grains colorés.', 'Montrer un courant de convection : le chaud monte, le froid descend.', 'Le manteau de la Terre est solide et mille fois plus lent.', ['Place le chauffage au centre ou sur les bords.', 'Règle la puissance, puis lance le chronomètre.'], ['Plaque chaude : ne pas toucher.', 'Montage réel tenu par un adulte.']],
+      ['plaquettes-liege', 'Plaquettes de liège', 'Plaquettes', 'Deux morceaux de liège qui flottent sur le liquide.', 'Ils représentent deux plaques portées par le mouvement.', 'Elles ne plongent pas : on ne voit pas de subduction.', ['Mesure leur écart en millimètres sur la réglette.', 'Compare le chauffage au centre et sur les bords.']],
+      ['boite-couches', 'Boîte à couches', 'Boîte', 'Une boîte transparente de 40 cm avec un bord mobile et trois couches de couleur.', 'Fabriquer des plis et des failles en poussant ou en tirant.', 'Quelques secondes au lieu de millions d’années.', ['Choisis la pâte ou le sable.', 'Pousse ou tire le bord de 2 cm en 2 cm.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

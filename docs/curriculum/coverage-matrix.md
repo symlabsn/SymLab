@@ -16,14 +16,14 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | 6e | 19 : 19 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
-| 3e | 13 : 13 brouillons interactifs | 11 : 11 brouillons interactifs | 15 : 13 à venir, 2 brouillons interactifs |
+| 3e | 13 : 13 brouillons interactifs | 11 : 11 brouillons interactifs | 15 : 12 à venir, 3 brouillons interactifs |
 | 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
 | 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | 1re S2 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 215 à venir, 123 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 338, dont 214 à venir, 124 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -231,7 +231,7 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 | L9 | Un autre exemple de spécificité immunologique : les groupes sanguins | À venir | non | non | - | - |
 | L10 | Aide à l’immunité | À venir | non | non | - | - |
 | L11 | Dysfonctionnement du système immunitaire : cas de l’infection au VIH/sida | À venir | non | non | - | - |
-| L12 | La tectonique des plaques | À venir | non | non | - | - |
+| L12 | La tectonique des plaques | Brouillon interactif | oui | non | - | - |
 | L13 | La formation des roches métamorphiques | À venir | non | non | - | - |
 | L14 | Le cycle des roches | À venir | non | non | - | - |
 | L15 | La chronologie en géologie | À venir | non | non | - | - |

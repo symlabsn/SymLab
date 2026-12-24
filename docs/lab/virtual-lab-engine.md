@@ -156,6 +156,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `hydrocarbures-3e` | 3e | pc-3e:C4 | hydrocarbures 1.0.0 | brouillon |
 | `systeme-nerveux-3e` | 3e | svt-3e:L1 | nerveux 1.0.0 | brouillon |
 | `vision-3e` | 3e | svt-3e:L2 | vision 1.0.0 | brouillon |
+| `plaques-3e` | 3e | svt-3e:L12 | plaques 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

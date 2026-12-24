@@ -25,4 +25,5 @@ export const CHARGEURS_3E = {
   'hydrocarbures': () => import('./hydrocarbures'),
   'nerveux': () => import('./nerveux'),
   'vision': () => import('./vision'),
+  'plaques': () => import('./plaques'),
 };
