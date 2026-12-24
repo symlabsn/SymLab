@@ -146,6 +146,22 @@ const GROUPES: GroupeMateriel[] = [
       ['seringues-antigenes', 'Antigènes X et Y', 'Antigènes', 'Deux petites seringues d’antigènes rendus inoffensifs.', 'Mettent l’organisme en contact avec un antigène, comme le fait un vaccin.', 'Les antigènes X et Y sont inventés.', ['Fais la première injection avec X.', 'Choisis le contenu de la deuxième.'], ['Seuls les soignants font des injections.']],
     ],
   },
+  {
+    dossier: 'defense',
+    modele: 'systeme-immunitaire',
+    categorie: 'Biologie',
+    lignes: [
+      ['torse-defenses', 'Corps transparent et ses organes de défense', 'Corps', 'Un enfant transparent, de la tête aux hanches : os, thymus, rate, amygdales, ganglions et vaisseaux de la lymphe.', 'Situer les organes du système immunitaire et suivre le voyage d’un globule blanc.', 'Les ganglions et les vaisseaux de la lymphe sont grossis et colorés en vert.', ['Touche un organe pour lire son rôle', 'Lance le voyage d’un globule blanc']],
+      ['modeles-leucocytes', 'Modèles géants de globules blancs', 'Globules blancs', 'Un lymphocyte au gros noyau rond et un phagocyte au noyau en plusieurs lobes, agrandis environ 40 000 fois.', 'Reconnaître les deux sortes de globules blancs avant de compter.', 'Les couleurs imitent celles d’un colorant de laboratoire.', ['Compare la forme des noyaux', 'Touche un modèle pour ajouter une cellule à ton compte']],
+      ['microscope-comptage', 'Microscope relié à un écran', 'Microscope', 'Un microscope optique dont l’image est envoyée sur un grand écran.', 'Voir et compter les globules blancs d’une goutte de sang.', 'Une cellule vue ici représente 100 cellules par mm³ de sang.', ['Regarde la case encadrée', 'Compte, puis vérifie'], ['Range l’objectif et couvre le microscope après usage']],
+      ['lame-comptage', 'Lame gravée de dix cases', 'Lame', 'Une lame de verre qui porte dix cases de même volume, 0,001 mm³ chacune.', 'Compter les cellules d’un volume connu, puis calculer leur nombre par mm³.', 'Un liquide a détruit les globules rouges et coloré les noyaux.', ['Compte la première case', 'Laisse l’automate compter les neuf autres'], ['Le sang peut transmettre des maladies : porte des gants']],
+      ['souris-greffe', 'Souris de laboratoire', 'Souris', 'Une souris blanche dans sa cage, avec une loupe sur la moelle de ses os et une loupe sur son sang.', 'Chercher le rôle de la moelle rouge et du thymus.', 'Animal simulé. Les nombres sont donnés en pourcentage d’une souris normale.', ['Choisis les traitements', 'Laisse passer les jours', 'Compare avec le témoin']],
+      ['moelle-greffe', 'Cellules de moelle rouge', 'Greffe', 'Une seringue qui contient des cellules de moelle rouge prises à une souris compatible.', 'Remplacer une moelle détruite.', 'La greffe ne marche que si le donneur est compatible.', ['Traite d’abord la souris par les rayons', 'Injecte les cellules dans le sang']],
+      ['microbe-affaibli', 'Microbes affaiblis', 'Microbes', 'Un flacon de microbes affaiblis, qui ne rendent pas malade.', 'Tester les défenses de la souris.', 'Le résultat est simplifié : bonnes défenses, défenses partielles ou aucune défense.', ['Choisis le jour du test', 'Injecte et lis le résultat']],
+      ['ganglion-geant', 'Ganglion coupé en deux', 'Ganglion', 'Un ganglion ouvert : capsule, zones des lymphocytes B et T, macrophages, vaisseaux de la lymphe.', 'Voir ce qui se passe dans un ganglion pendant une angine.', 'Le modèle géant grossit moins que le vrai ganglion.', ['Laisse passer les jours', 'Touche une partie pour lire son rôle']],
+      ['pied-coulisse', 'Pied à coulisse', 'Pied à coulisse', 'Une règle à deux mâchoires qui mesure au dixième de centimètre.', 'Mesurer le diamètre du ganglion.', 'En réalité, le médecin estime cette taille avec les doigts ou avec une échographie.', ['Choisis un jour', 'Mesure et note le diamètre']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

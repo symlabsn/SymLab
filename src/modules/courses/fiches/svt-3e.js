@@ -5,6 +5,7 @@ const FICHES = {
   L5: { statut: 'interactive_draft', contenu: true },
   L6: { statut: 'interactive_draft', contenu: true },
   L7: { statut: 'interactive_draft', contenu: true },
+  L8: { statut: 'interactive_draft', contenu: true },
   L12: { statut: 'interactive_draft', contenu: true },
   L13: { statut: 'interactive_draft', contenu: true },
   L14: { statut: 'interactive_draft', contenu: true },

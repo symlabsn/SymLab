@@ -32,4 +32,5 @@ export const CHARGEURS_3E = {
   'fermentation-levures': () => import('./fermentation'),
   'epuration-rein': () => import('./rein'),
   'reponse-immunitaire': () => import('./immunite'),
+  'systeme-immunitaire': () => import('./defense'),
 };

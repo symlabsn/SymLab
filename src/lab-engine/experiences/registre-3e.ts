@@ -31,5 +31,6 @@ import { chronologie3e } from './chronologie-3e';
 import { fermentation3e } from './fermentation-3e';
 import { rein3e } from './rein-3e';
 import { immunite3e } from './immunite-3e';
+import { systemeImmunitaire3e } from './systeme-immunitaire-3e';
 
-export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e, energie3e, solutions3e, acides3e, metaux3e, hydrocarbures3e, nerveux3e, vision3e, plaques3e, metamorphisme3e, cycleRoches3e, chronologie3e, fermentation3e, rein3e, immunite3e];
+export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e, thales3e, inscrits3e, trigo3e, bougies3e, drone3e, fouilles3e, pagne3e, lentilles3e, dispersion3e, forces3e, travail3e, electrisation3e, energie3e, solutions3e, acides3e, metaux3e, hydrocarbures3e, nerveux3e, vision3e, plaques3e, metamorphisme3e, cycleRoches3e, chronologie3e, fermentation3e, rein3e, immunite3e, systemeImmunitaire3e];
