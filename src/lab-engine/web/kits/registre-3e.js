@@ -12,4 +12,5 @@ export const CHARGEURS_3E = {
   'cone-pyramide': () => import('./bougies'),
   'vecteurs-deplacements': () => import('./drone'),
   'reperage-plan': () => import('./fouilles'),
+  'transformations-plan': () => import('./pagne'),
 };

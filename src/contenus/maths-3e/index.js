@@ -12,7 +12,8 @@ import G3 from './G3.js';
 import G4 from './G4.js';
 import G5 from './G5.js';
 import G6 from './G6.js';
+import G7 from './G7.js';
 
-const MATHS_3E = Object.fromEntries([A1, A2, A3, A4, A5, A6, G1, G2, G3, G4, G5, G6].map((c) => [c.ref, c]));
+const MATHS_3E = Object.fromEntries([A1, A2, A3, A4, A5, A6, G1, G2, G3, G4, G5, G6, G7].map((c) => [c.ref, c]));
 
 export default MATHS_3E;

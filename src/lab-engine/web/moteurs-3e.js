@@ -11,5 +11,6 @@ import { moteurTrigo } from '@/lab-engine/models/trigo/moteur';
 import { moteurBougies } from '@/lab-engine/models/bougies/moteur';
 import { moteurDrone } from '@/lab-engine/models/drone/moteur';
 import { moteurFouille } from '@/lab-engine/models/fouilles/moteur';
+import { moteurPagne } from '@/lab-engine/models/pagne/moteur';
 
-export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo, moteurBougies, moteurDrone, moteurFouille];
+export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo, moteurBougies, moteurDrone, moteurFouille, moteurPagne];

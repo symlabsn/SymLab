@@ -135,6 +135,18 @@ const GROUPES: GroupeMateriel[] = [
       ['corde-piquet', 'Piquet et corde', 'Piquet', 'Un piquet planté au centre et une corde de longueur constante.', 'Tracer un cercle et comparer des distances.', 'La corde est supposée tendue et inextensible.', ['Place le piquet, puis tends la corde.']],
     ],
   },
+  {
+    dossier: 'pagne',
+    modele: 'transformations-plan',
+    categorie: 'Transformations',
+    lignes: [
+      ['pochoir', 'Pochoir', 'Pochoir', 'Feuille de plastique ambré, découpée en forme d’oiseau.', 'Imprimer le même motif à un autre endroit, dans un autre sens ou retourné.', 'Il ne se déforme pas.', ['Choisis une transformation, puis déplace-le.']],
+      ['toile-coton', 'Toile de coton', 'Toile', 'Pagne blanc tendu sur une table et quadrillé à la craie.', 'Recevoir le motif et servir de repère.', 'Une case mesure 15 cm.', ['Lis les coordonnées sur les axes.']],
+      ['regles-axes', 'Règles de laiton', 'Règles', 'Deux longues règles métalliques plates.', 'Servir d’axes de symétrie.', 'Le pochoir se retourne autour de la règle.', ['Règle l’écart ou l’angle entre les deux règles.']],
+      ['broche-centre', 'Broche', 'Broche', 'Épingle solide à tête ronde.', 'Fixer le centre d’une rotation ou d’une symétrie centrale.', 'Elle ne bouge pas pendant le mouvement.', ['Fais-la glisser sur la toile ou utilise les curseurs.']],
+      ['encre-textile', 'Encres textiles', 'Encre', 'Trois pots d’encre épaisse, une éponge et un pinceau.', 'Imprimer le motif à travers le pochoir.', 'L’encre ne coule pas sous le pochoir.', ['Elle passe automatiquement après chaque mouvement.'], ['Travaille dans un lieu aéré, avec des gants.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);
