@@ -162,7 +162,7 @@ export function GrandBecher({ rayon = 0.42, h = 1.05, niveau = 0.6, couleur = '#
 
 /** Balance électronique : l'afficheur montre `texte` ; les enfants sont posés sur le plateau. */
 export const PLATEAU = 0.47;
-export function BalanceElectronique({ texte = '0,0', unite = 'g', allumee = true, children, ...props }) {
+export function BalanceElectronique({ texte = '0,0', unite = 'g', allumee = true, teinte = '#eef1f4', children, ...props }) {
   const ecran = useToile(
     (g, l, h) => {
       g.fillStyle = allumee ? '#c6d8b0' : '#8b9681';
@@ -183,7 +183,7 @@ export function BalanceElectronique({ texte = '0,0', unite = 'g', allumee = true
     <group {...props}>
       <mesh position={[0, 0.17, 0.12]} castShadow receiveShadow>
         <boxGeometry args={[1.9, 0.3, 2.2]} />
-        <meshPhysicalMaterial color="#eef1f4" roughness={0.38} clearcoat={0.5} />
+        <meshPhysicalMaterial color={teinte} roughness={0.38} clearcoat={0.5} />
       </mesh>
       {[[-0.8, -0.8], [0.8, -0.8], [-0.8, 1.05], [0.8, 1.05]].map(([x, z]) => (
         <mesh key={`${x}${z}`} position={[x, 0.02, z]} material={plastiqueNoir()}>
@@ -196,7 +196,10 @@ export function BalanceElectronique({ texte = '0,0', unite = 'g', allumee = true
       <mesh position={[0, 0.44, -0.12]} material={inox()} castShadow receiveShadow>
         <cylinderGeometry args={[0.78, 0.76, 0.05, 56]} />
       </mesh>
-      <group position={[0, 0.3, 1.02]} rotation={[-0.95, 0, 0]}>
+      <mesh position={[0, 0.33, 0.86]} material={plastiqueNoir()} castShadow>
+        <boxGeometry args={[1.6, 0.16, 0.24]} />
+      </mesh>
+      <group position={[0, 0.41, 1.02]} rotation={[-0.95, 0, 0]}>
         <mesh material={plastiqueNoir()}>
           <boxGeometry args={[1.6, 0.44, 0.06]} />
         </mesh>
@@ -246,7 +249,7 @@ export function Statif({ h = 4, bras = [], socle = [1.1, 0.7], ...props }) {
 }
 
 /** Thermomètre de laboratoire en verre : longueur utile `l` de `min` à `max` (°C). Réservoir en y = 0. */
-export function ThermometreVerre({ T = 20, min = -20, max = 110, l = 2.5, ...props }) {
+export function ThermometreVerre({ T = 20, min = -20, max = 110, l = 2.5, chiffre = 20, ...props }) {
   const echelle = useToile(
     (g, w, h) => {
       g.fillStyle = '#fbfaf4';
@@ -260,14 +263,14 @@ export function ThermometreVerre({ T = 20, min = -20, max = 110, l = 2.5, ...pro
         g.moveTo(w * 0.42, y);
         g.lineTo(w * (d ? 0.16 : v % 5 === 0 ? 0.24 : 0.31), y);
         g.stroke();
-        if (d && v % 20 === 0) {
+        if (v % chiffre === 0) {
           g.font = `700 ${w * 0.19}px ${POLICE}`;
           g.textBaseline = 'middle';
           g.fillText(String(v).replace('-', '−'), w * 0.56, Math.min(h - w * 0.1, Math.max(w * 0.1, y)), w * 0.42);
         }
       }
     },
-    `${min}|${max}`,
+    `${min}|${max}|${chiffre}`,
     256,
     2048,
   );
