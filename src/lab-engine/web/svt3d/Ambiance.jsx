@@ -138,7 +138,7 @@ function materiauCiel(soleil, { zenith = '#5f8fcf', horizon = '#e9e2d2', solCoul
 
 /** Éclairage d'ambiance (reflets, lumière diffuse) calculé à partir d'un ciel ou d'une salle. */
 const NUIT = { zenith: '#0b1630', horizon: '#26365c', solCouleur: '#141a26' };
-function EnvironnementCalcule({ type, soleil, intensite = 1, nuit = false }) {
+export function EnvironnementCalcule({ type, soleil, intensite = 1, nuit = false }) {
   const { gl, scene } = useThree();
   const cle = soleil?.join(',');
   useEffect(() => {
@@ -172,7 +172,7 @@ function EnvironnementCalcule({ type, soleil, intensite = 1, nuit = false }) {
   return null;
 }
 
-function Soleil({ direction, intensite = 3.2, etendue = 8, cible = [0, 0, 0], couleur = '#fff1dc' }) {
+export function Soleil({ direction, intensite = 3.2, etendue = 8, cible = [0, 0, 0], couleur = '#fff1dc' }) {
   const { qualite } = useAmbiance();
   const lum = useRef();
   const pos = useMemo(() => new THREE.Vector3(...direction).normalize().multiplyScalar(30).add(new THREE.Vector3(...cible)), [direction, cible]);
