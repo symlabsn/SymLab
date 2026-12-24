@@ -143,6 +143,22 @@ const GROUPES: GroupeMateriel[] = [
       ['cuve-gaz', 'Éprouvette sur la cuve à eau', 'Cuve à eau', 'Une éprouvette de 250 mL pleine d’eau, retournée dans une cuve.', 'Le gaz chasse l’eau : son volume se lit sur la graduation, zéro en haut.', 'Au-delà de 250 mL, le gaz s’échappe de l’éprouvette.', ['Fais tomber le métal dans l’acide et bouche.', 'Lis le volume quand les bulles s’arrêtent.'], ['Pas de flamme près du flacon.']],
     ],
   },
+  {
+    dossier: 'hydrocarbures',
+    modele: 'hydrocarbures',
+    categorie: 'Hydrocarbures',
+    lignes: [
+      ['atomes-ch', 'Boîte d’atomes de carbone et d’hydrogène', 'Boîte d’atomes', 'Boîte à deux cases : boules noires pour le carbone, boules blanches pour l’hydrogène.', 'Fournir les atomes à fixer sur le squelette de carbone.', 'Les vrais atomes n’ont pas de couleur ; les tailles relatives sont respectées, pas l’échelle.', ['Pose un hydrogène, ou touche une tige libre ', 'Touche un hydrogène posé pour le retirer']],
+      ['molecule-hc', 'Modèle moléculaire d’hydrocarbure', 'Molécule', 'Modèle éclaté ou compact, avec des tiges simples grises, doubles orange et triples rouges.', 'Montrer les liaisons, les angles et la forme de la molécule dans l’espace.', 'Les tiges n’existent pas : elles représentent des électrons mis en commun.', ['Règle le nombre de carbones et la liaison ', 'Remplis les tiges libres ', 'Fais tourner la molécule']],
+      ['bulle-gaz', 'Anneau et eau savonneuse', 'Bulle de gaz', 'Anneau trempé dans l’eau savonneuse, relié à une réserve du gaz construit.', 'Comparer la densité du gaz à celle de l’air : la bulle monte ou descend.', 'Le poids du film de savon est négligé.', ['Termine une molécule gazeuse ', 'Souffle une bulle et regarde où elle va'], ['Jamais de flamme près d’une bulle de gaz combustible.']],
+      ['bec-gaz', 'Bec à gaz à virole', 'Bec à gaz', 'Bec de laboratoire : la bague tournante, ou virole, ouvre plus ou moins les trous d’arrivée d’air.', 'Brûler un gaz avec un débit d’air choisi.', 'Le modèle ne compte pas l’air pris autour de la flamme.', ['Choisis le gaz ', 'Règle l’air, puis allume ', 'Laisse brûler quelques minutes'], ['Attache tes cheveux et éloigne tout ce qui peut prendre feu.', 'Ferme le gaz si la flamme s’éteint.']],
+      ['sulfate-hc', 'Tube de sulfate de cuivre anhydre', 'Sulfate anhydre', 'Tube en U rempli d’une poudre blanche.', 'Mettre l’eau en évidence : la poudre bleuit.', 'Il bleuit aussi avec l’humidité de l’air : on garde le flacon fermé.', ['Regarde la poudre pendant la combustion'], ['Produit nocif : ne pas toucher ni avaler.']],
+      ['chaux-hc', 'Tube d’eau de chaux', 'Eau de chaux', 'Tube où les gaz de la combustion barbotent.', 'Mettre en évidence le dioxyde de carbone : le liquide se trouble.', 'Un très long passage de gaz ferait disparaître le trouble ; le modèle s’arrête avant.', ['Observe le trouble au fil du temps'], ['Liquide irritant : lunettes.']],
+      ['detecteur-co-hc', 'Détecteur de monoxyde de carbone', 'Détecteur de CO', 'Boîtier avec un capteur et une alarme.', 'Signaler un gaz toxique qu’on ne voit pas et qu’on ne sent pas.', 'La teneur affichée suppose une hotte qui renouvelle l’air de la salle.', ['Réduis l’air du bec et surveille l’affichage'], ['Une alarme : on ouvre, on éteint, on sort et on prévient.']],
+      ['bouteille-gaz', 'Bouteille de gaz, robinet et tuyau souple', 'Bouteille de gaz', 'Bouteille d’acier où le butane est liquide sous pression, reliée à la cuisinière par un tuyau souple.', 'Alimenter la cuisinière ; ici, le tuyau est fendu.', 'La fuite est prise égale à 300 g de gaz par heure.', ['Touche le robinet pour l’ouvrir ou le fermer ', 'Passe de l’eau savonneuse sur le tuyau'], ['Bouteille toujours debout, loin d’une flamme.', 'Tuyau à changer avant la date marquée dessus.']],
+      ['ouvertures-hc', 'Porte, fenêtre et interrupteur', 'Porte et fenêtre', 'Porte ouverte jusqu’au sol, fenêtre placée en hauteur, interrupteur près de la porte.', 'Évacuer le gaz ; un interrupteur peut faire une étincelle.', 'Le vent dehors n’est pas pris en compte.', ['Ouvre la porte et la fenêtre ', 'Ne touche pas à l’interrupteur en cas d’odeur de gaz'], ['Une étincelle suffit pour enflammer le mélange d’air et de gaz.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

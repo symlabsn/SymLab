@@ -22,4 +22,5 @@ export const CHARGEURS_3E = {
   'solutions-aqueuses': () => import('./solutions'),
   'acides-bases': () => import('./acides'),
   'metaux-usuels': () => import('./metaux'),
+  'hydrocarbures': () => import('./hydrocarbures'),
 };

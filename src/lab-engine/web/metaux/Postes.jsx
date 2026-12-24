@@ -8,31 +8,20 @@ import { fr } from '@/lab-engine/core/atelier';
 import { matBois } from '../commun/marche';
 import { CompteGouttes, Erlenmeyer, Tuyau } from '../acides/Verrerie';
 import { Ecriteau } from '../paillasse/appareils';
+import { Bulles, Ecran } from '../paillasse/ecran';
 import { Tranche, jauge } from '../paillasse/montages';
-import { BalanceElectronique, Flacon, Flamme, PLATEAU, Statif, inox, plastiqueNoir } from '../paillasse/verres';
+import { BalanceElectronique, Flacon, Flamme, PLATEAU, Statif, inox } from '../paillasse/verres';
 import { plateau, useGeste, useLisse } from '../solutions/Verrerie';
 import { Etiquette, Interactif, Laboratoire, Particules, useAmbiance } from '../svt3d/Ambiance';
 import { rythme } from '../svt3d/commandes';
 import { alea } from '../svt3d/bruit';
 import { revolution } from '../svt3d/geometrie';
 import { useVerre } from '../svt3d/verrerie';
-import { Afficheur } from '../travail/Defile';
 import { BouteilleO2, Chalumeau, Coupelle, CuveEau, EprouvetteRetournee, HE, LoupeSurface } from './Appareils';
 import { FEU, MetalDivise, rayonContenu } from './Matieres';
 import { ORDRE, prises } from './noms';
 
 const Fond = () => <Laboratoire table={[14, 6.8]} soleil={[-0.42, 0.85, 0.4]} etendueOmbres={4} />;
-/** Afficheur sur pied. */
-function Ecran({ titre, lignes, l = 1.15, h = 0.62, y = 1.35, ...props }) {
-  const film = useRef({});
-  return (
-    <group {...props}>
-      <Afficheur film={film} titre={titre} texte={() => lignes} l={l} h={h} position={[0, y, 0.05]} />
-      <mesh position={[0, y / 2, 0]} material={inox()} castShadow><cylinderGeometry args={[0.03, 0.03, y, 14]} /></mesh>
-      <mesh position={[0, 0.03, 0]} material={plastiqueNoir()} castShadow receiveShadow><cylinderGeometry args={[0.24, 0.28, 0.06, 32]} /></mesh>
-    </group>
-  );
-}
 
 // ——— Chalumeau ————————————————————————————————————————————————————————————————————————————————
 const YC = PLATEAU + 0.075;
@@ -122,14 +111,6 @@ function Ruban({ metal, reste }) {
   const k = useLisse(reste, 1.5);
   if (k < 0.02) return null;
   return <mesh geometry={geo} material={mat} position={[0, 0.03, 0]} rotation={[0, 0.35, 0.06]} scale={[0.35 + 0.65 * k, 0.45 + 0.55 * k, 1]} castShadow />;
-}
-/** Bulles de gaz dans un liquide de hauteur `y`, sur un disque de rayon `rayon`. */
-function Bulles({ force, y, rayon, bas = 0.05, taille = 0.035, graine = 1, dense = 1 }) {
-  return (
-    <Particules nombre={Math.round((12 + 110 * force) * dense)} graine={graine} ordre={5} taille={taille} couleur="#ffffff" opacite={0.92}
-      init={(i, p, x) => { const [a, d] = [x() * 6.28, Math.sqrt(x()) * rayon]; Object.assign(p, { x: Math.cos(a) * d, z: Math.sin(a) * d, y: bas + x() * (y - bas) * 0.7, vy: 0.14 + x() * 0.25, w: x() * 6 }); }}
-      maj={(p, dt) => { p.y += p.vy * dt; p.x += Math.sin(p.w + p.y * 30) * 0.03 * dt; return p.y < y; }} />
-  );
 }
 function Tube({ id, i, m, g, actif, choisi, actions }) {
   const verre = useVerre({ opacite: 0.12, bord: 0.75 });

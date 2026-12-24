@@ -358,7 +358,7 @@ export function Flamme({ h = 0.5, couleur = '#ff9a2e', coeur = '#fff3c4', bleu =
   const a = useRef();
   const lampe = useRef();
   const { anime } = useAmbiance();
-  const geo = useMemo(() => revolution([[0, 0], [0.12, 0.05], [0.19, 0.18], [0.17, 0.38], [0.1, 0.65], [0.035, 0.88], [0, 1]], 24), []);
+  const geo = useMemo(() => revolution(new THREE.CatmullRomCurve3([[0, 0], [0.12, 0.05], [0.19, 0.18], [0.17, 0.38], [0.1, 0.65], [0.035, 0.88], [0, 1]].map(([r, y]) => new THREE.Vector3(r, y, 0))).getPoints(36).map((p) => [Math.max(0, p.x), p.y]), 32), []);
   const t = useRef(Math.random() * 9);
   useFrame((_, dt) => {
     if (!anime || !a.current) return;
