@@ -441,3 +441,4 @@ recalculées par `tests/unit/contenus-calculs.test.js`. Aucune relecture par un 
 - A6 (`chateau-eau-3e`) : cuve de 60 m³, débits, tarifs de l’eau et relevés inventés pour l’activité ; ce ne sont pas les tarifs réels d’un distributeur.
 - G1 (`thales-terrain-3e`) : hauteurs (9, 12 et 15 m), largeur du fleuve (24 m) et longueurs d’ombre inventées ; l’ombre réelle dépend du lieu et de la date.
 - G2 (`cameras-arene-3e`) : arène de 5 m de rayon, valeurs choisies pour donner des angles entiers ; angles calculés à partir des coordonnées des points, puis comparés à la propriété. Vérifié par `tests/unit/labo-inscrits.test.ts`.
+- G3 (`phare-echelle-3e`) : phare de 20 m et œil du gardien à 18 m choisis pour l'exercice (aucun phare réel) ; règle de pose d'une échelle simple entre 65° et 75° (repère usuel de sécurité) ; angles arrondis au dixième de degré. Vérifié par `tests/unit/labo-trigo.test.ts`.

@@ -8,4 +8,5 @@ export const CHARGEURS_3E = {
   'chateau-eau': () => import('./chateau'),
   'thales-terrain': () => import('./thales'),
   'angle-inscrit': () => import('./inscrits'),
+  'trigonometrie-terrain': () => import('./trigo'),
 };

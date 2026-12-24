@@ -90,6 +90,17 @@ const GROUPES: GroupeMateriel[] = [
       ['fanions-arc', 'Fanions A et B', 'Fanions', 'Deux mâts avec un drapeau vert (A) et un drapeau rouge (B).', 'Marquer les extrémités de l’arc à cadrer.', 'Ils restent symétriques par rapport à l’axe de l’arène.', ['Règle l’arc AB avec le curseur.']],
     ],
   },
+  {
+    dossier: 'trigo',
+    modele: 'trigonometrie-terrain',
+    categorie: 'Mesures d’angles',
+    lignes: [
+      ['echelle-mur', 'Échelle contre le mur', 'Échelle', 'Échelle de bois de 3, 4, 5 ou 6 m, posée contre une maison à étage.', 'Former un triangle rectangle dont l’hypoténuse est l’échelle.', 'Le mur et le sol sont supposés plans et perpendiculaires.', ['Fais glisser le pied de l’échelle.', 'Change de longueur en gardant l’angle.'], ['Une échelle simple se pose entre 65° et 75° ', ' quelqu’un tient le pied.']],
+      ['planche-trigo', 'Planche au bras de 1 m', 'Planche', 'Planche graduée avec un bras de laiton de 1 m, un fil à plomb et deux règles.', 'Lire directement le cosinus et le sinus d’un angle.', 'Lecture au centième sur les règles ; les étiquettes donnent le millième.', ['Fais tourner le bras.', 'Lis le cosinus en bas et le sinus à gauche.']],
+      ['clinometre', 'Clinomètre sur trépied', 'Clinomètre', 'Tube de visée mobile devant un rapporteur, à 1,50 m du sol.', 'Mesurer l’angle entre l’horizontale et la visée d’un sommet.', 'Donne l’angle au dixième de degré.', ['Place-le à une distance connue du phare.', 'Lis l’angle de visée.'], ['Ne vise jamais le soleil.']],
+      ['phare-cote', 'Phare', 'Phare', 'Tour de maçonnerie à bandes rouges et blanches, avec une galerie et une lanterne.', 'Servir d’objet inaccessible à mesurer, puis de poste d’observation.', 'Sa hauteur est choisie pour l’exercice.', ['Mesure sa hauteur depuis la plage.', 'Depuis la galerie, vise la pirogue.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

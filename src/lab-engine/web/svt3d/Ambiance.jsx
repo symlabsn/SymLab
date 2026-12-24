@@ -104,7 +104,7 @@ export function onduler(materiau, { debut = 0, fin = -1, amplitude = 0.02, frequ
 
 const CIEL_VERT = `varying vec3 vDir; void main() { vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }`;
 const CIEL_FRAG = `
-uniform vec3 uSoleil; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSol; uniform float uIntensite; uniform float uDisque;
+uniform vec3 uSoleil; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSol; uniform float uIntensite; uniform float uDisque; uniform float uSrgb;
 varying vec3 vDir;
 void main() {
   vec3 d = normalize(vDir);
@@ -115,10 +115,12 @@ void main() {
   float s = max(dot(d, normalize(uSoleil)), 0.0);
   c += vec3(1.0, 0.92, 0.78) * (pow(s, 6.0) * 0.35 + pow(s, 64.0) * 0.8) * step(0.0, y + 0.05);
   c += vec3(1.0, 0.97, 0.9) * pow(s, 2400.0) * uDisque;
-  gl_FragColor = vec4(c * uIntensite, 1.0);
+  c *= uIntensite;
+  if (uSrgb > 0.5) c = mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+  gl_FragColor = vec4(c, 1.0);
 }`;
 
-function materiauCiel(soleil, { zenith = '#5f8fcf', horizon = '#e9e2d2', solCouleur = '#b49870', intensite = 1, disque = 30 } = {}) {
+function materiauCiel(soleil, { zenith = '#5f8fcf', horizon = '#e9e2d2', solCouleur = '#b49870', intensite = 1, disque = 30, srgb = false } = {}) {
   return new THREE.ShaderMaterial({
     uniforms: {
       uSoleil: { value: new THREE.Vector3(...soleil) },
@@ -127,6 +129,7 @@ function materiauCiel(soleil, { zenith = '#5f8fcf', horizon = '#e9e2d2', solCoul
       uSol: { value: new THREE.Color(solCouleur) },
       uIntensite: { value: intensite },
       uDisque: { value: disque },
+      uSrgb: { value: srgb ? 1 : 0 },
     },
     vertexShader: CIEL_VERT,
     fragmentShader: CIEL_FRAG,
@@ -137,6 +140,8 @@ function materiauCiel(soleil, { zenith = '#5f8fcf', horizon = '#e9e2d2', solCoul
 }
 
 /** Éclairage d'ambiance (reflets, lumière diffuse) calculé à partir d'un ciel ou d'une salle. */
+/** Ciel clair de saison sèche : à passer à <Exterieur ciel={CIEL_CLAIR} />. */
+export const CIEL_CLAIR = { zenith: '#4a8bd6', horizon: '#e4ebe9', solCouleur: '#cbb58d', brume: '#e6e2d4' };
 const NUIT = { zenith: '#0b1630', horizon: '#26365c', solCouleur: '#141a26' };
 export function EnvironnementCalcule({ type, soleil, intensite = 1, nuit = false }) {
   const { gl, scene } = useThree();
@@ -206,8 +211,8 @@ export function Soleil({ direction, intensite = 3.2, etendue = 8, cible = [0, 0,
  * Plein air au Sénégal en saison sèche : ciel légèrement voilé, soleil d'après-midi, sol
  * sableux à perte de vue, silhouettes d'arbres dans la brume. `nuit` : ciel sombre et clair de lune.
  */
-export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol: typeSol = 'sable', horizon = true, brume = [30, 115], solVisible = true, trou = null, cible = [0, 0, 0], intensite = 4.2, nuit = false }) {
-  const ciel = useMemo(() => materiauCiel(soleil, { disque: 0, ...(nuit ? NUIT : {}) }), [soleil, nuit]);
+export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol: typeSol = 'sable', horizon = true, brume = [30, 115], solVisible = true, trou = null, cible = [0, 0, 0], intensite = 4.2, nuit = false, ciel: teintes = null }) {
+  const ciel = useMemo(() => materiauCiel(soleil, { disque: 0, ...(nuit ? NUIT : (teintes ? { ...teintes, srgb: true } : {})) }), [soleil, nuit, teintes]);
   const solTex = useMemo(() => repeter(sol(typeSol), 0.25), [typeSol]);
   // Grand sol plat (texture d'un carreau tous les 4 m), percé au besoin d'un rectangle centré où
   // la scène pose son propre terrain en relief.
@@ -245,7 +250,7 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
   return (
     <>
       <EnvironnementCalcule type="ciel" soleil={soleil} intensite={nuit ? 1.5 : 0.5} nuit={nuit} />
-      <fog attach="fog" args={[nuit ? '#1b2847' : '#e4dccb', brume[0], brume[1]]} />
+      <fog attach="fog" args={[nuit ? '#1b2847' : (teintes?.brume ?? '#e4dccb'), brume[0], brume[1]]} />
       <mesh material={ciel} renderOrder={-10} frustumCulled={false}>
         <sphereGeometry args={[400, 32, 16]} />
       </mesh>

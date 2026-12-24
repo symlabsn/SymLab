@@ -7,5 +7,6 @@ import { moteurCalibre } from '@/lab-engine/models/calibre/moteur';
 import { moteurChateau } from '@/lab-engine/models/chateau/moteur';
 import { moteurThales } from '@/lab-engine/models/thales/moteur';
 import { moteurInscrits } from '@/lab-engine/models/inscrits/moteur';
+import { moteurTrigo } from '@/lab-engine/models/trigo/moteur';
 
-export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits];
+export const MOTEURS_3E = [moteurRacine, moteurSignes, moteurSysteme, moteurDemiplans, moteurCalibre, moteurChateau, moteurThales, moteurInscrits, moteurTrigo];
