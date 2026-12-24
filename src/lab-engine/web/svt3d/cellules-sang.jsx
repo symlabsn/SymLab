@@ -54,7 +54,7 @@ export function Ecoulement({ l = 7, r = 1, nombre = 70, faucilles = 0, blancs = 
   const o = useMemo(() => new THREE.Object3D(), []);
   const lieu = (p, t, marge) => {
     const v = 1.25 - 0.6 * p.d * p.d;
-    let u = (p.u + (t * v) / l) % 1;
+    let u = (((p.u + (t * v) / l) % 1) + 1) % 1;
     const b = vu.current.bouchon;
     if (b > 0.01) u = u + (0.5 + (p.w - 0.5) * 0.34 - u) * b * 0.82;
     const x = (u - 0.5) * l;
@@ -129,4 +129,22 @@ export function ParoiVaisseau({ l = 7, r = 1, ep = 0.22, rayon = null, couleurs 
       {bout.map((g, i) => <mesh key={i} geometry={g}>{m(couleurs[1])}</mesh>)}
     </group>
   );
+}
+
+/** Dépôt gras (athérome) dans une artère de rayon `r` : `rayon(x)` donne la lumière qui reste. */
+export function Depot({ l = 7, r = 1, rayon, ouverture = 1.9, couleur = '#f0cf6e' }) {
+  const cle = Array.from({ length: 9 }, (_, i) => rayon((i / 8 - 0.5) * l).toFixed(3)).join();
+  const geos = useMemo(() => {
+    const [a0, a1] = [0.25 + ouverture / 2, 0.25 + Math.PI * 2 - ouverture / 2];
+    const [NX, NA] = [90, 40];
+    const ep = (x, a) => Math.max(0, r - rayon(x)) * (0.86 + 0.5 * fbm3(x * 2.2, Math.cos(a) * 1.4 + 3, Math.sin(a) * 1.4, 3) - 0.18);
+    const faire = (pts, nx, na) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3)); const idx = []; for (let i = 0; i < nx - 1; i++) for (let j = 0; j < na - 1; j++) { const k = i * na + j; const y = [k, k + 1, k + na, k + na + 1]; if (y.some((q) => pts[q][3] > 0.012)) idx.push(k, k + na, k + 1, k + 1, k + na, k + na + 1); } g.setIndex(idx); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap((q) => q.slice(0, 3)), 3)); g.computeVertexNormals(); return g; };
+    const xs = Array.from({ length: NX }, (_, i) => (i / (NX - 1) - 0.5) * l * 0.995);
+    const P = (x, a, q, e) => [x, Math.sin(a) * q, Math.cos(a) * q, e];
+    const nappe = xs.flatMap((x) => Array.from({ length: NA }, (_, j) => { const a = a0 + (j / (NA - 1)) * (a1 - a0); const e = ep(x, a); return P(x, a, r - e - 0.004, e); }));
+    const bords = [a0, a1].map((a) => xs.flatMap((x) => { const e = ep(x, a); return [P(x, a, r, e), P(x, a, r - e - 0.004, e)]; }));
+    return [faire(nappe, NX, NA), ...bords.map((b) => faire(b, NX, 2))];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cle, l, r, ouverture]);
+  return geos.map((g, i) => <mesh key={i} geometry={g} castShadow receiveShadow><meshPhysicalMaterial color={couleur} roughness={0.5} clearcoat={0.5} side={THREE.DoubleSide} /></mesh>);
 }

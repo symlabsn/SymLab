@@ -14,8 +14,6 @@ function doigts() {
     const ec = (z / 0.0335) * 0.006;
     const p = [[x0 - 0.02, 0.0, z * 0.92], [x0 + l * 0.42, 0.006, z + ec * 0.5], [x0 + l * 0.74, 0.0135, z + ec * 0.8], [x0 + l, 0.022, z + ec]];
     f.push(c(p[0], p[1], r * 1.12, r, { k: 0.004 }), c(p[1], p[2], r, r * 0.93, { k: 0.003 }), c(p[2], p[3], r * 0.93, r * 0.76, { k: 0.003 }));
-    // plis des phalanges, côté paume
-    [p[1], p[2]].forEach((q) => f.push(e([q[0], q[1] + r * 1.02, q[2]], [0.0011, 0.0014, r * 1.1], { op: '-', k: 0.0012 })));
   });
   return f;
 }
@@ -34,12 +32,6 @@ const formes = [
   c([0.6, 0.003, 0.034], [0.638, 0.011, 0.062], 0.0135, 0.0105, { k: 0.012 }),
   c([0.638, 0.011, 0.062], [0.67, 0.02, 0.0775], 0.0103, 0.0078, { k: 0.004 }),
   doigts(),
-  // pli du coude et du poignet
-  e([0.312, 0.0385, 0], [0.0016, 0.004, 0.03], { op: '-', k: 0.004 }),
-  e([0.322, 0.0385, 0.002], [0.0012, 0.003, 0.024], { op: '-', k: 0.003 }),
-  e([0.567, 0.0188, 0], [0.0011, 0.002, 0.022], { op: '-', k: 0.0018 }),
-  e([0.634, 0.0135, 0.004], [0.026, 0.0016, 0.0012], { op: '-', rot: [0, 0.55, 0], k: 0.0016 }),
-  e([0.65, 0.0125, -0.004], [0.026, 0.0014, 0.0012], { op: '-', rot: [0, -0.25, 0], k: 0.0016 }),
 ];
 const [PEAU, PAUME, OMBRE] = ['#7a4a2e', '#c08a6c', '#5a3320'].map(hex);
 function couleur([x, y, z], [, ny]) {
@@ -48,6 +40,9 @@ function couleur([x, y, z], [, ny]) {
   s = teinter(s, PAUME, lisse(0.55, 0.61, x) * lisse(-0.2, 0.55, ny) * 0.9);
   // veines à peine visibles à l'avant-bras
   s = teinter(s, hex('#5d4a4a'), lisse(0.035, 0.005, Math.abs(fbm3(x * 14, 2, z * 34) - 0.5)) * lisse(0.3, 0.8, ny) * lisse(0.34, 0.4, x) * 0.22);
+  // plis du coude, du poignet et de la paume : simple teinte
+  const pli = (d, l) => lisse(l, 0, Math.abs(d)) * lisse(0.4, 0.9, ny) * 0.5;
+  s = teinter(s, OMBRE, Math.max(pli(x - 0.314, 0.005), pli(x - 0.325, 0.004), pli(x - 0.568, 0.004), x > 0.6 ? pli(x - 0.633 - z * 0.5, 0.004) : 0));
   return s;
 }
 const BRAS = { nom: 'bras-tendu', pas: 1.7, erreur: 0.14, os: 'bras', couleur, pieces: [{ id: 'bras', lots: [{ formes: formes.flat(3) }] }] };
