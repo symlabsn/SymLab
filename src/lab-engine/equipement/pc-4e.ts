@@ -135,6 +135,23 @@ const GROUPES: GroupeMateriel[] = [
       ['oeil-observateur', 'Œil de l’observateur', 'Œil', 'Œil fixe qui regarde par-dessus le bord.', 'Montrer ce qui est vu ou caché.', 'Œil agrandi, à 40 cm de hauteur.', ['Touche-le pour regarder à sa place']],
     ],
   },
+  {
+    dossier: 'separation',
+    modele: 'separation',
+    categorie: 'Séparation des mélanges',
+    lignes: [
+      ['becher-boueux', 'Bécher d’eau boueuse et salée', 'eau boueuse', '200 mL d’eau avec de la terre et 7 g de sel dissous.', 'Mélange à séparer.', 'L’eau trouble bouche le filtre : laisse-la reposer.', ['mL'], ['Ne goûte pas ce liquide.']],
+      ['entonnoir-filtre', 'Entonnoir et papier filtre', 'filtre', 'Papier plié en cône dans un entonnoir de verre.', 'Laisse passer l’eau et retient les grains.', 'Ne retient pas une substance dissoute.', ['mL']],
+      ['ampoule-decanter', 'Ampoule à décanter', 'ampoule', 'Récipient en forme de poire, avec un robinet en bas.', 'Sépare deux liquides non miscibles.', 'Il faut attendre que les deux couches soient nettes.', ['mL'], ['Ferme le robinet avant de remplir l’ampoule.']],
+      ['ballon-chauffe', 'Ballon et chauffe-ballon', 'ballon', 'Ballon de verre à fond rond posé dans un appareil chauffant.', 'Fait bouillir un liquide.', 'Le chauffage se coupe quand il reste 20 mL.', ['°C', 'mL'], ['Ne touche pas le verre chaud.', 'Ne chauffe jamais à sec.']],
+      ['refrigerant-eau', 'Réfrigérant à eau', 'réfrigérant', 'Tube de verre entouré d’un manchon où circule de l’eau froide.', 'Liquéfie la vapeur.', 'Ne sert à rien si l’eau froide est coupée.', ['°C']],
+      ['eprouvette-distillat', 'Éprouvette du distillat', 'éprouvette', 'Éprouvette graduée de 100 mL placée sous le réfrigérant.', 'Recueille et mesure le distillat.', 'Graduée tous les 2 mL.', ['mL']],
+      ['sulfate-cuivre', 'Sulfate de cuivre anhydre', 'sulfate', 'Poudre blanche conservée dans un flacon bien fermé.', 'Devient bleue au contact de l’eau.', 'Montre la présence d’eau, pas sa pureté.', [], ['Ne touche pas la poudre et ne l’avale pas.']],
+      ['coupelles-evaporation', 'Coupelles d’évaporation', 'coupelles', 'Petites coupelles de porcelaine posées sur une plaque chaude.', 'Montrent ce qui reste quand l’eau est partie.', 'Un corps qui s’évapore avec l’eau ne se voit pas.', [], ['La plaque est chaude.']],
+      ['cuve-electrolyse', 'Cuve à électrolyse', 'cuve', 'Cuve de verre avec deux électrodes, eau et un peu de soude.', 'Décompose l’eau quand le courant passe.', 'L’eau pure conduit trop mal le courant : on ajoute de la soude.', ['V'], ['La soude est corrosive : lunettes et gants.']],
+      ['tubes-gaz', 'Tubes à gaz gradués', 'tubes', 'Deux tubes de 20 mL remplis d’eau et retournés sur les électrodes.', 'Recueillent et mesurent les gaz.', 'Il faut au moins 5 mL de gaz pour un test.', ['mL'], ['Garde le tube loin du visage pendant un test.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);

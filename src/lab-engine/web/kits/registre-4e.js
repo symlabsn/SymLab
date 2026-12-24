@@ -22,4 +22,5 @@ export const CHARGEURS_4E = {
   'sources-lumiere': () => import('./lumiere'),
   'propagation-ombres': () => import('./ombres'),
   'reflexion-refraction': () => import('./reflexion'),
+  'separation-melanges': () => import('./separation'),
 };
