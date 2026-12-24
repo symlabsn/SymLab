@@ -69,6 +69,24 @@ const GROUPES: GroupeMateriel[] = [
       ['colonnes-debit', 'Colonnes de débit', 'Débits', 'Sept tubes gradués remplis du sang reçu en une minute par chaque organe.', 'Comparer le partage du sang.', 'Valeurs arrondies d’un adulte.', ['Compare repos et effort ', 'Cherche l’organe dont le débit ne change pas']],
     ],
   },
+  {
+    dossier: 'tension',
+    modele: 'pression-arterielle',
+    categorie: 'Nutrition',
+    lignes: [
+      ['brassard', 'Brassard gonflable', 'Brassard', 'Manchon de toile bleue qui entoure le bras.', 'Écraser l’artère, puis la laisser s’ouvrir.', 'Ne montre pas la pression tout seul.', ['Gonfle-le avec la poire ', 'Laisse-le se dégonfler doucement'], ['Ne pas serrer plus de quelques minutes']],
+      ['poire', 'Poire de caoutchouc', 'Poire', 'Petite pompe à main avec une vis pour laisser sortir l’air.', 'Gonfler le brassard.', 'Gonfle par à-coups de 4 cmHg.', ['Presse plusieurs fois ', 'Arrête au-dessus de la maximale']],
+      ['manometre', 'Manomètre à cadran', 'Manomètre', 'Cadran gradué de 0 à 30 centimètres de mercure.', 'Lire la pression du brassard.', 'Lecture à 0,5 cmHg près.', ['Lis la pointe de l’aiguille ', 'Note deux valeurs']],
+      ['stethoscope', 'Stéthoscope', 'Stéthoscope', 'Pavillon posé au pli du coude, relié aux oreilles par un tuyau.', 'Entendre le sang passer par à-coups.', 'Le bruit est montré par des ondes bleues.', ['Écoute le premier bruit ', 'Écoute le moment où il disparaît']],
+      ['loupe-artere', 'Loupe sur l’artère du bras', 'Loupe du bras', 'Grande loupe qui montre l’artère entre les deux coussins du brassard.', 'Comprendre d’où vient le bruit.', 'Artère très agrandie.', ['Compare la loupe et le bruit']],
+      ['artere-ouverte', 'Artère ouverte', 'Artère', 'Vaisseau à paroi épaisse et élastique, qui se gonfle à chaque battement.', 'Voir la paroi et le sang rapide.', 'Paroi en trois couches simplifiées.', ['Compare sa paroi à celle de la veine']],
+      ['veine-ouverte', 'Veine ouverte', 'Veine', 'Vaisseau à paroi mince, avec des valvules qui empêchent le sang de redescendre.', 'Voir le retour du sang vers le cœur.', 'Deux valvules seulement.', ['Fais travailler le muscle ', 'Abîme les valvules']],
+      ['artere-coeur', 'Artère du cœur', 'Artère du cœur', 'Artère coronaire ouverte, où des dépôts jaunes peuvent se former.', 'Voir l’effet des habitudes de vie.', 'Loi simplifiée du dépôt.', ['Change une habitude ', 'Avance dans le temps']],
+      ['ecran-age', 'Écran de l’artère selon l’âge', 'Âge', 'Courbe de l’artère bouchée, de 20 à 75 ans.', 'Comparer plusieurs vies.', 'Ne prédit pas l’avenir d’une personne.', ['Compare à la courbe verte']],
+      ['patient-assis', 'Patients à examiner', 'Patients', 'Cinq personnes inventées, avec leur tension et leurs signes.', 'S’entraîner à relier signes et trouble.', 'Dossiers inventés.', ['Lis le dossier ', 'Passe au suivant']],
+      ['loupe-dossier', 'Loupe sur le vaisseau du patient', 'Loupe du patient', 'Montre l’artère, la veine ou le cœur du patient.', 'Voir la cause du trouble.', 'Vaisseaux très agrandis.', ['Compare avec une artère normale ', 'Donne ta réponse']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);

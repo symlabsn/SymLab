@@ -30,4 +30,5 @@ export const CHARGEURS_4E = {
   'digestion-absorption': () => import('./digestion'),
   'sang-composition': () => import('./sang'),
   'circulation-sang': () => import('./circulation'),
+  'pression-arterielle': () => import('./tension'),
 };
