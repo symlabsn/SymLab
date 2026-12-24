@@ -125,6 +125,21 @@ const GROUPES: GroupeMateriel[] = [
       ['ecran-naissance', 'Écran de la naissance', 'Étapes', 'Ouverture du col, de 0 à 10 cm, et liste des étapes.', 'Vérifier l’ordre.', 'Durées non respectées.', ['Lis l’ouverture du col']],
     ],
   },
+  {
+    dossier: 'contraception',
+    modele: 'contraception',
+    categorie: 'Reproduction humaine',
+    lignes: [
+      ['etagere-methodes', 'Étagère des méthodes', 'Méthodes', 'Huit méthodes présentées comme au poste de santé.', 'Comparer les méthodes et leur mode d’action.', 'Objets agrandis, à regarder seulement.', ['Choisis une méthode ', 'Dis où elle agit'], ['Une méthode se choisit avec un soignant']],
+      ['modele-barriere', 'Modèle ouvert avec barrière', 'Modèle', 'Appareil féminin ouvert ; la barrière apparaît après ta réponse.', 'Voir ce qui empêche la fécondation.', 'Spermatozoïdes et ovule très agrandis.', ['Observe où les spermatozoïdes s’arrêtent']],
+      ['calendrier-fecondite', 'Calendrier du cycle', 'Calendrier', 'Un jour par case ; règles en rose, ovulation en jaune, jours féconds en vert.', 'Repérer la période de fécondité.', 'Il ne protège pas : le cycle varie.', ['Marque l’ovulation ', 'Colorie six jours']],
+      ['releve-temperature', 'Relevé de température', 'Température', 'Courbe de la température prise au réveil.', 'Trouver le jour de l’ovulation.', 'Une fièvre ou une mauvaise nuit peut fausser la courbe.', ['Cherche le dernier jour froid']],
+      ['plateau-couples', 'Plateau des cent couples', '100 couples', 'Cent couples suivis ; en orange, ceux qui attendent un enfant.', 'Voir l’efficacité réelle d’une méthode.', 'Moyennes en usage courant.', ['Choisis une méthode ', 'Lance l’année']],
+      ['ecran-efficacite', 'Écran des résultats', 'Résultats', 'Barres des grossesses en un an pour 100 couples.', 'Comparer les méthodes.', 'Valeurs arrondies.', ['Compare les longueurs']],
+      ['poste-sante', 'Soignant du poste de santé', 'Soignant', 'Il écoute, explique et aide à choisir.', 'Donner un conseil adapté.', 'Personnages et situations inventés.', ['Lis la demande'], ['Tout ce qui est dit au soignant reste secret']],
+      ['table-methodes', 'Table des méthodes', 'Table', 'Les méthodes que l’on peut proposer.', 'Choisir une réponse pour chaque situation.', 'Plusieurs réponses sont parfois possibles.', ['Touche une méthode pour la conseiller']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);
