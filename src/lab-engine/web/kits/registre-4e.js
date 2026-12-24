@@ -26,4 +26,5 @@ export const CHARGEURS_4E = {
   'structure-matiere': () => import('./matiere'),
   'mole': () => import('./mole'),
   'reaction-chimique': () => import('./reaction'),
+  'ressources-naturelles': () => import('./ressources'),
 };

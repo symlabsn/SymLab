@@ -404,3 +404,11 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   totale) ; 7 g de fer pour 4 g de soufre (cours). **Air de la chambre** : loi et durées choisies pour l'illustration, à ne jamais lire comme
   des durées sûres ; un fourneau allumé, fenêtre fermée, n'est jamais annoncé « air sain ». Fait stable enseigné : la combustion du charbon qui
   manque d'air produit du monoxyde de carbone, incolore, inodore et mortel. Seuil de 19 % de dioxygène : choix de modèle.
+
+## SVT 4e, ateliers
+
+- L1 (`ressources-naturelles-4e`) : parc éolien de Taïba Ndiaye (46 éoliennes, 158,7 MW), centrale solaire de Bokhol (20 MW, 2016), pétrole de
+  Sangomar (depuis juin 2024), gaz au large de Saint-Louis (depuis début 2025) : recherche web du 24 décembre 2026. Baisse des stocks de
+  thiof par la surpêche : idem. Emplacements de l'or (Sabodala), du fer (Falémé), des phosphates (Matam) et du marbre (Ibel) : connaissances
+  générales, positions arrondies, **à vérifier**. Paramètres de la pêche, du gisement et du village : **choisis** pour l'atelier.
+  Frontières : Natural Earth (domaine public).
