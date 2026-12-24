@@ -141,6 +141,7 @@ scientifique + un protocole + un matériel + une fiche de TP, toujours **rattach
 | `angle-inscrit` | 3e | maths-3e:G2 | angle-inscrit 1.0.0 | brouillon |
 | `trigonometrie-terrain` | 3e | maths-3e:G3 | trigonometrie-terrain 1.0.0 | brouillon |
 | `cone-pyramide` | 3e | maths-3e:G4 | cone-pyramide 1.0.0 | brouillon |
+| `drone-vecteurs-3e` | 3e | maths-3e:G5 | vecteurs-deplacements 1.0.0 | brouillon |
 
 Ajouter une expérience : écrire le modèle (ou réutiliser un modèle existant) et ses tests, le fichier
 `experiences/<id>.ts`, l'enregistrer dans `experiences/index.ts`, puis citer l'id dans le contenu du chapitre.

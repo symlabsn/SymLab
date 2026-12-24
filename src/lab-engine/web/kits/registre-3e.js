@@ -10,4 +10,5 @@ export const CHARGEURS_3E = {
   'angle-inscrit': () => import('./inscrits'),
   'trigonometrie-terrain': () => import('./trigo'),
   'cone-pyramide': () => import('./bougies'),
+  'vecteurs-deplacements': () => import('./drone'),
 };

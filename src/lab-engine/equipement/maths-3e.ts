@@ -112,6 +112,17 @@ const GROUPES: GroupeMateriel[] = [
       ['fil-chaud', 'Fil chaud', 'Fil chaud', 'Fil métallique chauffé, tendu entre deux poignées de bois.', 'Couper la cire parallèlement à la base.', 'La coupe est supposée parfaitement plane.', ['Règle sa hauteur, puis coupe.', 'Compare la pointe et le tronc.'], ['Un vrai fil chaud brûle : ne le touche jamais.']],
     ],
   },
+  {
+    dossier: 'drone',
+    modele: 'vecteurs-deplacements',
+    categorie: 'Déplacements',
+    lignes: [
+      ['drone-club', 'Drone du club', 'Drone', 'Drone à quatre hélices, avec une caméra et un petit colis.', 'Exécuter un déplacement, c’est-à-dire un vecteur.', 'Il vole à hauteur constante et sans correction du vent.', ['Prépare un déplacement, puis appuie sur « Voler ».'], ['Un vrai drone vole loin des personnes, avec un adulte.']],
+      ['tablette-vol', 'Tablette de vol', 'Tablette', 'Tablette tenue par un élève, reliée au drone.', 'Préparer un déplacement : cases à droite ou à gauche, vers le haut ou vers le bas.', 'Les déplacements préparés sont des nombres entiers de cases.', ['Tire la pointe de la flèche en pointillés, ou utilise les curseurs.']],
+      ['balises-sol', 'Balises', 'Balises', 'Disques de couleur posés sur le quadrillage.', 'Repérer le départ A et les points à atteindre.', 'Une case mesure 1 m.', ['Compte les cases d’une balise à l’autre.']],
+      ['manche-air', 'Manche à air', 'Manche à air', 'Tube de tissu orange et blanc, monté sur un mât.', 'Montrer la direction et le sens du vent.', 'Elle ne donne pas la vitesse exacte du vent.', ['Lis le vecteur du vent, dessiné près du mât.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

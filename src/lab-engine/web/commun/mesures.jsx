@@ -191,3 +191,21 @@ export function AntenneTreillis({ h = 12, ...props }) {
     </group>
   );
 }
+
+/** Vecteur dessiné au sol (ou à hauteur `y`) de a à b, points [x, z] ; pointe conique. */
+export function Vecteur({ a, b, y = 0.06, r = 0.06, couleur = '#2f7de0', tirets = 0, opacite = 1 }) {
+  const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  const L = Math.hypot(dx, dz);
+  if (L < 0.02) return null;
+  const p = Math.min(r * 5.5, L * 0.45);
+  const fin = [b[0] - (dx / L) * p * 0.8, b[1] - (dz / L) * p * 0.8];
+  return (
+    <group>
+      <Trait a={[a[0], y, a[1]]} b={[fin[0], y, fin[1]]} r={r} couleur={couleur} tirets={tirets} opacite={opacite} />
+      <mesh position={[b[0] - (dx / L) * (p / 2), y, b[1] - (dz / L) * (p / 2)]} rotation={[0, Math.atan2(-dz, dx), -Math.PI / 2, 'YXZ']}>
+        <coneGeometry args={[r * 2.6, p, 20]} />
+        <meshBasicMaterial color={couleur} toneMapped={false} transparent={opacite < 1} opacity={opacite} />
+      </mesh>
+    </group>
+  );
+}
