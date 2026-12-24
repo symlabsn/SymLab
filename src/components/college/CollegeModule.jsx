@@ -377,6 +377,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
         {activeSim && (
           <CollegeSimViewer
             simId={activeSim.slug}
+            classe={activeClass}
             title={activeSim.title}
             showDetails={true}
             backLabel="Retour"
@@ -701,6 +702,7 @@ export default function CollegeModule({ initialClass = '6e', initialTab = 'home'
           if (activeCourseChap && courseData) {
             return (
               <CollegeCourseReader
+                classe={activeClass}
                 course={courseData}
                 classLabel={classInfo?.label || activeClass}
                 subjKey={currentSubj}
