@@ -10,6 +10,7 @@ export const WIDGETS_PC = {
   'separation-labo': () => import('./SeparationLabo'),
   'chimie-labo': () => import('./ChimieLabo'),
   'caracteristique-dipole': () => import('./CaracteristiqueDipole'),
+  'labo-3e': () => import('./Labo3e'),
 };
 
 export const WIDGET_IDS_PC = Object.keys(WIDGETS_PC);
@@ -57,5 +58,11 @@ export const DEMOS_PC = {
     description: 'Régler la tension aux bornes d’un dipôle, placer les points (I ; U), puis comparer avec une droite qui passe par l’origine.',
     consigne: 'Place au moins cinq points pour chaque dipôle, puis trace la droite : lequel suit la loi d’Ohm ?',
     props: { dipoles: ['R100', 'R220', 'L6'] },
+  },
+  'labo-3e': {
+    titre: 'Lentille mince : construire une image (3e)',
+    description: 'Régler la distance focale et la distance de l’objet, tracer les trois rayons particuliers et trouver l’image.',
+    consigne: 'Rapproche l’objet du foyer et observe la place et la taille de l’image.',
+    props: { mode: 'lentille' },
   },
 };

@@ -31,3 +31,12 @@ export const sourcesFiche = (chapitre, modele) => [
   modele ? `Matériel virtuel : ${modele} (docs/lab/modeles/circuit-electrique.md), non relu.` : 'Pas de matériel virtuel à modèle numérique pour cette fiche.',
   'Fiche originale SymLab, version 0.1 du 10 décembre 2026, à relire par un enseignant de physique-chimie.',
 ];
+
+export const SANS_SIMULATION = 'Ce chapitre a son propre atelier 3D dans le laboratoire virtuel (src/lab-engine/experiences) ; la partie « Simulation 3D et TP » y mène.';
+
+/** Sources de la fiche d'un chapitre relié à un atelier 3D. */
+export const sourcesAtelier = (chapitre, experience, modele) => [
+  `Programme : fascicule de sciences physiques 3e du projet ADEM Dakar, chapitre « ${chapitre} » (notions seulement).`,
+  `Matériel virtuel : atelier « ${experience} » du laboratoire SymLab, modèle ${modele} (docs/lab/modeles/${modele}.md).`,
+  'Fiche originale SymLab, version du 24 décembre 2026.',
+];

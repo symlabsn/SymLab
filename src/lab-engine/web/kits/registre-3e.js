@@ -13,4 +13,5 @@ export const CHARGEURS_3E = {
   'vecteurs-deplacements': () => import('./drone'),
   'reperage-plan': () => import('./fouilles'),
   'transformations-plan': () => import('./pagne'),
+  'lentilles-minces': () => import('./lentilles'),
 };
