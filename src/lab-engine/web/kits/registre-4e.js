@@ -28,4 +28,5 @@ export const CHARGEURS_4E = {
   'reaction-chimique': () => import('./reaction'),
   'ressources-naturelles': () => import('./ressources'),
   'digestion-absorption': () => import('./digestion'),
+  'sang-composition': () => import('./sang'),
 };
