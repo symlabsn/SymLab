@@ -33,7 +33,7 @@ const normaliser = (t) =>
     .replace(/\\[,;!]/g, ' ')
     // Radicaux (3e) : « \\sqrt{5} » et « √5 » ; « 10√5/5 » se lit (10√5) : 5.
     .replace(/\\sqrt\{([^{}]*)\}/g, (_, x) => (/^[\d,]+$/.test(x.trim()) ? `√${x.trim()}` : `√(${x})`))
-    .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, n, d) => (/√/.test(n + d) ? ` ((${n}) : (${d})) ` : ` (${n} : ${d}) `))
+    .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, n, d) => (/√|\S\s*[-+−×]/.test(n + d) || /[-+−×]/.test(d.slice(1)) ? ` ((${n}) : (${d})) ` : ` (${n} : ${d}) `))
     .replace(/\\text\{[^}]*\}/g, ' ')
     // Fractions écrites en ligne (4e) : « 3/4 » vaut 3 : 4.
     .replace(/(√[\d,]+|\))\s*\/\s*(?=\d)/g, '$1 : ')

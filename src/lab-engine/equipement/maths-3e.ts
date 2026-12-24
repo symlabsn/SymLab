@@ -57,6 +57,17 @@ const GROUPES: GroupeMateriel[] = [
       ['tableau-stat', 'Tableau statistique', 'Tableau', 'Tableau quadrillé : masse en abscisse, effectif en ordonnée.', 'Montrer l’histogramme ou le polygone des effectifs cumulés croissants.', 'Entre deux bornes, le polygone suppose une répartition régulière.', ['Choisis le graphique.', 'Sur les effectifs cumulés, fais glisser le point pour lire médiane et quartiles.']],
     ],
   },
+  {
+    dossier: 'chateau',
+    modele: 'chateau-eau',
+    categorie: 'Applications affines',
+    lignes: [
+      ['chateau-cuve', 'Château d’eau à cuve ouverte', 'Cuve', 'Réservoir cylindrique en béton de 60 m³, ouvert sur le devant, avec une règle graduée.', 'Montrer le volume d’eau à chaque instant : c’est l’image V(x).', 'Au-dessus de 60 m³, l’eau déborde ; à 0, plus rien ne coule.', ['Lis le volume sur la règle graduée.', 'Avance l’heure et regarde le niveau monter ou descendre.']],
+      ['pompe-solaire', 'Pompe solaire du forage', 'Pompe', 'Pompe électrique alimentée par deux panneaux photovoltaïques.', 'Faire entrer l’eau : son débit s’ajoute au coefficient a.', 'Le débit est supposé constant ; en réalité, il suit l’ensoleillement.', ['Règle le débit en m³ par heure.', 'Compare-le au débit des robinets.']],
+      ['borne-fontaine', 'Borne-fontaine à trois robinets', 'Fontaine', 'Muret peint avec trois robinets en laiton et leurs seaux.', 'Faire sortir l’eau : son débit se retranche du coefficient a.', 'Débit total des habitants, supposé constant pendant une étape.', ['Règle le débit des robinets.', 'Un débit plus grand que celui de la pompe vide la cuve.']],
+      ['tableau-volume', 'Tableau du volume', 'Tableau', 'Tableau quadrillé : temps en abscisse, volume en ordonnée.', 'Représenter l’application x ↦ ax + b et les relevés.', 'Dans le mode mystère, la droite est cachée : seuls les relevés sont marqués.', ['Fais glisser le point jaune pour changer l’heure.', 'Fais un relevé pour marquer un point rouge.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_MATHS_3E = equiper('maths', GROUPES);

@@ -438,3 +438,4 @@ recalculées par `tests/unit/contenus-calculs.test.js`. Aucune relecture par un 
 - A3 (`commandes-marche-3e`) : prix, billets et animaux inventés ; aucune donnée extérieure.
 - A4 (`jardin-contraintes-3e`) : besoins en eau (3 m³ et 2 m³ par planche et par semaine), bassin de 24 m³ et recettes choisis pour l'activité, ordre de grandeur à relire par un agronome ou un professeur.
 - A5 (`pesee-mangues-3e`) : masses de mangues, tailles, trajets, notes et ampoules sont des séries fictives construites pour des calculs simples ; aucune donnée réelle d’élève. Moyennes, médianes et quartiles recalculés par les tests.
+- A6 (`chateau-eau-3e`) : cuve de 60 m³, débits, tarifs de l’eau et relevés inventés pour l’activité ; ce ne sont pas les tarifs réels d’un distributeur.

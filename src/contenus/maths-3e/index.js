@@ -5,7 +5,8 @@ import A2 from './A2.js';
 import A3 from './A3.js';
 import A4 from './A4.js';
 import A5 from './A5.js';
+import A6 from './A6.js';
 
-const MATHS_3E = Object.fromEntries([A1, A2, A3, A4, A5].map((c) => [c.ref, c]));
+const MATHS_3E = Object.fromEntries([A1, A2, A3, A4, A5, A6].map((c) => [c.ref, c]));
 
 export default MATHS_3E;

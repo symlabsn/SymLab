@@ -1556,3 +1556,5 @@
 .at-f-pile > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
 .at-frac { display: inline-flex; flex-direction: column; gap: 3px; }
 .at-frac input { width: 4.2em; text-align: center; }
+.rg-etape { margin: 8px 0 0; padding: 6px 10px 8px; border: 1px solid #d5dee9; border-radius: 10px; }
+.rg-etape legend { padding: 0 6px; font-size: 0.8rem; font-weight: 800; color: #1553c1; }

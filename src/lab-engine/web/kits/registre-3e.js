@@ -5,4 +5,5 @@ export const CHARGEURS_3E = {
   'commandes-marche': () => import('./systeme'),
   'jardin-contraintes': () => import('./demiplans'),
   'mangues-calibre': () => import('./calibre'),
+  'chateau-eau': () => import('./chateau'),
 };

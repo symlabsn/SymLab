@@ -4,5 +4,6 @@ import { signes3e } from './signes-3e';
 import { systeme3e } from './systeme-3e';
 import { demiplans3e } from './demiplans-3e';
 import { calibre3e } from './calibre-3e';
+import { chateau3e } from './chateau-3e';
 
-export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e];
+export const EXPERIENCES_3E = [racine3e, signes3e, systeme3e, demiplans3e, calibre3e, chateau3e];
