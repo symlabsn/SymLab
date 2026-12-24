@@ -4,7 +4,8 @@ import P6 from './P6.js';
 import P1 from './P1.js';
 import P2 from './P2.js';
 import P3 from './P3.js';
+import P4 from './P4.js';
 
-const PC_3E = Object.fromEntries([P6, P1, P2, P3].map((c) => [c.ref, c]));
+const PC_3E = Object.fromEntries([P6, P1, P2, P3, P4].map((c) => [c.ref, c]));
 
 export default PC_3E;

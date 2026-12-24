@@ -47,6 +47,22 @@ const GROUPES: GroupeMateriel[] = [
       ['capteurs-force', 'Chariots à capteur de force', 'Capteurs', 'Deux chariots calés sur un rail, chacun relié à un afficheur en newtons.', 'Mesurent la force subie par chaque objet.', 'Affichage au centième de newton, sans erreur de mesure.', ['aimants']],
     ],
   },
+  {
+    dossier: 'travail',
+    modele: 'travail-puissance',
+    categorie: 'Mécanique',
+    lignes: [
+      ['wagonnet-sel', 'Wagonnet de sel', 'Wagonnet', 'Benne d’acier pleine de sel, 200 kg en tout, montée sur quatre roues à boudin.', 'Garder la même masse et presque sans frottement pour voir l’effet d’une seule force.', 'Dans la réalité, les rails et les roulements freinent un peu.', ['Choisis la direction et la valeur de la force', 'Lance l’essai', 'Compare la vitesse au départ et à l’arrivée'], ['Ne te place jamais devant un wagonnet qui roule']],
+      ['ouvrier-pousseur', 'Ouvrier', 'Ouvrier', 'Ouvrier d’un chantier de sel, au bord du lac Rose.', 'Exercer une force constante, dans la direction choisie.', 'Une personne ne pousse jamais avec une force parfaitement constante.', ['Change la direction de la force', 'Observe la flèche orange, puis la flèche du déplacement'], ['Il porte des chaussures fermées et reste à côté des rails']],
+      ['bornes-distance', 'Bornes de distance', 'Bornes', 'Une borne tous les mètres, à partir du début de l’essai.', 'Lire la longueur du déplacement.', 'Le repère rouge du wagonnet se lit au centimètre près sur le tableau.', ['Règle la longueur de l’essai', 'Repère la borne d’arrivée, marquée par un trait rouge']],
+      ['charrette-cheval', 'Cheval et charrette', 'Charrette', 'Charrette de 200 kg à deux pneus, tirée par un cheval.', 'Mesurer la force de traction et le travail sur un trajet.', 'Limites retenues : 900 N et 1 500 W pour un effort court.', ['Charge les sacs et choisis la piste', 'Choisis la distance et l’allure', 'Lance l’essai'], ['Ne passe pas derrière le cheval', 'Laisse-le boire et se reposer']],
+      ['sacs-mil', 'Sacs de mil', 'Sacs de mil', 'Sacs de 50 kg.', 'Augmenter le poids total, donc la force de traction.', 'Vingt sacs au plus.', ['Touche les sacs pour en ajouter deux'], ['Soulève un sac à deux, dos droit']],
+      ['pistes-roulage', 'Pistes d’essai', 'Pistes', 'Goudron, latérite tassée ou sable mou.', 'Changer la force nécessaire pour avancer.', 'Force de traction : 2 %, 4 % ou 15 % du poids total, ordres de grandeur.', ['Touche la piste pour en changer', 'Compare la force de traction'], ['Sur le goudron, garde ta droite']],
+      ['puits-coupe', 'Puits en coupe', 'Puits', 'Puits dessiné en coupe, avec sa corde, sa poulie, son seau et une échelle de profondeur.', 'Soulever une masse d’eau connue d’une hauteur connue.', 'La profondeur est dessinée plus petite que la réalité.', ['Règle la profondeur et la masse d’eau', 'Choisis le moyen et la vitesse', 'Lance l’essai'], ['Ne te penche pas au-dessus de la margelle', 'Referme le puits après usage']],
+      ['pompe-solaire', 'Pompe solaire', 'Pompe solaire', 'Pompe immergée reliée à des panneaux solaires.', 'Remonter l’eau sans effort humain, avec une grande puissance.', 'Le cylindre bleu foncé suit la masse d’eau choisie ; les pertes sont négligées.', ['Choisis « Pompe solaire »', 'Augmente la vitesse de l’eau', 'Compare la puissance'], ['L’installation électrique est réservée au technicien']],
+      ['tableau-mesures', 'Tableau de mesures', 'Mesures', 'Afficheur relié aux capteurs de l’essai.', 'Lire la distance, la durée et la force pendant le mouvement.', 'Le film des longs trajets est accéléré ; l’afficheur donne les vraies valeurs.', ['Lis les valeurs à la fin de l’essai', 'Enregistre la mesure']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_3E = equiper('physique', GROUPES);

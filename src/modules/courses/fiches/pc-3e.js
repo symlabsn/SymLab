@@ -9,6 +9,7 @@ const FICHES = {
   P1: { statut: 'interactive_draft', contenu: true },
   P2: { statut: 'interactive_draft', contenu: true },
   P3: { statut: 'interactive_draft', contenu: true },
+  P4: { statut: 'interactive_draft', contenu: true },
 };
 
 export default FICHES;

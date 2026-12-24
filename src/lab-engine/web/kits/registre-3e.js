@@ -16,4 +16,5 @@ export const CHARGEURS_3E = {
   'lentilles-minces': () => import('./lentilles'),
   'dispersion-lumiere': () => import('./dispersion'),
   'forces-equilibre': () => import('./forces'),
+  'travail-puissance': () => import('./travail'),
 };

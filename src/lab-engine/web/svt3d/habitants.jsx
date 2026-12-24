@@ -181,6 +181,9 @@ export const ATTITUDES = {
   // À moto : assis, cuisses écartées, mains au guidon.
   conduire: { bas: 0.225, cuisseG: [0.3, 0, 1.02], cuisseD: [-0.3, 0, 1.02], jambeG: [-0.12, 0, -1.3], jambeD: [0.12, 0, -1.3], piedG: [0, 0, 0.25], piedD: [0, 0, 0.25], jupe: [0, 0, 1], jupe2: [0, 0, -1], torse: [0, 0, -0.12], ...bras([[0.12, 0, 0.95], [-0.05, 0, 0.35]], [[-0.12, 0, 0.95], [0.05, 0, 0.35]]) },
   montrer: { ...bras([[0.02, 0, 0.03], [0, 0, 0.15]], [[-0.25, 0, 1.35], [0, 0, 0.12]]) },
+  // Tirer une corde qui descend d'une poulie, une main après l'autre.
+  tirer: { torse: [0, 0, 0.1], cuisseG: [0, 0, 0.25], jambeG: [0, 0, -0.2], cuisseD: [0, 0, -0.2], ...bras([[0.02, 0, 2.15], [0, 0, 0.35]], [[-0.02, 0, 1.0], [0, 0, 1.15]]) },
+  tirer2: { torse: [0, 0, 0.16], cuisseG: [0, 0, 0.25], jambeG: [0, 0, -0.2], cuisseD: [0, 0, -0.2], ...bras([[0.02, 0, 1.0], [0, 0, 1.15]], [[-0.02, 0, 2.15], [0, 0, 0.35]]) },
   // Bras tendus vers l'avant, corps penché, une jambe en arrière.
   pousser: { torse: [0, 0, -0.3], tete: [0, 0, 0.2], cuisseG: [0, 0, 0.35], jambeG: [0, 0, -0.3], cuisseD: [0, 0, -0.45], jambeD: [0, 0, -0.12], piedD: [0, 0, -0.3], jupe: [0, 0, 0.2], jupe2: [0, 0, -0.2], ...bras([[0.06, 0, 1.62], [0, 0, 0.2]], [[-0.06, 0, 1.62], [0, 0, 0.2]]) },
 };
@@ -262,8 +265,10 @@ export function Habitant({ qui = 'femme', allure = 0, teint = allure, pose = 'de
     os.cuisseD.rotation.z -= s * am;
     os.jambeG.rotation.z -= Math.max(0, c) * am * 1.3;
     os.jambeD.rotation.z -= Math.max(0, -c) * am * 1.3;
-    os.brasG.rotation.z -= s * 0.32;
-    os.brasD.rotation.z += s * 0.32;
+    // Mains posées sur ce que l'on pousse : les bras ne balancent pas.
+    const ba = pose === 'pousser' ? 0 : 0.32;
+    os.brasG.rotation.z -= s * ba;
+    os.brasD.rotation.z += s * ba;
     os.jupe.rotation.x += s * 0.04;
     os.jupe2.rotation.z += Math.abs(s) * 0.05;
     // Respiration, regard.
