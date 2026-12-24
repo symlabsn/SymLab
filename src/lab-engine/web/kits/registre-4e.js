@@ -19,4 +19,5 @@ export const CHARGEURS_4E = {
   'masse-volumique': () => import('./massevol'),
   'poids-masse': () => import('./poids'),
   'circuit-simple': () => import('./electricite'),
+  'sources-lumiere': () => import('./lumiere'),
 };

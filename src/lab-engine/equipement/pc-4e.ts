@@ -84,6 +84,23 @@ const GROUPES: GroupeMateriel[] = [
       ['carnet-elec', 'Carnet de mesures à l’écran', 'Carnet', 'Écran qui garde les intensités et les tensions notées, série d’un côté, dérivation de l’autre.', 'Comparer des mesures.', 'Une mesure refaite au même endroit remplace l’ancienne.', ['Appuie sur « Noter la mesure » ', 'Compare les colonnes']],
     ],
   },
+  {
+    dossier: 'lumiere',
+    modele: 'sources-lumiere',
+    categorie: 'Sources et récepteurs de lumière',
+    lignes: [
+      ['etagere-objets', 'Étagère aux dix objets', 'Dix objets', 'Bougie, cahier, braises, globe de la Lune, téléphone, miroir, luciole, ballon, torche et catadioptre.', 'Fournir des sources primaires et secondaires à reconnaître.', 'Les braises et la luciole sont reproduites, sans danger ici.', ['Pose un objet sur le plateau ', 'Éteins le plafonnier et regarde'], ['Une vraie bougie et de vraies braises brûlent']],
+      ['plafonnier-salle', 'Interrupteur du plafonnier', 'Plafonnier', 'Commande de la lumière de la salle.', 'Faire le noir complet.', 'Éclairement de 150 lx sur la table.', ['Touche-le pour éteindre ou allumer ', 'Observe toujours dans les deux cas']],
+      ['torche-bras', 'Torche orientable', 'Torche', 'Lampe torche fixée sur un pied, qui vise la balle ou le mur.', 'Servir de source primaire.', 'Trois positions : éteinte, vers la balle, vers le mur.', ['Touche-la pour changer sa direction'], ['Ne jamais viser les yeux']],
+      ['ballon-jaune', 'Balle jaune', 'Balle', 'Balle mate posée sur un socle.', 'Servir d’objet éclairé.', 'Elle ne produit aucune lumière.', ['Observe-la avec et sans éclairage']],
+      ['oeil-modele', 'Œil agrandi', 'Œil', 'Modèle d’œil dont la pupille s’ouvre dans le noir.', 'Montrer la condition pour voir.', 'Environ douze fois plus gros qu’un œil réel.', ['Regarde à sa place avec l’outil prévu ', 'Surveille sa pupille']],
+      ['carton-noir', 'Carton noir', 'Carton', 'Plaque opaque que l’on place sur le trajet.', 'Arrêter la lumière.', 'Deux positions possibles.', ['Touche-le pour le déplacer ', 'Prévois avant de vérifier']],
+      ['mur-blanc', 'Mur blanc', 'Mur blanc', 'Panneau peint en blanc mat au fond de la table.', 'Renvoyer la lumière dans toutes les directions.', 'La lumière renvoyée est bien plus faible que celle de la torche.', ['Vise-le avec la torche ', 'Compare l’éclat de la balle']],
+      ['lampe-rail', 'Lampe sur rail gradué', 'Lampe mobile', 'Ampoule qui glisse sur un rail de 1 m.', 'Faire varier l’éclairement.', 'Lampe de 40 candelas, soit environ 500 lumens.', ['Déplace-la de 10 cm en 10 cm ', 'Éteins le plafonnier pour mesurer'], ['Une ampoule allumée chauffe']],
+      ['recepteurs-quatre', 'Quatre récepteurs', 'Récepteurs', 'Panneau solaire, photorésistance d’un lampadaire, élodée dans l’eau et œil.', 'Montrer quatre effets de la lumière.', 'Valeurs réalistes, non mesurées.', ['Change de récepteur ', 'Observe ce qui varie avec la distance']],
+      ['luxmetre-ecran', 'Luxmètre et écran', 'Luxmètre', 'Appareil qui mesure l’éclairement, en lux, relié à un écran.', 'Comparer des éclairements.', 'Mesure au niveau du récepteur.', ['Lis la valeur en lux ', 'Note plusieurs points pour voir la courbe']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);

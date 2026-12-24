@@ -1,10 +1,8 @@
 'use client';
 // Fils posés sur la table, cordons des appareils et flèches du sens conventionnel du courant.
-import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import { useAmbiance } from '../svt3d/Ambiance';
-import { rythme } from '../svt3d/commandes';
+import Fleches from '../commun/Fleches';
 import { borne3D, trajet } from './geometrie';
 
 const V = (p) => new THREE.Vector3(...p);
@@ -35,49 +33,6 @@ export function courbeCordon(A, D, haut = 0.9) {
   return new THREE.CatmullRomCurve3([V(A), new THREE.Vector3(A[0], A[1] + haut * 0.55, A[2]), m, new THREE.Vector3(D[0], D[1] + haut * 0.4, D[2] + 0.55), V(D)], false, 'centripetal');
 }
 
-const cone = new THREE.ConeGeometry(0.072, 0.19, 14).rotateX(Math.PI / 2);
-/** Flèches qui avancent dans le sens conventionnel du courant ; vitesse proportionnelle à I. */
-function Fleches({ courbe, I }) {
-  const ref = useRef();
-  const L = useMemo(() => courbe.getLength(), [courbe]);
-  const n = Math.max(2, Math.round(L / 0.62));
-  const phase = useRef(0);
-  const { anime } = useAmbiance();
-  const { invalidate } = useThree();
-  const o = useMemo(() => new THREE.Object3D(), []);
-  const placer = () => {
-    if (!ref.current) return;
-    for (let i = 0; i < n; i++) {
-      const u = (((i + phase.current) / n) % 1 + 1) % 1;
-      const p = courbe.getPointAt(u);
-      const t = courbe.getTangentAt(u).multiplyScalar(Math.sign(I) || 1);
-      o.position.copy(p);
-      o.position.y += 0.03;
-      o.lookAt(p.x + t.x, p.y + 0.03 + t.y, p.z + t.z);
-      const bord = Math.min(1, Math.min(u, 1 - u) * n * 2);
-      o.scale.setScalar(Math.max(0.01, bord));
-      o.updateMatrix();
-      ref.current.setMatrixAt(i, o.matrix);
-    }
-    ref.current.instanceMatrix.needsUpdate = true;
-  };
-  useEffect(() => {
-    placer();
-    invalidate();
-  });
-  useFrame((_, dt) => {
-    if (!anime) return;
-    const v = 0.28 + Math.min(3.2, Math.abs(I) * 3.4);
-    phase.current += ((Math.sign(I) * v * Math.min(dt, 0.05) * rythme()) / L) * n;
-    placer();
-    invalidate();
-  });
-  return (
-    <instancedMesh ref={ref} args={[cone, null, n]} frustumCulled={false} renderOrder={4}>
-      <meshBasicMaterial color="#ffd23a" toneMapped={false} />
-    </instancedMesh>
-  );
-}
 export function Gaine({ courbe, couleur, rayon = 0.042, I = 0, fleches, onClick, surligne }) {
   const geo = useMemo(() => new THREE.TubeGeometry(courbe, Math.round(courbe.getLength() * 16), rayon, 10), [courbe, rayon]);
   useEffect(() => () => geo.dispose(), [geo]);
