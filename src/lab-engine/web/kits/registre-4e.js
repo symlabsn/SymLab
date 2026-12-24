@@ -27,4 +27,5 @@ export const CHARGEURS_4E = {
   'mole': () => import('./mole'),
   'reaction-chimique': () => import('./reaction'),
   'ressources-naturelles': () => import('./ressources'),
+  'digestion-absorption': () => import('./digestion'),
 };
