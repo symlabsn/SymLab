@@ -50,6 +50,22 @@ const GROUPES: GroupeMateriel[] = [
       ['boite-couches', 'Boîte à couches', 'Boîte', 'Une boîte transparente de 40 cm avec un bord mobile et trois couches de couleur.', 'Fabriquer des plis et des failles en poussant ou en tirant.', 'Quelques secondes au lieu de millions d’années.', ['Choisis la pâte ou le sable.', 'Pousse ou tire le bord de 2 cm en 2 cm.']],
     ],
   },
+  {
+    dossier: 'metamorphisme',
+    modele: 'metamorphisme',
+    categorie: 'Roches métamorphiques',
+    lignes: [
+      ['coffret-roches', 'Coffret de roches', 'Coffret', 'Neuf échantillons rangés : la série de l’argile, puis le granite, le grès, le quartzite, le calcaire et le marbre.', 'Comparer des roches de départ et des roches transformées.', 'Les échantillons sont calculés, pas photographiés ; une vraie roche varie beaucoup d’un lieu à l’autre.', ['Touche une roche pour la poser sur le plateau.', 'Compare-la avec la précédente de la série.']],
+      ['marteau-geologue', 'Marteau de géologue', 'Marteau', 'Marteau en acier à pointe pyramidale.', 'Voir comment une roche casse : en feuillets ou en blocs.', 'Un seul coup, toujours réussi.', ['Choisis le marteau dans la barre d’outils.', 'Regarde la surface de cassure.'], ['Lunettes de protection obligatoires.', 'Ne jamais frapper une roche tenue à la main.']],
+      ['lames-minces-roches', 'Microscope et lames minces', 'Lames minces', 'Tranche de roche de 0,03 mm d’épaisseur, traversée par la lumière.', 'Voir la forme et la disposition des cristaux.', 'Couleurs et formes simplifiées.', ['Choisis le microscope.', 'Passe en lumière polarisée : chaque minéral prend ses couleurs.']],
+      ['acide-roches', 'Acide dilué', 'Acide', 'Flacon compte-gouttes d’acide chlorhydrique très dilué.', 'Reconnaître la calcite : elle mousse.', 'Le dégagement de gaz est montré, pas mesuré.', ['Pose une goutte sur la roche.', 'Cherche des bulles.'], ['Lunettes et gants ', ' rincer la roche et les mains.']],
+      ['plaque-verre-roches', 'Plaque de verre', 'Verre', 'Petite plaque de verre épais.', 'Tester la dureté : seule une roche plus dure que le verre le raye.', 'Résultat oui ou non, sans mesure de dureté.', ['Frotte l’échantillon sur la plaque.', 'Passe le doigt : est-ce une rayure ou de la poudre ?'], ['Attention aux bords coupants.']],
+      ['presse-chauffante', 'Presse chauffante', 'Presse', 'Four entre deux plateaux d’acier : jusqu’à 800 °C et 700 MPa.', 'Refaire les conditions des profondeurs de la Terre.', 'Une seconde vaut deux millions d’années : aucune machine réelle ne le fait.', ['Choisis le bloc, la température et la pression.', 'Laisse agir et regarde le hublot.'], ['Machine réservée aux laboratoires : chaleur et pression dangereuses.']],
+      ['diagramme-pression-temperature', 'Écran température et pression', 'Écran', 'Graphique où chaque roche a son domaine. Le point rouge est le bloc.', 'Prévoir la roche obtenue.', 'Les limites sont nettes ; dans la nature, elles sont progressives.', ['Lis la température en bas et la pression à gauche.', 'Suis le trajet du point rouge.']],
+      ['coupe-terrain-roches', 'Tranche de croûte', 'Tranche', 'Morceau de croûte terrestre coupé net : montagne plissée, ou granite brûlant dans une roche froide.', 'Relier chaque roche à son lieu de formation.', 'Couches et températures simplifiées.', ['Choisis le terrain.', 'Laisse agir l’érosion.']],
+      ['carotteuse', 'Carotteuse', 'Carotte', 'Tour de forage et tube qui remonte un cylindre de roche.', 'Prendre une roche à une profondeur connue.', 'Les forages réels dépassent à peine 12 km.', ['Règle la profondeur ou la distance.', 'Regarde la carotte à droite.'], ['Chantier interdit au public ', ' casque obligatoire.']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_3E = equiper('svt', GROUPES);

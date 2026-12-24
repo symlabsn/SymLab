@@ -25,7 +25,7 @@ export default function Scene3D({ store, actions, api }) {
   const Poste = POSTES[m.poste];
   return (
     <SceneSVT key={m.poste} api={api} cadrage={cadre} label={LABEL[m.poste]} controles={{ min: m.poste === 'globe' ? 2.4 : 1.2, max: 16, polaire: m.poste === 'globe' ? 3 : 1.5 }} distanceVise={2.6}>
-      {m.poste !== 'globe' && <Laboratoire table={[9, 6]} moderne etendueOmbres={6} />}
+      {m.poste !== 'globe' && <Laboratoire table={[9, 6]} moderne tour={3.2} etendueOmbres={6} />}
       <Poste m={m} r={r} actions={actions} sel={sel} />
     </SceneSVT>
   );

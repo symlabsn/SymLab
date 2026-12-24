@@ -276,7 +276,7 @@ export function Exterieur({ soleil = [-0.55, 0.62, 0.55], etendueOmbres = 8, sol
  * une photographie). `moderne` : laboratoire clair et bleuté, rayonnages éclairés ; `plateau` :
  * 'bois', 'resine' (noire) ou 'verre' (paillasse claire et brillante).
  */
-export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair', plateau = 'bois', moderne = false }) {
+export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lampe = null, soleil = [-0.45, 0.8, 0.4], etendueOmbres = 5, teinteBois = 'clair', plateau = 'bois', moderne = false, tour = 1 }) {
   const tex = useMemo(() => (plateau === 'resine' ? { color: '#30363d', roughness: 0.34, metalness: 0.05 } : plateau === 'verre' ? { color: '#a9c0de', roughness: 0.27, metalness: 0.1 } : repeter(bois(teinteBois), Math.max(1, table[0] / 0.55), Math.max(0.6, table[1] / 0.55))), [table, teinteBois, plateau]);
   const fondTex = useMemo(() => (moderne ? fondLaboratoire() : fondSalle()), [moderne]);
   return (
@@ -296,9 +296,9 @@ export function Laboratoire({ table = [7, 4], hauteurTable = 0, fond = true, lam
           <meshBasicMaterial map={fondTex} toneMapped={false} color="#e9e9e9" />
         </mesh>
       )}
-      {/* Laboratoire moderne : les rayonnages font le tour de la salle. */}
+      {/* Laboratoire moderne : les rayonnages font le tour de la salle (`tour` l'agrandit pour les grandes maquettes). */}
       {fond && moderne && (
-        <mesh position={[0, 0.5, 0]} rotation={[0, (Math.PI * 9) / 8, 0]}>
+        <mesh position={[0, 0.5, 0]} rotation={[0, (Math.PI * 9) / 8, 0]} scale={tour}>
           <cylinderGeometry args={[3.4, 3.4, 3.8, 48, 1, true]} />
           <meshBasicMaterial map={fondTex} toneMapped={false} side={THREE.BackSide} />
         </mesh>

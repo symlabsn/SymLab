@@ -26,4 +26,5 @@ export const CHARGEURS_3E = {
   'nerveux': () => import('./nerveux'),
   'vision': () => import('./vision'),
   'plaques': () => import('./plaques'),
+  'metamorphisme': () => import('./metamorphisme'),
 };
