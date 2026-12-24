@@ -4,7 +4,7 @@
 // ne connaît que l'interface du kit.
 import dynamic from 'next/dynamic';
 import { useStore } from 'zustand';
-import { LocateFixed, Move, RotateCw, Square, Trash2, ZoomIn, ZoomOut } from 'lucide-react';
+import { Move, RotateCw, Square, Trash2, Zap } from 'lucide-react';
 import { moteurCircuit } from '@/lab-engine/models/circuit/moteur';
 import Plan2D from '../circuit/Plan2D';
 import Reglages from '../circuit/Reglages';
@@ -62,6 +62,7 @@ function BoiteMateriel({ exp, store, actions }) {
 
 function Outils({ store, actions, api, vue }) {
   const outil = useStore(store, (s) => s.outil);
+  const courant = useStore(store, (s) => s.extra.courant !== false);
   const b = (id, label, Icon, onClick, on = false, icone = false) => (
     <button key={id} type="button" className={`lb-outil${on ? ' is-on' : ''}${icone ? ' lb-outil--icone' : ''}`} onClick={onClick} aria-pressed={icone ? undefined : on} title={label}>
       <Icon size={17} aria-hidden="true" />
@@ -73,10 +74,8 @@ function Outils({ store, actions, api, vue }) {
       {b('deplacer', 'Déplacer', Move, () => actions.outil('deplacer'), outil === 'deplacer')}
       {b('pivoter', 'Pivoter', RotateCw, () => actions.outil('pivoter'), outil === 'pivoter')}
       {b('supprimer', 'Retirer', Trash2, () => actions.outil('supprimer'), outil === 'supprimer')}
-      {b('zoom+', 'Zoomer', ZoomIn, () => api.current?.zoom(0.85), false, true)}
-      {b('zoom-', 'Dézoomer', ZoomOut, () => api.current?.zoom(1.18), false, true)}
-      {vue === '3d' && b('dessus', 'Vue de dessus', Square, () => api.current?.vueDessus(), false, true)}
-      {b('recentrer', 'Recentrer la vue', LocateFixed, () => api.current?.recentrer(), false, true)}
+      {vue === '3d' && b('courant', 'Sens du courant', Zap, () => actions.voirCourant(), courant)}
+      {vue === '3d' && b('dessus', 'Vue de dessus', Square, () => api.current?.viser([0, 0, 0.1], 11, [0, 1, 0.02]), false, true)}
     </div>
   );
 }
@@ -97,7 +96,7 @@ function apresEnregistrement(store) {
 function Schema({ etat }) {
   return (
     <>
-      <SchemaReference variante={etat.mode === 'defi' && etat.defiId === 'lampe-9v' ? 'lampe' : 'ohm'} dipole={etat.mode === 'defi' && etat.defiId === 'resistance-effacee' ? 'X' : 'R1'} />
+      <SchemaReference variante={etat.mode !== 'defi' ? 'ohm' : etat.defiId === 'lampe-9v' ? 'lampe' : etat.defiId === 'diviseur' ? 'diviseur' : 'ohm'} dipole={etat.mode === 'defi' && etat.defiId === 'resistance-effacee' ? 'X' : 'R1'} />
       <p className="gd-note">Symboles normalisés. Le voltmètre est en dérivation, l’ampèremètre en série : le courant entre par la douille A.</p>
     </>
   );
@@ -119,6 +118,7 @@ const kitCircuit = {
   Reglages: ReglagesCircuit,
   Schema,
   apresEnregistrement,
+  commandes: true,
   graphique: true,
   libre: 'Mode libre : ajoute du matériel et réalise tes propres montages.',
 };

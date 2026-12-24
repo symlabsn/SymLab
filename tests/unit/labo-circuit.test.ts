@@ -5,6 +5,8 @@ import { anneaux, intensiteLampe, resistanceLampe, resistanceReelle, type Circui
 import { affichage, resoudre, resoudreAvecEvenements } from '@/lab-engine/models/circuit/solveur';
 import { auxBornes, boucleSerie } from '@/lab-engine/models/circuit/topologie';
 import { ajouter, basculer, regler, relier, supprimer } from '@/lab-engine/models/circuit/actions';
+import { courantsFils } from '@/lab-engine/models/circuit/courants';
+import { loiOhm3e } from '@/lab-engine/experiences/loi-ohm-3e';
 import { mesurer } from '@/lab-engine/models/circuit/mesure';
 import { droiteOrigine, tendance } from '@/lab-engine/core/graphes';
 import { grandeur, lireNombre, nombreFr } from '@/lab-engine/core/unites';
@@ -244,5 +246,50 @@ describe('Nombres à la française', () => {
     expect(grandeur(2200, 'Ω')).toBe('2,20 kΩ');
     expect(lireNombre('2,5')).toBe(2.5);
     expect(lireNombre('abc')).toBeNull();
+  });
+});
+
+describe('Courant dans les fils (flèches de la paillasse 3D)', () => {
+  it('suit le courant dans le bon sens et respecte la loi des nœuds', () => {
+    const c = montageOhm(6);
+    const r = resoudre(c);
+    const I = courantsFils(c, r);
+    const [k, a, rr, retour, v] = c.fils.map((f) => I[f.id]);
+    // Même courant dans toute la boucle, du + vers le −.
+    for (const x of [k, a, rr, retour]) expect(x).toBeCloseTo(r.dipoles.R1.I, 5);
+    expect(k).toBeGreaterThan(0.05);
+    expect(Math.abs(v)).toBeLessThan(1e-5);
+    const ouvert = montageOhm(6, 100, false);
+    for (const x of Object.values(courantsFils(ouvert, resoudre(ouvert)))) expect(Math.abs(x)).toBeLessThan(1e-5);
+  });
+  it('partage le courant entre deux branches', () => {
+    const c: Circuit = {
+      composants: [comp('G1', 'generateur', { E: 6 }), comp('R1', 'resistor', { R: 100 }), comp('R2', 'resistor', { R: 220 })],
+      fils: [fil('R1:a', 'G1:+'), fil('R1:a', 'R2:a'), fil('R2:b', 'R1:b'), fil('R1:b', 'G1:-')],
+    };
+    const r = resoudre(c);
+    const I = c.fils.map((f) => courantsFils(c, r)[f.id]);
+    expect(I[0]).toBeCloseTo(-(r.dipoles.R1.I + r.dipoles.R2.I), 6);
+    expect(I[1]).toBeCloseTo(r.dipoles.R2.I, 6);
+    expect(I[3]).toBeCloseTo(r.generateurs.G1.I, 4);
+  });
+});
+
+describe('Défi « diviseur de tension »', () => {
+  it('se réussit avec R1 proche du double de R2', () => {
+    const defi = loiOhm3e.defis.find((d) => d.id === 'diviseur');
+    const depart = loiOhm3e.montageInitial('defi', 'diviseur', 1);
+    const essai = (R1: number, R2: number) => {
+      const c: Circuit = {
+        composants: depart.composants.map((x) => (x.id === 'R1' ? { ...x, R: R1 } : x.id === 'R2' ? { ...x, R: R2 } : x.id === 'K1' ? { ...x, ferme: true } : x.id === 'M1' ? { ...x, mode: 'V', calibre: 20 } : x)),
+        fils: [fil('G1:+', 'K1:a'), fil('K1:b', 'R1:a'), fil('R1:b', 'R2:a'), fil('R2:b', 'G1:-'), fil('M1:V', 'R2:a'), fil('M1:COM', 'R2:b')],
+      };
+      return defi?.reussi({ montage: c, resultat: resoudre(c) } as never).ok;
+    };
+    expect(essai(100, 100)).toBe(false);
+    expect(essai(150, 100)).toBe(false);
+    expect(essai(470, 100)).toBe(false);
+    expect(essai(100, 47)).toBe(true);
+    expect(essai(680, 330)).toBe(true);
   });
 });

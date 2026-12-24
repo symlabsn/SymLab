@@ -19,6 +19,10 @@ nœuds isolés, itérations pour la lampe (résistance qui dépend de la tension
 | Interrupteur | ouvert : isolant ; fermé : 10 mΩ | — |
 | Multimètre 2 000 points | voltmètre 10 MΩ ; ampèremètre shunt 1 Ω (mA, fusible 200 mA) ou 0,05 Ω (10 A) ; ohmmètre 1 mA d'essai | affichage tronqué au calibre, « 1 » si dépassement |
 
+## Courant dans les fils
+`courants.ts` déduit l'intensité de chaque fil des courants des appareils (loi des nœuds sur l'arbre des fils) :
+les flèches de la paillasse 3D en donnent le sens conventionnel. Deux fils en double : un seul porte la flèche.
+
 ## Diagnostics pédagogiques
 Court-circuit du générateur ou de la pile, ampèremètre branché en dérivation, fusible fondu,
 lampe grillée, circuit ouvert, calibre dépassé, multimètre sur « Arrêt ». Chaque règle est testée.

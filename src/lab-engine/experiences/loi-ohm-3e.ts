@@ -46,6 +46,18 @@ function montageInitial(mode: string, defiId: string | null, graine: number): Ci
       fils: [],
     };
   }
+  if (mode === 'defi' && defiId === 'diviseur') {
+    return {
+      composants: [
+        comp('G1', 'generateur', -2.6, -0.9, { E: 12, verrouille: true }),
+        comp('K1', 'interrupteur', -0.6, -1.5, { ferme: false }),
+        comp('R1', 'resistor', 1.1, -1.5, { R: 100 }),
+        comp('R2', 'resistor', 2.6, -0.5, { R: 100 }),
+        comp('M1', 'multimetre', 0.8, 0.9, { mode: 'OFF' }),
+      ],
+      fils: [],
+    };
+  }
   if (mode === 'libre') {
     return { composants: [comp('G1', 'generateur', -2.6, -0.9, { E: 6 }), comp('K1', 'interrupteur', -0.6, -1.5, { ferme: false })], fils: [] };
   }
@@ -172,7 +184,7 @@ export const loiOhm3e: DefinitionExperience<Circuit, Resultat, MesureCircuit> = 
   chapitreTitre: 'P6 · Résistance électrique',
   chapitreUrl: '/bibliotheque/3e/physique-chimie/p6-resistance-electrique',
   titre: 'Montage d’un circuit électrique : la loi d’Ohm',
-  dureeMinutes: 45,
+  dureeMinutes: 60,
   modes: ['guide', 'libre', 'defi'],
   problematique: 'Quelle relation existe-t-il entre la tension U aux bornes d’un conducteur ohmique et l’intensité I du courant qui le traverse ?',
   objectifs: [
@@ -180,6 +192,7 @@ export const loiOhm3e: DefinitionExperience<Circuit, Resultat, MesureCircuit> = 
     'Tracer et exploiter la caractéristique U = f(I) d’un conducteur ohmique.',
     'Établir la loi d’Ohm U = R × I.',
     'Distinguer un conducteur ohmique d’une lampe à incandescence.',
+    'Partager une tension entre deux conducteurs ohmiques en série.',
   ],
   competences: [
     'Réaliser un montage électrique à partir d’un schéma.',
@@ -312,6 +325,22 @@ export const loiOhm3e: DefinitionExperience<Circuit, Resultat, MesureCircuit> = 
         const a = Math.abs(U);
         if (a >= 5.7 && a <= 6.3) return { ok: true, message: `Réussi : la lampe est sous ${nombreFr(a, 2)} V, elle brille normalement.` };
         return { ok: false, message: a < 5.7 ? 'La lampe brille trop faiblement : la résistance est trop grande.' : 'La lampe est en surtension : la résistance est trop petite.' };
+      },
+    },
+    {
+      id: 'diviseur',
+      titre: 'Fabriquer 4 V avec un générateur de 12 V',
+      enonce:
+        'Le générateur est bloqué sur 12 V. Monte R1 et R2 en série, choisis leurs valeurs, puis vérifie au voltmètre que la tension aux bornes de R2 est comprise entre 3,7 V et 4,3 V.',
+      reussi: (s) => {
+        const R2 = s.montage.composants.find((c) => c.id === 'R2');
+        if (!R2) return { ok: false, message: 'R2 n’est plus sur la paillasse : recommence le défi.' };
+        const v = s.montage.composants.find((m) => m.type === 'multimetre' && m.mode === 'V' && auxBornes(s.montage, m.id, 'R2'));
+        if (!v) return { ok: false, message: 'Branche un voltmètre aux bornes de R2.' };
+        const U = Math.abs(s.resultat.lectures[v.id]?.lue ?? 0);
+        if (U < 0.01) return { ok: false, message: 'Aucune tension : ferme l’interrupteur et vérifie la boucle.' };
+        if (U >= 3.7 && U <= 4.3) return { ok: true, message: `Réussi : R2 est sous ${nombreFr(U, 2)} V. R1 vaut environ le double de R2 et prend le double de la tension.` };
+        return { ok: false, message: U > 4.3 ? 'Tension trop grande : R2 doit être plus petite devant R1.' : 'Tension trop petite : R2 doit être plus grande devant R1.' };
       },
     },
   ],

@@ -1,9 +1,8 @@
 // Physique-chimie 3e, P6 : Résistance électrique (résistance, ohmmètre, loi d'Ohm,
-// associations, sécurité). Contenu original SymLab (brouillon), écrit à partir des notions
-// du programme (fascicule ADEM 3e, chapitre P6) ; il n'en reprend ni le texte ni les
-// exercices. À relire par un enseignant. Expérience de référence du laboratoire virtuel :
+// associations, diviseur de tension, sécurité). Contenu original SymLab ; notions vérifiées dans le
+// fascicule ADEM 3e, sans en reprendre les textes ni les exercices. Expérience de référence du laboratoire virtuel :
 // src/lab-engine/experiences/loi-ohm-3e.ts (modèle docs/lab/modeles/circuit-electrique.md).
-import { REDACTION, references, sourcesFiche } from './commun.js';
+import { REDACTION, SANS_SIMULATION, references, sourcesFiche } from './commun.js';
 
 const P6 = {
   ref: 'pc-3e:P6',
@@ -24,9 +23,16 @@ const P6 = {
   cours: [
     {
       titre: '1. La résistance électrique',
-      texte: `Monte en série un générateur, une lampe et un interrupteur, puis ajoute un **conducteur ohmique** (on dit aussi « résistor » ou « résistance ») dans la boucle : la lampe brille moins et l’ampèremètre indique une intensité plus faible. Le conducteur ohmique **s’oppose au passage du courant**.
+      texte: `La plaque d’un réchaud électrique devient rouge, mais le cordon qui l’alimente reste froid : le même courant les traverse, et pourtant ils se comportent très différemment.
 
-La **résistance électrique** R d’un dipôle est la grandeur qui mesure cette opposition. Son unité est l’**ohm**, de symbole **Ω**. On utilise aussi le **kiloohm** (1 kΩ = 1 000 Ω) et le **mégaohm** (1 MΩ = 1 000 000 Ω).
+**Expérience.** Monte en série un générateur, une lampe et un interrupteur, puis ajoute un **conducteur ohmique** (on dit aussi « résistor » ou « résistance ») dans la boucle : la lampe brille moins et l’ampèremètre indique une intensité plus faible. Le conducteur ohmique **s’oppose au passage du courant**.
+
+**Définition.** La **résistance électrique** R d’un dipôle est la grandeur qui mesure cette opposition. Son unité est l’**ohm**, de symbole **Ω**.
+
+| Multiple | Symbole | Valeur |
+|---|---|---|
+| kiloohm | kΩ | 1 000 Ω |
+| mégaohm | MΩ | 1 000 000 Ω |
 
 Plus la résistance est grande, plus l’intensité du courant est petite pour une même tension. Le symbole normalisé du conducteur ohmique est un **rectangle** traversé par le fil.`,
     },
@@ -38,7 +44,13 @@ Le dipôle doit être **retiré du circuit**, ou au moins **hors tension** : l�
 
 On commence par le **plus grand calibre**, puis on descend jusqu’au plus petit calibre qui convient. Un **« 1 » seul à gauche** de l’écran signifie que la résistance dépasse le calibre (ou que le circuit est ouvert).
 
-Sur un conducteur ohmique, la valeur est souvent indiquée par des **anneaux de couleur** : 1er et 2e anneaux = deux chiffres, 3e anneau = nombre de zéros, 4e anneau = tolérance (or : 5 %). Code : noir 0, marron 1, rouge 2, orange 3, jaune 4, vert 5, bleu 6, violet 7, gris 8, blanc 9. Exemple : marron, noir, marron, or → 10 suivi d’un zéro = **100 Ω à 5 % près**.`,
+**Le code des couleurs.** Sur un conducteur ohmique, la valeur est souvent indiquée par quatre anneaux : deux chiffres, le nombre de zéros, puis la tolérance (or : 5 %).
+
+| noir | marron | rouge | orange | jaune | vert | bleu | violet | gris | blanc |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+
+**Exemple** : marron, noir, marron, or. On lit 1, 0, puis un zéro : **100 Ω, à 5 % près**.`,
     },
     {
       titre: '3. De quoi dépend la résistance d’un fil ?',
@@ -48,7 +60,16 @@ Sur un conducteur ohmique, la valeur est souvent indiquée par des **anneaux de 
 - **diminue quand sa section augmente** : un fil deux fois plus épais (section double) a une résistance deux fois plus petite ;
 - **dépend de la matière** : le cuivre conduit très bien, d’où son usage dans les câbles ; certains alliages (le nichrome, par exemple) ont une résistance bien plus grande et servent dans les appareils de chauffage.
 
-Les fils de connexion du laboratoire ont une résistance très faible : on la néglige dans les calculs.`,
+| Fil de 1 m de long et 1 mm² de section | Résistance, ordre de grandeur |
+|---|---|
+| cuivre | 0,017 Ω |
+| aluminium | 0,028 Ω |
+| fer | 0,10 Ω |
+| nichrome (alliage des réchauds) | 1,1 Ω |
+
+**Exemple.** 60 m de ce fil de cuivre ont une résistance 60 fois plus grande : 60 × 0,017 = 1,02 Ω. Si la section double, elle est divisée par deux : 1,02 ÷ 2 = 0,51 Ω.
+
+Les fils de connexion du laboratoire, courts et épais, ont une résistance très faible : on la néglige dans les calculs.`,
     },
     {
       titre: '4. La loi d’Ohm',
@@ -56,27 +77,69 @@ Les fils de connexion du laboratoire ont une résistance très faible : on la n�
 
 Le quotient **U ÷ I reste constant** (aux erreurs de mesure près), et la **caractéristique U = f(I)** est une **droite qui passe par l’origine** : U et I sont **proportionnelles**. Le coefficient de proportionnalité est la résistance R du conducteur ohmique.
 
-**Loi d’Ohm** : la tension U aux bornes d’un conducteur ohmique est égale au produit de sa résistance R par l’intensité I du courant qui le traverse : **U = R × I**, avec U en volts (V), R en ohms (Ω) et I en **ampères (A)**. On en déduit I = U ÷ R et R = U ÷ I. Attention : convertis les milliampères en ampères (25 mA = 0,025 A).
+**Loi d’Ohm.** La tension aux bornes d’un conducteur ohmique est égale au produit de sa résistance par l’intensité du courant qui le traverse :
+
+$$U = R \\times I$$
+
+- $U$ : tension, en volts (V) ;
+- $R$ : résistance, en ohms (Ω) ;
+- $I$ : intensité, en **ampères** (A).
+
+On en tire $I = \\dfrac{U}{R}$ et $R = \\dfrac{U}{I}$.
+
+**Exemple.** 220 Ω traversés par 25 mA, c’est-à-dire 0,025 A : $U$ = 220 × 0,025 = 5,5 V.
 
 Un dipôle qui suit cette loi est un **conducteur ohmique**. Une **lampe à incandescence** n’en est pas un : sa caractéristique est une courbe, car la résistance du filament augmente quand il chauffe.`,
     },
     {
       titre: '5. Associer des conducteurs ohmiques',
-      texte: `Plusieurs conducteurs ohmiques associés se comportent comme un seul conducteur ohmique, de **résistance équivalente** R.
+      texte: `Plusieurs conducteurs ohmiques associés se comportent comme un seul conducteur ohmique, de **résistance équivalente** $R_e$.
 
-- **En série**, les résistances s’ajoutent : R = R₁ + R₂ (+ R₃…). La résistance équivalente est **plus grande** que chacune des résistances.
-- **En dérivation**, ce sont les inverses qui s’ajoutent : 1/R = 1/R₁ + 1/R₂. Pour deux conducteurs ohmiques : R = (R₁ × R₂) ÷ (R₁ + R₂). La résistance équivalente est **plus petite** que chacune des résistances. Deux résistances égales en dérivation donnent la moitié de l’une d’elles.
+**En série**, le même courant traverse les deux : les résistances s’ajoutent.
 
-Deux conducteurs ohmiques en série partagent la tension du générateur proportionnellement à leurs résistances : c’est le principe du **diviseur de tension**.`,
+$$R_e = R_1 + R_2$$
+
+La résistance équivalente est **plus grande** que chacune des résistances.
+
+**En dérivation**, la tension est la même et les courants s’ajoutent (loi des nœuds) : ce sont les inverses des résistances qui s’ajoutent.
+
+$$\\frac{1}{R_e} = \\frac{1}{R_1} + \\frac{1}{R_2} \\qquad \\text{soit} \\qquad R_e = \\frac{R_1 \\times R_2}{R_1 + R_2}$$
+
+La résistance équivalente est **plus petite** que chacune des résistances : le courant a deux chemins au lieu d’un. Deux résistances égales en dérivation donnent la moitié de l’une d’elles.
+
+**Exemple.** 60 Ω et 30 Ω. En série : 60 + 30 = 90 Ω. En dérivation : 1 800 ÷ 90 = 20 Ω.`,
     },
     {
-      titre: '6. Le corps humain et la sécurité électrique',
+      titre: '6. Diviseur de tension et court-circuit',
+      texte: `**Le diviseur de tension.** Deux conducteurs ohmiques en série se partagent la tension du générateur : la plus grande résistance prend la plus grande tension.
+
+Le même courant traverse $R_1$ et $R_2$ : $I = \\dfrac{U}{R_1 + R_2}$. La tension aux bornes de $R_2$ vaut donc
+
+$$U_2 = R_2 \\times I = \\frac{R_2}{R_1 + R_2} \\times U$$
+
+**Exemple.** Un générateur de 12 V alimente 20 Ω et 10 Ω en série. Le courant vaut 12 ÷ 30 = 0,4 A ; aux bornes des 10 Ω, la tension est 10 × 0,4 = 4 V. On a « fabriqué » 4 V avec un générateur de 12 V.
+
+**Le montage potentiométrique.** Un rhéostat dont on déplace le curseur est un diviseur de tension réglable : il permet de faire varier la tension aux bornes d’un dipôle et de tracer sa caractéristique. C’est aussi le principe du bouton de volume d’une radio.
+
+**Le court-circuit.** Si on relie les deux bornes d’une lampe par un simple fil, de résistance presque nulle, presque tout le courant passe par le fil : la lampe s’éteint. La résistance totale diminue et l’intensité augmente. Si le fil court-circuite le générateur lui-même, l’intensité devient très grande : les fils chauffent et peuvent prendre feu.`,
+    },
+    {
+      titre: '7. Le corps humain et la sécurité électrique',
       texte: `Le corps humain conduit le courant. Sa résistance entre deux points (d’une main à l’autre, par exemple) dépend surtout de l’état de la peau : elle est **beaucoup plus faible quand la peau est mouillée** que quand elle est sèche. Sous une même tension, un corps mouillé est donc traversé par un courant **beaucoup plus intense** (I = U ÷ R) : le danger est plus grand.
 
-Règles de sécurité : ne jamais toucher un appareil électrique ou une prise avec les mains mouillées ou les pieds dans l’eau ; ne pas utiliser d’appareil branché sur le secteur près d’un point d’eau ; ne jamais introduire d’objet dans une prise ; débrancher un appareil avant de l’ouvrir ou de le nettoyer ; ne jamais s’approcher d’un câble tombé à terre. Au laboratoire, on travaille uniquement avec les générateurs basse tension ou des piles, **jamais avec le secteur**.`,
+**Règles de sécurité** :
+- ne jamais toucher un appareil électrique ou une prise avec les mains mouillées ou les pieds dans l’eau ;
+- ne pas utiliser d’appareil branché sur le secteur près d’un point d’eau ;
+- ne jamais introduire d’objet dans une prise ;
+- débrancher un appareil avant de l’ouvrir ou de le nettoyer ;
+- ne jamais s’approcher d’un câble tombé à terre, surtout après la pluie.
+
+**Si quelqu’un s’électrise** : on ne le touche pas. On coupe d’abord le courant au disjoncteur, puis on appelle les secours.
+
+Au laboratoire, on travaille uniquement avec les générateurs basse tension ou des piles, **jamais avec le secteur**.`,
     },
     {
-      titre: '7. Méthode et erreurs fréquentes',
+      titre: '8. Méthode et erreurs fréquentes',
       texte: `**Méthode pour exploiter une caractéristique** :
 - vérifier que les points sont alignés avec l’origine : le dipôle est alors un conducteur ohmique ;
 - choisir un point de la droite, assez loin de l’origine, et lire U et I avec leurs unités ;
@@ -107,6 +170,18 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
       consigne: 'Pour chaque dipôle, règle plusieurs tensions et place les points, puis trace la droite qui passe par l’origine.',
       props: { dipoles: ['R100', 'R220', 'L6'] },
     },
+    {
+      widget: 'labo-3e',
+      titre: 'La résistance d’un fil',
+      consigne: 'Trouve deux fils de matières différentes qui ont à peu près la même résistance. Que faut-il changer ?',
+      props: { mode: 'fil' },
+    },
+    {
+      widget: 'labo-3e',
+      titre: 'En série ou en dérivation ?',
+      consigne: 'Avec deux résistances, obtiens 20 Ω en dérivation, puis passe en série sans rien changer d’autre. Compare les intensités.',
+      props: { mode: 'association' },
+    },
   ],
   exemples: [
     {
@@ -124,6 +199,16 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
       enonce: 'Un conducteur ohmique porte les anneaux jaune, violet, rouge, or. Quelle est sa résistance ?',
       etapes: ['Jaune = 4 et violet = 7 : les deux chiffres sont 47.', 'Rouge = 2 : on ajoute deux zéros, soit 4 700 Ω.', 'Or : tolérance de 5 %.'],
       conclusion: 'R = **4 700 Ω = 4,7 kΩ**, à 5 % près.',
+    },
+    {
+      titre: 'Une association mixte',
+      enonce: 'Un conducteur ohmique de 8 Ω est en série avec deux conducteurs ohmiques de 12 Ω et 6 Ω montés en dérivation. Le générateur maintient 24 V. Calcule la résistance équivalente, puis l’intensité débitée.',
+      etapes: [
+        'On remplace d’abord les deux résistances en dérivation : (12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 Ω.',
+        'On ajoute la résistance en série : 8 + 4 = 12 Ω.',
+        'Loi d’Ohm pour l’ensemble : I = U ÷ R = 24 ÷ 12 = 2 A.',
+      ],
+      conclusion: 'La résistance équivalente vaut **12 Ω** et le générateur débite **2 A**.',
     },
   ],
   exercices: [
@@ -146,6 +231,12 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
       corrige: ['L’ohmmètre envoie son propre courant : le dipôle doit être **hors circuit** (ou hors tension).'],
     },
     {
+      niveau: 1,
+      enonce: 'Deux conducteurs ohmiques de 33 Ω et 47 Ω sont montés en série. Quelle est la résistance équivalente, en ohms ?',
+      reponse: { type: 'nombre', valeur: 80 },
+      corrige: ['En série, les résistances s’ajoutent.', 'R = 33 + 47 = 80 Ω.'],
+    },
+    {
       niveau: 2,
       enonce: 'Un conducteur ohmique de 150 Ω est traversé par un courant de 40 mA. Calcule la tension à ses bornes, en volts.',
       reponse: { type: 'nombre', valeur: 6 },
@@ -164,6 +255,13 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
       corrige: ['La résistance est proportionnelle à la longueur : 150 m, c’est 3 fois 50 m.', 'R = 3 × 0,85 = 2,55.', 'R = **2,55 Ω**.'],
     },
     {
+      niveau: 2,
+      enonce: 'Le même appareil touche une peau sèche de résistance 5 000 Ω, puis une peau mouillée de résistance 1 000 Ω. La tension est de 24 V. Par combien l’intensité du courant qui traverse le corps est-elle multipliée ?',
+      reponse: { type: 'nombre', valeur: 5 },
+      indice: 'Calcule I = U ÷ R dans les deux cas.',
+      corrige: ['Peau sèche : 24 ÷ 5 000 = 0,0048 A.', 'Peau mouillée : 24 ÷ 1 000 = 0,024 A.', '0,024 ÷ 0,0048 = 5 : l’intensité est **5 fois plus grande**. C’est pourquoi on ne touche jamais un appareil électrique avec les mains mouillées.'],
+    },
+    {
       niveau: 3,
       enonce: 'On associe en dérivation deux conducteurs ohmiques de 100 Ω et de 220 Ω. Calcule la résistance équivalente, en ohms.',
       reponse: { type: 'nombre', valeur: 68.75 },
@@ -174,6 +272,19 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
       enonce: 'Un élève trace la caractéristique d’une lampe 6 V : le rapport U ÷ I vaut environ 9 Ω sous 1 V et 20 Ω sous 6 V. La lampe est-elle un conducteur ohmique ? Justifie.',
       reponse: { type: 'libre' },
       corrige: ['Pour un conducteur ohmique, U ÷ I est constant : c’est sa résistance R.', 'Ici, U ÷ I augmente avec la tension : la caractéristique n’est pas une droite.', 'La lampe **n’est pas un conducteur ohmique** : son filament chauffe et sa résistance augmente.'],
+    },
+    {
+      niveau: 3,
+      enonce: 'Un poste de radio fonctionne sous 6 V, mais on ne dispose que d’une batterie de 12 V. On utilise un diviseur de tension avec R₁ = 150 Ω en série avec R₂. La radio, qui prend un courant négligeable, est branchée aux bornes de R₂. Quelle valeur faut-il donner à R₂, en ohms ?',
+      reponse: { type: 'nombre', valeur: 150 },
+      indice: 'Quelle tension reste-t-il aux bornes de R₁ ?',
+      corrige: ['La tension aux bornes de R₁ vaut 12 − 6 = 6 V.', 'Les deux tensions sont égales et le même courant traverse R₁ et R₂ : les deux résistances sont égales.', 'R₂ vaut donc **150 Ω**.'],
+    },
+    {
+      niveau: 3,
+      enonce: 'Un générateur de 9 V alimente en série un conducteur ohmique de 20 Ω et une lampe dont la résistance est 10 Ω. On relie les deux bornes de la lampe par un fil. Quelle est alors l’intensité du courant dans le conducteur ohmique, en ampères ?',
+      reponse: { type: 'nombre', valeur: 0.45 },
+      corrige: ['Avant : R = 20 + 10 = 30 Ω et I = 9 ÷ 30 = 0,3 A.', 'La lampe est court-circuitée : elle s’éteint et il ne reste que 20 Ω.', 'I = 9 ÷ 20 = 0,45 A : l’intensité a augmenté.'],
     },
   ],
   questions: [
@@ -188,6 +299,10 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
     {
       question: 'Deux conducteurs ohmiques sont en série. La résistance équivalente peut-elle être plus petite que l’une des deux ?',
       reponse: 'Non : en série, les résistances s’ajoutent, la résistance équivalente est plus grande que chacune d’elles.',
+    },
+    {
+      question: 'Pourquoi utilise-t-on du cuivre pour les câbles et du nichrome pour les réchauds ?',
+      reponse: 'Le cuivre a une très faible résistance : le câble chauffe peu. Le nichrome en a une bien plus grande : il chauffe fort quand le courant le traverse.',
     },
   ],
   activite: {
@@ -205,7 +320,8 @@ Règles de sécurité : ne jamais toucher un appareil électrique ou une prise a
       { question: 'Que représente le coefficient directeur de la droite ?', reponse: 'La résistance R du conducteur ohmique, en ohms (environ 100 Ω pour le conducteur ohmique de l’expérience).' },
     ],
   },
-  simulation: { id: 'resistance-ohm-3e', titre: 'Résistance et loi d’Ohm' },
+  simulation: null,
+  sansSimulation: SANS_SIMULATION,
   fiche: {
     type: 'tp',
     titre: 'Fiche de TP : la loi d’Ohm',

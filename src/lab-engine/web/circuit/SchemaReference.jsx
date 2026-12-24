@@ -25,9 +25,10 @@ function Lampe({ x, y }) {
 }
 
 export default function SchemaReference({ variante = 'ohm', dipole = 'R1' }) {
-  const lampe = variante === 'lampe';
+  const diviseur = variante === 'diviseur';
+  const lampe = variante === 'lampe' || diviseur;
   return (
-    <svg viewBox="0 0 380 210" className="sr" role="img" aria-label={lampe ? 'Schéma : générateur, interrupteur, conducteur ohmique et lampe en série, voltmètre aux bornes de la lampe' : `Schéma : générateur, interrupteur, ampèremètre et conducteur ohmique ${dipole} en série, voltmètre aux bornes de ${dipole}`}>
+    <svg viewBox="0 0 380 210" className="sr" role="img" aria-label={diviseur ? 'Schéma : générateur, interrupteur et deux conducteurs ohmiques en série, voltmètre aux bornes de R2' : lampe ? 'Schéma : générateur, interrupteur, conducteur ohmique et lampe en série, voltmètre aux bornes de la lampe' : `Schéma : générateur, interrupteur, ampèremètre et conducteur ohmique ${dipole} en série, voltmètre aux bornes de ${dipole}`}>
       {/* boucle principale */}
       <path d="M40 40 H105 M135 40 H186 M214 40 H280 V78 M280 122 V170 H40 V113 M40 87 V40" {...T} />
       {/* générateur : plaque longue = borne +, plaque courte et épaisse = borne − */}
@@ -51,8 +52,8 @@ export default function SchemaReference({ variante = 'ohm', dipole = 'R1' }) {
         <>
           <Resistance x={280} y={100} />
           <text x={252} y={104} textAnchor="end" className="sr-txt">R1</text>
-          <Lampe x={160} y={170} />
-          <text x={160} y={198} textAnchor="middle" className="sr-txt">L1</text>
+          {diviseur ? <Resistance x={160} y={170} vertical={false} /> : <Lampe x={160} y={170} />}
+          <text x={160} y={198} textAnchor="middle" className="sr-txt">{diviseur ? 'R2' : 'L1'}</text>
           <path d="M130 170 V140 H146 M174 140 H190 V170" {...T} />
           <Appareil x={160} y={140} lettre="V" />
         </>

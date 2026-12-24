@@ -142,6 +142,10 @@ export function creerInteractions(store) {
       get().ui({ outil });
     },
 
+    voirCourant() {
+      extra({ courant: get().extra.courant === false });
+    },
+
     couleur(couleur) {
       extra({ couleur });
     },
