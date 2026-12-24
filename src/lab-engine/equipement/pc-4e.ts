@@ -169,6 +169,23 @@ const GROUPES: GroupeMateriel[] = [
       ['cristal-sel', 'Cristal de sel', 'Sel', 'Modèle d’un cristal de chlorure de sodium, 125 ions.', 'Montrer l’empilement régulier des ions.', 'Un grain de sel réel en contient des milliards de milliards.', ['Tourne autour du cristal']],
     ],
   },
+  {
+    dossier: 'mole',
+    modele: 'mole',
+    categorie: 'Mole et gaz',
+    lignes: [
+      ['grains-riz', 'Bol de grains de riz', 'Riz', 'Grains à poser sur la balance.', 'Mesurer la masse d’un petit nombre de grains.', 'Un grain pèse ici 25 mg en moyenne.', ['Touche le bol pour poser 10 grains', 'Pèse au moins 100 grains pour un bon résultat']],
+      ['sac-riz', 'Sac de riz de 1 kg', 'Sac', 'Sac fermé rempli des mêmes grains.', 'Compter un très grand nombre d’objets sans les toucher.', 'La réponse est acceptée à 5 % près.', ['Écris le nombre de grains dans les réglages']],
+      ['balance-mole', 'Balance au dixième de gramme', 'Balance', 'Balance électronique et sa coupe en verre.', 'Mesurer la masse de l’échantillon.', 'La masse de la coupe est déjà déduite, jusqu’à 400 g.', ['Vide la coupe avant de changer de corps'], ['Ne pose rien de chaud sur le plateau']],
+      ['bocaux-corps', 'Bocaux de corps purs', 'Bocaux', 'Huit corps : eau, sel, fer, cuivre, aluminium, soufre, carbone, sucre.', 'Choisir le corps à peser.', 'Le volume du tas dépend du tassement.', ['Touche un bocal pour le choisir'], ['Ne goûte jamais un produit du laboratoire']],
+      ['spatule-dose', 'Spatule', 'Spatule', 'Petite cuillère de métal.', 'Ajouter la matière gramme par gramme.', 'Le plus petit ajout est de 1 g avec les boutons, 0,5 g avec le curseur.', ['Touche la spatule pour ajouter 1 g'], ['Essuie la spatule entre deux produits']],
+      ['table-molaire', 'Table des masses molaires', 'Table', 'Écran avec la masse molaire de dix atomes.', 'Calculer la masse molaire d’un corps.', 'Valeurs arrondies, en g/mol.', ['Repère les atomes surlignés', 'Multiplie par les indices de la formule']],
+      ['casier-paquets', 'Casier de paquets', 'Casier', 'Casier où chaque cube vaut 0,1 mol.', 'Voir la quantité de matière.', 'Il montre au plus 4 mol.', ['Compte les cubes puis vérifie avec n = m ÷ M']],
+      ['cylindre-gaz', 'Cylindre à piston', 'Cylindre', 'Cylindre gradué de 0 à 54 L, piston libre.', 'Mesurer le volume d’un gaz.', 'La pression reste celle de l’air. Une bille dessinée représente des milliards de milliards de molécules.', ['Lis la graduation sous le piston']],
+      ['bouteilles-gaz', 'Bouteilles de gaz', 'Gaz', 'Dihydrogène, méthane, dioxygène, dioxyde de carbone, butane.', 'Choisir le gaz étudié.', 'Les couleurs servent seulement à les distinguer ici.', ['Touche une bouteille pour l’ouvrir'], ['Aucune flamme près des gaz inflammables', 'Aère toujours la salle']],
+      ['ballon-lache', 'Ballon attaché', 'Ballon', 'Ballon rempli du gaz choisi, tenu par un fil.', 'Comparer le gaz à l’air.', 'La masse de l’enveloppe est négligée.', ['Prévois d’abord, le fil est coupé ensuite'], ['Ne respire jamais le gaz d’un ballon']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);
