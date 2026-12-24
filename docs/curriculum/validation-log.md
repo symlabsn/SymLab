@@ -412,3 +412,6 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
   thiof par la surpêche : idem. Emplacements de l'or (Sabodala), du fer (Falémé), des phosphates (Matam) et du marbre (Ibel) : connaissances
   générales, positions arrondies, **à vérifier**. Paramètres de la pêche, du gisement et du village : **choisis** pour l'atelier.
   Frontières : Natural Earth (domaine public).
+- L2 (`digestion-absorption-4e`) : surface de 200 m² et facteurs 3, 10, 20 : valeurs classiques des manuels, reprises du programme ; des
+  mesures plus récentes donnent environ 30 à 40 m² (connaissance générale, non revérifiée, signalée dans les limites). Durées de transit et
+  nutriments du sang : **ordres de grandeur**, à relire. Vitesses des enzymes : choisies.

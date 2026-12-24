@@ -20,6 +20,24 @@ const GROUPES: GroupeMateriel[] = [
       ['compteur-energie', 'Tableau de bord de l’énergie', 'Compteur', 'Écran qui trace heure par heure le besoin et les productions.', 'Comparer production et besoin.', 'Journée moyenne.', ['Repère les heures où le besoin dépasse la production ', 'La barre verte montre l’heure']],
     ],
   },
+  {
+    dossier: 'digestion',
+    modele: 'digestion-absorption',
+    categorie: 'Nutrition',
+    lignes: [
+      ['assiette-repas', 'Assiette de thiéboudienne', 'Assiette', 'Riz, poisson, carotte et tomate dans une assiette.', 'Apporter amidon, protides, lipides, fibres et vitamines.', 'Portion simplifiée.', ['Regarde ce que contient le repas ', 'Choisis de mâcher ou non']],
+      ['corps-digestif', 'Corps transparent et tube digestif', 'Corps', 'Silhouette transparente avec œsophage, estomac, foie et intestins.', 'Suivre le trajet du repas.', 'Organes simplifiés.', ['Avance étape par étape ', 'L’organe traversé s’éclaire']],
+      ['loupe-molecules', 'Loupe sur les molécules', 'Loupe', 'Chaînes d’amidon et de protides, graisses, fibres et enzymes.', 'Montrer la simplification moléculaire.', 'Taille et nombre des molécules très simplifiés.', ['Suis une seule famille pour mieux voir']],
+      ['tubes-bains', 'Tubes à essai et leurs bains', 'Tubes', 'Tubes placés dans la glace, à 37 °C ou dans l’eau bouillante.', 'Reproduire la digestion hors du corps.', 'Bains supposés à température constante.', ['Touche un tube pour lire son contenu ', 'Lance le chronomètre'], ['L’eau bouillante brûle']],
+      ['enzymes-digestives', 'Enzymes digestives et bile', 'Enzymes', 'Amylase, pepsine et bile en flacons.', 'Découper les aliments ; la bile disperse les graisses.', 'Doses non précisées.', ['Change l’enzyme du tube choisi dans les réglages']],
+      ['eau-iodee-digestion', 'Eau iodée', 'Eau iodée', 'Réactif jaune brun.', 'Révéler l’amidon par une couleur bleu-noir.', 'Ne dit pas combien il en reste.', ['Teste une goutte de chaque tube'], ['Tache la peau et les vêtements']],
+      ['liqueur-fehling-dig', 'Liqueur de Fehling', 'Fehling', 'Réactif bleu qui donne un dépôt rouge brique à chaud.', 'Révéler le maltose et le glucose.', 'Doit être chauffée ; le chauffage n’est pas montré.', ['Teste après une heure'], ['Corrosive : lunettes et gants']],
+      ['tableau-tubes', 'Tableau des tubes', 'Tableau', 'Écran qui rappelle le contenu, le bain et l’aspect de chaque tube.', 'Comparer deux tubes qui diffèrent d’une seule chose.', 'Aspect décrit en quelques mots.', ['Cherche les deux tubes à comparer']],
+      ['paroi-intestin', 'Paroi de l’intestin grêle', 'Paroi', 'Tube ouvert, puis plis, villosités et microvillosités.', 'Montrer la grande surface d’échange.', 'Chaque image a sa propre échelle.', ['Zoome trois fois ', 'Lis la surface']],
+      ['nutriments-paroi', 'Nutriments qui traversent la paroi', 'Nutriments', 'Glucose en bleu, acides aminés en rouge, graisses en jaune.', 'Montrer l’absorption vers le sang et la lymphe.', 'Nombre de particules sans valeur.', ['Fais passer un repas ', 'Observe la voie de chaque couleur']],
+      ['dosage-sang', 'Écran de la surface et du sang', 'Écran', 'Surface de la paroi, puis nutriments du sang après le repas.', 'Relier la surface et l’absorption.', 'Ordres de grandeur.', ['Compare avant et après le repas']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_SVT_4E = equiper('svt', GROUPES);
