@@ -387,3 +387,5 @@ Sources lues dans les résultats de recherche, pas en texte intégral.
 - P7 (`propagation-ombres-4e`) : part de lumière transmise par les plaques : **valeurs choisies**, à relire. Soleil environ 109 fois plus
   large que la Terre, Lune à environ 30 diamètres terrestres, orbite inclinée d'environ 5° : valeurs usuelles, non revérifiées. Contours
   des continents : Natural Earth (domaine public), par le paquet npm world-atlas 2.0.2.
+- P8 (`reflexion-refraction-4e`) : indices eau 1,33, plexiglas 1,49, verre flint 1,62 : valeurs usuelles, non revérifiées. Dimensions de
+  la bassine et place de l'œil : **choisies** pour que la pièce apparaisse vers 7 à 8 cm d'eau.

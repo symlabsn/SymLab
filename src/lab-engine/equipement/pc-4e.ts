@@ -118,6 +118,23 @@ const GROUPES: GroupeMateriel[] = [
       ['lune-maquette', 'Lune de la maquette', 'Lune', 'Boule qui tourne autour de la Terre sur une orbite inclinée.', 'Produire phases et éclipses.', 'Inclinaison exagérée : 36° au lieu d’environ 5°.', ['Touche-la pour l’avancer ', 'Nomme la situation']],
     ],
   },
+  {
+    dossier: 'reflexion',
+    modele: 'reflexion-refraction',
+    categorie: 'Réflexion et réfraction',
+    lignes: [
+      ['disque-gradue', 'Disque optique gradué', 'Disque gradué', 'Grand disque vertical gradué de 0 à 90° depuis la normale.', 'Mesurer les angles.', 'Lecture au degré près.', ['Lis l’angle depuis la normale, jamais depuis la surface ', 'Compare les deux côtés']],
+      ['lanterne-fente', 'Lanterne à fente', 'Lanterne', 'Petite boîte à lumière qui donne un rayon fin.', 'Envoyer un rayon vers le centre du disque.', 'Angle d’incidence de 0 à 85°.', ['Touche-la pour augmenter l’angle de 5° ', 'Utilise le curseur pour 1°'], ['Ne regarde pas dans la fente']],
+      ['miroir-plan', 'Miroir plan du disque', 'Miroir', 'Petite lame argentée placée au centre du disque.', 'Réfléchir la lumière.', 'Une vraie glace absorbe un peu de lumière.', ['Vérifie que le rayon arrive au centre'], ['Ses bords coupent']],
+      ['demi-cylindres', 'Demi-cylindres transparents', 'Blocs', 'Eau dans une cuve, plexiglas, verre flint et bloc mystère.', 'Montrer la réfraction.', 'Le rayon qui passe par le centre n’est dévié que sur la face plane.', ['Touche le bloc pour en changer ', 'Retourne-le pour étudier la sortie']],
+      ['vitre-bougies', 'Vitre verticale', 'Vitre', 'Vitre encadrée entre deux règles, remplaçable par un miroir.', 'Former une image tout en laissant voir derrière.', 'Reflet plus fort que celui d’une vraie vitre.', ['Déplace le témoin jusqu’à la coïncidence ', 'Compare avec le miroir'], ['Manipule une vitre par son cadre']],
+      ['bougie-objet', 'Bougie allumée', 'Bougie allumée', 'Bougie placée devant la vitre.', 'Servir d’objet.', 'De 10 à 45 cm de la vitre.', ['Touche-la pour la déplacer de 5 cm'], ['Une vraie flamme brûle']],
+      ['bougie-temoin', 'Bougie témoin', 'Témoin', 'Bougie éteinte, identique, placée derrière la vitre.', 'Repérer la place de l’image.', 'De 10 à 45 cm de la vitre.', ['Avance-la jusqu’à ce qu’elle semble allumée']],
+      ['bassine-piece', 'Bassine, pièce et bâton', 'Bassine', 'Bassine émaillée de 12 cm de haut avec une pièce au fond.', 'Montrer la réfraction à la sortie de l’eau.', 'Vue en coupe ou entière.', ['Regarde la pièce à la place de l’œil ', 'Affiche la bassine entière pour le bâton']],
+      ['broc-eau', 'Broc d’eau', 'Broc', 'Broc qui verse l’eau dans la bassine.', 'Régler la hauteur d’eau.', 'De 0 à 10 cm.', ['Touche-le pour ajouter 1 cm d’eau'], ['Essuie l’eau renversée']],
+      ['oeil-observateur', 'Œil de l’observateur', 'Œil', 'Œil fixe qui regarde par-dessus le bord.', 'Montrer ce qui est vu ou caché.', 'Œil agrandi, à 40 cm de hauteur.', ['Touche-le pour regarder à sa place']],
+    ],
+  },
 ];
 
 export const EQUIPEMENTS_PC_4E = equiper('physique', GROUPES);

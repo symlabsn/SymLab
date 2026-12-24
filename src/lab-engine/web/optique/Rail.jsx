@@ -6,7 +6,7 @@ import Fleches from '../commun/Fleches';
 import { inox, plastiqueNoir, useToile } from '../paillasse/verres';
 
 /** Rail métallique dont le zéro est à x0 ; `k` : unités de scène par centimètre. */
-export function RailGradue({ x0, k, max, z = 0.35, pas = 10 }) {
+export function RailGradue({ x0, k, max, z = 0.35, pas = 10, inverse = false }) {
   const L = max * k;
   const regle = useToile(
     (g, l, h) => {
@@ -15,7 +15,7 @@ export function RailGradue({ x0, k, max, z = 0.35, pas = 10 }) {
       g.fillStyle = '#16203a';
       g.textAlign = 'center';
       for (let c = 0; c <= max; c += pas / 2) {
-        const X = (c / max) * (l - 40) + 20;
+        const X = ((inverse ? max - c : c) / max) * (l - 40) + 20;
         g.fillRect(X - 1.5, 0, 3, c % pas ? h * 0.22 : h * 0.38);
         if (c % pas === 0) {
           g.font = `800 ${h * 0.42}px system-ui`;
@@ -23,7 +23,7 @@ export function RailGradue({ x0, k, max, z = 0.35, pas = 10 }) {
         }
       }
     },
-    `rail-${max}`,
+    `rail-${max}-${inverse}`,
     1400,
     96,
   );
@@ -69,6 +69,35 @@ export function Pied({ h, r = 0.26, x = 0, z = 0 }) {
       <mesh position={[0, h / 2, 0]} material={inox()} castShadow>
         <cylinderGeometry args={[0.032, 0.032, h, 14]} />
       </mesh>
+    </group>
+  );
+}
+/** Boîte à lumière : ouverture à l'origine, tournée vers +x. `s` : diamètre de l'ouverture. */
+export function BoiteLumiere({ s, y = 0 }) {
+  return (
+    <group>
+      <group position={[-0.36, 0, 0]}>
+        <mesh material={plastiqueNoir()} castShadow>
+          <boxGeometry args={[0.66, 0.78, 0.78]} />
+        </mesh>
+        {[-0.2, -0.1, 0, 0.1, 0.2].map((x) => (
+          <mesh key={x} position={[x, 0.41, 0]} material={inox()}>
+            <boxGeometry args={[0.03, 0.05, 0.5]} />
+          </mesh>
+        ))}
+        <mesh position={[0.34, 0, 0]} rotation={[0, 0, -Math.PI / 2]} material={inox()}>
+          <cylinderGeometry args={[Math.max(0.09, s / 2 + 0.05), Math.max(0.12, s / 2 + 0.08), 0.05, 40]} />
+        </mesh>
+      </group>
+      <mesh position={[0.012, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <circleGeometry args={[Math.max(0.035, s / 2), 40]} />
+        <meshBasicMaterial color={[2.6, 2.4, 1.8]} toneMapped={false} />
+      </mesh>
+      {y > 0 && (
+        <group position={[-0.36, -y, 0]}>
+          <Pied h={y - 0.36} />
+        </group>
+      )}
     </group>
   );
 }
