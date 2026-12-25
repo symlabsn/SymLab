@@ -67,7 +67,9 @@ Le dernier nombre est bien l’effectif total, 40.`),
       nombre('3', 1.25, md`Calcule la masse moyenne de poisson par pirogue. Utilise le centre de chaque classe.`, [49, 'kg'],
         md`Les centres sont 10, 30, 50, 70 et 90.
 
-$\dfrac{4 \times 10 + 10 \times 30 + 14 \times 50 + 8 \times 70 + 4 \times 90}{40} = \dfrac{1\,960}{40} = 49$ kg.`),
+Total : $4 \times 10 + 10 \times 30 + 14 \times 50 + 8 \times 70 + 4 \times 90 = 1\,960$ kg.
+
+Moyenne : $\dfrac{1\,960}{40} = 49$ kg.`),
       ouverte('4', 1.5, md`Trace le polygone des effectifs cumulés croissants (1 cm pour 10 kg en abscisse, 1 cm pour 5 pirogues en ordonnée).`,
         md`On part du point $(0\,;\,0)$, puis on place les points $(20\,;\,4)$, $(40\,;\,14)$, $(60\,;\,28)$, $(80\,;\,36)$ et $(100\,;\,40)$ : l’effectif cumulé se lit à la **fin** de chaque classe. On les joint par des segments.`,
         { figureCorrige: graphe('Polygone des effectifs cumulés croissants, de (0 ; 0) à (100 ; 40), avec la lecture de la médiane à 20 pirogues', {

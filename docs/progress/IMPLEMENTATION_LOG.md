@@ -316,3 +316,11 @@ Les heures sont celles de Dakar (UTC).
   vers les nouveaux ateliers (`NIVEAUX_COMPLETS`, `REMPLACANTS_CLASSE['3e']`, `ACTIVITES_REMPLACEES`).
 - Page Laboratoire : ateliers rangés dans l'ordre du programme (classe, matière, chapitre) ; section « Matériel de
   physique-chimie » retirée, tout est dans les ateliers.
+
+## 2026-12-25 — Préparation au BFEM et au BAC renforcée
+- 28 sujets blancs et 85 exercices corrigés de plus : la banque compte 36 sujets blancs (14 BFEM, 22 BAC S1 et S2) et
+  118 exercices. Chaque chapitre de 3e et de Terminale S1 et S2 a au moins un exercice.
+- Page Examens refaite : catalogue avec filtres dans l'adresse, une page par sujet (`/exams/<identifiant>`) avec figures, questions
+  à choix, vérification des réponses, corrigé, note et impression.
+- Contrôles : barème officiel partie par partie en mathématiques et en SVT, recalcul de chaque réponse numérique
+  (`tests/unit/calculs/`), couverture des chapitres. Points à relire dans `docs/curriculum/validation-log.md`.

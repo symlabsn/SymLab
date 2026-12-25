@@ -471,3 +471,22 @@ recalculées par `tests/unit/contenus-calculs.test.js`. Aucune relecture par un 
 - L10 (`aide-immunite-3e`) : vaccination, sérothérapie et antibiothérapie d'après le programme ; taux d'anticorps en unités arbitraires, antibiotiques désignés par des lettres. À relire par un enseignant : dates historiques, durée des immunités, règles de bon usage des antibiotiques, conduite à tenir après une morsure ou une plaie.
 - L11 (`vih-immunite-3e`) : dates (1981, 1983), chiffres de l’ONUSIDA pour 2024, prévalence au Sénégal (0,3 %), délai de 28 jours pour les anticorps, loi de 2010, gratuité du dépistage et des traitements. À relire par un enseignant : façon de parler de la prévention selon l’âge de la classe, noms des partenaires locaux.
 - L4 (`energie-effort-3e`) : effort sur tapis roulant, sang avant et après un muscle, oxydation du glucose, graines qui germent avec témoin ; élève de 60 kg entraîné. À relire par un enseignant : valeurs moyennes de la consommation de dioxygène et des échanges du muscle, élévation de température des graines, précautions de sécurité du TP sur le pouls.
+
+## 2026-12-25 — Sujets blancs du BFEM et du BAC
+
+28 sujets blancs et 85 exercices écrits par SymLab, au format des épreuves (`docs/EXERCICES.md`). Aucun texte de sujet officiel
+ni d'annales n'est recopié. Chaque réponse numérique est recalculée à part (`tests/unit/calculs/`). Les rédactions, les
+barèmes par question et les données ci-dessous n'ont pas été relus par un enseignant.
+
+- Format des épreuves : BAC, d'après les sujets de 2026 de l'Office du Bac. BFEM de SVT, d'après les sujets de 2015 à 2017.
+  BFEM de sciences physiques : durée (1 h 30) et découpage lus dans des sources non officielles, partage 8 + 6 + 6 choisi par
+  SymLab, **à confirmer par un professeur de 3e**.
+- Mathématiques : situations inventées (pêche, coopérative, lampes solaires, loterie, test de dépistage) ; aucune donnée réelle.
+- Sciences physiques : constantes usuelles arrondies et données dans l'énoncé ; mesures inventées et cohérentes avec le modèle
+  (dosages, circuits, fentes de Young, iode 131 de demi-vie 8 jours).
+- SVT, données de documents inventées ou simplifiées, à relire par un enseignant : rythme cardiaque pendant une course, anticorps
+  après vaccination, levures et température, analyses du rein, lymphocytes T4 et VIH, glycémies (diabète, chien sans pancréas),
+  pression artérielle après hémorragie, taux d'HCG et de progestérone, potentiels postsynaptiques, réserves d'énergie
+  du muscle et part des voies énergétiques selon la durée de l'effort.
+- SVT, génétique : gènes liés du maïs (3,5 et 19,5 cM), famille atteinte de drépanocytose et longueurs des fragments
+  d'ADN du gène de la β-globine (1 350 et 1 150 paires de bases) ; à relire par un enseignant.

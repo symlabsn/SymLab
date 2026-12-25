@@ -168,6 +168,9 @@ const ROUTES = [
   '/simulations',
   '/programming',
   '/exams',
+  '/exams/bfem-pc-blanc-2',
+  '/exams/bac-s1-maths-blanc-5',
+  '/exams/bac-svt-drepanocytose-famille',
   // Laboratoire virtuel (moteur SymLab) : expérience de référence de 3e et son chapitre P6.
   '/laboratoire/experiences/loi-ohm-3e',
   '/laboratoire/experiences/loi-ohm-3e/fiche',

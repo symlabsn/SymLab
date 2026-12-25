@@ -20,11 +20,15 @@ describe('mise en page des sujets', () => {
     expect(miseEnPage('$CH_3$')).toBe('$CH_3$');
   });
 
+  it('laisse une longue molécule passer à la ligne après la liaison peptidique', () => {
+    expect(chimie('$H_2N-CH_2-CO-NH-CH_2-COOH$')).toContain('CO{-}}\\allowbreak\\mathrm{NH');
+  });
+
   it('ne change ni les nombres ni les barèmes', () => {
     for (const ex of EXERCISES) {
       const vu = exerciceAAfficher(ex);
       expect(vu.questions.map((q) => [q.id, q.points, q.answer])).toEqual(ex.questions.map((q) => [q.id, q.points, q.answer]));
-      const lisse = (t) => t.replace(/\u00a0/g, ' ').replace(/\u2060/g, '').replace(/\\mathrm\{((?:[^{}]|\{[^{}]*\})*)\}/g, '$1').replace(/\{-\}/g, '-');
+      const lisse = (t) => t.replaceAll('\\allowbreak', '').replace(/\u00a0/g, ' ').replace(/\u2060/g, '').replace(/\\mathrm\{((?:[^{}]|\{[^{}]*\})*)\}/g, '$1').replace(/\{-\}/g, '-');
       ex.questions.forEach((q, i) => expect(lisse(vu.questions[i].solution), `${ex.id} ${q.id}`).toBe(lisse(q.solution)));
     }
   });

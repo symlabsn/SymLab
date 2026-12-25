@@ -10,7 +10,8 @@ const MOLECULE = new RegExp(`(?<![A-Za-z\\\\_^])(${GROUPE}(?:-?${GROUPE})*${CHAR
 const SIMPLES = /^(?:[HONCF]l?_2|Na|Cl|Fe|Zn|Cu|Mn|Al|Ca|Mg|Pb|Ag|Br)$/;
 
 const estMolecule = (m) => (m.match(new RegExp(ELEMENT, 'g')) || []).length > 1 || new RegExp(`${CHARGE}$`).test(m) || SIMPLES.test(m);
-const droit = (m) => `\\mathrm{${m.replace(/-(?=[A-Z(])/g, '{-}')}}`;
+// Une longue molécule peut passer à la ligne après la liaison peptidique (téléphones).
+const droit = (m) => `\\mathrm{${m.replace(/-(?=[A-Z(])/g, '{-}')}}`.replace(/CO\{-\}(?=NH)/g, 'CO{-}}\\allowbreak\\mathrm{');
 
 /** Formule entre $…$ : molécules et pH en caractères droits. Les \text{…}, \vec{…} et les noms de points restent tels quels. */
 function formuleChimique(f) {

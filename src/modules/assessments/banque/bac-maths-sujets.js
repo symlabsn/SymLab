@@ -246,9 +246,9 @@ Donc $AC = AB$ et $\left(\overrightarrow{AB}\,,\,\overrightarrow{AC}\right) = \d
       nombre('3', 1.25, md`Calculer la variance de $x$, la variance de $y$ et la covariance de $(x\,;\,y)$.`, [5280, null, 0, 'cov(x ; y)'],
         md`$V(x) = \dfrac{40^2 + 20^2 + 0 + 20^2 + 40^2}{5} = 800$.
 
-$V(y) = \dfrac{280^2 + 120^2 + 0 + 160^2 + 240^2}{5} = \dfrac{176\,000}{5} = 35\,200$.
+$V(y) = \dfrac{280^2 + 120^2 + 0 + 160^2 + 240^2}{5}$, soit $\dfrac{176\,000}{5} = 35\,200$.
 
-$\mathrm{cov}(x\,;\,y) = \dfrac{(-40)(-280) + (-20)(-120) + 0 + 20 \times 160 + 40 \times 240}{5} = \dfrac{26\,400}{5} = 5\,280$.`),
+Somme des produits des écarts : $(-40)(-280) + (-20)(-120) + 0 + 20 \times 160 + 40 \times 240 = 26\,400$, donc $\mathrm{cov}(x\,;\,y) = \dfrac{26\,400}{5} = 5\,280$.`),
       nombre('4', 0.75, md`Calculer le coefficient de corrélation linéaire $r$ (arrondi au millième). Conclure.`, [0.995, null, 0.0006, 'r'],
         md`$r = \dfrac{5\,280}{\sqrt{800 \times 35\,200}} \approx 0{,}995$. $r$ est très proche de 1 : la corrélation linéaire est **très forte**.`),
       ouverte('5', 1, md`Déterminer une équation de la droite de régression de $y$ en $x$.`,
