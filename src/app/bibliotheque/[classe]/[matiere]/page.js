@@ -8,7 +8,7 @@ import { EtatVide } from '@/components/etats/Etats';
 import { courses } from '@/app/courses/courseData';
 import { experiencesDuChapitre } from '@/lab-engine/experiences';
 import { SOURCES } from '@/modules/academic';
-import { STATUTS_CHAPITRE } from '@/modules/content';
+import { STATUTS_CHAPITRE, estLycee } from '@/modules/content';
 import {
   CLASSES_BIBLIO, MATIERES_V2, chapitresDe, classeBiblio, coursesOfProgramme, couvertureDe, matiereV2, programmeDe,
 } from '@/modules/courses';
@@ -97,11 +97,11 @@ export default async function ChapitresPage({ params }) {
           </section>
         ) : (
           <>
-            {programme.confidence === 'a-verifier' || (c.series && programme.series?.length > 1) ? (
+            {programme.source === 'cours-symlab' || (c.series && programme.series?.length > 1) ? (
               <p className="rub-note chap-avertissement" style={{ marginTop: 16 }}>
                 <Info size={18} aria-hidden="true" />
                 <span>
-                  {programme.confidence === 'a-verifier'
+                  {programme.source === 'cours-symlab'
                     ? 'Cette liste reprend les cours SymLab existants : elle n’a pas encore été comparée au texte officiel du programme. '
                     : ''}
                   {c.series && programme.series?.length > 1
@@ -162,7 +162,9 @@ export default async function ChapitresPage({ params }) {
                           {ch.title}
                           <small>
                             {ch.fiche.contenu
-                              ? 'Cours, exercices corrigés, visualisation et quiz'
+                              ? estLycee(ch.ref)
+                                ? 'Cours, exemples, exercices corrigés et quiz'
+                                : 'Cours, exercices corrigés, visualisation et quiz'
                               : ch.fiche.ancienCours
                                 ? 'Pas encore de nouvelle page ; l’ancien cours reste lisible'
                                 : 'Pas encore de contenu'}

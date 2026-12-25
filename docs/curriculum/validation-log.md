@@ -490,3 +490,16 @@ barèmes par question et les données ci-dessous n'ont pas été relus par un en
   du muscle et part des voies énergétiques selon la durée de l'effort.
 - SVT, génétique : gènes liés du maïs (3,5 et 19,5 cM), famille atteinte de drépanocytose et longueurs des fragments
   d'ADN du gène de la β-globine (1 350 et 1 150 paires de bases) ; à relire par un enseignant.
+
+## 2026-12-25 — Seconde S : cours et exercices
+
+46 chapitres écrits par SymLab. Les fascicules reçus (Dr Ibrahima Diouf pour les maths, collection SAWD de Wahab Diop pour la physique et
+la chimie) ont servi à vérifier l'ordre, les notions et les limites ; aucun texte, exercice ou schéma n'est recopié. Les calculs sont vérifiés
+automatiquement ; les rédactions n'ont pas été relues par un enseignant.
+
+- SVT : plan tiré d'une synthèse du programme de 2015 (fichier Word), pas du texte officiel complet. À comparer au texte officiel.
+- Physique et chimie : le programme de 2008 n'a pas pu être ouvert ; l'ordre est celui des fascicules.
+- Données réelles à relire : surfaces et populations du recensement de 2023 (arrondies), barrages de Diama et de Manantali, brèche de Saint-Louis
+  (2003), parc éolien de Taïba Ndiaye (158,7 MW), part des énergies renouvelables dans l'électricité (environ 30 %), recul de la mangrove
+  (environ 25 % depuis les années 1970), terres salées (environ 1 million d'hectares), sols dior (moins de 5 % d'argile).
+- Données inventées pour les exercices : relevés de terrain, pêches, récoltes, mesures de laboratoire. Elles sont cohérentes avec les modèles.

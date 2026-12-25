@@ -164,7 +164,8 @@ describe('Contenus V2 en 14 parties', () => {
   });
 
   it('une page V2 existe exactement pour les fiches qui l’annoncent', () => {
-    const annonces = tousLesChapitres().filter((ch) => ch.fiche.contenu).map((ch) => ch.ref).sort();
+    // Un programme partagé (Première S1 et S2) donne les mêmes chapitres dans deux classes.
+    const annonces = [...new Set(tousLesChapitres().filter((ch) => ch.fiche.contenu).map((ch) => ch.ref))].sort();
     expect(annonces).toEqual(Object.keys(CONTENUS).sort());
     for (const ref of annonces) expect(contenuDe(ref), ref).not.toBeNull();
   });

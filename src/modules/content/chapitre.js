@@ -21,6 +21,19 @@ export const PARTIES_CHAPITRE = [
   { id: 'progression', label: 'Ma progression' },
 ];
 
+/** Chapitre du lycée : cours complet et exercices d'abord (demande du porteur du projet, 25 décembre 2026). */
+export const estLycee = (ref) => /-(2nde|1ere|tle)-s[12]?:/.test(String(ref));
+
+/**
+ * Parties à afficher pour un contenu. Au lycée, visualisations, activité et simulation viendront plus
+ * tard : une partie sans contenu n'est pas affichée. Au collège, les 12 parties sont toujours là.
+ */
+export const partiesDe = (c) => {
+  if (!estLycee(c?.ref)) return PARTIES_CHAPITRE;
+  const vides = { visualisations: !c.visualisations?.length, activite: !c.activite, simulation: !c.simulation };
+  return PARTIES_CHAPITRE.filter((p) => !vides[p.id]);
+};
+
 export const TYPES_ESSENTIEL = ['definition', 'propriete', 'regle', 'methode', 'formule', 'vocabulaire'];
 export const TYPES_REPONSE = ['nombre', 'choix', 'texte', 'libre'];
 export const TYPES_ACTIVITE = ['visualisation', 'investigation', 'tp', 'observation', 'analyse'];
@@ -86,7 +99,8 @@ export function problemesContenu(c, { widgets } = {}) {
   if (!liste(c.prerequis, 1)) p.push('prérequis : au moins un');
   if (!liste(c.cours, 2) || !c.cours.every((s) => texte(s.titre) && texte(s.texte, 40))) p.push('cours : au moins deux sections rédigées');
   if (!liste(c.essentiel, 1) || !c.essentiel.every((e) => TYPES_ESSENTIEL.includes(e.type) && texte(e.texte, 10))) p.push('essentiel : au moins un énoncé typé');
-  if (!liste(c.visualisations, 1)) p.push('visualisations : au moins une');
+  const lycee = estLycee(c.ref);
+  if (!lycee && !liste(c.visualisations, 1)) p.push('visualisations : au moins une');
   for (const v of c.visualisations || []) {
     if (!texte(v.widget) || !texte(v.titre)) p.push('visualisation sans widget ou sans titre');
     else if (widgets && !widgets.includes(v.widget)) p.push(`visualisation inconnue de l’interface : ${v.widget}`);
@@ -104,9 +118,16 @@ export function problemesContenu(c, { widgets } = {}) {
   });
   if (liste(c.exercices, 3) && !(niveaux.has(1) && niveaux.has(2))) p.push('exercices : progression absente (niveaux 1 et 2 au moins)');
   if (!liste(c.questions, 2) || !c.questions.every((q) => texte(q.question) && texte(q.reponse))) p.push('questions de compréhension : au moins deux, avec réponse');
-  if (!c.activite || !TYPES_ACTIVITE.includes(c.activite.type) || !texte(c.activite.titre) || !liste(c.activite.consignes, 1)) p.push('activité : type, titre et consignes');
-  if (c.simulation !== null && !(c.simulation && texte(c.simulation.id))) p.push('simulation : un identifiant, ou null');
-  if (c.simulation === null && !texte(c.sansSimulation, 10)) p.push('simulation : dire pourquoi il n’y en a pas (sansSimulation)');
+  if (lycee && !c.activite) {
+    // Lycée : l'activité et la simulation sont reportées ; le cours et les exercices sont plus exigeants.
+    if (!liste(c.cours, 4)) p.push('lycée : au moins quatre sections de cours');
+    if (!liste(c.exemples, 3)) p.push('lycée : au moins trois exemples résolus');
+    if (!liste(c.exercices, 10)) p.push('lycée : au moins dix exercices');
+    if (!niveaux.has(3)) p.push('lycée : exercices de niveau 3 absents');
+    if (!liste(c.quiz, 5)) p.push('lycée : au moins cinq questions de quiz');
+  } else if (!c.activite || !TYPES_ACTIVITE.includes(c.activite.type) || !texte(c.activite.titre) || !liste(c.activite.consignes, 1)) p.push('activité : type, titre et consignes');
+  if (!lycee && c.simulation !== null && !(c.simulation && texte(c.simulation.id))) p.push('simulation : un identifiant, ou null');
+  if (!lycee && c.simulation === null && !texte(c.sansSimulation, 10)) p.push('simulation : dire pourquoi il n’y en a pas (sansSimulation)');
   if (!liste(c.quiz, 3)) p.push('quiz : au moins trois questions');
   (c.quiz || []).forEach((q, i) => {
     if (!texte(q.question) || !liste(q.options, 2) || !Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length || !texte(q.explication)) {
@@ -114,6 +135,6 @@ export function problemesContenu(c, { widgets } = {}) {
     }
   });
   if (!liste(c.references, 1) || !c.references.every((r) => texte(r.titre) && DROITS_REFERENCE.includes(r.droits))) p.push('références : au moins une, avec ses droits');
-  if (c.fiche || DISCIPLINES_AVEC_FICHE.test(c.ref.split(':')[0])) p.push(...problemesFiche(c.fiche));
+  if (c.fiche || (!lycee && DISCIPLINES_AVEC_FICHE.test(c.ref.split(':')[0]))) p.push(...problemesFiche(c.fiche));
   return p;
 }

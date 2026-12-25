@@ -114,6 +114,14 @@ a.chx-ligne:hover, a.chx-ligne:focus-visible { border-color: var(--lab); }
 .chap-navigation { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .chap-avertissement { display: flex; gap: 10px; align-items: flex-start; }
 
+/* Figure d'un cours du lycée (SVG fixe) */
+.chap-figure { margin: 6px 0; display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: 12px; background: #FFFFFF; border: 1px solid var(--line); min-width: 0; }
+.chap-figure-zone { width: 100%; min-width: 0; overflow-x: auto;
+  /* Ombre sur le bord quand la figure continue hors de l'écran */
+  background: linear-gradient(90deg, #FFFFFF 40%, transparent) left / 40px 100% no-repeat local, linear-gradient(270deg, #FFFFFF 40%, transparent) right / 40px 100% no-repeat local, linear-gradient(90deg, rgb(15 40 90 / .22), transparent) left / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(15 40 90 / .22), transparent) right / 14px 100% no-repeat scroll; }
+.chap-figure-zone > svg { width: 100%; height: auto; display: block; margin: 0 auto; font-family: inherit; }
+.chap-figure figcaption { font-size: var(--fs-sm); color: var(--muted); text-align: center; line-height: 1.4; }
+
 /* Texte enrichi */
 .texte { line-height: 1.65; min-width: 0; }
 .texte p { margin: .5em 0; }
@@ -128,6 +136,15 @@ a.chx-ligne:hover, a.chx-ligne:focus-visible { border-color: var(--lab); }
 .texte blockquote { margin: .6em 0; padding: 8px 12px; border-left: 4px solid var(--sun); background: var(--sun-soft); border-radius: 8px; }
 .texte .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .texte strong { font-weight: 800; }
+.colle { white-space: nowrap; }
+.colle-ponct { font-family: var(--font-lato), Lato, sans-serif; font-size: .826em; }
+/* Téléphone : figures lisibles (on les fait glisser), tableaux plus serrés */
+@media (max-width: 560px) {
+  .chap-bloc-corps { padding: 14px 10px 16px; }
+  .chap-figure { margin-inline: -8px; padding: 8px 4px; }
+  .chap-figure-zone > svg { min-width: var(--l); }
+  .texte th, .texte td { padding: 5px 6px; font-size: .92em; line-height: 1.45; }
+}
 
 /* Tableau de numération */
 .tn { display: flex; flex-wrap: wrap; row-gap: 10px; }

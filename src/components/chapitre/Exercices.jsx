@@ -15,7 +15,7 @@ const RETOURS = {
   illisible: 'Écris ta réponse sous la forme attendue (par exemple 3,04).',
 };
 
-function Exercice({ ex, numero, refChapitre }) {
+function Exercice({ ex, numero, refChapitre, figure }) {
   const [saisie, setSaisie] = useState('');
   const [resultat, setResultat] = useState(null);
   const [essais, setEssais] = useState(0);
@@ -43,6 +43,7 @@ function Exercice({ ex, numero, refChapitre }) {
         <span className="chap-niveau">{NIVEAUX[ex.niveau]}</span>
       </div>
       <Texte>{ex.enonce}</Texte>
+      {figure}
 
       {ex.reponse.type === 'choix' ? (
         <div className="chap-options" role="group" aria-label={`Réponses de l’exercice ${numero}`}>
@@ -137,12 +138,12 @@ function Exercice({ ex, numero, refChapitre }) {
   );
 }
 
-export default function Exercices({ exercices, refChapitre }) {
+export default function Exercices({ exercices, figures = [], refChapitre }) {
   const monte = useMonte();
   return (
     <div className="grid gap-3" data-pret={monte ? '' : undefined}>
       {exercices.map((ex, i) => (
-        <Exercice key={i} ex={ex} numero={i + 1} refChapitre={refChapitre} />
+        <Exercice key={i} ex={ex} numero={i + 1} refChapitre={refChapitre} figure={figures[i]} />
       ))}
     </div>
   );

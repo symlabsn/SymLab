@@ -22,8 +22,22 @@ function textes(x, acc = []) {
 
 const normaliser = (t) =>
   t
+    .replace(/\u00a0/g, ' ')
     .replace(/^\s*[-*]\s+/gm, '')
     .replace(/\{,\}/g, ',')
+    // Écritures courtes du LaTeX (lycée) : « \\frac32 », « \\sqrt3 », « \\left( … \\right) ».
+    .replace(/\\(?:left|right)(?=[()])/g, '')
+    .replace(/\\sqrt(\d)/g, '\\sqrt{$1}')
+    .replace(/\\d?frac(\d)(\d)/g, '\\frac{$1}{$2}')
+    .replace(/\\d?frac\s*([A-Za-z0-9])\s*([A-Za-z0-9])/g, '\\frac{$1}{$2}')
+    .replace(/\\d?frac(\d)\{/g, '\\frac{$1}{')
+    .replace(/(\\d?frac\{(?:[^{}]|\{[^{}]*\})*\})(\d)/g, '$1{$2}')
+    // Indices : « x_2 = 3x_1 » n'est pas « 2 = 3 ».
+    .replace(/_(?:\{[^{}]*\}|\w)/g, '')
+    // Puissances de dix négatives (lycée) : « 10^{-3} » vaut 1 : 10³.
+    .replace(/10\^\{-(\d+)\}/g, (_, n) => `(1 : 10^{${n}})`)
+    // Lignes trigonométriques d'un angle en degrés (lycée) : vérifiées par tests/unit/lycee.test.js.
+    .replace(/\\(?:sin|cos|tan)\s*\d+(?:,\d+)?°?/g, 'cos')
     .replace(/\\times/g, '×')
     // Puissances écrites en LaTeX : « 2^{10} », « 3^2 ».
     .replace(/\^\{(\d+)\}|\^(\d)/g, (_, a, b) => enExposant(a ?? b))
@@ -38,7 +52,8 @@ const normaliser = (t) =>
     // Fractions écrites en ligne (4e) : « 3/4 » vaut 3 : 4.
     .replace(/(√[\d,]+|\))\s*\/\s*(?=\d)/g, '$1 : ')
     .replace(/(?<![√\d,])(\d+)\/(\d+)/g, ' ($1 : $2) ')
-    .replace(/(\d|\s|\(|\$|\{|=)-(?=\s|\d|\()/g, '$1−')
+    .replace(/(\d|\s|\(|\$|\{|=)-(?=\s|\d|\(|√)/g, '$1−')
+    .replace(/\\l?dots/g, '…')
     .replace(/\*\*/g, '')
     // Les degrés se calculent comme des nombres : « 130° : 2 = 65° ».
     .replace(/(\d) ?°/g, '$1')
@@ -50,7 +65,8 @@ const normaliser = (t) =>
 // Une virgule décimale est toujours suivie d'un chiffre (« 3, 2 » est une énumération).
 const MOTIF = /[0-9(−√](?:\d|,(?=\d)|[ ()+−×:=<>≤≥√⁰¹²³⁴⁵⁶⁷⁸⁹])*[=<>≤≥](?:\d|,(?=\d)|[ ()+−×:=<>≤≥√⁰¹²³⁴⁵⁶⁷⁸⁹])*[0-9)⁰¹²³⁴⁵⁶⁷⁸⁹]/g;
 const RELATIONS = {
-  '=': (a, b) => Math.abs(a - b) <= 1e-9,
+  // Écart relatif : « 1,6 × 10⁻¹⁹ = 3 × 10⁻¹⁹ » est faux aussi.
+  '=': (a, b) => Math.abs(a - b) <= 1e-9 * (a && b ? Math.max(Math.abs(a), Math.abs(b)) : 1),
   '<': (a, b) => a < b - 1e-9,
   '>': (a, b) => a > b + 1e-9,
   '≤': (a, b) => a <= b + 1e-9,
@@ -62,7 +78,8 @@ const UNITES_DE_COMPTE = /^\s*(dixièmes?|centièmes?|millièmes?|dizaines?|cent
 const OPERATEURS = /[+−×:…?=<>≤≥]/;
 // Avant un calcul, « : » est une ponctuation (« Le plus grand est 6,7 : 6,7 > 6,68 »).
 // « / » : le nombre qui suit est le dénominateur d'une fraction littérale (« 3x/4 »).
-const OPERATEURS_AVANT = /[+−×…?=<>≤≥/]/;
+// « x = 2 × 3 = 6 » : la suite numérique qui suit un « = » est vérifiée aussi.
+const OPERATEURS_AVANT = /[+−×…?<>≤≥/]/;
 
 function analyser(texte) {
   const fautes = [];
@@ -72,10 +89,12 @@ function analyser(texte) {
     const avant = t.slice(0, m.index).trimEnd().slice(-1);
     const apres = t.slice(m.index + m[0].length);
     if (OPERATEURS_AVANT.test(avant) || OPERATEURS.test(apres.trimStart().charAt(0)) || UNITES_DE_COMPTE.test(apres)) continue;
+    // « 49 = 29 + 2xy » : le dernier terme est littéral.
+    if (/^[\p{L}\\(^]/u.test(apres)) continue;
     let chaine = m[0];
     // « f(3) = 2 × 3 » : f(3) est une valeur de fonction, pas un calcul ; « 4x − 4 = 7 × 4 − 12 » :
     // le premier membre est une expression littérale. Dans les deux cas, on ne vérifie que la suite.
-    const fonction = chaine.startsWith('(') && /\p{L}/u.test(t.charAt(m.index - 1));
+    const fonction = chaine.startsWith('(') && /[\p{L}'′]/u.test(t.charAt(m.index - 1));
     const litteral = /^[−√]/.test(chaine) && /[\p{L})²³⁰¹⁴⁵⁶⁷⁸⁹]/u.test(chaine.startsWith('√') ? t.charAt(m.index - 1) : avant);
     if (fonction || litteral) {
       chaine = chaine.slice(chaine.search(/[=<>≤≥]/) + 1);
@@ -151,6 +170,10 @@ describe('Égalités numériques des chapitres', () => {
     expect(egalitesFausses('On multiplie par 3 : 1 × 3 = 3, 2 × 3 = 6, 4 × 3 = 12.')).toEqual([]);
     expect(egalitesFausses('On a 2⁵ = 32, $3^2 + 4^{2} = 5^2$ et 10³ = 1 000.')).toEqual([]);
     expect(egalitesFausses('Faux : 2³ = 6.')).toEqual(['2³ = 6']);
+    // Lycée : écritures courtes et puissances de dix négatives.
+    expect(egalitesFausses('$\\frac32 \\times 12 = 18$, $2 \\times 3\\sqrt3 = 6\\sqrt3$ et $\\left(\\frac12\\right) + \\frac{5}2 = 3$')).toEqual([]);
+    expect(egalitesFausses('$2 \\times 10^{-3} = 0{,}002$ et $\\frac{3 \\times 10^{-5}}{6 \\times 10^{-2}} = 5 \\times 10^{-4}$')).toEqual([]);
+    expect(egalitesFausses('$4 \\times 10^{-9} = 5 \\times 10^{-9}$')).toHaveLength(1);
     expect(egalitesFausses('Un carré de 3 cm de côté : A = 3² = 9 cm².')).toEqual([]);
     // Valeurs de fonctions (4e) : « h(5) » n'est pas le nombre 5.
     expect(egalitesFausses('On a h(5) = 20 et f(4) = 2,5 × 4 = 10.')).toEqual([]);

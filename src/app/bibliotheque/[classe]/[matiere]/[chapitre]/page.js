@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import Footer from '@/components/Footer';
 import Exercices from '@/components/chapitre/Exercices';
+import Figure from '@/components/chapitre/Figure';
+import TexteFigures from '@/components/chapitre/TexteFigures';
 import FicheResume from '@/components/chapitre/FicheResume';
 import Progression from '@/components/chapitre/Progression';
 import Quiz from '@/components/chapitre/Quiz';
@@ -33,7 +35,7 @@ import Visualisation from '@/components/chapitre/Visualisation';
 import { lienTP, tpDuChapitre } from '@/app/bibliotheque/classes';
 import { contenuDe } from '@/contenus';
 import { experiencesDuChapitre } from '@/lab-engine/experiences';
-import { PARTIES_CHAPITRE } from '@/modules/content';
+import { PARTIES_CHAPITRE, estLycee, partiesDe } from '@/modules/content';
 import { CLASSES_BIBLIO, MATIERES_V2, chapitresDe, classeBiblio, matiereV2, trouverChapitre } from '@/modules/courses';
 import '../../../chapitre.css';
 
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }) {
   if (!t) return {};
   return {
     title: `${t.chapitre.title} · ${matiereV2(matiere).label} ${classeBiblio(classe).label} · SymLab`,
-    description: `Cours, exemples résolus, exercices corrigés, visualisation interactive et quiz : ${t.chapitre.title} (${classeBiblio(classe).nom}).`,
+    description: `Cours, exemples résolus, exercices corrigés${estLycee(t.chapitre.ref) ? '' : ', visualisation interactive'} et quiz : ${t.chapitre.title} (${classeBiblio(classe).nom}).`,
   };
 }
 
@@ -81,8 +83,9 @@ const HABILLAGE = {
   progression: { Icon: TrendingUp, ton: 'vert' },
 };
 
-function Bloc({ id, children }) {
-  const i = PARTIES_CHAPITRE.findIndex((p) => p.id === id);
+function Bloc({ id, parties = PARTIES_CHAPITRE, children }) {
+  const i = parties.findIndex((p) => p.id === id);
+  if (i < 0) return null;
   const { Icon, ton } = HABILLAGE[id] || { Icon: Sparkles, ton: 'bleu' };
   return (
     <section id={id} className={`chap-bloc chap-ton-${ton}`} aria-labelledby={`${id}-titre`}>
@@ -91,7 +94,7 @@ function Bloc({ id, children }) {
           {i + 1}
         </span>
         <Icon size={20} aria-hidden="true" className="chap-bloc-icone" />
-        {PARTIES_CHAPITRE[i].label}
+        {parties[i].label}
       </h2>
       <div className="chap-bloc-corps">{children}</div>
     </section>
@@ -126,6 +129,10 @@ export default async function ChapitrePage({ params }) {
   if (!c || !m || !t || !contenu || !t.chapitre.fiche.contenu) notFound();
   const { programme, partie, chapitre: ch, precedent, suivant } = t;
   const lien = (x) => `/bibliotheque/${c.id}/${m.id}/${x.slug}`;
+  const parties = partiesDe(contenu);
+  // Les calculs de contrôle et les figures restent sur le serveur : seul le texte part vers le navigateur.
+  const exercices = contenu.exercices.map(({ calc, fig, ...ex }) => ex);
+  const figures = contenu.exercices.map((ex, i) => (ex.fig ? <Figure key={i} fig={ex.fig} /> : null));
 
   return (
     <>
@@ -157,7 +164,7 @@ export default async function ChapitrePage({ params }) {
         <div className="chap">
           <nav className="chap-sommaire" aria-label="Parties du chapitre">
             <ol>
-              {PARTIES_CHAPITRE.map((p) => {
+              {parties.map((p) => {
                 const { Icon, ton } = HABILLAGE[p.id] || { Icon: Sparkles, ton: 'bleu' };
                 return (
                   <li key={p.id} className={`chap-ton-${ton}`}>
@@ -172,7 +179,7 @@ export default async function ChapitrePage({ params }) {
           </nav>
 
           <div className="chap-corps">
-            <Bloc id="objectifs">
+            <Bloc id="objectifs" parties={parties}>
               <ul className="chap-liste">
                 {contenu.objectifs.map((o) => (
                   <li key={o}>
@@ -182,7 +189,7 @@ export default async function ChapitrePage({ params }) {
               </ul>
             </Bloc>
 
-            <Bloc id="prerequis">
+            <Bloc id="prerequis" parties={parties}>
               <ul className="chap-liste">
                 {contenu.prerequis.map((p) => (
                   <li key={typeof p === 'string' ? p : p.texte}>
@@ -192,7 +199,7 @@ export default async function ChapitrePage({ params }) {
               </ul>
             </Bloc>
 
-            <Bloc id="cours">
+            <Bloc id="cours" parties={parties}>
               {contenu.cours.map((sec) => {
                 const methode = /Méthode/.test(sec.titre);
                 return (
@@ -201,13 +208,13 @@ export default async function ChapitrePage({ params }) {
                       {methode ? <Lightbulb size={18} aria-hidden="true" /> : null}
                       {sec.titre}
                     </h3>
-                    <Texte>{sec.texte}</Texte>
+                    <TexteFigures figures={contenu.figures}>{sec.texte}</TexteFigures>
                   </div>
                 );
               })}
             </Bloc>
 
-            <Bloc id="essentiel">
+            <Bloc id="essentiel" parties={parties}>
               <div className="chap-essentiel">
                 {contenu.essentiel.map((e, i) => (
                   <div key={i} className={`chap-encadre chap-encadre-${e.type}`}>
@@ -221,17 +228,18 @@ export default async function ChapitrePage({ params }) {
               </div>
             </Bloc>
 
-            <Bloc id="visualisations">
-              {contenu.visualisations.map((v, i) => (
+            <Bloc id="visualisations" parties={parties}>
+              {(contenu.visualisations || []).map((v, i) => (
                 <Visualisation key={i} {...v} />
               ))}
             </Bloc>
 
-            <Bloc id="exemples">
+            <Bloc id="exemples" parties={parties}>
               {contenu.exemples.map((ex, i) => (
                 <div key={i} className="chap-exo">
                   <div className="chap-exo-tete">Exemple {i + 1}{ex.titre ? ` · ${ex.titre}` : ''}</div>
                   <Texte>{ex.enonce}</Texte>
+                  {ex.fig ? <Figure fig={ex.fig} /> : null}
                   <ol className="chap-etapes">
                     {ex.etapes.map((e, j) => (
                       <li key={j}>
@@ -248,11 +256,11 @@ export default async function ChapitrePage({ params }) {
               ))}
             </Bloc>
 
-            <Bloc id="exercices">
-              <Exercices exercices={contenu.exercices} refChapitre={ch.ref} />
+            <Bloc id="exercices" parties={parties}>
+              <Exercices exercices={exercices} figures={figures} refChapitre={ch.ref} />
             </Bloc>
 
-            <Bloc id="questions">
+            <Bloc id="questions" parties={parties}>
               {contenu.questions.map((q, i) => (
                 <details key={i} className="chap-question">
                   <summary>
@@ -263,7 +271,8 @@ export default async function ChapitrePage({ params }) {
               ))}
             </Bloc>
 
-            <Bloc id="activite">
+            {contenu.activite ? (
+            <Bloc id="activite" parties={parties}>
               <p className="pill new" style={{ justifySelf: 'start', margin: 0 }}>
                 {ACTIVITE[contenu.activite.type]}
               </p>
@@ -287,8 +296,9 @@ export default async function ChapitrePage({ params }) {
               ))}
               {contenu.fiche ? <FicheResume fiche={contenu.fiche} href={`${lien(ch)}/fiche`} /> : null}
             </Bloc>
+            ) : null}
 
-            <Bloc id="simulation">
+            <Bloc id="simulation" parties={parties}>
               {tpDuChapitre(ch.ref).map((t) => (
                 <Link key={t.id} href={lienTP(t)} className="rub-lien chap-experience" prefetch={false}>
                   <span>
@@ -335,12 +345,12 @@ export default async function ChapitrePage({ params }) {
               ) : null}
             </Bloc>
 
-            <Bloc id="quiz">
+            <Bloc id="quiz" parties={parties}>
               <Quiz questions={contenu.quiz} refChapitre={ch.ref} />
             </Bloc>
 
 
-            <Bloc id="progression">
+            <Bloc id="progression" parties={parties}>
               <Progression refChapitre={ch.ref} nbExercices={contenu.exercices.length} nbQuiz={contenu.quiz.length} />
             </Bloc>
 

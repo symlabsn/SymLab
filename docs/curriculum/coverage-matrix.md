@@ -17,13 +17,13 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | 5e | 15 : 15 brouillons interactifs | non enseignée | 12 : 12 brouillons interactifs |
 | 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
 | 3e | 13 : 13 brouillons interactifs | 11 : 11 brouillons interactifs | 15 : 1 à venir, 14 brouillons interactifs |
-| 2nde S | 13 : 13 à venir | 25 : 25 à venir | 14 : 14 à venir |
+| 2nde S | 11 : 11 brouillons interactifs | 25 : 25 brouillons interactifs | 10 : 10 brouillons interactifs |
 | 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | 1re S2 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 338, dont 203 à venir, 135 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 332, dont 151 à venir, 181 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -238,76 +238,70 @@ Source : Fascicules ADEM Dakar (mathématiques, sciences physiques, SVT, 6e-3e).
 
 ### Mathématiques, 2nde S (`maths-2nde-s`)
 
-Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+Source : Réussir au Lycée, mathématiques Seconde S, Première S et Terminale S. Confiance : à vérifier.
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| M1 | Calcul dans ℝ | À venir | non | non | - | - |
-| M2 | Intervalles et calcul approché | À venir | non | non | - | - |
-| M3 | Systèmes d’équations et d’inéquations | À venir | non | non | - | - |
-| M4 | Second degré | À venir | non | non | - | - |
-| M5 | Polynômes et fractions rationnelles | À venir | non | non | - | - |
-| M6 | Fonctions | À venir | non | non | - | - |
-| M7 | Calcul vectoriel | À venir | non | non | - | - |
-| M8 | Barycentre | À venir | non | non | - | - |
-| M9 | Repérage | À venir | non | non | - | - |
-| M10 | Angles et trigonométrie | À venir | non | non | - | - |
-| M11 | Produit scalaire | À venir | non | non | - | - |
-| M12 | Transformations | À venir | non | non | - | - |
-| M13 | Géométrie dans l’espace | À venir | non | non | - | - |
+| M1 | Calcul vectoriel et barycentre | Brouillon interactif | oui | non | - | - |
+| M2 | Repérage cartésien et équations de droites | Brouillon interactif | oui | non | - | - |
+| M3 | Angles et trigonométrie | Brouillon interactif | oui | non | - | - |
+| M4 | Produit scalaire | Brouillon interactif | oui | non | - | - |
+| M5 | Transformations du plan | Brouillon interactif | oui | non | - | - |
+| M6 | Géométrie dans l’espace | Brouillon interactif | oui | non | - | - |
+| M7 | Calcul dans ℝ, intervalles et calcul approché | Brouillon interactif | oui | non | - | - |
+| M8 | Fonctions numériques d’une variable réelle | Brouillon interactif | oui | non | - | - |
+| M9 | Équations, inéquations et systèmes | Brouillon interactif | oui | non | - | - |
+| M10 | Polynômes et fractions rationnelles | Brouillon interactif | oui | non | - | - |
+| M11 | Statistique | Brouillon interactif | oui | non | - | - |
 
 ### Physique-Chimie, 2nde S (`pc-2nde-s`)
 
-Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+Source : Collection SAWD, physique et chimie, Seconde S, Première S et Terminale S. Confiance : à vérifier.
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| P1 | Phénomènes d’électrisation | À venir | non | non | - | - |
-| P2 | Généralités sur le courant électrique | À venir | non | non | - | - |
-| P3 | Intensité du courant électrique | À venir | non | non | - | - |
-| P4 | Tension électrique | À venir | non | non | - | - |
-| P5 | Dipôles passifs | À venir | non | non | - | - |
-| P6 | Dipôles actifs | À venir | non | non | - | - |
-| P7 | Amplificateur opérationnel | À venir | non | non | - | - |
-| P8 | Généralités sur le mouvement | À venir | non | non | - | - |
-| P9 | Généralités sur les forces | À venir | non | non | - | - |
-| P10 | Poids et masse | À venir | non | non | - | - |
-| P11 | Équilibre d’un solide soumis à trois forces non parallèles | À venir | non | non | - | - |
-| P12 | Équilibre d’un solide mobile autour d’un axe fixe | À venir | non | non | 1 | - |
-| P13 | Propagation rectiligne de la lumière | À venir | non | non | - | - |
-| P14 | Réflexion de la lumière | À venir | non | non | - | - |
-| P15 | Réfraction et dispersion de la lumière | À venir | non | non | - | - |
-| C1 | Mélanges et corps purs | À venir | non | non | - | - |
-| C2 | Éléments, atomes et classification périodique | À venir | non | non | - | - |
-| C3 | Liaisons chimiques | À venir | non | non | - | - |
-| C4 | Mole et grandeurs molaires | À venir | non | non | - | - |
-| C5 | Réactions chimiques, équation-bilan | À venir | non | non | - | - |
-| C6 | Généralités sur les solutions aqueuses | À venir | non | non | - | - |
-| C7 | Solution aqueuse acide | À venir | non | non | - | - |
-| C8 | Solution aqueuse basique | À venir | non | non | - | - |
-| C9 | Notion de pH, indicateurs colorés | À venir | non | non | - | - |
-| C10 | Caractérisation de quelques ions | À venir | non | non | - | - |
+| P1 | Phénomènes d’électrisation | Brouillon interactif | oui | non | - | - |
+| P2 | Généralités sur le courant électrique | Brouillon interactif | oui | non | - | - |
+| P3 | Intensité du courant électrique | Brouillon interactif | oui | non | - | - |
+| P4 | Tension électrique | Brouillon interactif | oui | non | - | - |
+| P5 | Dipôles passifs | Brouillon interactif | oui | non | - | - |
+| P6 | Dipôles actifs | Brouillon interactif | oui | non | - | - |
+| P7 | Amplificateur opérationnel | Brouillon interactif | oui | non | - | - |
+| P8 | Généralités sur le mouvement | Brouillon interactif | oui | non | - | - |
+| P9 | Généralités sur les forces | Brouillon interactif | oui | non | - | - |
+| P10 | Poids et masse | Brouillon interactif | oui | non | - | - |
+| P11 | Équilibre d’un solide soumis à trois forces non parallèles | Brouillon interactif | oui | non | - | - |
+| P12 | Équilibre d’un solide mobile autour d’un axe fixe | Brouillon interactif | oui | non | 1 | - |
+| P13 | Propagation rectiligne de la lumière | Brouillon interactif | oui | non | - | - |
+| P14 | Réflexion de la lumière | Brouillon interactif | oui | non | - | - |
+| P15 | Réfraction et dispersion de la lumière | Brouillon interactif | oui | non | - | - |
+| C1 | Mélanges et corps purs | Brouillon interactif | oui | non | - | - |
+| C2 | Éléments, atomes et classification périodique | Brouillon interactif | oui | non | - | - |
+| C3 | Liaisons chimiques | Brouillon interactif | oui | non | - | - |
+| C4 | Mole et grandeurs molaires | Brouillon interactif | oui | non | - | - |
+| C5 | Réactions chimiques, équation-bilan | Brouillon interactif | oui | non | - | - |
+| C6 | Généralités sur les solutions aqueuses | Brouillon interactif | oui | non | - | - |
+| C7 | Solution aqueuse acide | Brouillon interactif | oui | non | - | - |
+| C8 | Solution aqueuse basique | Brouillon interactif | oui | non | - | - |
+| C9 | Notion de pH, indicateurs colorés | Brouillon interactif | oui | non | - | - |
+| C10 | Caractérisation de quelques ions | Brouillon interactif | oui | non | - | - |
 
 ### SVT, 2nde S (`svt-2nde-s`)
 
-Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+Source : Programmes de SVT de l’enseignement secondaire général (Seconde, Première, Terminale). Confiance : à vérifier.
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| L1 | L’espace rural | À venir | non | non | - | - |
-| L2 | L’énergie | À venir | non | non | - | - |
-| L3 | L’espace urbain | À venir | non | non | - | - |
-| L4 | Évolution d’un écosystème | À venir | non | non | - | - |
-| L5 | Les facteurs écologiques | À venir | non | non | - | - |
-| L6 | Influence des facteurs climatiques | À venir | non | non | - | - |
-| L7 | Les facteurs biotiques | À venir | non | non | - | - |
-| L8 | Espèce et variation | À venir | non | non | - | - |
-| L9 | Pyramides et réseaux trophiques | À venir | non | non | - | - |
-| L10 | Influence des facteurs biotiques | À venir | non | non | - | - |
-| L11 | Les facteurs édaphiques : le sol | À venir | non | non | - | - |
-| L12 | Biomasse et productivité | À venir | non | non | - | - |
-| L13 | L’évolution des êtres vivants | À venir | non | non | - | - |
-| L14 | La géologie du Sénégal | À venir | non | non | - | - |
+| L1 | Structure d’un écosystème | Brouillon interactif | oui | non | - | - |
+| L2 | Fonctionnement et évolution de l’écosystème | Brouillon interactif | oui | non | - | - |
+| L3 | Les sols | Brouillon interactif | oui | non | - | - |
+| L4 | L’eau | Brouillon interactif | oui | non | - | - |
+| L5 | L’énergie | Brouillon interactif | oui | non | - | - |
+| L6 | Aménagement et gestion de l’espace | Brouillon interactif | oui | non | - | - |
+| L7 | Protection et gestion de l’environnement | Brouillon interactif | oui | non | - | - |
+| L8 | L’espèce et sa diversité | Brouillon interactif | oui | non | - | - |
+| L9 | Variation au sein des espèces | Brouillon interactif | oui | non | - | - |
+| L10 | Évolution des êtres vivants | Brouillon interactif | oui | non | - | - |
 
 ### Mathématiques, 1re S1 et 1re S2 (`maths-1ere-s`)
 

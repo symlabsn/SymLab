@@ -214,8 +214,8 @@ export default function Bibliotheque({
   );
 }
 
-function TeteMatiere({ m }) {
-  const { nom, contenu, Icon } = MATIERES_BIBLIO[m];
+function TeteMatiere({ m, contenu = MATIERES_BIBLIO[m].contenu }) {
+  const { nom, Icon } = MATIERES_BIBLIO[m];
   return (
     <div className="bib-carte-tete">
       <span className="bib-carte-ico" aria-hidden="true">
@@ -242,9 +242,22 @@ function Lien({ href, titre, detail }) {
 }
 
 // Lien vers la liste des chapitres du programme (pages V2), avec leur avancement.
-function LienChapitres({ classe, chapitres }) {
+function LienChapitres({ classe, chapitres, lycee = false }) {
   if (!chapitres?.total) return null;
   const { total, pages, matiere } = chapitres;
+  if (lycee && pages) {
+    return (
+      <Lien
+        href={`/bibliotheque/${classe.id}/${matiere}`}
+        titre="Cours et exercices"
+        detail={
+          pages === total
+            ? `${total} chapitres complets avec exercices corrigés et quiz`
+            : `${pages} chapitres complets sur ${total}`
+        }
+      />
+    );
+  }
   return (
     <Lien
       href={`/bibliotheque/${classe.id}/${matiere}`}
@@ -317,14 +330,16 @@ function CarteCollege({ classe, m, enAvant, chapitres }) {
 }
 
 function CarteLycee({ classe, m, enAvant, chapitres }) {
-  const ids = classe.cours[m] || [];
+  // Quand tous les chapitres ont leur page, l'ancien cours n'est plus proposé (comme au collège).
+  const complet = chapitres?.total > 0 && chapitres.pages === chapitres.total;
+  const ids = complet ? [] : classe.cours[m] || [];
   return (
     <article
       className={`bib-carte bib-${m} ${enAvant ? "bib-carte-en-avant" : ""}`}
     >
-      <TeteMatiere m={m} />
+      <TeteMatiere m={m} contenu="Cours • exercices • quiz" />
       <div className="bib-carte-corps">
-        <LienChapitres classe={classe} chapitres={chapitres} />
+        <LienChapitres classe={classe} chapitres={chapitres} lycee />
         {ids.map((id) => (
           <Lien
             key={id}

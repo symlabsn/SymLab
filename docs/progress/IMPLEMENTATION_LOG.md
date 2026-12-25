@@ -324,3 +324,13 @@ Les heures sont celles de Dakar (UTC).
   à choix, vérification des réponses, corrigé, note et impression.
 - Contrôles : barème officiel partie par partie en mathématiques et en SVT, recalcul de chaque réponse numérique
   (`tests/unit/calculs/`), couverture des chapitres. Points à relire dans `docs/curriculum/validation-log.md`.
+
+## 2026-12-25 — Lycée, Seconde S : cours et exercices
+- 46 chapitres (maths 11, physique 15, chimie 10, SVT 10) : cours illustré, essentiel, exemples résolus, exercices corrigés de
+  trois niveaux, questions de compréhension et quiz. Pas de simulation : elles viendront plus tard.
+- Figures fixes en SVG décrites dans le contenu (`src/components/chapitre/Figure.jsx`) : courbes, géométrie, forces, circuits, molécules,
+  schémas de SVT. Sur téléphone, une figure large se fait glisser.
+- La ponctuation et les unités restent collées aux formules (`src/components/chapitre/ponctuation.js`).
+- Liste des chapitres de maths et de SVT de Seconde refaite d'après les documents reçus ; quand toute une matière a sa page, l'ancien
+  cours n'est plus proposé dans la Bibliothèque.
+- Contrôle : `tests/unit/lycee.test.js` recalcule chaque égalité écrite en LaTeX et chaque réponse d'exercice.

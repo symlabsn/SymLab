@@ -8,7 +8,11 @@ physique-chimie et 14 leçons de SVT sur 15, en local seulement : la mise en lig
 Suite :
 1. SVT 3e, leçon L3 « La respiration chez l'espèce humaine » : page et atelier à écrire. Ensuite, retirer `ANCIEN_COURS_GARDE`
    de `src/app/bibliotheque/classes.js` et ajuster `tests/unit/college-sims.test.js` et `tests/e2e/chapitre.spec.js`.
-2. Lycée : seulement sur demande du porteur du projet, avec ses directives.
+2. Lycée (demande du 25 décembre 2026) : cours complets et exercices corrigés, **sans simulation pour l'instant**. La Seconde S
+   est écrite (46 chapitres). Suivent la Première S, puis la Terminale S1 et S2. Un chapitre du lycée s'écrit avec
+   `src/contenus/lycee/outils.js` : cours en sections, figures SVG fixes (`src/components/chapitre/Figure.jsx`), exemples,
+   exercices de niveau 1 à 3 avec la fonction qui recalcule la réponse, questions, quiz. `tests/unit/lycee.test.js` vérifie
+   la structure, les figures et chaque égalité numérique écrite en LaTeX.
 
 ---
 

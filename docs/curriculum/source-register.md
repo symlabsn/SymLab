@@ -87,6 +87,12 @@ registre avant toute modification du référentiel.
 | Pages V2 de 6e (lot 3) : 19 chapitres de mathématiques, 12 leçons de SVT avec fiches ; matériel virtuel (microscope, amidon, germination) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
 | Pages V2 de 5e (lot 4) : 15 chapitres de mathématiques, 12 leçons de SVT avec fiches ; visualisations (diviseurs, fractions, prisme et cylindre) et matériel virtuel (dioxyde de carbone, sol, roches, aliments) | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab | Brouillons interactifs, non relus ; modèles testés automatiquement |
 | Pages V2 de mathématiques 4e (lot 5) : 14 chapitres ; visualisations (identités remarquables, balance, inéquations, statistique) et 8 scènes de la planche de géométrie | SymLab, brouillons rédigés avec l’aide d’une IA | 9 décembre 2026 | Contenu et code originaux SymLab ; séries statistiques fictives | Brouillons interactifs, non relus ; calculs testés automatiquement |
+| Pages de Seconde S (lot 7) : 11 chapitres de mathématiques, 25 de physique-chimie, 10 leçons de SVT, avec figures | SymLab, brouillons rédigés avec l’aide d’une IA | 25 décembre 2026 | Contenu original SymLab | Non relues ; calculs testés automatiquement (`tests/unit/lycee.test.js`) |
+
+## Documents du lycée reçus le 25 décembre 2026 (référence seulement, contenu original SymLab)
+- « Réussir au Lycée », mathématiques, Dr Ibrahima Diouf : Seconde S, Première S, Terminale S. Droits réservés.
+- Collection SAWD, Wahab Diop, 2010 : physique et chimie de Seconde S, Première S et Terminale S. Droits réservés.
+- `Programme_complet_SVT_Senegal_Seconde_Premiere_Terminale_S.docx` : synthèse des programmes de SVT de 2015, sans les contenus détaillés.
 
 ## Fascicules reçus le 9 et le 10 décembre 2026 (référence seulement, contenu original SymLab)
 - Collège, reçus le 9 décembre : `Maths5.pdf`, `PC4.pdf`, `PC3.pdf` (= `PC3e.pdf`, mêmes octets, 42 pages), `SVT3.pdf` à `SVT6.pdf`.

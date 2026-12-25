@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkMath from 'remark-math';
 import remarkGfm from 'remark-gfm';
 import rehypeKatex from 'rehype-katex';
+import rehypePonctuation from './ponctuation';
 
 export default function Texte({ children, inline = false, className = '' }) {
   if (!children) return null;
@@ -12,7 +13,7 @@ export default function Texte({ children, inline = false, className = '' }) {
     <Conteneur className={`texte ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkMath, remarkGfm]}
-        rehypePlugins={[rehypeKatex]}
+        rehypePlugins={[rehypeKatex, rehypePonctuation]}
         components={inline ? { p: ({ node, ...props }) => <span {...props} /> } : undefined}
       >
         {String(children)}
