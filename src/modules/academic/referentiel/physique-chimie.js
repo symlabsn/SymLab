@@ -98,7 +98,7 @@ export const PHYSIQUE_CHIMIE = [
     id: 'pc-1ere-s',
     level: '1ère',
     series: ['S1', 'S2'],
-    source: 'cours-symlab',
+    source: 'sawd-pc',
     confidence: 'a-verifier',
     parts: [
       ['Physique', [
