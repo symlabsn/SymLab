@@ -19,11 +19,13 @@ const graduations = (min, max, pas) => {
 const virgule = (v) => String(v).replace('.', ',').replace('-', '−');
 
 /**
- * Courbes dans un repère gradué. `x` et `y` : { min, max, pas, nom }.
+ * Courbes dans un repère gradué. `x` et `y` : { min, max, pas, nom } ; `x.etiquettes` : [[valeur, texte]]
+ * remplace les nombres écrits sous l'axe.
  * `series` : { pts } ou { f, de, a }, avec style et nom (écrit au bout de la courbe).
  * `reperes` : pointillés { x, y, nom } vers les axes ; `points` : { x, y, nom }.
+ * `zones` : { pts, style } (surface coloriée) ; `barres` : { x, largeur, y, style, nom } (histogramme).
  */
-export function graphe(alt, { x, y, series = [], reperes = [], points = [], w = 460, h = 280, legende }) {
+export function graphe(alt, { x, y, series = [], reperes = [], points = [], zones = [], barres = [], w = 460, h = 280, legende }) {
   const g = { gauche: 52, droite: 16, haut: 26, bas: 38 };
   const X = (v) => n(g.gauche + ((v - x.min) / (x.max - x.min)) * (w - g.gauche - g.droite));
   const Y = (v) => n(h - g.bas - ((v - y.min) / (y.max - y.min)) * (h - g.haut - g.bas));
@@ -32,11 +34,18 @@ export function graphe(alt, { x, y, series = [], reperes = [], points = [], w = 
   const el = [];
   for (const v of graduations(x.min, x.max, x.pas)) {
     el.push(['l', X(v), Y(y.min), X(v), Y(y.max), 'grille']);
-    el.push(['t', X(v), Y(y.min) + 16, virgule(v), 'middle', 'petit']);
+    if (!x.etiquettes) el.push(['t', X(v), Y(y.min) + 16, virgule(v), 'middle', 'petit']);
   }
+  for (const [v, texte] of x.etiquettes || []) el.push(['t', X(v), Y(y.min) + 16, texte, 'middle', 'petit']);
   for (const v of graduations(y.min, y.max, y.pas)) {
     el.push(['l', X(x.min), Y(v), X(x.max), Y(v), 'grille']);
     el.push(['t', X(x.min) - 6, Y(v) + 4, virgule(v), 'end', 'petit']);
+  }
+  for (const z of zones) el.push(['z', z.pts.map(([a, b]) => [X(a), Y(b)]), z.style || 'zone-c']);
+  for (const b of barres) {
+    const [haut, bas] = [Y(Math.max(b.y, y0)), Y(Math.min(b.y, y0))];
+    el.push(['r', X(b.x - b.largeur / 2), haut, n(X(b.x + b.largeur / 2) - X(b.x - b.largeur / 2)), n(bas - haut), b.style || 'zone-a']);
+    if (b.nom) el.push(['t', X(b.x), n(haut - 5), b.nom, 'middle', 'petit']);
   }
   el.push(['l', X(x.min), Y(y0), X(x.max), Y(y0), 'axe'], ['l', X(x0), Y(y.min), X(x0), Y(y.max), 'axe']);
   el.push(['t', w - g.droite, h - 4, x.nom, 'end', 'petit'], ['t', 6, 14, y.nom, 'start', 'petit']);
@@ -59,7 +68,8 @@ export function graphe(alt, { x, y, series = [], reperes = [], points = [], w = 
     if (r.y != null && r.x != null) el.push(['p', [[X(x.min), Y(r.y)], [X(r.x), Y(r.y)], [X(r.x), Y(y.min)]], 'tiret']);
     else if (r.y != null) el.push(['l', X(x.min), Y(r.y), X(x.max), Y(r.y), 'tiret']);
     else el.push(['l', X(r.x), Y(y.min), X(r.x), Y(y.max), 'tiret']);
-    if (r.nom) el.push(['t', r.x != null ? X(r.x) + 6 : X(x.max) - 4, r.y != null ? Y(r.y) - 6 : Y(y.max) + 12, r.nom, r.x != null ? 'start' : 'end', 'petit']);
+    // Le nom est écrit au pied du pointillé vertical, ou au bout du pointillé horizontal.
+    if (r.nom) el.push(['t', n(r.x != null ? X(r.x) + 6 : X(x.max) - 4), n(r.x != null ? (r.y != null ? Y(y.min) - 7 : Y(y.max) + 12) : Y(r.y) - 6), r.nom, r.x != null ? 'start' : 'end', 'petit']);
   }
   for (const p of points) {
     el.push(['c', X(p.x), Y(p.y), 3.5, 'plein-c'], ['t', n(X(p.x) + (p.dx ?? 7)), n(Y(p.y) + (p.dy ?? -7)), p.nom, p.ancre || 'start', 'fort']);
@@ -106,6 +116,14 @@ export function geometrie(alt, { points, segments = [], cercles = [], textes = [
   for (const [x, y, texte, style] of textes) el.push(['t', ...P([x, y]), texte, 'middle', style || 'petit']);
   return figure(alt, w, h, el, legende);
 }
+
+/** Ellipse en tracé SVG : la moitié avant ('avant'), la moitié cachée ('arriere') ou le tour complet. */
+export const ellipse = (cx, cy, rx, ry, partie) => {
+  const arc = (x1, x2, sens) => `M${x1} ${cy} A${rx} ${ry} 0 0 ${sens} ${x2} ${cy}`;
+  if (partie === 'avant') return arc(cx - rx, cx + rx, 0);
+  if (partie === 'arriere') return arc(cx - rx, cx + rx, 1);
+  return `${arc(cx - rx, cx + rx, 0)} A${rx} ${ry} 0 0 0 ${cx - rx} ${cy} z`;
+};
 
 /**
  * Arbre généalogique. `generations` : une liste par génération de [nom, sexe 'F'|'H', atteint, x].

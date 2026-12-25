@@ -18,6 +18,10 @@ const PREMIERS = '2026-12-08';
 
 export const SUJETS_BFEM = [
   sujetBfem('maths', 1, ['racines-factorisation', 'systeme-tabaski', 'statistiques-notes', 'triangle-rectangle'], PREMIERS),
+  sujetBfem('maths', 2, ['qcm-1', 'statistiques-peche', 'cone-case']),
+  sujetBfem('maths', 3, ['qcm-2', 'calcul-litteral', 'repere-carre']),
+  sujetBfem('maths', 4, ['qcm-3', 'tarifs-oignons', 'cercle-tangente']),
+  sujetBfem('maths', 5, ['qcm-4', 'cooperative-inequations', 'pyramide-tente']),
   sujetBfem('pc', 1, ['solution-bissap', 'hydrocarbures-butane', 'lentille-convergente', 'energie-electrique'], PREMIERS),
 ];
 
