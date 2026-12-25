@@ -48,7 +48,7 @@ export function VecteurForce() {
           {Object.entries({ G: [120, 128], M: [160, 128], D: [200, 128], H: [160, 106] }).map(([n, q]) => (
             <g key={n}>
               <circle cx={q[0]} cy={q[1]} r="2.5" fill="#475569" />
-              <Txt x={q[0] + (n === 'G' ? 9 : n === 'D' ? -9 : 9)} y={q[1] + (n === 'H' ? 14 : -5)} p>{n}</Txt>
+              <Txt x={q[0] + (n === 'D' || n === 'H' ? -9 : 9)} y={q[1] + (n === 'M' ? 13 : -5)} p>{n}</Txt>
             </g>
           ))}
           <Force a={P} l={l} angle={Number(angle)} nom={`${F} N`} dy={Number(angle) === 270 ? 16 : -8} />

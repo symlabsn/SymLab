@@ -126,14 +126,14 @@ function LoupeLevure({ m, r }) {
   const tex = useToile((g, w, h) => dessinerLegende(g, w, h, titre, l), `${titre}${mode}`, 720, 260);
   const glu = m.glucose && !r.f.fini;
   return (
-    <group position={[1.62, 1.68, -0.35]} rotation={[0, -0.16, 0]}>
+    <group position={[1.62, 2.0, -0.35]} rotation={[0, -0.16, 0]}>
       <Bulle rayon={0.8} fond="#274b63">
         {m.levures !== 'aucune' && <group scale={0.46} position={[0, -0.02, 0]}><LevureVivante morte={morte} energie={Math.min(2.2, vit * (m.air ? 2.2 : 0.5))} /></group>}
         {l.map(([nom, c, n, sens, s], i) => (nom === 'glucose' ? glu : m.levures === 'vivantes' && !morte && vit > 0) && <Flux key={`${mode}${nom}`} n={n} couleur={c} taille={s} sens={sens} vitesse={vit} graine={i + 3} />)}
       </Bulle>
       <mesh position={[0, -1.08, 0.12]} rotation={[-0.1, 0, 0]} castShadow><boxGeometry args={[1.62, 0.59, 0.03]} /><meshStandardMaterial color="#fdfbf4" roughness={0.7} /></mesh>
       <mesh position={[0, -1.08, 0.14]} rotation={[-0.1, 0, 0]}><planeGeometry args={[1.58, 0.57]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
-      <mesh position={[0, -1.3, -0.3]} material={inox()} castShadow><cylinderGeometry args={[0.03, 0.03, 0.62, 14]} /></mesh>
+      <mesh position={[0, -1.45, -0.3]} material={inox()} castShadow><cylinderGeometry args={[0.03, 0.03, 1.1, 14]} /></mesh>
     </group>
   );
 }

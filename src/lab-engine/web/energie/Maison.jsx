@@ -95,14 +95,21 @@ function Piece({ film }) {
   const ciel = useRef();
   const jardin = useRef();
   const soleil = useRef();
-  const ambiance = useRef();
-  const [nuit, jour, soir, vert, sombre] = useMemo(() => ['#16213f', '#a9d3f2', '#f0a25a', '#6f8f4e', '#10201c'].map((c) => new THREE.Color(c)), []);
+  const ambiance = useRef(); const [fond, cour] = [useRef(), useRef()];
+  // Toit de tôle ondulée : la pièce est ouverte sur la cour, côté élève.
+  const tole = useMemo(() => {
+    const o = new THREE.PlaneGeometry(L + 0.8, P + 0.7, 220, 1); const p = o.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, 0.035 * Math.sin(p.getX(i) * 34)); o.rotateX(-Math.PI / 2); o.computeVertexNormals(); return o;
+  }, []);
+  const [nuit, jour, soir, vert, sombre, sableJour, sableNuit] = useMemo(() => ['#16213f', '#a9d3f2', '#f0a25a', '#6f8f4e', '#10201c', '#d9bd8a', '#4c4a55'].map((c) => new THREE.Color(c)), []);
   useFrame(() => {
     const t = film.current.t;
     const k = clarte(t);
     const s = Math.max(0, 1 - Math.abs(t - 18.8) / 0.9, 1 - Math.abs(t - 6.7) / 0.9);
     ciel.current?.color.copy(nuit).lerp(jour, k).lerp(soir, s * 0.75);
     jardin.current?.color.copy(sombre).lerp(vert, k);
+    if (fond.current?.isColor) fond.current.copy(nuit).lerp(jour, k).lerp(soir, s * 0.55);
+    cour.current?.color.copy(sableNuit).lerp(sableJour, k);
     if (soleil.current) soleil.current.intensity = 0.25 + 2.1 * k;
     if (ambiance.current) ambiance.current.intensity = 0.3 + 0.55 * k;
   });
@@ -114,7 +121,12 @@ function Piece({ film }) {
   }, []);
   return (
     <>
-      <color attach="background" args={['#20283a']} />
+      <color ref={fond} attach="background" args={['#20283a']} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.2, 0]} receiveShadow><planeGeometry args={[90, 90]} /><meshStandardMaterial ref={cour} color="#d9bd8a" roughness={1} /></mesh>
+      <group position={[0, H, 0.1]}>
+        <mesh position={[0, 0.07, P / 2 + 0.05]} material={matBois('fonce')} castShadow><boxGeometry args={[L + 0.5, 0.14, 0.12]} /></mesh>
+        <mesh geometry={tole} position={[0, 0.19, 0]} castShadow><meshStandardMaterial color="#a9744f" metalness={0.35} roughness={0.55} side={THREE.DoubleSide} /></mesh>
+      </group>
       <EnvironnementCalcule type="salle" intensite={0.32} />
       <hemisphereLight ref={ambiance} args={['#eef3ff', '#a08a6c', 0.8]} />
       <directionalLight ref={soleil} position={[-3.5, 6, 7]} intensity={2} color="#fff0d8" castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={4.5} shadow-camera-bottom={-3} />

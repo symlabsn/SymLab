@@ -93,8 +93,8 @@ export function Neutralisation() {
         </>
       }
     >
-      <Puces nom="Concentration de l’acide" options={[[0.05, '0,05 mol/L'], [0.1, '0,1 mol/L'], [0.2, '0,2 mol/L']]} v={ca} onChange={setCa} />
-      <Puces nom="Concentration de la soude" options={[[0.05, '0,05 mol/L'], [0.1, '0,1 mol/L'], [0.2, '0,2 mol/L']]} v={cb} onChange={setCb} />
+      <Puces visible nom="Acide" options={[[0.05, '0,05 mol/L'], [0.1, '0,1 mol/L'], [0.2, '0,2 mol/L']]} v={ca} onChange={setCa} />
+      <Puces visible nom="Soude" options={[[0.05, '0,05 mol/L'], [0.1, '0,1 mol/L'], [0.2, '0,2 mol/L']]} v={cb} onChange={setCb} />
       <Reglages>
         <Glissiere nom="Volume d’acide" texte={`${va} mL`} v={va} min={10} max={30} pas={10} onChange={setVa} />
         <Glissiere nom="Volume de soude" texte={`${vb} mL`} v={vb} min={10} max={30} pas={10} onChange={setVb} />
