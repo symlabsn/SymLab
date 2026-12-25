@@ -121,7 +121,7 @@ Si $u_{n+1} = a u_n + b$ avec $a \neq 1$, on cherche le réel $\ell$ tel que $\e
     ['f', 'Suite arithmétique', T`$u_n = u_0 + nr$ ; somme = nombre de termes × moyenne du premier et du dernier.`],
     ['f', 'Suite géométrique', T`$u_n = u_0 q^n$ ; somme = premier terme $\times \dfrac{1 - q^{N}}{1 - q}$, où $N$ est le nombre de termes et $q \neq 1$.`],
     ['m', 'Récurrence', 'Initialisation, hérédité, conclusion.'],
-    ['p', 'Limite de $q^n$', T`0 si $-1 < q < 1$ ; $+\infty$ si $q > 1$.`],
+    ['p', 'Limite de qⁿ', T`0 si $-1 < q < 1$ ; $+\infty$ si $q > 1$.`],
   ],
   exemples: [
     X('Étudier une suite explicite', T`$u_n = \dfrac{2n + 1}{n + 3}$. Étudier son sens de variation, montrer qu’elle est bornée et donner sa limite.`,
