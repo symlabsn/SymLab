@@ -318,9 +318,17 @@ test('3e : l’ancien module de cours mène aux nouvelles pages et aux ateliers'
     await page.goto(`/bibliotheque?cycle=college&classe=3e&matiere=${m}&vue=cours`);
     await expect(page).toHaveURL(new RegExp(`/bibliotheque/3e/${nom}$`));
   }
+  // Adresses courtes.
+  for (const [court, nom] of [['maths', 'mathematiques'], ['pc', 'physique-chimie']]) {
+    await page.goto(`/bibliotheque/3e/${court}`);
+    await expect(page).toHaveURL(new RegExp(`/bibliotheque/3e/${nom}$`));
+  }
   // SVT : la leçon L3 n'a pas encore sa page, l'ancien cours reste lisible.
   await page.goto('/bibliotheque/3e/svt');
   await expect(page.getByText('l’ancien cours reste lisible')).toHaveCount(1);
+  await page.getByRole('link', { name: /La respiration chez l’espèce humaine/ }).click();
+  await expect(page).toHaveURL(/\/courses\?activeChapter=svt-3e-03$/);
+  await expect(page.getByRole('heading', { name: '3. La Respiration chez l\'Homme' })).toBeVisible();
   await page.goto('/bibliotheque?cycle=college&classe=3e&matiere=svt&vue=cours');
   await expect(page).toHaveURL(/vue=cours/);
   await page.goto('/bibliotheque?cycle=college&classe=3e&matiere=pc&tp=lentille');

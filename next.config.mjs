@@ -45,6 +45,9 @@ const nextConfig = {
             // reçoit son expérience sur le nouveau moteur du laboratoire.
             { source: '/simulations', destination: '/laboratoire', permanent: false },
             { source: '/simulations/:id([^./]+)', destination: '/laboratoire', permanent: false },
+            // Adresses courtes, faciles à taper ou déjà partagées.
+            { source: '/bibliotheque/:classe/maths', destination: '/bibliotheque/:classe/mathematiques', permanent: false },
+            { source: '/bibliotheque/:classe/pc', destination: '/bibliotheque/:classe/physique-chimie', permanent: false },
             // Anciennes activités de SVT (6e, 5e) et de physique-chimie (4e, 3e) : chaque chapitre a son atelier sur le nouveau laboratoire.
             ...Object.entries({
                 // Même liste que ACTIVITES_REMPLACEES (src/components/college/remplacants.js).

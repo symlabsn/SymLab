@@ -149,6 +149,12 @@ export default async function ChapitresPage({ params }) {
                 </h3>
                 <ul className="chx-liste">
                   {partie.chapitres.map((ch) => {
+                    // Leçon sans nouvelle page dans un niveau par ailleurs complet : la ligne ouvre l'ancien cours.
+                    const lien = ch.fiche.contenu
+                      ? `/bibliotheque/${c.id}/${m.id}/${ch.slug}`
+                      : ch.fiche.ancienCours && anciens.includes(ch.fiche.ancienCours.cours)
+                        ? `/courses?activeChapter=${ch.fiche.ancienCours.chapitre}`
+                        : null;
                     const corps = (
                       <>
                         <span className="chx-code">{ch.code}</span>
@@ -158,20 +164,20 @@ export default async function ChapitresPage({ params }) {
                             {ch.fiche.contenu
                               ? 'Cours, exercices corrigés, visualisation et quiz'
                               : ch.fiche.ancienCours
-                                ? 'Nouvelle page en préparation ; l’ancien cours reste lisible'
+                                ? 'Pas encore de nouvelle page ; l’ancien cours reste lisible'
                                 : 'Pas encore de contenu'}
                           </small>
                         </span>
                         <span className="chx-droite">
                           <StatutChapitre id={ch.fiche.statut} />
-                          {ch.fiche.contenu ? <ChevronRight size={18} aria-hidden="true" /> : null}
+                          {lien ? <ChevronRight size={18} aria-hidden="true" /> : null}
                         </span>
                       </>
                     );
                     return (
                       <li key={ch.ref} id={ch.slug} className="chx-ancre">
-                        {ch.fiche.contenu ? (
-                          <Link href={`/bibliotheque/${c.id}/${m.id}/${ch.slug}`} className="chx-ligne">
+                        {lien ? (
+                          <Link href={lien} className="chx-ligne">
                             {corps}
                           </Link>
                         ) : (
