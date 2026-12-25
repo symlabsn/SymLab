@@ -18,12 +18,12 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
 | 3e | 13 : 13 brouillons interactifs | 11 : 11 brouillons interactifs | 15 : 1 à venir, 14 brouillons interactifs |
 | 2nde S | 11 : 11 brouillons interactifs | 25 : 25 brouillons interactifs | 10 : 10 brouillons interactifs |
-| 1re S1 | 14 : 14 brouillons interactifs | 21 : 21 à venir | 23 : 23 à venir |
-| 1re S2 | 14 : 14 brouillons interactifs | 21 : 21 à venir | 23 : 23 à venir |
+| 1re S1 | 14 : 14 brouillons interactifs | 21 : 21 brouillons interactifs | 28 : 28 brouillons interactifs |
+| 1re S2 | 14 : 14 brouillons interactifs | 21 : 21 brouillons interactifs | 28 : 28 brouillons interactifs |
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 331, dont 136 à venir, 195 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 336, dont 92 à venir, 244 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -326,61 +326,66 @@ Source : Réussir au Lycée, mathématiques Seconde S, Première S et Terminale 
 
 ### Physique-Chimie, 1re S1 et 1re S2 (`pc-1ere-s`)
 
-Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+Source : Collection SAWD, physique et chimie, Seconde S, Première S et Terminale S. Confiance : à vérifier.
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| P1 | Travail et puissance | À venir | non | non | - | - |
-| P2 | Énergie cinétique | À venir | non | non | - | - |
-| P3 | Énergie potentielle, énergie mécanique | À venir | non | non | - | - |
-| P4 | Calorimétrie | À venir | non | non | - | - |
-| P5 | Force et champ électrostatiques | À venir | non | non | - | - |
-| P6 | Travail et énergie électrostatiques | À venir | non | non | - | - |
-| P7 | Énergie dans un circuit électrique | À venir | non | non | - | - |
-| P8 | Condensateurs | À venir | non | non | - | - |
-| P9 | Amplificateur opérationnel | À venir | non | non | - | - |
-| P10 | Signaux et ondes | À venir | non | non | - | - |
-| P11 | Lentilles minces | À venir | non | non | - | - |
-| C1 | Généralités sur la chimie organique | À venir | non | non | - | - |
-| C2 | Les alcanes | À venir | non | non | - | - |
-| C3 | Alcènes et alcynes | À venir | non | non | - | - |
-| C4 | Le benzène | À venir | non | non | - | - |
-| C5 | Les composés oxygénés | À venir | non | non | - | - |
-| C6 | Notion de couple oxydant-réducteur | À venir | non | non | - | - |
-| C7-C8 | Classification des couples ion métallique / métal | À venir | non | non | - | - |
-| C9 | Généralisation de l’oxydoréduction en solution aqueuse | À venir | non | non | - | - |
-| C10 | Électrolyse | À venir | non | non | - | - |
-| C11 | Oxydoréduction par voie sèche | À venir | non | non | - | - |
+| P1 | Travail et puissance | Brouillon interactif | oui | non | - | - |
+| P2 | Énergie cinétique | Brouillon interactif | oui | non | - | - |
+| P3 | Énergie potentielle, énergie mécanique | Brouillon interactif | oui | non | - | - |
+| P4 | Calorimétrie | Brouillon interactif | oui | non | - | - |
+| P5 | Force et champ électrostatiques | Brouillon interactif | oui | non | - | - |
+| P6 | Travail et énergie électrostatiques | Brouillon interactif | oui | non | - | - |
+| P7 | Énergie dans un circuit électrique | Brouillon interactif | oui | non | - | - |
+| P8 | Condensateurs | Brouillon interactif | oui | non | - | - |
+| P9 | Amplificateur opérationnel | Brouillon interactif | oui | non | - | - |
+| P10 | Signaux et ondes | Brouillon interactif | oui | non | - | - |
+| P11 | Lentilles minces | Brouillon interactif | oui | non | - | - |
+| C1 | Généralités sur la chimie organique | Brouillon interactif | oui | non | - | - |
+| C2 | Les alcanes | Brouillon interactif | oui | non | - | - |
+| C3 | Alcènes et alcynes | Brouillon interactif | oui | non | - | - |
+| C4 | Le benzène | Brouillon interactif | oui | non | - | - |
+| C5 | Les composés oxygénés | Brouillon interactif | oui | non | - | - |
+| C6 | Notion de couple oxydant-réducteur | Brouillon interactif | oui | non | - | - |
+| C7-C8 | Classification des couples ion métallique / métal | Brouillon interactif | oui | non | - | - |
+| C9 | Généralisation de l’oxydoréduction en solution aqueuse | Brouillon interactif | oui | non | - | - |
+| C10 | Électrolyse | Brouillon interactif | oui | non | - | - |
+| C11 | Oxydoréduction par voie sèche | Brouillon interactif | oui | non | - | - |
 
 ### SVT, 1re S1 et 1re S2 (`svt-1ere-s`)
 
-Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+Source : Programmes de SVT de l’enseignement secondaire général (Seconde, Première, Terminale). Confiance : à vérifier.
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| L1 | Techniques d’étude de la cellule | À venir | non | non | - | - |
-| L2 | Organisation d’une cellule | À venir | non | non | - | - |
-| L3 | Bactéries et virus | À venir | non | non | - | - |
-| L4 | Les échanges cellulaires | À venir | non | non | - | - |
-| L5 | La synthèse des protéines | À venir | non | non | - | - |
-| L6 | Les chromosomes | À venir | non | non | - | - |
-| L7 | La mitose | À venir | non | non | - | - |
-| L8 | Les mouvements cellulaires | À venir | non | non | - | - |
-| L9 | Respiration et énergie | À venir | non | non | - | - |
-| L10 | Les aliments | À venir | non | non | - | - |
-| L11 | La digestion | À venir | non | non | - | - |
-| L12 | La ration alimentaire | À venir | non | non | - | - |
-| L13 | Introduction à la physiologie : l’homéostasie | À venir | non | non | - | - |
-| L14 | Introduction à la géologie | À venir | non | non | - | - |
-| L15 | Structure interne du globe | À venir | non | non | - | - |
-| L16 | Tectonique des plaques | À venir | non | non | - | - |
-| L17 | Roches magmatiques | À venir | non | non | - | - |
-| L18 | Roches sédimentaires | À venir | non | non | - | - |
-| L19 | Roches métamorphiques | À venir | non | non | - | - |
-| L20 | Ensembles géologiques du Sénégal | À venir | non | non | - | - |
-| L21 | Ressources géologiques du Sénégal | À venir | non | non | - | - |
-| L22 | Ressources naturelles | À venir | non | non | - | - |
-| L23 | Paléogéographie | À venir | non | non | - | - |
+| L1 | Techniques d’étude de la cellule | Brouillon interactif | oui | non | - | - |
+| L2 | Organisation et ultrastructure de la cellule | Brouillon interactif | oui | non | - | - |
+| L3 | Bactéries et virus | Brouillon interactif | oui | non | - | - |
+| L4 | Les échanges cellulaires | Brouillon interactif | oui | non | - | - |
+| L5 | La synthèse des protéines | Brouillon interactif | oui | non | - | - |
+| L6 | Les chromosomes | Brouillon interactif | oui | non | - | - |
+| L7 | La division cellulaire : la mitose | Brouillon interactif | oui | non | - | - |
+| L8 | Les aliments et les groupes d’aliments | Brouillon interactif | oui | non | - | - |
+| L9 | La digestion | Brouillon interactif | oui | non | - | - |
+| L10 | Absorption et devenir des nutriments | Brouillon interactif | oui | non | - | - |
+| L11 | La respiration cellulaire | Brouillon interactif | oui | non | - | - |
+| L12 | La fermentation | Brouillon interactif | oui | non | - | - |
+| L13 | Dépenses et besoins de l’organisme | Brouillon interactif | oui | non | - | - |
+| L14 | La ration alimentaire | Brouillon interactif | oui | non | - | - |
+| L15 | Introduction à la géologie | Brouillon interactif | oui | non | - | - |
+| L16 | La carte géologique | Brouillon interactif | oui | non | - | - |
+| L17 | Géologie du Sénégal | Brouillon interactif | oui | non | - | - |
+| L18 | Les grands types de roches et leur cycle | Brouillon interactif | oui | non | - | - |
+| L19 | Roches magmatiques : granite et basalte | Brouillon interactif | oui | non | - | - |
+| L20 | Roches sédimentaires et résiduelles | Brouillon interactif | oui | non | - | - |
+| L21 | Roches métamorphiques | Brouillon interactif | oui | non | - | - |
+| L22 | Principes et méthodes de datation | Brouillon interactif | oui | non | - | - |
+| L23 | Reconstitution des milieux anciens | Brouillon interactif | oui | non | - | - |
+| L24 | Structure interne du globe | Brouillon interactif | oui | non | - | - |
+| L25 | La tectonique des plaques | Brouillon interactif | oui | non | - | - |
+| L26 | Séismes, volcans et montagnes | Brouillon interactif | oui | non | - | - |
+| L27 | Ressources minérales et énergétiques | Brouillon interactif | oui | non | - | - |
+| L28 | Exploitation et gestion des ressources | Brouillon interactif | oui | non | - | - |
 
 ### Mathématiques, Tle S1 (`maths-tle-s1`)
 

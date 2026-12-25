@@ -105,7 +105,8 @@ export default async function ChapitresPage({ params }) {
                     ? 'Cette liste reprend les cours SymLab existants : elle n’a pas encore été comparée au texte officiel du programme. '
                     : ''}
                   {c.series && programme.series?.length > 1
-                    ? `Le référentiel ne sépare pas encore les séries ${programme.series.join(' et ')} pour cette matière.`
+                    ? programme.seriesNote ||
+                      `Le référentiel ne sépare pas encore les séries ${programme.series.join(' et ')} pour cette matière.`
                     : ''}
                 </span>
               </p>

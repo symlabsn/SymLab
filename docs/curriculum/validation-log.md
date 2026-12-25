@@ -503,3 +503,24 @@ automatiquement ; les rédactions n'ont pas été relues par un enseignant.
   (2003), parc éolien de Taïba Ndiaye (158,7 MW), part des énergies renouvelables dans l'électricité (environ 30 %), recul de la mangrove
   (environ 25 % depuis les années 1970), terres salées (environ 1 million d'hectares), sols dior (moins de 5 % d'argile).
 - Données inventées pour les exercices : relevés de terrain, pêches, récoltes, mesures de laboratoire. Elles sont cohérentes avec les modèles.
+
+## 2026-12-25 — Première S : cours et exercices
+
+63 chapitres écrits par SymLab, dans les mêmes conditions que la Seconde S : les fascicules reçus ont servi à vérifier l'ordre, les
+notions et les limites, sans recopier de texte, d'exercice ni de schéma. Les calculs sont vérifiés automatiquement ; les rédactions
+n'ont pas été relues par un enseignant.
+
+- SVT : le document reçu annonce 28 leçons pour la S2 sans donner leurs titres. **Le découpage en 28 leçons est de SymLab**, d'après les
+  dix thèmes. La liste des 12 leçons de la S1 est aussi déduite des thèmes. À comparer au texte officiel de 2015.
+- Physique, chapitre P11 « Lentilles minces » : absent du fascicule de physique reçu ; gardé, à confirmer.
+- Biologie, à relire : bilan de la respiration (36 ATP par glucose, avec la remarque « environ 30 » d'après des mesures plus récentes),
+  valeurs énergétiques 17, 38 et 17 kJ/g, métabolisme de base 160 kJ/m²/h, dépenses par activité, table de composition des aliments
+  (valeurs arrondies), parts conseillées de l'énergie, croissance des levures avec et sans air.
+- Géologie du Sénégal, à relire : surface du socle (moins d'un cinquième du pays), âges du Birimien et des Mauritanides, terrains du bassin,
+  volcanisme miocène (Gorée, cap Manuel) et quaternaire (Mamelles), âge des dunes rouges, haut niveau marin de 5 500 ans, profondeurs des
+  nappes, points de la carte (positions approchées).
+- Ressources : or 11,3 t en 2024 et entrée en production de Sangomar et de Grand Tortue Ahmeyim, d'après le rapport ITIE 2024 lu dans la
+  presse (fr.allafrica.com 202512230566) ; pétrole 16,9 millions de barils en 2024 et 36,1 millions en 2025 (fr.allafrica.com 202506110675,
+  fr.apanews.net). À mettre à jour chaque année.
+- Diagrammes simplifiés à relire : Hjulström, domaines de l'andalousite, du disthène et de la sillimanite, vitesses des ondes sismiques.
+- Données inventées pour les exercices : relevés, forages, analyses, projet minier de Kéba, prix. Elles sont cohérentes avec les modèles.

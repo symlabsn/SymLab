@@ -20,10 +20,10 @@ et pédagogique par une personne habilitée reste à faire (voir
 | 5 | Collège 4e | ✅ | Un atelier 3D par chapitre : maths 14, PC 12 (premier niveau avec un programme de sciences physiques), SVT 13 leçons avec fiches |
 | 6 | Collège 3e | 🔄 | Un atelier 3D par chapitre : maths 13, PC 11, SVT 14 leçons sur 15 avec fiches. Reste la leçon L3 de SVT (respiration chez l'espèce humaine) |
 | 7 | Lycée Seconde S | ✅ | Cours, exemples, exercices corrigés et quiz des 46 chapitres : maths 11, PC 25, SVT 10. Simulations reportées (décision du 25 décembre 2026) |
-| 8 | Lycée Première S1 | 🔄 | Même modèle, sans simulation |
-| 9 | Lycée Première S2 | 🔄 | Même modèle, sans simulation |
-| 10 | Lycée Terminale S1 | ⏳ | |
-| 11 | Lycée Terminale S2 | ⏳ | |
+| 8 | Lycée Première S1 | ✅ | Même modèle, sans simulation : maths 14, PC 21, SVT 12 leçons |
+| 9 | Lycée Première S2 | ✅ | Même modèle, sans simulation : maths 14, PC 21, SVT 28 leçons |
+| 10 | Lycée Terminale S1 | ⏳ | Reporté par le porteur du projet (25 décembre 2026) |
+| 11 | Lycée Terminale S2 | ⏳ | Reporté par le porteur du projet (25 décembre 2026) |
 | 12 | Atelier Python/SymPy | ⏳ | |
 | 13 | Espaces et fonctions transversales | ⏳ | |
 | 14 | Vérification globale locale et rapport final | ⏳ | |
@@ -37,8 +37,8 @@ et pédagogique par une personne habilitée reste à faire (voir
 | 4e | ✅ 14/14 | ✅ 12/12 avec fiches | ✅ 13/13 avec fiches |
 | 3e | ✅ 13/13 | ✅ 11/11 avec fiches | 🔄 14/15 avec fiches (reste L3) |
 | Seconde S | ✅ 11/11 (non relus) | ✅ 25/25 (non relus) | ✅ 10/10 (non relus) |
-| Première S1 | ⏳ | ⏳ | ⏳ |
-| Première S2 | ⏳ | ⏳ | ⏳ |
+| Première S1 | ✅ 14/14 (non relus) | ✅ 21/21 (non relus) | ✅ 12/12 (non relus) |
+| Première S2 | ✅ 14/14 (non relus) | ✅ 21/21 (non relus) | ✅ 28/28 (non relus) |
 | Terminale S1 | ⏳ | ⏳ | ⏳ |
 | Terminale S2 | ⏳ | ⏳ | ⏳ |
 

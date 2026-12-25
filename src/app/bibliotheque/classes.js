@@ -77,8 +77,8 @@ export const CLASSES = {
     { id: '4e', label: '4e', matieres: ['ma', 'pc', 'svt'] },
     { id: '3e', label: '3e', examen: 'BFEM', matieres: ['ma', 'pc', 'svt'] },
   ],
-  // Les cours en ligne de 1re et de Terminale ne distinguent pas encore S1 et S2 :
-  // les deux séries ouvrent les mêmes cours (1re S, Terminale S).
+  // 1re : les deux séries ouvrent les mêmes chapitres ; en SVT, la S1 n'en suit que 12 (voir seriesNote
+  // dans le référentiel). Terminale : les cours ne distinguent pas encore S1 et S2.
   lycee: [
     {
       id: '2nde-s',

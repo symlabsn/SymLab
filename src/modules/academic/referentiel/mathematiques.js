@@ -154,6 +154,7 @@ export const MATHEMATIQUES = [
     series: ['S1', 'S2'],
     source: 'reussir-lycee-maths',
     confidence: 'a-verifier',
+    seriesNote: 'Les séries S1 et S2 suivent ici les mêmes chapitres.',
     parts: [
       ['Algèbre et analyse', [
         ['M1', 'Équations, inéquations et systèmes'],

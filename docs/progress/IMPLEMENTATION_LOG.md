@@ -334,3 +334,10 @@ Les heures sont celles de Dakar (UTC).
 - Liste des chapitres de maths et de SVT de Seconde refaite d'après les documents reçus ; quand toute une matière a sa page, l'ancien
   cours n'est plus proposé dans la Bibliothèque.
 - Contrôle : `tests/unit/lycee.test.js` recalcule chaque égalité écrite en LaTeX et chaque réponse d'exercice.
+
+## 2026-12-25 — Lycée, Première S : cours et exercices
+- 63 chapitres (maths 14, physique 11, chimie 10, SVT 28) sur le modèle de la Seconde S : cours illustré, essentiel, exemples résolus,
+  exercices corrigés de trois niveaux, questions de compréhension et quiz. Pas de simulation.
+- Dessins de molécules (`src/contenus/lycee/molecules.js`), légendes de schémas et contour simplifié du Sénégal
+  (`src/contenus/lycee/svt.js`).
+- SVT : la S2 suit les 28 leçons, la S1 en suit 12. La liste des chapitres et la Bibliothèque l'indiquent (`seriesNote`).

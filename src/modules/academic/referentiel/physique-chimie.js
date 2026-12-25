@@ -98,6 +98,7 @@ export const PHYSIQUE_CHIMIE = [
     id: 'pc-1ere-s',
     level: '1ère',
     series: ['S1', 'S2'],
+    seriesNote: 'Les séries S1 et S2 suivent ici les mêmes chapitres.',
     source: 'sawd-pc',
     confidence: 'a-verifier',
     parts: [

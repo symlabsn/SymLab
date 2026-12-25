@@ -2,14 +2,15 @@
 
 **Règle du 10 décembre 2026 (porteur du projet)** : un niveau doit être complet avant de passer au suivant.
 
-La **6e**, la **5e** et la **4e** sont complètes et en ligne. La **3e** a ses 13 chapitres de mathématiques, ses 11 chapitres de
-physique-chimie et 14 leçons de SVT sur 15, en local seulement : la mise en ligne demande l'accord du porteur du projet.
+La **6e**, la **5e** et la **4e** sont complètes et en ligne. La **3e** est en ligne avec 38 chapitres sur 39 (il manque une leçon
+de SVT). La **Seconde S** et la **Première S** sont écrites, sans simulation.
 
 Suite :
 1. SVT 3e, leçon L3 « La respiration chez l'espèce humaine » : page et atelier à écrire. Ensuite, retirer `ANCIEN_COURS_GARDE`
    de `src/app/bibliotheque/classes.js` et ajuster `tests/unit/college-sims.test.js` et `tests/e2e/chapitre.spec.js`.
 2. Lycée (demande du 25 décembre 2026) : cours complets et exercices corrigés, **sans simulation pour l'instant**. La Seconde S
-   est écrite (46 chapitres). Suivent la Première S, puis la Terminale S1 et S2. Un chapitre du lycée s'écrit avec
+   (46 chapitres) et la Première S (63 chapitres) sont écrites. La **Terminale S1 et S2** est reportée par le porteur du projet
+   (25 décembre 2026) : attendre sa demande avant de commencer. Un chapitre du lycée s'écrit avec
    `src/contenus/lycee/outils.js` : cours en sections, figures SVG fixes (`src/components/chapitre/Figure.jsx`), exemples,
    exercices de niveau 1 à 3 avec la fonction qui recalcule la réponse, questions, quiz. `tests/unit/lycee.test.js` vérifie
    la structure, les figures et chaque égalité numérique écrite en LaTeX.

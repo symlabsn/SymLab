@@ -146,9 +146,9 @@ export default function Bibliotheque({
           <p className="rub-note bib-note">
             <Info size={16} aria-hidden="true" />
             <span>
-              Les cours en ligne ne séparent pas encore les séries S1 et S2 :
-              les deux ouvrent les mêmes cours de{" "}
-              {c.id.startsWith("1re") ? "1re S" : "Terminale S"}.
+              {c.id.startsWith("1re")
+                ? "Les séries S1 et S2 suivent les mêmes chapitres en mathématiques et en physique-chimie. En SVT, la S1 suit 12 des 28 leçons : la liste indique lesquelles."
+                : "Les cours en ligne ne séparent pas encore les séries S1 et S2 : les deux ouvrent les mêmes cours de Terminale S."}
             </span>
           </p>
         )}

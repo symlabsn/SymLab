@@ -168,6 +168,7 @@ export const SVT = [
     series: ['S1', 'S2'],
     source: 'svt-2015',
     confidence: 'a-verifier',
+    seriesNote: 'La S2 suit les 28 leçons. La S1 en suit 12 : L1 à L7, L11, L12, L15, L27 et L28.',
     note: 'Leçons découpées par SymLab d’après les thèmes du programme de 2015 : la S2 suit les 28 leçons, la S1 les leçons 1 à 7, 11, 12, 15, 27 et 28.',
     parts: [
       ['Cytologie (S1 et S2)', [

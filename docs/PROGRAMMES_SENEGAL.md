@@ -85,7 +85,7 @@ L (leçon de SVT), M (chapitre de maths du lycée). Une référence stable a la 
 | pc-4e | 8 P + 4 C | P1, P5 et P7 seulement | ADEM, programme 2008 |
 | pc-3e | 7 P + 4 C | 24 h de physique + 18 h de chimie | IREMPT |
 | maths-2nde-s, pc-2nde-s, svt-2nde-s | 11 ; 15 P + 10 C ; 10 | SVT : 58 h | fascicules reçus le 25 décembre 2026, synthèse du programme de SVT de 2015 (à vérifier) |
-| maths-1ere-s, pc-1ere-s, svt-1ere-s | 15 ; 11 P + 10 C ; 23 | non | cours SymLab (à vérifier) |
+| maths-1ere-s, pc-1ere-s, svt-1ere-s | 14 ; 11 P + 10 C ; 28 (S1 : 12) | SVT S2 : 71 h | fascicules reçus le 25 décembre 2026, synthèse du programme de SVT de 2015 ; les 28 titres de SVT sont un découpage de SymLab (à vérifier) |
 | maths-tle-s1 | 11 (nombres complexes, systèmes, arithmétique, suites, fonctions, intégrales, équations différentielles, géométrie plane, géométrie dans l'espace, courbes paramétrées, probabilités) | 9 h par semaine | Office du Bac |
 | maths-tle-s2 | 7 (fonctions, suites, intégrales, équations différentielles, statistiques, probabilités, nombres complexes) | 5 h par semaine | Office du Bac |
 | pc-tle-s (S1 et S2) | 15 P + 9 C | 90 h + 53 h, 7 h par semaine | Office du Bac |
