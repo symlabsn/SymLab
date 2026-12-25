@@ -16,5 +16,9 @@ import C3 from './C3.js';
 import C4 from './C4.js';
 import C5 from './C5.js';
 import C6 from './C6.js';
+import C7C8 from './C7-C8.js';
+import C9 from './C9.js';
+import C10 from './C10.js';
+import C11 from './C11.js';
 
-export default Object.fromEntries([P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, C1, C2, C3, C4, C5, C6].map((c) => [c.ref, c]));
+export default Object.fromEntries([P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, C1, C2, C3, C4, C5, C6, C7C8, C9, C10, C11].map((c) => [c.ref, c]));
