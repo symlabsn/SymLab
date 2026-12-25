@@ -31,6 +31,11 @@
 .fx-texte-c { fill: var(--ok); font-weight: 700; font-size: 12px; }
 
 .exam-page .texte { overflow-wrap: anywhere; }
+/* Sur téléphone, c'est toute la ligne du choix qui se touche : le rond garde sa taille normale. */
+.exam-page label input[type='radio']:not(.sr-only) { width: 18px !important; height: 18px !important; min-width: 0 !important; min-height: 0 !important; padding: 0; flex: none; }
+@media (max-width: 768px) {
+  .exam-page label:has(input[type='radio']) { display: flex; align-items: center; min-height: 44px; }
+}
 .exam-page .katex-display { padding: 6px 0; margin: .6em 0; background: none; border: 0; }
 
 @media print {
