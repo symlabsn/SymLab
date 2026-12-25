@@ -36,8 +36,14 @@ export const SUJETS_BFEM = [
 export const SUJETS_BAC = [
   sujetBac('maths', ['S1'], 1, ['arithmetique-diophantienne', 'similitude', 'fonction-ln'], PREMIERS),
   sujetBac('maths', ['S1'], 2, ['pgcd-nombres-premiers', 'equation-differentielle', 'exp-suite'], PREMIERS),
+  sujetBac('maths', ['S1'], 3, ['produit-mixte', 'lampes-solaires', 'fonction-morceaux']),
+  sujetBac('maths', ['S1'], 4, ['codage-affine', 'courbe-parametree', 'exponentielle-point-fixe']),
+  sujetBac('maths', ['S1'], 5, ['systeme-numeration', 'ellipse-jardinier', 'logarithme-quotient']),
   sujetBac('maths', ['S2'], 1, ['complexes-rotation', 'probabilites-urnes', 'fonction-ln'], PREMIERS),
   sujetBac('maths', ['S2'], 2, ['lieux-geometriques', 'loi-binomiale', 'exp-suite'], PREMIERS),
+  sujetBac('maths', ['S2'], 3, ['equation-cubique', 'loterie-foyer', 'logarithme-quotient']),
+  sujetBac('maths', ['S2'], 4, ['mil-engrais', 'test-paludisme', 'exponentielle-point-fixe']),
+  sujetBac('maths', ['S2'], 5, ['spirale-points', 'refroidissement-the', 'concentration-medicament']),
   sujetBac('pc', ['S1', 'S2'], 1, ['esterification', 'dosage-acide-methanoique', 'satellite-geostationnaire', 'circuit-lc-rlc', 'fission-uranium'], PREMIERS),
   sujetBac('pc', ['S1', 'S2'], 2, ['acides-amines', 'cinetique-pression', 'projectile', 'dipole-rc', 'pendule-simple'], PREMIERS),
 ];
