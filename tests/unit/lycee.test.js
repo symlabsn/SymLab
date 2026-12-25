@@ -76,7 +76,7 @@ describe.each(LYCEE.map((c) => [c.ref, c]))('%s', (ref, c) => {
       }
       for (const [g, o = {}] of f.courbes || []) expect(tracer(g, f.vue, o.de, o.a).length, `${nom} : courbe invisible`).toBeGreaterThan(0);
       const svg = renderToStaticMarkup(createElement(Figure, { fig: f }));
-      expect(/NaN|undefined|Infinity/.test(svg), `${nom} : coordonnée absente`).toBe(false);
+      expect(/NaN|undefined|Infinity|\[object/.test(svg), `${nom} : coordonnée ou étiquette fausse`).toBe(false);
     }
   });
 

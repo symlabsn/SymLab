@@ -15,6 +15,7 @@ import svt3e from './svt-3e/index.js';
 import maths2ndeS from './maths-2nde-s/index.js';
 import pc2ndeS from './pc-2nde-s/index.js';
 import svt2ndeS from './svt-2nde-s/index.js';
+import maths1ereS from './maths-1ere-s/index.js';
 import { COMPLEMENTS, completer } from './complements/index.js';
 
 const BRUTS = {
@@ -32,6 +33,7 @@ const BRUTS = {
   ...maths2ndeS,
   ...pc2ndeS,
   ...svt2ndeS,
+  ...maths1ereS,
 };
 
 export const CONTENUS = Object.fromEntries(

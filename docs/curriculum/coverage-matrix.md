@@ -18,12 +18,12 @@ enregistrée (qui, qualité, date) : voir `docs/curriculum/validation-log.md`.
 | 4e | 14 : 14 brouillons interactifs | 12 : 12 brouillons interactifs | 13 : 13 brouillons interactifs |
 | 3e | 13 : 13 brouillons interactifs | 11 : 11 brouillons interactifs | 15 : 1 à venir, 14 brouillons interactifs |
 | 2nde S | 11 : 11 brouillons interactifs | 25 : 25 brouillons interactifs | 10 : 10 brouillons interactifs |
-| 1re S1 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
-| 1re S2 | 15 : 15 à venir | 21 : 21 à venir | 23 : 23 à venir |
+| 1re S1 | 14 : 14 brouillons interactifs | 21 : 21 à venir | 23 : 23 à venir |
+| 1re S2 | 14 : 14 brouillons interactifs | 21 : 21 à venir | 23 : 23 à venir |
 | Tle S1 | 11 : 11 à venir | 24 : 24 à venir | 19 : 19 à venir |
 | Tle S2 | 7 : 7 à venir | 24 : 24 à venir | 30 : 30 à venir |
 
-Programmes distincts : 21. Chapitres : 332, dont 151 à venir, 181 brouillons interactifs.
+Programmes distincts : 21. Chapitres : 331, dont 136 à venir, 195 brouillons interactifs.
 Les classes qui partagent un programme (séries non encore séparées) comptent ce programme une seule fois.
 « Non enseignée » : le référentiel n’a pas de programme de cette matière pour cette classe (sciences physiques
 de la 4e à la Terminale selon le programme d’août 2008, à confirmer par un enseignant).
@@ -305,25 +305,24 @@ Source : Programmes de SVT de l’enseignement secondaire général (Seconde, Pr
 
 ### Mathématiques, 1re S1 et 1re S2 (`maths-1ere-s`)
 
-Source : Cours SymLab existants (seconde et première). Confiance : à vérifier.
+Source : Réussir au Lycée, mathématiques Seconde S, Première S et Terminale S. Confiance : à vérifier.
 
 | Code | Chapitre | Statut | Page V2 | Ancien cours | Simulations | TP |
 |---|---|---|---|---|---|---|
-| M1 | Équations, inéquations, systèmes | À venir | non | non | - | - |
-| M2 | Généralités sur les applications | À venir | non | non | - | - |
-| M3 | Dénombrement | À venir | non | non | - | - |
-| M4 | Limites et continuité | À venir | non | non | - | - |
-| M5 | Dérivation | À venir | non | non | - | - |
-| M6 | Étude de fonctions | À venir | non | non | - | - |
-| M7 | Suites numériques | À venir | non | non | - | - |
-| M8 | Statistiques | À venir | non | non | - | - |
-| M9 | Barycentre | À venir | non | non | - | - |
-| M10 | Angles orientés | À venir | non | non | - | - |
-| M11 | Trigonométrie | À venir | non | non | - | - |
-| M12 | Produit scalaire | À venir | non | non | - | - |
-| M13 | Transformations du plan | À venir | non | non | - | - |
-| M14 | Droites et plans de l’espace | À venir | non | non | - | - |
-| M15 | Vecteurs de l’espace | À venir | non | non | - | - |
+| M1 | Équations, inéquations et systèmes | Brouillon interactif | oui | non | - | - |
+| M2 | Applications | Brouillon interactif | oui | non | - | - |
+| M3 | Généralités sur les fonctions | Brouillon interactif | oui | non | - | - |
+| M4 | Limites et continuité | Brouillon interactif | oui | non | - | - |
+| M5 | Dérivation | Brouillon interactif | oui | non | - | - |
+| M6 | Étude et représentation graphique de fonctions | Brouillon interactif | oui | non | - | - |
+| M7 | Suites numériques | Brouillon interactif | oui | non | - | - |
+| M8 | Dénombrement | Brouillon interactif | oui | non | - | - |
+| M9 | Statistique | Brouillon interactif | oui | non | - | - |
+| M10 | Vecteurs et barycentre | Brouillon interactif | oui | non | - | - |
+| M11 | Produit scalaire | Brouillon interactif | oui | non | - | - |
+| M12 | Angles orientés et trigonométrie | Brouillon interactif | oui | non | - | - |
+| M13 | Transformations du plan | Brouillon interactif | oui | non | - | - |
+| M14 | Géométrie dans l’espace | Brouillon interactif | oui | non | - | - |
 
 ### Physique-Chimie, 1re S1 et 1re S2 (`pc-1ere-s`)
 

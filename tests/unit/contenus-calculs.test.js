@@ -29,6 +29,8 @@ const normaliser = (t) =>
     .replace(/\\(?:left|right)(?=[()])/g, '')
     .replace(/\\sqrt(\d)/g, '\\sqrt{$1}')
     .replace(/\\d?frac(\d)(\d)/g, '\\frac{$1}{$2}')
+    // « \\dfrac\\pi4 » : π/4, une valeur en π, pas le nombre 4.
+    .replace(/\\d?frac\\pi\s*\d/g, 'π')
     .replace(/\\d?frac\s*([A-Za-z0-9])\s*([A-Za-z0-9])/g, '\\frac{$1}{$2}')
     .replace(/\\d?frac(\d)\{/g, '\\frac{$1}{')
     .replace(/(\\d?frac\{(?:[^{}]|\{[^{}]*\})*\})(\d)/g, '$1{$2}')

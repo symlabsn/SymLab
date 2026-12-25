@@ -14,6 +14,7 @@ import svt5e from './svt-5e.js';
 import svt6e from './svt-6e.js';
 
 export const FICHES_PAR_PROGRAMME = {
+  'maths-1ere-s': fichesRedigees(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12', 'M13', 'M14']),
   'svt-2nde-s': fichesRedigees(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10']),
   'maths-2nde-s': fichesRedigees(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11']),
   'maths-6e': maths6e,
