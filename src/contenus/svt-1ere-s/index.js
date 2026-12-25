@@ -20,5 +20,12 @@ import L18 from './L18.js';
 import L19 from './L19.js';
 import L20 from './L20.js';
 import L21 from './L21.js';
+import L22 from './L22.js';
+import L23 from './L23.js';
+import L24 from './L24.js';
+import L25 from './L25.js';
+import L26 from './L26.js';
+import L27 from './L27.js';
+import L28 from './L28.js';
 
-export default Object.fromEntries([L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21].map((c) => [c.ref, c]));
+export default Object.fromEntries([L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28].map((c) => [c.ref, c]));
