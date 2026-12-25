@@ -26,11 +26,27 @@ export const BFEM = {
       programme: 'maths-3e',
       coefficient: 3,
       duration: '2 h',
-      note: 'Le nombre d’exercices varie : 4 exercices de 5 points en 2018, 3 exercices (6, 6 et 8 points) en 2015.',
+      note: 'Le découpage varie : 4 exercices de 5 points en 2018 ; 6, 6 et 8 points en 2015 et en 2025, où le premier exercice était un QCM de 8 questions.',
       source: 'https://irempt.ucad.sn/fr/bfem-1er-et-2-ieme-groupe-maths',
+      publisher: 'IREMPT (UCAD)',
     },
-    { subject: 'pc', programme: 'pc-3e', coefficient: 2, duration: null, note: 'Durée indiquée sur chaque sujet.' },
-    { subject: 'svt', programme: 'svt-3e', coefficient: 2, duration: null, note: 'Durée indiquée sur chaque sujet.' },
+    {
+      subject: 'pc',
+      programme: 'pc-3e',
+      coefficient: 2,
+      duration: '1 h 30',
+      note: 'Depuis 2024, un contrôle de connaissances, un problème de chimie et un problème de physique. Durée et découpage lus dans des sources non officielles, à confirmer ; le partage des points (8, 6 et 6) est celui de SymLab.',
+    },
+    {
+      subject: 'svt',
+      programme: 'svt-3e',
+      coefficient: 2,
+      duration: '1 h 30',
+      sections: [['Maîtrise des connaissances', 5], ['Compétences méthodologiques (2 exercices)', 14], ['Expression et présentation', 1]],
+      note: 'Durée et barème des sujets de 2015 à 2017.',
+      source: 'https://apprendre.auf.org/wp-content/uploads/2021/08/Epreuve-1-Session-de-juillet-2017.pdf',
+      publisher: 'AUF, projet APPRENDRE (sujet de 2017)',
+    },
   ],
 };
 
@@ -115,7 +131,7 @@ export function bacPapersFor(series) {
     .map((p) => ({ ...p, coefficient: p.coefficients[series] }));
 }
 
-/** Total des points d'une épreuve (20 pour tous les sujets du BAC). */
+/** Total des points d'une épreuve dont le barème est fixé partie par partie. */
 export function pointsOf(paper) {
   return (paper.sections || []).reduce((s, [, pts]) => s + pts, 0);
 }

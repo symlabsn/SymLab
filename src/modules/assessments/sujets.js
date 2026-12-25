@@ -1,0 +1,31 @@
+// Composition des sujets d'entraînement : quels exercices, dans quel ordre.
+// Règles et contrôles : epreuves.js (mockExamProblems) et docs/EXERCICES.md.
+
+const publie = (date) => ({ version: '1.0', status: 'publiee', changelog: [{ version: '1.0', date, note: 'Première version publiée.' }] });
+const NOMS = { maths: 'mathématiques', pc: 'sciences physiques', svt: 'SVT' };
+
+const sujetBfem = (subject, n, exercises, date = '2026-12-25') => ({
+  id: `bfem-${subject}-blanc-${n}`, ...publie(date), exam: 'bfem', subject, series: null,
+  title: `BFEM ${NOMS[subject]} — sujet blanc n° ${n}`, exercises: exercises.map((e) => `bfem-${subject}-${e}`),
+});
+
+const sujetBac = (subject, series, n, exercises, date = '2026-12-25') => ({
+  id: `bac-${subject === 'pc' ? '' : `${series[0].toLowerCase()}-`}${subject}-blanc-${n}`, ...publie(date), exam: 'bac', subject, series,
+  title: `BAC ${series.join('-')} ${NOMS[subject]} — sujet blanc n° ${n}`, exercises: exercises.map((e) => `bac-${subject}-${e}`),
+});
+
+const PREMIERS = '2026-12-08';
+
+export const SUJETS_BFEM = [
+  sujetBfem('maths', 1, ['racines-factorisation', 'systeme-tabaski', 'statistiques-notes', 'triangle-rectangle'], PREMIERS),
+  sujetBfem('pc', 1, ['solution-bissap', 'hydrocarbures-butane', 'lentille-convergente', 'energie-electrique'], PREMIERS),
+];
+
+export const SUJETS_BAC = [
+  sujetBac('maths', ['S1'], 1, ['arithmetique-diophantienne', 'similitude', 'fonction-ln'], PREMIERS),
+  sujetBac('maths', ['S1'], 2, ['pgcd-nombres-premiers', 'equation-differentielle', 'exp-suite'], PREMIERS),
+  sujetBac('maths', ['S2'], 1, ['complexes-rotation', 'probabilites-urnes', 'fonction-ln'], PREMIERS),
+  sujetBac('maths', ['S2'], 2, ['lieux-geometriques', 'loi-binomiale', 'exp-suite'], PREMIERS),
+  sujetBac('pc', ['S1', 'S2'], 1, ['esterification', 'dosage-acide-methanoique', 'satellite-geostationnaire', 'circuit-lc-rlc', 'fission-uranium'], PREMIERS),
+  sujetBac('pc', ['S1', 'S2'], 2, ['acides-amines', 'cinetique-pression', 'projectile', 'dipole-rc', 'pendule-simple'], PREMIERS),
+];

@@ -1,0 +1,47 @@
+/* Page d'un sujet d'examen : figures, tableaux des énoncés et impression. */
+.exam-figure { margin: 14px 0; }
+.exam-figure svg { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.exam-figure figcaption { margin-top: 6px; font-size: var(--fs-sm); color: var(--muted); }
+.fx-trait, .fx-fin, .fx-axe, .fx-grille, .fx-tiret, .fx-fleche, .fx-a, .fx-b, .fx-c { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.fx-fin { stroke-width: 1; }
+.fx-axe { stroke-width: 1.4; }
+.fx-grille { stroke: var(--line); stroke-width: .8; }
+.fx-tiret { stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fx-fleche { marker-end: url(#fx-pointe); }
+.fx-pointe { fill: var(--ink); }
+.fx-a { stroke: var(--lab); stroke-width: 2.4; }
+.fx-b { stroke: var(--bad); stroke-width: 2.4; }
+.fx-c { stroke: var(--ok); stroke-width: 2.4; }
+.fx-plein { fill: var(--ink); }
+.fx-plein-a { fill: var(--lab); }
+.fx-plein-b { fill: var(--bad); }
+.fx-plein-c { fill: var(--ok); }
+.fx-plein-gris { fill: var(--surface-2); stroke: var(--ink); stroke-width: 1.4; }
+.fx-zone-a { fill: var(--lab-soft); stroke: var(--ink); stroke-width: 1.2; }
+.fx-zone-b { fill: var(--sun-soft); stroke: var(--ink); stroke-width: 1.2; }
+.fx-zone-c { fill: var(--svt-soft); stroke: var(--ink); stroke-width: 1.2; }
+.fx-zone-d { fill: var(--bad-soft); stroke: var(--ink); stroke-width: 1.2; }
+.fx-symbole { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+.fx-symbole-plein { fill: var(--ink); stroke: var(--ink); stroke-width: 1.8; }
+.fx-texte { fill: var(--ink); font-size: 13px; font-family: var(--body); }
+.fx-petit { font-size: 11.5px; fill: var(--muted); }
+.fx-fort { font-weight: 700; }
+.fx-texte-a { fill: var(--lab); font-weight: 700; font-size: 12px; }
+.fx-texte-b { fill: var(--bad); font-weight: 700; font-size: 12px; }
+.fx-texte-c { fill: var(--ok); font-weight: 700; font-size: 12px; }
+
+.exam-page .texte { overflow-wrap: anywhere; }
+.exam-page .katex-display { padding: 6px 0; margin: .6em 0; background: none; border: 0; }
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html:root:has(.exam-page) { --surface: #FFFFFF; --surface-2: #F2F2F2; --lab-soft: #FFFFFF; --ink: #111A1E; --muted: #3F555C; --line: #9AA9B5; --shadow: none; }
+  body:has(.exam-page) { background: #FFFFFF !important; }
+  body:has(.exam-page) nav, body:has(.exam-page) footer, body:has(.exam-page) .mobile-bottom-nav, .exam-page .no-print { display: none !important; }
+  body:has(.exam-page) .main-content { padding: 0 !important; }
+  .exam-page { padding: 0 !important; font-size: 10.5pt; max-width: none !important; }
+  .exam-page .exam-carte { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .exam-page li, .exam-figure { break-inside: avoid; }
+  .exam-page h2 { break-after: avoid; }
+  .exam-figure svg { max-width: 105mm !important; }
+}

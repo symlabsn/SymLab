@@ -1,35 +1,16 @@
-// Épreuves blanches : sujets complets composés d'exercices de la banque, au format
-// des épreuves officielles (examens.js). Ce sont des sujets d'entraînement SymLab,
-// pas des sujets officiels ; ceux-ci sont cités avec un lien (OFFICIAL_PAPERS).
+// Sujets d'entraînement : sujets complets composés d'exercices de la banque, au format
+// des épreuves officielles (examens.js). Ce sont des sujets écrits par SymLab, pas des
+// sujets officiels ; ceux-ci sont cités avec un lien (OFFICIAL_PAPERS).
 
 import { isPublished } from '../content/index.js';
 import { EXERCISES } from './banque/index.js';
 import { BAC, BFEM, bacPapersFor } from './examens.js';
 import { EXAM_LEVELS, pointsOfExercise } from './exercices.js';
+import { SUJETS_BAC, SUJETS_BFEM } from './sujets.js';
 
-const DATE = '2026-12-08';
-const v1 = { version: '1.0', status: 'publiee', changelog: [{ version: '1.0', date: DATE, note: 'Première version publiée.' }] };
+const DURATIONS = { '1 h 30': 90, '2 h': 120, '4 h': 240 };
 
-const DURATIONS = { '2 h': 120, '4 h': 240 };
-
-export const MOCK_EXAMS = [
-  { id: 'bfem-maths-blanc-1', ...v1, exam: 'bfem', subject: 'maths', series: null, title: 'BFEM mathématiques — sujet blanc n° 1',
-    exercises: ['bfem-maths-racines-factorisation', 'bfem-maths-systeme-tabaski', 'bfem-maths-statistiques-notes', 'bfem-maths-triangle-rectangle'] },
-  { id: 'bfem-pc-blanc-1', ...v1, exam: 'bfem', subject: 'pc', series: null, title: 'BFEM sciences physiques — sujet blanc n° 1',
-    exercises: ['bfem-pc-solution-bissap', 'bfem-pc-hydrocarbures-butane', 'bfem-pc-lentille-convergente', 'bfem-pc-energie-electrique'] },
-  { id: 'bac-s1-maths-blanc-1', ...v1, exam: 'bac', subject: 'maths', series: ['S1'], title: 'BAC S1 mathématiques — sujet blanc n° 1',
-    exercises: ['bac-maths-arithmetique-diophantienne', 'bac-maths-similitude', 'bac-maths-fonction-ln'] },
-  { id: 'bac-s1-maths-blanc-2', ...v1, exam: 'bac', subject: 'maths', series: ['S1'], title: 'BAC S1 mathématiques — sujet blanc n° 2',
-    exercises: ['bac-maths-pgcd-nombres-premiers', 'bac-maths-equation-differentielle', 'bac-maths-exp-suite'] },
-  { id: 'bac-s2-maths-blanc-1', ...v1, exam: 'bac', subject: 'maths', series: ['S2'], title: 'BAC S2 mathématiques — sujet blanc n° 1',
-    exercises: ['bac-maths-complexes-rotation', 'bac-maths-probabilites-urnes', 'bac-maths-fonction-ln'] },
-  { id: 'bac-s2-maths-blanc-2', ...v1, exam: 'bac', subject: 'maths', series: ['S2'], title: 'BAC S2 mathématiques — sujet blanc n° 2',
-    exercises: ['bac-maths-lieux-geometriques', 'bac-maths-loi-binomiale', 'bac-maths-exp-suite'] },
-  { id: 'bac-pc-blanc-1', ...v1, exam: 'bac', subject: 'pc', series: ['S1', 'S2'], title: 'BAC S1-S2 sciences physiques — sujet blanc n° 1',
-    exercises: ['bac-pc-esterification', 'bac-pc-dosage-acide-methanoique', 'bac-pc-satellite-geostationnaire', 'bac-pc-circuit-lc-rlc', 'bac-pc-fission-uranium'] },
-  { id: 'bac-pc-blanc-2', ...v1, exam: 'bac', subject: 'pc', series: ['S1', 'S2'], title: 'BAC S1-S2 sciences physiques — sujet blanc n° 2',
-    exercises: ['bac-pc-acides-amines', 'bac-pc-cinetique-pression', 'bac-pc-projectile', 'bac-pc-dipole-rc', 'bac-pc-pendule-simple'] },
-];
+export const MOCK_EXAMS = [...SUJETS_BFEM, ...SUJETS_BAC];
 
 /** Sujets officiels, consultables sur le site de leur éditeur (lien seulement). */
 export const OFFICIAL_PAPERS = [
@@ -38,7 +19,7 @@ export const OFFICIAL_PAPERS = [
     url: p.source, publisher: BAC.organiser,
   })),
   ...BFEM.papers.filter((p) => p.source).map((p) => ({
-    exam: 'bfem', subject: p.subject, series: null, session: 'annales', url: p.source, publisher: 'IREMPT (UCAD)',
+    exam: 'bfem', subject: p.subject, series: null, session: 'annales', url: p.source, publisher: p.publisher,
   })),
 ];
 
@@ -50,20 +31,28 @@ export const exerciseById = (id) => {
   return isPublished(ex) ? ex : null;
 };
 
-/** Exercices publiés d'un sujet blanc, dans l'ordre. */
+/** Exercices publiés d'un sujet, dans l'ordre. */
 export const exercisesOf = (mock) => mock.exercises.map(exerciseById).filter(Boolean);
 
-/** Épreuve officielle correspondant à un sujet blanc (barème, durée, coefficient). */
-export function paperOf(mock) {
-  if (mock.exam === 'bfem') return BFEM.papers.find((p) => p.subject === mock.subject) || null;
-  const s = mock.series?.[0];
-  return bacPapersFor(s).find((p) => p.subject === mock.subject) || null;
-}
+/** Sujets publiés qui contiennent un exercice. */
+export const mocksWith = (exerciseId) => MOCK_EXAMS.filter((m) => isPublished(m) && m.exercises.includes(exerciseId));
 
-/** Durée totale estimée d'un sujet blanc, en minutes. */
+const paperFor = (exam, subject, series) =>
+  (exam === 'bfem' ? BFEM.papers : bacPapersFor(series)).find((p) => p.subject === subject) || null;
+
+/** Épreuve officielle correspondant à un sujet (barème, durée, coefficient). */
+export const paperOf = (mock) => paperFor(mock.exam, mock.subject, mock.series?.[0]);
+
+/** Durée totale estimée d'un sujet, en minutes. */
 export const durationOf = (mock) => exercisesOf(mock).reduce((t, e) => t + e.duration, 0);
 
-/** Problèmes d'un sujet blanc : exercices publiés et cohérents, 20 points, durée de l'épreuve. */
+/** Points réservés à l'expression, au plan et à la présentation (épreuves de SVT). */
+export function communicationPoints(mock) {
+  const paper = paperOf(mock);
+  return mock.subject === 'svt' ? paper?.sections?.at(-1)[1] ?? 0 : 0;
+}
+
+/** Problèmes d'un sujet : exercices publiés et cohérents, 20 points, durée de l'épreuve. */
 export function mockExamProblems(mock) {
   const p = [];
   const exs = mock.exercises.map((id) => BY_ID.get(id));
@@ -77,20 +66,27 @@ export function mockExamProblems(mock) {
   });
   if (new Set(mock.exercises).size !== mock.exercises.length) p.push('exercice en double');
   const found = exs.filter(Boolean);
-  const total = found.reduce((t, e) => t + pointsOfExercise(e), 0);
+  const points = found.map(pointsOfExercise);
+  const total = points.reduce((t, x) => t + x, 0) + communicationPoints(mock);
   if (Math.abs(total - 20) > 1e-9) p.push(`total de ${total} points au lieu de 20`);
 
   for (const s of mock.series || [null]) {
-    const paper = mock.exam === 'bfem' ? BFEM.papers.find((x) => x.subject === mock.subject) : bacPapersFor(s).find((x) => x.subject === mock.subject);
+    const paper = paperFor(mock.exam, mock.subject, s);
     if (!paper) { p.push(`pas d’épreuve de ${mock.subject} au ${mock.exam}${s ? ` ${s}` : ''}`); continue; }
     const limit = DURATIONS[paper.duration];
     const minutes = found.reduce((t, e) => t + e.duration, 0);
     if (limit && minutes > limit) p.push(`durée estimée ${minutes} min > ${paper.duration}`);
-    // En maths au BAC, le barème officiel est fixé partie par partie (exercices puis problème).
+    // Maths au BAC : barème officiel partie par partie (exercices puis problème).
     if (mock.exam === 'bac' && mock.subject === 'maths' && paper.sections) {
       const expected = paper.sections.map(([, pts]) => pts);
-      const actual = found.map(pointsOfExercise);
-      if (expected.join() !== actual.join()) p.push(`barème ${actual.join(' + ')} au lieu de ${expected.join(' + ')} (${s})`);
+      if (expected.join() !== points.join()) p.push(`barème ${points.join(' + ')} au lieu de ${expected.join(' + ')} (${s})`);
+    }
+    // SVT : maîtrise des connaissances, puis deux exercices de compétences méthodologiques.
+    if (mock.subject === 'svt' && paper.sections) {
+      const [connaissances, methodes] = paper.sections.map(([, pts]) => pts);
+      if (found.length !== 3 || points[0] !== connaissances || points[1] + points[2] !== methodes) {
+        p.push(`barème ${points.join(' + ')} au lieu de ${connaissances} + ${methodes} en deux exercices${s ? ` (${s})` : ''}`);
+      }
     }
   }
   return p;

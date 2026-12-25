@@ -4,31 +4,30 @@
 // « programme:code » du module academic) et suit le circuit éditorial commun
 // (version, statut, historique : module content). Ses questions ont un barème ;
 // celles dont le résultat est un nombre déclarent `answer`, que la plateforme
-// corrige seule et que les tests recalculent (tests/unit/exercices-reponses.test.js).
-// Guide de rédaction : docs/EXERCICES.md.
+// corrige seule et que les tests recalculent (tests/unit/exercices-reponses.test.js) ;
+// les questions à choix déclarent `choix` (options et indice de la bonne réponse).
+// Correction des réponses : correction.js. Guide de rédaction : docs/EXERCICES.md.
 
 import { findItem, SUBJECTS } from '../academic/index.js';
 import { LEVELS, SERIES_BY_LEVEL } from '../academic/niveaux.js';
 import { editorialProblems } from '../content/index.js';
+import { DIFFICULTIES } from './correction.js';
+
+export * from './correction.js';
 
 export const EXAM_LEVELS = { bfem: '3e', bac: 'Tle' };
-
-export const DIFFICULTIES = {
-  1: 'Application directe',
-  2: 'Entraînement',
-  3: 'Type examen',
-};
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const QUARTER = (x) => Number.isFinite(x) && x > 0 && Math.abs(x * 4 - Math.round(x * 4)) < 1e-9;
 
-/** Total des points d'un exercice. */
-export function pointsOfExercise(ex) {
-  return (ex?.questions || []).reduce((s, q) => s + (q.points || 0), 0);
+/** Une figure est une liste de tracés, avec un texte qui la décrit (lecteurs d'écran). */
+function figureProblems(f) {
+  const p = [];
+  if (!f.alt || f.alt.length < 20) p.push('figure sans description');
+  if (!(f.w > 0 && f.h > 0) || !Array.isArray(f.el) || !f.el.length) p.push('figure vide');
+  if (JSON.stringify(f).includes('null')) p.push('figure avec une coordonnée invalide');
+  return p;
 }
-
-/** Questions corrigées automatiquement (résultat numérique). */
-export const autoQuestions = (ex) => (ex?.questions || []).filter((q) => q.answer);
 
 /** Le programme d'une référence couvre-t-il cette série ? */
 function refCovers(programme, series) {
@@ -75,6 +74,8 @@ export function exerciseProblems(ex) {
     if (programmes.length && !programmes.some((prog) => refCovers(prog, s))) p.push(`aucun chapitre du programme de ${s}`);
   }
 
+  if (ex?.figure) p.push(...figureProblems(ex.figure));
+
   const qs = ex?.questions;
   if (!Array.isArray(qs) || !qs.length) p.push('aucune question');
   const ids = new Set();
@@ -89,71 +90,14 @@ export function exerciseProblems(ex) {
       if (!Number.isFinite(value)) p.push(`question ${q.id} : réponse non numérique`);
       if (!Number.isFinite(tolerance) || tolerance < 0) p.push(`question ${q.id} : tolérance invalide`);
     }
+    if (q.choix) {
+      const { options, correct } = q.choix;
+      if (q.answer) p.push(`question ${q.id} : réponse numérique et choix à la fois`);
+      if (!Array.isArray(options) || options.length < 2 || options.some((o) => !o)) p.push(`question ${q.id} : options invalides`);
+      else if (new Set(options).size !== options.length) p.push(`question ${q.id} : deux options identiques`);
+      if (!Number.isInteger(correct) || !options?.[correct]) p.push(`question ${q.id} : bonne réponse absente`);
+    }
+    for (const f of [q.figure, q.figureCorrige]) if (f) p.push(...figureProblems(f).map((x) => `question ${q.id} : ${x}`));
   }
   return p;
-}
-
-const SUPERSCRIPT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
-
-function decimal(t) {
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN;
-  return parseFloat(t);
-}
-
-/**
- * Lit un nombre tapé par un élève : « 4,8 », « 100 000 », « -0,375 », « 37/80 »,
- * « 5,76×10^6 », « 5,76 x 10⁶ », « 5,76e6 ». NaN si la saisie est illisible.
- */
-export function parseAnswer(input) {
-  if (typeof input === 'number') return input;
-  let t = String(input ?? '')
-    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => SUPERSCRIPT[c])
-    .replace(/[\s  ]/g, '')
-    .replace(/−/g, '-')
-    .replace(/,/g, '.');
-  if (!t) return NaN;
-  // Puissance de dix : 5.76×10^6, 5.76x10^-4, 5.76*10^6, 5.76×106 (exposant en exposant).
-  const pow = t.match(/^(.*?)(?:×|x|\*|·)10\^?\(?([-+]?\d+)\)?$/i) || t.match(/^()10\^\(?([-+]?\d+)\)?$/);
-  if (pow) {
-    const m = pow[1] === '' ? 1 : decimal(pow[1]);
-    return m * 10 ** parseInt(pow[2], 10);
-  }
-  const frac = t.match(/^([-+]?[\d.]+)\/([-+]?[\d.]+)$/);
-  if (frac) {
-    const d = decimal(frac[2]);
-    return d === 0 ? NaN : decimal(frac[1]) / d;
-  }
-  return decimal(t);
-}
-
-/**
- * Corrige la réponse d'un élève à une question numérique.
- * 'juste' | 'faux' | 'illisible' | 'non-note' (question sans réponse numérique).
- */
-export function checkAnswer(question, input) {
-  if (!question?.answer) return { status: 'non-note', value: NaN };
-  const value = parseAnswer(input);
-  if (!Number.isFinite(value)) return { status: 'illisible', value };
-  const { value: expected, tolerance = 0 } = question.answer;
-  const eps = Math.max(tolerance, Math.abs(expected) * 1e-9, 1e-12);
-  return { status: Math.abs(value - expected) <= eps ? 'juste' : 'faux', value };
-}
-
-/**
- * Note d'une tentative. `responses[questionId]` vaut { input } pour une question
- * corrigée automatiquement, ou { self: 0 | 0.5 | 1 } quand l'élève s'auto-évalue
- * avec le corrigé (raisonnements, constructions, rédaction).
- */
-export function gradeAttempt(ex, responses = {}) {
-  const details = (ex?.questions || []).map((q) => {
-    const r = responses[q.id] || {};
-    if (q.answer) {
-      const { status } = checkAnswer(q, r.input);
-      return { id: q.id, points: q.points, mode: 'auto', status, earned: status === 'juste' ? q.points : 0 };
-    }
-    const self = [0, 0.5, 1].includes(r.self) ? r.self : null;
-    return { id: q.id, points: q.points, mode: 'auto-evaluation', status: self === null ? 'sans-reponse' : 'evaluee', earned: (self ?? 0) * q.points };
-  });
-  const score = details.reduce((s, d) => s + d.earned, 0);
-  return { score: Math.round(score * 100) / 100, max: pointsOfExercise(ex), details };
 }
