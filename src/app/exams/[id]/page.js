@@ -2,7 +2,7 @@
 import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
 import { findItem } from '@/modules/academic';
-import { EXERCISES, MOCK_EXAMS, communicationPoints, durationOf, exerciseById, exercisesOf, mocksWith, paperOf } from '@/modules/assessments';
+import { EXERCISES, MOCK_EXAMS, coefficientsOf, communicationPoints, durationOf, exerciceAAfficher, exerciseById, exercisesOf, mocksWith, paperOf } from '@/modules/assessments';
 import { isPublished } from '@/modules/content';
 import { chapitreParRef } from '@/modules/courses';
 import { MATIERES, examLabel } from '../outils';
@@ -44,7 +44,7 @@ function chapitresDe(refs) {
 export default async function PageSujet({ params }) {
   const { sujet, item } = trouver((await params).id);
   if (!item) notFound();
-  const exercices = (sujet ? exercisesOf(sujet) : [item]).map(({ id, title, statement, figure, questions, refs }) => ({
+  const exercices = (sujet ? exercisesOf(sujet) : [item]).map(exerciceAAfficher).map(({ id, title, statement, figure, questions, refs }) => ({
     id, title, statement, figure, questions, chapitres: chapitresDe(refs),
   }));
   const epreuve = sujet ? paperOf(sujet) : null;
@@ -53,7 +53,7 @@ export default async function PageSujet({ params }) {
       <Sujet
         entete={{
           titre: item.title, exam: item.exam, subject: item.subject, series: item.series ?? null, estSujet: !!sujet,
-          duree: epreuve?.duration ?? null, coefficient: epreuve?.coefficient ?? null, minutes: sujet ? durationOf(sujet) : item.duration,
+          duree: epreuve?.duration ?? null, coefficient: sujet ? coefficientsOf(sujet) : null, minutes: sujet ? durationOf(sujet) : item.duration,
           communication: sujet ? communicationPoints(sujet) : 0,
         }}
         exercices={exercices}

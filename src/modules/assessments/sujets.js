@@ -46,4 +46,7 @@ export const SUJETS_BAC = [
   sujetBac('maths', ['S2'], 5, ['spirale-points', 'refroidissement-the', 'concentration-medicament']),
   sujetBac('pc', ['S1', 'S2'], 1, ['esterification', 'dosage-acide-methanoique', 'satellite-geostationnaire', 'circuit-lc-rlc', 'fission-uranium'], PREMIERS),
   sujetBac('pc', ['S1', 'S2'], 2, ['acides-amines', 'cinetique-pression', 'projectile', 'dipole-rc', 'pendule-simple'], PREMIERS),
+  sujetBac('pc', ['S1', 'S2'], 3, ['alcool-inconnu', 'dosage-detartrant', 'plan-incline-caisse', 'resonance-rlc', 'cellule-photoelectrique']),
+  sujetBac('pc', ['S1', 'S2'], 4, ['savon-arachide', 'acide-lactique', 'cyclotron-protons', 'bobine-rl', 'fentes-young']),
+  sujetBac('pc', ['S1', 'S2'], 5, ['amine-composition', 'vinaigre-tampon', 'barreau-laplace', 'atome-hydrogene', 'iode-131']),
 ];

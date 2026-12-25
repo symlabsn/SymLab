@@ -43,6 +43,13 @@ const paperFor = (exam, subject, series) =>
 /** Épreuve officielle correspondant à un sujet (barème, durée, coefficient). */
 export const paperOf = (mock) => paperFor(mock.exam, mock.subject, mock.series?.[0]);
 
+/** Coefficient d'un sujet : « 8 », ou « 8 en S1, 6 en S2 » quand il dépend de la série. */
+export function coefficientsOf(mock) {
+  const liste = (mock.series || [null]).map((s) => [s, paperFor(mock.exam, mock.subject, s)?.coefficient]).filter(([, c]) => c);
+  if (!liste.length) return null;
+  return new Set(liste.map(([, c]) => c)).size === 1 ? String(liste[0][1]) : liste.map(([s, c]) => `${c} en ${s}`).join(', ');
+}
+
 /** Durée totale estimée d'un sujet, en minutes. */
 export const durationOf = (mock) => exercisesOf(mock).reduce((t, e) => t + e.duration, 0);
 

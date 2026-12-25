@@ -3,4 +3,5 @@
 export * from './examens.js';
 export * from './exercices.js';
 export * from './epreuves.js';
+export { exerciceAAfficher, miseEnPage } from './typographie.js';
 export { EXERCISES } from './banque/index.js';
