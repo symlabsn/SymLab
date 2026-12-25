@@ -341,7 +341,8 @@ for (const [classe, matiere, n] of [['5e', 'svt', 12], ['5e', 'mathematiques', 1
   test(`${classe} : chaque chapitre (${matiere}) montre sa simulation 3D à lancer`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto(`/bibliotheque/${classe}/${matiere}`);
-    const liens = await page.locator('a.chx-ligne').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    // Une ligne sans nouvelle page (SVT 3e, L3) ouvre l'ancien cours (/courses) : elle a son propre test plus haut.
+    const liens = await page.locator('a.chx-ligne[href^="/bibliotheque/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(liens.length).toBe(n);
     for (const href of liens) {
       await page.goto(href);
