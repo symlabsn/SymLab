@@ -21,7 +21,7 @@ function formuleChimique(f) {
     .replace(/(?<![A-Za-z\\])pK/g, '\\mathrm{p}K'))).join('');
 }
 
-const UNITE = '(?:[kmcdµn]?(?:m|g|s|A|V|W|J|N|L|Hz|Ω|F|H|mol)|MHz|k?eV|MeV|kPa|Pa|Bq|T|h|min|ans?|jours?|ares?|ha|t|%|°C?|u\\.[av]\\.|FCFA|F|SI|dioptries?|δ)(?=$|[\\s.,;:!?)/²³⁻·])';
+const UNITE = '(?:[kmcdµn]?(?:m|g|s|A|V|W|J|N|L|Hz|Ω|F|H|mol)|MHz|cM|k?eV|MeV|kPa|Pa|Bq|T|h|min|ans?|jours?|ares?|ha|t|%|°C?|u\\.[av]\\.|FCFA|F|SI|dioptries?|δ)(?=$|[\\s.,;:!?)/²³⁻·])';
 
 /** Texte hors formule : espaces insécables à la française. `apresFormule` : le texte suit une formule. */
 const texteFrancais = (s, apresFormule) => (apresFormule ? s.replace(new RegExp(`^ (?=${UNITE})`), '\u00a0').replace(/^(?=[.,)])/, '\u2060') : s)

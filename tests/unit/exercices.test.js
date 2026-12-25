@@ -1,6 +1,7 @@
 // Banque d'exercices et épreuves blanches : format, rattachement au programme,
 // lecture des réponses des élèves, correction et composition des sujets blancs.
 import { describe, expect, it } from 'vitest';
+import { PROGRAMMES, itemsOf } from '@/modules/academic';
 import {
   EXERCISES, MOCK_EXAMS, OFFICIAL_PAPERS, autoQuestions, checkAnswer, communicationPoints, durationOf, exerciseById,
   exerciseProblems, exercisesOf, gradeAttempt, mockExamProblems, paperOf, parseAnswer, pointsOfExercise,
@@ -23,6 +24,13 @@ describe('banque d’exercices', () => {
         expect(EXERCISES.some((e) => e.exam === 'bac' && e.subject === subject && e.series.includes(s)), `BAC ${s} ${subject}`).toBe(true);
       }
     }
+  });
+
+  it('chaque chapitre de 3e et de Terminale a au moins un exercice d’examen', () => {
+    const vus = new Set(EXERCISES.flatMap((e) => e.refs));
+    const manquants = PROGRAMMES.filter((p) => ['3e', 'Tle'].includes(p.level))
+      .flatMap((p) => itemsOf(p).map((i) => `${p.id}:${i.code}`)).filter((ref) => !vus.has(ref));
+    expect(manquants).toEqual([]);
   });
 
   it('les formules LaTeX ont gardé leurs barres obliques', () => {

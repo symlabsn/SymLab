@@ -75,6 +75,7 @@ export function exerciseProblems(ex) {
   }
 
   if (ex?.figure) p.push(...figureProblems(ex.figure));
+  if (ex?.statement?.includes('[figure]') && (!ex.figure || !ex.statement.includes('\n\n[figure]\n'))) p.push('repère [figure] sans figure, ou mal placé');
 
   const qs = ex?.questions;
   if (!Array.isArray(qs) || !qs.length) p.push('aucune question');

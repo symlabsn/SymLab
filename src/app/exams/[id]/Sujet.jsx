@@ -102,6 +102,18 @@ function Question({ exId, q, corrige, reponse = {}, changer }) {
   );
 }
 
+/** Énoncé et sa figure, placée à la ligne « [figure] » du texte, ou à la fin. */
+function Enonce({ texte, figure }) {
+  const [avant, apres] = texte.split('\n\n[figure]\n');
+  return (
+    <>
+      <Texte>{avant}</Texte>
+      <Figure figure={figure} />
+      <Texte>{apres}</Texte>
+    </>
+  );
+}
+
 export default function Sujet({ entete, exercices, sujetsLies }) {
   const [corrige, setCorrige] = useState(false);
   const [reponses, setReponses] = useState({});
@@ -163,8 +175,7 @@ export default function Sujet({ entete, exercices, sujetsLies }) {
                 <span key={c.titre}>{j > 0 && ' ; '}{c.href ? <Link href={c.href} className="text-[var(--lab)] underline underline-offset-2">{c.titre}</Link> : c.titre}</span>
               ))}
             </p>
-            <Texte>{ex.statement}</Texte>
-            <Figure figure={ex.figure} />
+            <Enonce texte={ex.statement} figure={ex.figure} />
             <ol className="mt-2 list-none p-0">
               {ex.questions.map((q) => (
                 <Question key={q.id} exId={ex.id} q={q} corrige={corrige} reponse={reponses[ex.id]?.[q.id]} changer={(r) => changer(ex.id, q.id, r)} />

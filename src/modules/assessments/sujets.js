@@ -49,4 +49,11 @@ export const SUJETS_BAC = [
   sujetBac('pc', ['S1', 'S2'], 3, ['alcool-inconnu', 'dosage-detartrant', 'plan-incline-caisse', 'resonance-rlc', 'cellule-photoelectrique']),
   sujetBac('pc', ['S1', 'S2'], 4, ['savon-arachide', 'acide-lactique', 'cyclotron-protons', 'bobine-rl', 'fentes-young']),
   sujetBac('pc', ['S1', 'S2'], 5, ['amine-composition', 'vinaigre-tampon', 'barreau-laplace', 'atome-hydrogene', 'iode-131']),
+  sujetBac('svt', ['S1'], 1, ['connaissances-pression', 'reponse-cellulaire', 'genes-lies-mais']),
+  sujetBac('svt', ['S1'], 2, ['connaissances-fecondation', 'energie-muscle', 'drepanocytose-famille']),
+  sujetBac('svt', ['S1'], 3, ['connaissances-cycle', 'pancreas-glycemie', 'synapses-integration']),
+  sujetBac('svt', ['S2'], 1, ['connaissances-coeur', 'genes-lies-mais', 'vih-cooperation']),
+  sujetBac('svt', ['S2'], 2, ['connaissances-contraction', 'drepanocytose-famille', 'diabetes-insuline']),
+  sujetBac('svt', ['S2'], 3, ['connaissances-spermaphytes', 'synapses-integration', 'hemorragie-pression']),
+  sujetBac('svt', ['S2'], 4, ['connaissances-gametogenese', 'nerf-cortex', 'grossesse-hormones']),
 ];
