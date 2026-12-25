@@ -2,7 +2,7 @@
 // lecture des réponses des élèves, correction et composition des sujets blancs.
 import { describe, expect, it } from 'vitest';
 import {
-  EXERCISES, MOCK_EXAMS, OFFICIAL_PAPERS, autoQuestions, checkAnswer, durationOf, exerciseById,
+  EXERCISES, MOCK_EXAMS, OFFICIAL_PAPERS, autoQuestions, checkAnswer, communicationPoints, durationOf, exerciseById,
   exerciseProblems, exercisesOf, gradeAttempt, mockExamProblems, paperOf, parseAnswer, pointsOfExercise,
 } from '@/modules/assessments';
 
@@ -120,7 +120,8 @@ describe('épreuves blanches', () => {
   it('chaque sujet fait 20 points et tient dans la durée de l’épreuve', () => {
     for (const mock of MOCK_EXAMS) {
       const exs = exercisesOf(mock);
-      expect(exs.reduce((t, e) => t + pointsOfExercise(e), 0)).toBe(20);
+      // En SVT, le plan, l'expression et la présentation complètent la note.
+      expect(exs.reduce((t, e) => t + pointsOfExercise(e), 0) + communicationPoints(mock)).toBe(20);
       expect(durationOf(mock)).toBeLessThanOrEqual(mock.exam === 'bac' ? 240 : 120);
       expect(paperOf(mock)).not.toBeNull();
     }

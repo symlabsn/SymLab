@@ -23,6 +23,14 @@ export const SUJETS_BFEM = [
   sujetBfem('maths', 4, ['qcm-3', 'tarifs-oignons', 'cercle-tangente']),
   sujetBfem('maths', 5, ['qcm-4', 'cooperative-inequations', 'pyramide-tente']),
   sujetBfem('pc', 1, ['solution-bissap', 'hydrocarbures-butane', 'lentille-convergente', 'energie-electrique'], PREMIERS),
+  sujetBfem('pc', 2, ['qcm-1', 'dosage-acide-soude', 'pompe-puits']),
+  sujetBfem('pc', 3, ['qcm-2', 'metaux-gouttiere', 'caracteristique-ohm']),
+  sujetBfem('pc', 4, ['qcm-3', 'biogaz-methane', 'charrette-forces']),
+  sujetBfem('pc', 5, ['qcm-4', 'sels-rehydratation', 'loupe-couleurs']),
+  sujetBfem('svt', 1, ['connaissances-1', 'levures-temperature', 'coupe-geologique']),
+  sujetBfem('svt', 2, ['connaissances-2', 'reflexe-experiences', 'expansion-oceanique']),
+  sujetBfem('svt', 3, ['connaissances-3', 'rein-analyses', 'vih-lymphocytes']),
+  sujetBfem('svt', 4, ['connaissances-4', 'effort-muscle', 'vaccin-tetanos']),
 ];
 
 export const SUJETS_BAC = [

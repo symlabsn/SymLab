@@ -38,7 +38,7 @@ function ReponseChoix({ q, cle, saisie, retour, repondre }) {
   const [choisi, setChoisi] = useState(Number.isInteger(saisie) ? saisie : null);
   return (
     <form className="mt-3" onSubmit={(e) => { e.preventDefault(); repondre(choisi); }}>
-      <fieldset className="grid gap-2 sm:grid-cols-2 border-0 p-0 m-0">
+      <fieldset className={`grid gap-2 border-0 p-0 m-0 ${q.choix.options.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
         <legend className="sr-only">Une seule réponse est juste</legend>
         {q.choix.options.map((o, i) => (
           <label key={o} className={`flex gap-2 items-baseline px-3 py-2 rounded-lg border cursor-pointer ${choisi === i ? 'border-[var(--lab)] bg-[var(--lab-soft)]' : 'border-[var(--line)]'}`}>

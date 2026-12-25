@@ -126,6 +126,34 @@ export const ellipse = (cx, cy, rx, ry, partie) => {
 };
 
 /**
+ * Schéma fonctionnel : des boîtes reliées par des flèches.
+ * `boites` : { A: [x, y, largeur, hauteur, 'texte' ou ['ligne 1', 'ligne 2'], style] } (x, y : centre).
+ * `fleches` : ['A', 'B', 'texte', { dx, dy, style, de: [dx, dy], a: [dx, dy] }] ; `de` et `a` décalent les extrémités.
+ */
+export function schema(alt, { boites, fleches = [], textes = [], w = 460, h = 260, legende }) {
+  const el = [];
+  const bord = ([x, y, l, ht], [vx, vy]) => {
+    const [ux, uy] = [vx - x, vy - y];
+    const t = Math.min(ux ? (l / 2 + 2) / Math.abs(ux) : Infinity, uy ? (ht / 2 + 2) / Math.abs(uy) : Infinity);
+    return [x + ux * t, y + uy * t];
+  };
+  for (const [a, b, texte, o = {}] of fleches) {
+    const decale = ([x, y, ...r], [dx, dy] = [0, 0]) => [x + dx, y + dy, ...r];
+    const [A, B] = [decale(boites[a], o.de), decale(boites[b], o.a)];
+    const [p, q] = [bord(A, B), bord(B, A)];
+    el.push(['l', n(p[0]), n(p[1]), n(q[0]), n(q[1]), o.style || 'fleche']);
+    if (texte) [texte].flat().forEach((t, i) => el.push(['t', n((p[0] + q[0]) / 2 + (o.dx ?? 0)), n((p[1] + q[1]) / 2 + (o.dy ?? -7) + 14 * i), t, o.ancre || 'middle', 'petit']));
+  }
+  for (const [x, y, l, ht, texte, style] of Object.values(boites)) {
+    el.push(['r', x - l / 2, y - ht / 2, l, ht, style || 'zone-a']);
+    const lignes = [texte].flat();
+    lignes.forEach((t, i) => el.push(['t', x, n(y + 4.5 + (i - (lignes.length - 1) / 2) * 15), t, 'middle', i === 0 ? 'fort' : 'petit']));
+  }
+  for (const [x, y, t, style, ancre] of textes) el.push(['t', x, y, t, ancre || 'middle', style || 'petit']);
+  return figure(alt, w, h, el, legende);
+}
+
+/**
  * Arbre généalogique. `generations` : une liste par génération de [nom, sexe 'F'|'H', atteint, x].
  * `couples` : [pere, mere, [enfants]] (noms). Atteint : symbole plein.
  */
